@@ -4,7 +4,7 @@
 
 <br>
 
-[![Version](https://img.shields.io/badge/version-0.3.0-8b75e8?style=flat-square)](pyproject.toml)
+[![Version](https://img.shields.io/badge/version-0.4.0-8b75e8?style=flat-square)](pyproject.toml)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-optional-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Rubin](https://img.shields.io/badge/Survey-Rubin%20LSST-7055b8?style=flat-square)](https://rubinobservatory.org/)
@@ -13,7 +13,7 @@
 
 **Discover the unexpected in time-domain astronomy.**
 
-[Overview](#overview) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Methods](#methods) · [Training](#training--evaluation) · [References](#references)
+[Overview](#overview) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Methods](#methods) · [Training](#training--evaluation) · [AEA Research](#active-evidence-acquisition) · [References](#references)
 
 </div>
 
@@ -278,11 +278,27 @@ AstroScout/
 └── pyproject.toml
 ```
 
+## Active evidence acquisition
+
+**AstroScout-AEA** is an experimental budget-aware scientific evidence planner. A masked hypothesis classifier updates as evidence is acquired, while a learned policy estimates the next evidence group's utility. Cross-fitted conditional lookahead learns continuation from the observable next state instead of maximizing per-object hindsight gains.
+
+| Research stage | Data | Scope |
+| :--- | :--- | :--- |
+| Phase 1 | 6,560 PLAsTiCC simulated objects | Masked classifier and active acquisition |
+| Phase 2 | 340 real ZTF BTS objects | Chronological early/late evidence replay |
+| Phase 3 | 1,157 real ZTF BTS objects | Matched time-kernel and classifier ablations, conditional lookahead, static-subset controls |
+
+The phase-3 cohort includes 82,744 archived alert and upper-limit rows. The 2024 development test contains 207 distinct objects. The full results include unsuccessful ablations and stronger static baselines; the method is not yet established as uniformly superior.
+
+[**Research report and reproduction**](docs/aea_phase3.md) · [Aggregate results (CSV)](docs/phase3_aggregate.csv) · [Machine-readable results](docs/phase3_aggregate.json)
+
+For real-data research, use the optional `research` extra and the scripts described in the report. Independently measured Gaia, Pan-STARRS and FITS acquisition costs are supported by a separate live-provider budget module. No external LLM is required; no report is sent automatically.
+
 ## Project status
 
 AstroScout is an active independent research project. This public source release includes the core algorithms, CLI, alert-review scripts, and regression tests. The desktop workbench, datasets, trained weights, unpublished candidate records, and credentials are not distributed.
 
-The next research priorities include cross-survey historical evidence retrieval, adaptive deep follow-up, and independently evaluated learned candidate ranking. Survey-wide completeness and discovery precision remain to be validated.
+The next research priorities include a fresh confirmatory cohort, provider-specific evidence features with measured query costs, and independent survey validation. Survey-wide completeness and discovery precision remain to be validated.
 
 ## References
 

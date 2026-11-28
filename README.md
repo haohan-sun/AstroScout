@@ -1,135 +1,309 @@
-# AstroScout
+<div align="center">
 
-**Autonomous Astronomical Discovery Agent**
+<img src="assets/astroscout-banner.svg" width="100%" alt="AstroScout — Autonomous Astronomical Discovery Agent">
 
-AstroScout is a research-oriented system for stationary optical transient detection and evidence-driven candidate review. It connects calibrated FITS image analysis, physically motivated source verification, learnable pixel-level detection, and public-survey alert mining in a single Python codebase.
+<br>
 
-The goal is to recover scientifically interesting events that may be overlooked by conventional alert filters: faint transients, long-lived unreported candidates, nuclear activity, and unusual stellar brightening.
+[![Version](https://img.shields.io/badge/version-0.3.0-8b75e8?style=flat-square)](pyproject.toml)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-optional-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![Rubin](https://img.shields.io/badge/Survey-Rubin%20LSST-7055b8?style=flat-square)](https://rubinobservatory.org/)
+[![ZTF](https://img.shields.io/badge/Survey-ZTF-396a93?style=flat-square)](https://www.ztf.caltech.edu/)
+[![Status](https://img.shields.io/badge/status-active%20research-2d8c78?style=flat-square)](#project-status)
+
+**Discover the unexpected in time-domain astronomy.**
+
+[Overview](#overview) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Methods](#methods) · [Training](#training--evaluation) · [References](#references)
+
+</div>
+
+---
+
+## Overview
+
+AstroScout is an independent research system for **optical transient detection and evidence-driven astronomical discovery**. It unifies physical image subtraction, learnable source detection, public alert mining, and adaptive scientific review in a single Python workflow.
+
+Modern sky surveys generate a vast stream of alerts. AstroScout focuses on scientifically interesting signals that may be overlooked by conventional filters: faint transients, events with long observation histories, nuclear activity, and unusual stellar brightening.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 01 · Image intelligence
+
+Calibrated FITS processing, astrometric registration, PSF-aware difference imaging, and dense source detection.
+
+</td>
+<td width="50%" valign="top">
+
+### 02 · Survey intelligence
+
+Rubin alert ingestion, ZTF offline review, exact-ID deduplication, and long-history candidate recovery.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 03 · Physical evidence
+
+Local source fitting, same-band evolution, uncertainty propagation, historical photometry, and counterpart-aware routing.
+
+</td>
+<td valign="top">
+
+### 04 · Adaptive review
+
+Budgeted evidence selection, independent-visit counting, public-report crossmatching, and traceable candidate priorities.
+
+</td>
+</tr>
+</table>
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    A[Science and reference FITS] --> B[Registration and PSF estimation]
-    B --> C[Threshold / PSF / ZOGY-style subtraction]
-    C --> D[Physical source measurement]
-    B --> E[AstroScoutNet]
-    E --> F[Hybrid evidence]
-    D --> F
-    G[Rubin and ZTF public alerts] --> H[Quality filtering and deduplication]
-    F --> I[Scientific review]
-    H --> I
-    I --> J[Same-band evolution and historical baseline]
-    J --> K[Extragalactic / nuclear / unresolved / stellar]
-    K --> L[Duplicate status and review priority]
+    subgraph INPUT["01 / Observation"]
+        A["Science + reference FITS"]
+        B["Rubin + ZTF alert records"]
+    end
+    subgraph DETECT["02 / Detection"]
+        C["Calibration · registration · PSF"]
+        D["Physical difference imaging"]
+        E["AstroScoutNet"]
+        F["Hybrid evidence"]
+        G["Alert QC · exact-ID deduplication"]
+    end
+    subgraph REVIEW["03 / Scientific review"]
+        H["Pixel and temporal evidence"]
+        I["Historical baseline · counterpart context"]
+        J["Physical routing"]
+    end
+    subgraph OUTPUT["04 / Candidate discovery"]
+        K["Extragalactic"]
+        L["Nuclear"]
+        M["Unresolved"]
+        N["Stellar activity"]
+        O["Ranked evidence · duplicate status"]
+    end
+    A --> C
+    C --> D & E
+    D & E --> F
+    B --> G
+    F & G --> H
+    H --> I --> J
+    J --> K & L & M & N
+    K & L & M & N --> O
+    classDef input fill:#252344,stroke:#8272c8,color:#f1edff
+    classDef process fill:#352d59,stroke:#a193e9,color:#f5f1ff
+    classDef output fill:#504184,stroke:#c0abff,color:#ffffff
+    class A,B input
+    class C,D,E,F,G,H,I,J process
+    class K,L,M,N,O output
 ```
 
-## Core methods
+## Quickstart
 
-| Component | Method |
-| --- | --- |
-| Image preparation | FITS calibration, celestial registration, PSF and variance estimation |
-| Difference detection | Threshold, PSF-matched and ZOGY-style subtraction |
-| AstroScoutNet | Full-resolution epoch and residual encoders, half-scale context path, dense detection heads |
-| Hybrid detector | Physical evidence and learned logits |
-| Candidate agent | Budgeted adaptive evidence selection and follow-up checks |
-| Pixel evidence | Local PSF fit versus impulse and dipole alternatives |
-| V3 review | Same-filter temporal evolution, robust baseline anomalies, independent-visit counting and physical routing |
-| Long-history recovery | Review queue for multi-night events spanning at least six days without a known report |
+### Installation
 
-### Evidence-driven temporal review
-
-For Rubin alerts, the nightly flux estimate uses inverse-variance weighting and a configurable systematic error floor. AB difference magnitudes are computed as
-
-```math
-m_{AB}=31.4-2.5\log_{10}(F_{nJy}).
-```
-
-Same-band evolution is evaluated in flux space and converted to magnitude differences. Both significant brightening and fading can increase review priority. Age alone does not disqualify an event.
-
-For ZTF stellar activity, the observed total-light magnitude is compared with a per-band historical median. The robust dispersion is 1.4826 times the median absolute deviation. A strong anomaly requires a measured baseline, a brightening of at least 0.5 mag, and a robust excess of at least five after including measurement uncertainty and a 0.05 mag floor. Different filters do not establish a decay rate.
-
-Catalog counterparts are used for routing, not as universal rejection criteria. A point-like counterpart is not sufficient to establish stellar identity. Known reports, mirror-only non-matches, and unverified or expired official checks are represented separately.
-
-## Installation
-
-Python 3.11 or newer is required.
+Requires Python 3.11 or newer.
 
 ```bash
 git clone https://github.com/haohan-sun/AstroScout.git
 cd AstroScout
 python -m venv .venv
-# Activate your environment, then:
+```
+
+Activate the environment, then install the core package:
+
+```bash
 python -m pip install -e ".[test]"
-# Optional trainable image detector:
+```
+
+<details>
+<summary>Environment activation and optional PyTorch support</summary>
+
+**Linux / macOS**
+
+```bash
+source .venv/bin/activate
+```
+
+**Windows PowerShell**
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**Learnable detector**
+
+```bash
 python -m pip install -e ".[learning,test]"
 ```
 
-## FITS image search
+</details>
 
-Provide calibrated science and reference images covering the same field and filter.
+### 1. Search a FITS image pair
+
+Use calibrated science and reference images of the same field and filter.
 
 ```bash
-python -m astroscout detect science.fits reference.fits \
-  --method zogy --agent adaptive --budget 6 --output outputs/image-review
+python -m astroscout detect science.fits reference.fits --method zogy --agent adaptive --budget 6 --output outputs/image-review
 ```
 
-Optional: use a later same-filter exposure with `--followup followup.fits`, allow Gaia queries with `--gaia`, or add a locally trained checkpoint with `--checkpoint model.pt`. Use a new output directory for each image run.
+| Option | Purpose |
+| :--- | :--- |
+| `--method threshold\|psf\|zogy` | Select the difference detector |
+| `--followup followup.fits` | Verify a stationary source in a later same-filter exposure |
+| `--gaia` | Enable Gaia catalog queries |
+| `--checkpoint model.pt` | Add a locally trained image detector |
 
-## Public alert search
+### 2. Search public Rubin alerts
 
 ```bash
 python -m scripts.live_transient_v2 --hours 24 --recovery-hours 168 --limit 100
 ```
 
-The script obtains tag-selected Rubin alerts from Fink, fetches source histories and public context, and writes the ranked candidates, review queues and request manifest under `outputs/live-survey/`. The historical retrieval window is bounded by provider limits. Saturated tags are reported, not treated as complete coverage. No discovery report is submitted automatically.
+This queries tag-selected Fink alerts, retrieves source histories, and evaluates candidates with the V3 review module. The request manifest records incomplete and saturated queries.
 
-Offline mixed-survey review:
+```text
+outputs/live-survey/<run>/
+├── ranked.json
+├── review_queues.json
+├── manifest.json
+└── ...                 # provider response snapshots
+```
+
+### 3. Review a mixed-survey batch offline
 
 ```bash
 python -m scripts.review_transient_v3 candidates.json --output outputs/review.json
 ```
 
-The input is a JSON array. Rubin records have `oid`, `survey: "rubin"`, `rows`, and optional `context`. ZTF records have `oid`, `survey: "ztf"`, `detections`, optional per-band `history` and `context`. Source rows retain their native broker field names. See the unit tests for synthetic examples.
+<details>
+<summary>Input schema</summary>
 
-## Learning and evaluation
+The input is a JSON array. Rubin objects contain `oid`, `survey: "rubin"`, `rows`, and optional `context`. ZTF objects contain `oid`, `survey: "ztf"`, `detections`, optional per-band `history`, and `context`.
+
+Source rows retain native broker field names. Synthetic examples are available in [the review tests](tests/test_transient_review.py).
+
+</details>
+
+## Methods
+
+| Module | Implementation |
+| :--- | :--- |
+| **AstroScoutNet** | Full-resolution epoch and residual encoders, a half-scale context path, and dense detection heads |
+| **Image subtraction** | Threshold, PSF-matched and ZOGY-style detection |
+| **Hybrid detector** | Physical evidence fused with learned logits |
+| **Adaptive agent** | Budgeted tool selection and follow-up verification |
+| **Pixel verification** | Local PSF fitting against impulse and dipole alternatives |
+| **Transient Review V3** | Same-band evolution, robust baseline anomalies, independent visits, and physical routing |
+| **Long-history recovery** | Multi-night candidates spanning at least six days without a known report |
+
+### Evidence-driven temporal review
+
+Rubin nightly fluxes are aggregated by inverse-variance weighting with a systematic error floor. Difference flux is converted to AB magnitude as
+
+```math
+m_{\mathrm{AB}}=31.4-2.5\log_{10}(F_{\mathrm{nJy}}).
+```
+
+The same-band magnitude evolution is
+
+```math
+\Delta m=2.5\log_{10}\left(\frac{F_{\mathrm{late}}}{F_{\mathrm{early}}}\right).
+```
+
+Significant brightening **and** fading contribute to review priority. Age and the presence of a catalog counterpart are not universal rejection criteria.
+
+For ZTF stellar activity, the historical baseline is characterized by a per-filter median and robust dispersion:
+
+```math
+\sigma_{\mathrm{robust}}=1.4826\,\mathrm{median}(|m_i-\widetilde{m}|).
+```
+
+A strong brightening anomaly requires a measured baseline, an amplitude of at least 0.5 mag, and a robust excess of at least five after accounting for measurement uncertainty and a 0.05 mag systematic floor.
+
+<details>
+<summary>Scientific review and reporting safeguards</summary>
+
+- Independent visits are distinguished from repeated broker records.
+- Different filters cannot establish a same-band decay rate.
+- Missing historical coverage is not treated as a non-detection.
+- A point-like counterpart alone does not establish stellar identity.
+- Known reports, mirror-only non-matches, and missing or expired official checks are kept separate.
+- Review scores are heuristic priorities, not calibrated astrophysical class probabilities.
+- No external discovery report is submitted automatically.
+
+</details>
+
+## Training & evaluation
 
 ```bash
-python -m astroscout.learning train --manifest manifest.json \
-  --output checkpoints/run-001 --epochs 10 --device auto
-python -m astroscout.learning infer --science science.fits \
-  --reference reference.fits --checkpoint model.pt --output outputs/predictions
+python -m astroscout.learning train --manifest manifest.json --output checkpoints/run-001 --epochs 10 --device auto
+```
+
+```bash
+python -m astroscout.learning infer --science science.fits --reference reference.fits --checkpoint model.pt --output outputs/predictions
+```
+
+The learning module supports injected-source training, a baseline CNN, checkpointed training, and full-image inference. Training requires user-supplied data; pretrained weights are not included.
+
+Run the regression suite:
+
+```bash
 python -m pytest -q
 ```
 
-The learning module supports injected-source training, a baseline CNN, checkpointed training and full-image inference. Training data and weights are not included in this source release. V3 review scores are heuristic priorities, not calibrated astrophysical class probabilities.
+## Repository map
 
-## Scientific workflow
+```text
+AstroScout/
+├── assets/              Project graphics
+├── astroscout/
+│   ├── imaging.py       Calibration and image preparation
+│   ├── subtraction.py   Physical difference imaging
+│   ├── pipeline.py      Source detection and measurement
+│   ├── learning.py      AstroScoutNet and training
+│   ├── hybrid.py        Physical–learned fusion
+│   ├── agent.py         Adaptive candidate review
+│   ├── transient_evidence.py
+│   ├── transient_search.py
+│   ├── transient_review.py
+│   └── data/           Survey and catalog interfaces
+├── scripts/            Live search and offline review
+├── tests/              Regression tests
+└── pyproject.toml
+```
 
-1. Establish a credible stationary signal using image and photometric evidence.
-2. Recover same-band evolution, earlier measurements and genuine non-detections.
-3. Identify host or stellar counterparts and assess alternative physical explanations.
-4. Check public reporting catalogs independently.
-5. Prepare a human-reviewed report for the appropriate scientific service.
+## Project status
 
-Missing archival coverage is never a non-detection. Automatic broker labels are advisory. A public-alert candidate is not a confirmed discovery; classification and discovery credit depend on subsequent scientific review and reporting.
+AstroScout is an active independent research project. This public source release includes the core algorithms, CLI, alert-review scripts, and regression tests. The desktop workbench, datasets, trained weights, unpublished candidate records, and credentials are not distributed.
 
-## Data sources and references
+The next research priorities include cross-survey historical evidence retrieval, adaptive deep follow-up, and independently evaluated learned candidate ranking. Survey-wide completeness and discovery precision remain to be validated.
 
-- [Rubin Observatory](https://rubinobservatory.org/)
-- [Fink broker](https://fink-broker.org/)
-- [Lasair](https://lasair.lsst.ac.uk/)
-- [Zwicky Transient Facility](https://www.ztf.caltech.edu/)
-- [IRSA](https://irsa.ipac.caltech.edu/)
-- [Gaia Archive](https://gea.esac.esa.int/archive/)
-- [Transient Name Server](https://www.wis-tns.org/)
-- [AAVSO VSX](https://vsx.aavso.org/)
-- Zackay, Ofek & Gal-Yam (2016), [Proper Image Subtraction](https://doi.org/10.3847/0004-637X/830/1/27).
+## References
+
+**Surveys and scientific services**
+
+[Rubin Observatory](https://rubinobservatory.org/) · [ZTF](https://www.ztf.caltech.edu/) · [Fink](https://fink-broker.org/) · [Lasair](https://lasair.lsst.ac.uk/) · [IRSA](https://irsa.ipac.caltech.edu/) · [Gaia Archive](https://gea.esac.esa.int/archive/) · [TNS](https://www.wis-tns.org/) · [AAVSO VSX](https://vsx.aavso.org/)
+
+**Methods**
+
+Zackay, B., Ofek, E. O., & Gal-Yam, A. (2016). [Proper Image Subtraction](https://doi.org/10.3847/0004-637X/830/1/27). *The Astrophysical Journal*, 830, 27.
 
 Survey products and broker data remain subject to their respective terms and attribution requirements.
 
-## Release scope
+---
 
-This repository contains the algorithmic source, CLI, alert-review scripts and synthetic regression tests. Private observation records, live candidate identities, credentials, caches, FITS datasets and trained checkpoints are not published. The desktop workbench is outside this core release.
+<div align="center">
 
-AstroScout is an independent research project in active development. The current code establishes a reproducible review workflow; it does not claim independently validated survey-wide completeness or discovery precision.
+**AstroScout**
+
+*Observe · Detect · Verify · Discover*
+
+[Report an issue](https://github.com/haohan-sun/AstroScout/issues) · [Source code](https://github.com/haohan-sun/AstroScout)
+
+</div>

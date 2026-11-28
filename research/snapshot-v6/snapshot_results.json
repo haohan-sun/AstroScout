@@ -1,0 +1,269 @@
+{
+  "protocol_sha256": "ee0fad1d8b3efa953d77757148f51c7883425a67b872e004d0793d5986ba7d6c",
+  "snapshot_summary": [
+    {
+      "survey": "ztf",
+      "time": "2026-11-27T17:15:49.711334+00:00",
+      "raw": 10100,
+      "eligible": 93,
+      "prior_report_excluded": 0,
+      "other_excluded": 10007,
+      "later_tns_matches": 1,
+      "truncated": true
+    },
+    {
+      "survey": "lsst",
+      "time": "2026-11-27T17:15:53.750033+00:00",
+      "raw": 3051,
+      "eligible": 2481,
+      "prior_report_excluded": 12,
+      "other_excluded": 558,
+      "later_tns_matches": 1,
+      "truncated": false
+    },
+    {
+      "survey": "ztf",
+      "time": "2026-11-28T04:08:56.906436+00:00",
+      "raw": 10100,
+      "eligible": 151,
+      "prior_report_excluded": 0,
+      "other_excluded": 9949,
+      "later_tns_matches": 1,
+      "truncated": true
+    },
+    {
+      "survey": "lsst",
+      "time": "2026-11-28T04:09:04.529165+00:00",
+      "raw": 3051,
+      "eligible": 2481,
+      "prior_report_excluded": 0,
+      "other_excluded": 570,
+      "later_tns_matches": 1,
+      "truncated": false
+    },
+    {
+      "survey": "ztf",
+      "time": "2026-11-28T06:23:40.026196+00:00",
+      "raw": 10100,
+      "eligible": 150,
+      "prior_report_excluded": 1,
+      "other_excluded": 9949,
+      "later_tns_matches": 0,
+      "truncated": true
+    },
+    {
+      "survey": "lsst",
+      "time": "2026-11-28T06:23:44.030107+00:00",
+      "raw": 3051,
+      "eligible": 2481,
+      "prior_report_excluded": 0,
+      "other_excluded": 570,
+      "later_tns_matches": 1,
+      "truncated": false
+    },
+    {
+      "survey": "ztf",
+      "time": "2026-11-28T12:24:50.308045+00:00",
+      "raw": 10100,
+      "eligible": 150,
+      "prior_report_excluded": 1,
+      "other_excluded": 9949,
+      "later_tns_matches": 0,
+      "truncated": true
+    },
+    {
+      "survey": "lsst",
+      "time": "2026-11-28T12:24:56.349425+00:00",
+      "raw": 3051,
+      "eligible": 2480,
+      "prior_report_excluded": 1,
+      "other_excluded": 570,
+      "later_tns_matches": 0,
+      "truncated": false
+    }
+  ],
+  "unique_eligible_survey_objects": 2724,
+  "unique_later_reports_in_eligible_snapshots": 3,
+  "results": {
+    "10": {
+      "evidence": {
+        "reviews": 80,
+        "later_tns_hits": 1,
+        "observed_match_fraction": 0.0125,
+        "retrieval_of_later_matches": 0.3333333333333333,
+        "median_replay_lead_hours": 18.905069435277778
+      },
+      "brightness": {
+        "reviews": 80,
+        "later_tns_hits": 0,
+        "observed_match_fraction": 0.0,
+        "retrieval_of_later_matches": 0.0,
+        "median_replay_lead_hours": null
+      },
+      "recency": {
+        "reviews": 80,
+        "later_tns_hits": 0,
+        "observed_match_fraction": 0.0,
+        "retrieval_of_later_matches": 0.0,
+        "median_replay_lead_hours": null
+      },
+      "repeat": {
+        "reviews": 80,
+        "later_tns_hits": 1,
+        "observed_match_fraction": 0.0125,
+        "retrieval_of_later_matches": 0.3333333333333333,
+        "median_replay_lead_hours": 18.905069435277778
+      },
+      "broker_sn": {
+        "reviews": 80,
+        "later_tns_hits": 1,
+        "observed_match_fraction": 0.0125,
+        "retrieval_of_later_matches": 0.3333333333333333,
+        "median_replay_lead_hours": 1.966137101111111
+      }
+    },
+    "25": {
+      "evidence": {
+        "reviews": 200,
+        "later_tns_hits": 1,
+        "observed_match_fraction": 0.005,
+        "retrieval_of_later_matches": 0.3333333333333333,
+        "median_replay_lead_hours": 18.905069435277778
+      },
+      "brightness": {
+        "reviews": 200,
+        "later_tns_hits": 0,
+        "observed_match_fraction": 0.0,
+        "retrieval_of_later_matches": 0.0,
+        "median_replay_lead_hours": null
+      },
+      "recency": {
+        "reviews": 200,
+        "later_tns_hits": 0,
+        "observed_match_fraction": 0.0,
+        "retrieval_of_later_matches": 0.0,
+        "median_replay_lead_hours": null
+      },
+      "repeat": {
+        "reviews": 200,
+        "later_tns_hits": 1,
+        "observed_match_fraction": 0.005,
+        "retrieval_of_later_matches": 0.3333333333333333,
+        "median_replay_lead_hours": 18.905069435277778
+      },
+      "broker_sn": {
+        "reviews": 200,
+        "later_tns_hits": 1,
+        "observed_match_fraction": 0.005,
+        "retrieval_of_later_matches": 0.3333333333333333,
+        "median_replay_lead_hours": 1.966137101111111
+      }
+    },
+    "50": {
+      "evidence": {
+        "reviews": 400,
+        "later_tns_hits": 2,
+        "observed_match_fraction": 0.005,
+        "retrieval_of_later_matches": 0.6666666666666666,
+        "median_replay_lead_hours": 9.95618592125
+      },
+      "brightness": {
+        "reviews": 400,
+        "later_tns_hits": 1,
+        "observed_match_fraction": 0.0025,
+        "retrieval_of_later_matches": 0.3333333333333333,
+        "median_replay_lead_hours": 5.774436081388889
+      },
+      "recency": {
+        "reviews": 400,
+        "later_tns_hits": 2,
+        "observed_match_fraction": 0.005,
+        "retrieval_of_later_matches": 0.6666666666666666,
+        "median_replay_lead_hours": 1.4867197541666668
+      },
+      "repeat": {
+        "reviews": 400,
+        "later_tns_hits": 2,
+        "observed_match_fraction": 0.005,
+        "retrieval_of_later_matches": 0.6666666666666666,
+        "median_replay_lead_hours": 9.95618592125
+      },
+      "broker_sn": {
+        "reviews": 400,
+        "later_tns_hits": 2,
+        "observed_match_fraction": 0.005,
+        "retrieval_of_later_matches": 0.6666666666666666,
+        "median_replay_lead_hours": 1.4867197541666668
+      }
+    },
+    "100": {
+      "evidence": {
+        "reviews": 643,
+        "later_tns_hits": 3,
+        "observed_match_fraction": 0.004665629860031105,
+        "retrieval_of_later_matches": 1.0,
+        "median_replay_lead_hours": 1.966137101111111
+      },
+      "brightness": {
+        "reviews": 642,
+        "later_tns_hits": 2,
+        "observed_match_fraction": 0.003115264797507788,
+        "retrieval_of_later_matches": 0.6666666666666666,
+        "median_replay_lead_hours": 4.513022152916667
+      },
+      "recency": {
+        "reviews": 643,
+        "later_tns_hits": 2,
+        "observed_match_fraction": 0.003110419906687403,
+        "retrieval_of_later_matches": 0.6666666666666666,
+        "median_replay_lead_hours": 1.4867197541666668
+      },
+      "repeat": {
+        "reviews": 642,
+        "later_tns_hits": 2,
+        "observed_match_fraction": 0.003115264797507788,
+        "retrieval_of_later_matches": 0.6666666666666666,
+        "median_replay_lead_hours": 9.95618592125
+      },
+      "broker_sn": {
+        "reviews": 643,
+        "later_tns_hits": 3,
+        "observed_match_fraction": 0.004665629860031105,
+        "retrieval_of_later_matches": 1.0,
+        "median_replay_lead_hours": 1.966137101111111
+      }
+    }
+  },
+  "actual_archive_cases": [
+    {
+      "oid": "171264332352454737",
+      "tns": "2026akxw",
+      "file": "night-20261128T041343Z/night_candidates.json",
+      "archive_sha256": "dd256231266eac6702a1a0cbcbed848634c9c9649b894520db32b1d977b1e8ca",
+      "archive_time": "2026-11-28T04:15:21.876307+00:00",
+      "report": "2026-11-28T12:10:12+00:00",
+      "official_internal": "LSST-AP-DO-171264332352454737",
+      "hours_before_report": 7.913923248055556
+    },
+    {
+      "oid": "171167616531955802",
+      "tns": "2026akxi",
+      "file": "20261128T040850Z/cross_night_watch.json",
+      "archive_sha256": "5fd7fbf55916f0900e2c1b0689b54a41754c8787d15e5e6b931b78d16503ec6f",
+      "archive_time": "2026-11-28T04:09:21.753143+00:00",
+      "report": "2026-11-27T22:04:13+00:00",
+      "official_internal": "LSST-AP-DO-171167616531955802",
+      "hours_before_report": -6.085764761944445
+    },
+    {
+      "oid": "ZTF26acisjmb",
+      "tns": "2026akvh",
+      "file": "20261127T171541Z/alerce_frontier_screen.json",
+      "archive_sha256": "5696202157876b3517b7885fb01caa02931d513b95b283813782dc66e6cb2da8",
+      "archive_time": "2026-11-27T17:24:21.699627+00:00",
+      "report": "2026-11-27T10:27:52+00:00",
+      "official_internal": "GOTO26muv, ZTF26acisjmb",
+      "hours_before_report": -6.941583229722223
+    }
+  ]
+}

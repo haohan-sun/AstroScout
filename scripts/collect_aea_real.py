@@ -19,7 +19,7 @@ def class_name(s):
     if s.startswith("TDE"):return "TDE"
     return None
 
-def parse_bts(raw):
+def parse_bts(raw,min_year=2020,max_year=2024):
     rows=[]
     for m in re.finditer(r'<tr[^>]*>(.*?)</tr>',raw,re.S):
         cells=[html.unescape(re.sub(r"<[^>]*>","",v)).strip().replace("\xa0"," ") for v in re.findall(r'<td[^>]*>(.*?)</td>',m.group(1),re.S)]
@@ -28,7 +28,7 @@ def parse_bts(raw):
         year=re.search(r"(20\d{2})[a-z]+$",tns)
         if not c or not year:continue
         year=int(year.group(1))
-        if not 2020<=year<=2024:continue
+        if not min_year<=year<=max_year:continue
         # Exclude reused older IDs; this is a deliberately restricted pilot.
         if int(oid[3:5])+2000!=year:continue
         if c.startswith("SN") or c=="SLSN":
@@ -76,12 +76,18 @@ def main():
     p=argparse.ArgumentParser();p.add_argument("--bts-snapshot",type=Path,required=True)
     p.add_argument("--root",type=Path,default=Path("datasets/aea/ztf_bts_pilot"))
     p.add_argument("--per-year",type=int,default=18);p.add_argument("--batch",type=int,default=16);p.add_argument("--workers",type=int,default=3);p.add_argument("--seed",type=int,default=20261128)
+    p.add_argument("--min-year",type=int,default=2020);p.add_argument("--max-year",type=int,default=2024)
+    p.add_argument("--exclude-labels",type=Path)
     p.add_argument("--reuse",type=Path,help="Verified earlier collection; reuse batches and fetch only missing objects")
     a=p.parse_args();a.root.mkdir(parents=True,exist_ok=True);(a.root/"raw").mkdir(exist_ok=True)
     if not 1<=a.batch<=64 or not 1<=a.workers<=4:raise ValueError("bounded API retrieval")
-    raw=a.bts_snapshot.read_bytes();rows=parse_bts(raw.decode("utf8",errors="replace"));sample=select(rows,a.per_year,a.seed)
+    raw=a.bts_snapshot.read_bytes();rows=parse_bts(raw.decode("utf8",errors="replace"),a.min_year,a.max_year)
+    if a.exclude_labels:
+        prev=json.loads(a.exclude_labels.read_text());oids={r["oid"] for r in prev};tns={r["tns"] for r in prev}
+        rows=[r for r in rows if r["oid"] not in oids and r["tns"] not in tns]
+    sample=select(rows,a.per_year,a.seed)
     (a.root/"labels.json").write_text(json.dumps(sample,indent=2))
-    manifest={"bts_url":BTS_URL,"bts_sha256":hashlib.sha256(raw).hexdigest(),"eligible_catalog_rows":len(rows),"selected":len(sample),"seed":a.seed,"label_counts":dict(collections.Counter(r["label"] for r in sample)),"year_counts":dict(collections.Counter(str(r["year"]) for r in sample)),"selection":"BTS explicit class and matching ZTF ID year, 2020-2024; common classes stratified capped, rare classes all; not representative of alert stream"}
+    manifest={"bts_url":BTS_URL,"bts_sha256":hashlib.sha256(raw).hexdigest(),"eligible_catalog_rows":len(rows),"selected":len(sample),"seed":a.seed,"label_counts":dict(collections.Counter(r["label"] for r in sample)),"year_counts":dict(collections.Counter(str(r["year"]) for r in sample)),"selection":f"BTS explicit class and matching ZTF ID year, {a.min_year}-{a.max_year}; common classes stratified capped, rare classes all; not representative of alert stream"}
     print("SELECTION",manifest,flush=True)
     reused=[];covered=set();want={r["oid"] for r in sample}
     if a.reuse:

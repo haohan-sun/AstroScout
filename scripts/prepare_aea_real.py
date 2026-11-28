@@ -65,7 +65,7 @@ def extract(rows):
 def temporal_qa(t0,year):
     dt=datetime.fromtimestamp((t0-40587)*86400,timezone.utc)
     if dt.year!=year:return "trigger_year_mismatch"
-    if year in (2022,2023,2024):
+    if year in (2022,2023,2024,2025):
         cutoff=datetime(year+1,1,1,tzinfo=timezone.utc).timestamp()/86400+40587
         if t0+30>=cutoff:return "crosses_observation_split_boundary"
     return None
@@ -94,6 +94,6 @@ def main():
         records.append({**r,"trigger_mjd":t0,**context})
     np.savez_compressed(a.root/"groups.npz",x=np.array(xs),y=np.array(ys),ids=np.array(ids),years=np.array(years),trigger_mjd=np.array(ts),slices=np.array(slices))
     (a.root/"objects.json").write_text(json.dumps(records,indent=2,default=lambda x:x.item()))
-    meta={"simulation":False,"objects":len(ids),"selected":len(labels),"rows":sum(tags.values()),"tags":dict(tags),"excluded":dict(excluded),"classes":dict(collections.Counter(CLASSES[i] for i in ys)),"years":dict(collections.Counter(map(str,years))),"class_year":{str(year):dict(collections.Counter(CLASSES[y] for y,yy in zip(ys,years) if yy==year)) for year in sorted(set(years))},"actions":ACTIONS,"groups":["initial_gr_3d",*ACTIONS],"slices":np.array(slices).tolist(),"source_sha256":manifest["bts_sha256"],"time_policy":"day 3 initial and early actions; later photometry only after day 30; past 90 days; actual trigger year must match label year and 30-day evidence cannot cross 2022/2023/2024 split boundaries","label_note":"BTS published classification, not individual spectrum reinspection; peak used for association quality only, never input"}
+    meta={"simulation":False,"objects":len(ids),"selected":len(labels),"rows":sum(tags.values()),"tags":dict(tags),"excluded":dict(excluded),"classes":dict(collections.Counter(CLASSES[i] for i in ys)),"years":dict(collections.Counter(map(str,years))),"class_year":{str(year):dict(collections.Counter(CLASSES[y] for y,yy in zip(ys,years) if yy==year)) for year in sorted(set(years))},"actions":ACTIONS,"groups":["initial_gr_3d",*ACTIONS],"slices":np.array(slices).tolist(),"source_sha256":manifest["bts_sha256"],"time_policy":"day 3 initial and early actions; later photometry only after day 30; past 90 days; actual trigger year must match label year and 30-day evidence cannot cross 2022/2023/2024/2025 split boundaries","label_note":"BTS published classification, not individual spectrum reinspection; peak used for association quality only, never input"}
     (a.root/"groups.json").write_text(json.dumps(meta,indent=2));print(json.dumps(meta),flush=True)
 if __name__=="__main__":main()

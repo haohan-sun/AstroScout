@@ -4,7 +4,7 @@
 
 <br>
 
-[![Version](https://img.shields.io/badge/version-0.4.0-8b75e8?style=flat-square)](pyproject.toml)
+[![Version](https://img.shields.io/badge/version-0.5.0-8b75e8?style=flat-square)](pyproject.toml)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue?style=flat-square)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-optional-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)
@@ -60,6 +60,18 @@ Budgeted evidence selection, independent-visit counting, public-report crossmatc
 </td>
 </tr>
 </table>
+
+
+## V6 research freeze
+
+The software release 0.5.0 includes the experimental V4?V6 review modules and final AEA research code. These modules run locally and do not replace the deployed V3 pipeline.
+
+- [Early brightness prioritization](research/experiments/ztf-priority-v4/report.md): native NumPy inference and independent ZTF image diagnostics.
+- [Nuclear-source trajectory review](research/experiments/discovery-v5.1/report.md): 1,110 selected catalog objects and 198,196 retrieved records; 211 independent held-out objects.
+- [Archived candidate-queue replay](research/snapshot-v6/snapshot_results.json): eight public object snapshots, 2,724 eligible survey objects, three subsequent TNS reports. The actual archived case AT 2026akxw preceded official receipt by 7.91 hours. Retrospective replay is not an actual discovery claim.
+- [AEA final evaluation](docs/aea_final.md): chronological holdout and external-evidence experiments.
+
+Results include negative findings; none establishes overall superiority over a complete production broker. No specialized, validated classical-nova versus variable-star classifier is included. The original raw archives are not bundled; evaluation scripts require the corresponding local data layout, and published protocols and aggregate results document their scope. No unpublished candidate archives or BTSbot weights are distributed.
 
 ## Architecture
 

@@ -1,0 +1,23 @@
+{
+  "schema": "v5.1-fixed-before-evaluation",
+  "data_protocols": [
+    "52cd017d838bc8c7123462e1f249c5566c37be89acabb1b8a8ecf1f0af0941eb",
+    "6bfa0c73b0f9fd1c2c5132dad2b5f153a72a79b3f387d3642b04715cde1a4816"
+  ],
+  "train_year": 2020,
+  "reference_and_calibration_year": 2021,
+  "development_test": "original 2022 subset (already observed)",
+  "new_test": "remaining 2022 objects, disjoint by ZTF ID",
+  "primary_alpha": 0.1,
+  "alphas": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "method": "equal logit fusion of pooled and horizon-specific GBTs; robust reference normalization per initial brightness stratum; object-level max conformal risk; continuous score tie-break",
+  "fixed_gbt": "80 trees depth2 minleaf10 lr.05",
+  "reference_split_seed": 20261130,
+  "comparison": "same calibration controls for all models, plus brightness-stratified pooled and brightness baselines",
+  "primary_metric": "recall and control review rate at nominal 0.10; no superiority claim based only on alpha; report AP/early curves",
+  "scope": "catalog nuclear SN/TDE vs catalog AGN controls, not arbitrary negatives; conditional exchangeability required"
+}

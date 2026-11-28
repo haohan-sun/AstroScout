@@ -1,0 +1,44 @@
+{
+  "same_objects": 46,
+  "BTSbot": {
+    "n": 46,
+    "positive": 22,
+    "auc": 0.7149621212121212,
+    "ap": 0.7780158590058872,
+    "precision": 1.0,
+    "recall": 0.45454545454545453,
+    "f1": 0.625,
+    "balanced_accuracy": 0.7272727272727273,
+    "recall_top20pct": 0.45454545454545453
+  },
+  "AstroScout_V4": {
+    "n": 46,
+    "positive": 22,
+    "auc": 0.7670454545454545,
+    "ap": 0.8300016176597627,
+    "precision": 0.47368421052631576,
+    "recall": 0.8181818181818182,
+    "f1": 0.6,
+    "balanced_accuracy": 0.49242424242424243,
+    "recall_top20pct": 0.45454545454545453
+  },
+  "first_mag": {
+    "n": 46,
+    "positive": 22,
+    "auc": 0.7765151515151514,
+    "ap": 0.826136526710521,
+    "precision": 1.0,
+    "recall": 0.45454545454545453,
+    "f1": 0.625,
+    "balanced_accuracy": 0.7272727272727273,
+    "recall_top20pct": 0.45454545454545453
+  },
+  "paired_vs_BTSbot": {
+    "auc_delta": 0.05208333333333326,
+    "ci95": [
+      -0.06683238636363625,
+      0.1767282196969696
+    ]
+  },
+  "note": "same first-alert object and mag; Fink features vs Avro; retrospective 2025 development test, BTSbot raw score with packet DRB substitution; brightness proxy among known extragalactic transients"
+}

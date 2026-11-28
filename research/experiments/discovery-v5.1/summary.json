@@ -1,0 +1,417 @@
+{
+  "data": {
+    "selected": 1110,
+    "rows": 198196,
+    "requests_success": 70,
+    "retained": 982
+  },
+  "splits": {
+    "train": 347,
+    "reference": 95,
+    "calibration": 96,
+    "development": 154,
+    "fresh_test": 211
+  },
+  "fresh_classes": {
+    "TDE": 6,
+    "SN Ia": 72,
+    "AGN": 100,
+    "SN II": 13,
+    "SN Ic": 2,
+    "SN Ib": 2,
+    "SN IIn": 7,
+    "SN Ibn": 1,
+    "SN Ia-91T-like": 2,
+    "SN Ib/c": 1,
+    "SN Ia-91bg-like": 1,
+    "SLSN-II": 2,
+    "SN I": 1,
+    "SN Ia-pec": 1
+  },
+  "features": 74,
+  "brightness_boundary": 20.21686,
+  "calibration_strata": [
+    51,
+    45
+  ],
+  "alpha_0_1": {
+    "conditional_trajectory": {
+      "AP": 0.9606922208677782,
+      "AUC": 0.9562162162162162,
+      "recall": 0.9369369369369369,
+      "control_review_rate": 0.15,
+      "review_count": 119,
+      "control_review_ci95": [
+        0.09305985283656756,
+        0.23283559590832106
+      ],
+      "recall_by_day": [
+        0.6576576576576577,
+        0.6666666666666666,
+        0.7027027027027027,
+        0.8648648648648649,
+        0.9369369369369369
+      ],
+      "control_rate_by_day": [
+        0.08,
+        0.08,
+        0.08,
+        0.12,
+        0.15
+      ],
+      "fixed_budget_top20": {
+        "reviews": 43,
+        "precision": 1.0,
+        "recall": 0.38738738738738737
+      }
+    },
+    "fusion_global": {
+      "AP": 0.9669342549889343,
+      "AUC": 0.9686486486486485,
+      "recall": 0.954954954954955,
+      "control_review_rate": 0.17,
+      "review_count": 123,
+      "control_review_ci95": [
+        0.10893566114060066,
+        0.2554800476760086
+      ],
+      "recall_by_day": [
+        0.7117117117117117,
+        0.7387387387387387,
+        0.8468468468468469,
+        0.918918918918919,
+        0.954954954954955
+      ],
+      "control_rate_by_day": [
+        0.15,
+        0.17,
+        0.17,
+        0.17,
+        0.17
+      ],
+      "fixed_budget_top20": {
+        "reviews": 43,
+        "precision": 0.9767441860465116,
+        "recall": 0.3783783783783784
+      }
+    },
+    "pooled_gbt": {
+      "AP": 0.9683810585882384,
+      "AUC": 0.9673423423423423,
+      "recall": 0.954954954954955,
+      "control_review_rate": 0.2,
+      "review_count": 126,
+      "control_review_ci95": [
+        0.13336693333103403,
+        0.2888291655931562
+      ],
+      "recall_by_day": [
+        0.7117117117117117,
+        0.7297297297297297,
+        0.8288288288288288,
+        0.8918918918918919,
+        0.954954954954955
+      ],
+      "control_rate_by_day": [
+        0.15,
+        0.16,
+        0.17,
+        0.18,
+        0.2
+      ],
+      "fixed_budget_top20": {
+        "reviews": 43,
+        "precision": 1.0,
+        "recall": 0.38738738738738737
+      }
+    },
+    "horizon_gbt": {
+      "AP": 0.9633327597261857,
+      "AUC": 0.9682882882882883,
+      "recall": 0.963963963963964,
+      "control_review_rate": 0.18,
+      "review_count": 125,
+      "control_review_ci95": [
+        0.11700225498946489,
+        0.26667358386300466
+      ],
+      "recall_by_day": [
+        0.7117117117117117,
+        0.7567567567567568,
+        0.8648648648648649,
+        0.9369369369369369,
+        0.963963963963964
+      ],
+      "control_rate_by_day": [
+        0.13,
+        0.15,
+        0.16,
+        0.18,
+        0.18
+      ],
+      "fixed_budget_top20": {
+        "reviews": 43,
+        "precision": 0.9767441860465116,
+        "recall": 0.3783783783783784
+      }
+    },
+    "pooled_stratified": {
+      "AP": 0.9356301549071661,
+      "AUC": 0.9406306306306307,
+      "recall": 0.9009009009009009,
+      "control_review_rate": 0.14,
+      "review_count": 114,
+      "control_review_ci95": [
+        0.08526343659939248,
+        0.2213718821096358
+      ],
+      "recall_by_day": [
+        0.6936936936936937,
+        0.7207207207207207,
+        0.7657657657657657,
+        0.8468468468468469,
+        0.9009009009009009
+      ],
+      "control_rate_by_day": [
+        0.12,
+        0.13,
+        0.13,
+        0.14,
+        0.14
+      ],
+      "fixed_budget_top20": {
+        "reviews": 43,
+        "precision": 0.9534883720930233,
+        "recall": 0.36936936936936937
+      }
+    },
+    "brightness": {
+      "AP": 0.9353559189973204,
+      "AUC": 0.9608108108108108,
+      "recall": 0.9369369369369369,
+      "control_review_rate": 0.1,
+      "review_count": 114,
+      "control_review_ci95": [
+        0.055229137060675976,
+        0.174365661504911
+      ],
+      "recall_by_day": [
+        0.5495495495495496,
+        0.6036036036036037,
+        0.7477477477477478,
+        0.8558558558558559,
+        0.9369369369369369
+      ],
+      "control_rate_by_day": [
+        0.07,
+        0.08,
+        0.09,
+        0.1,
+        0.1
+      ],
+      "fixed_budget_top20": {
+        "reviews": 43,
+        "precision": 0.9767441860465116,
+        "recall": 0.3783783783783784
+      }
+    },
+    "brightness_stratified": {
+      "AP": 0.9239889032345449,
+      "AUC": 0.9454954954954955,
+      "recall": 0.9009009009009009,
+      "control_review_rate": 0.17,
+      "review_count": 117,
+      "control_review_ci95": [
+        0.10893566114060066,
+        0.2554800476760086
+      ],
+      "recall_by_day": [
+        0.5135135135135135,
+        0.5585585585585585,
+        0.6936936936936937,
+        0.8378378378378378,
+        0.9009009009009009
+      ],
+      "control_rate_by_day": [
+        0.09,
+        0.1,
+        0.13,
+        0.14,
+        0.17
+      ],
+      "fixed_budget_top20": {
+        "reviews": 43,
+        "precision": 0.9767441860465116,
+        "recall": 0.3783783783783784
+      }
+    },
+    "logistic": {
+      "AP": 0.939334878045102,
+      "AUC": 0.9623423423423423,
+      "recall": 0.954954954954955,
+      "control_review_rate": 0.16,
+      "review_count": 122,
+      "control_review_ci95": [
+        0.10095288488804913,
+        0.24420269389269986
+      ],
+      "recall_by_day": [
+        0.7927927927927928,
+        0.8108108108108109,
+        0.8918918918918919,
+        0.9369369369369369,
+        0.954954954954955
+      ],
+      "control_rate_by_day": [
+        0.14,
+        0.16,
+        0.16,
+        0.16,
+        0.16
+      ],
+      "fixed_budget_top20": {
+        "reviews": 43,
+        "precision": 0.9767441860465116,
+        "recall": 0.3783783783783784
+      }
+    },
+    "isolation_forest": {
+      "AP": 0.9458595178981374,
+      "AUC": 0.9481981981981982,
+      "recall": 0.8918918918918919,
+      "control_review_rate": 0.13,
+      "review_count": 112,
+      "control_review_ci95": [
+        0.0775716742724062,
+        0.20980351440076173
+      ],
+      "recall_by_day": [
+        0.05405405405405406,
+        0.22522522522522523,
+        0.5045045045045045,
+        0.7387387387387387,
+        0.8918918918918919
+      ],
+      "control_rate_by_day": [
+        0.01,
+        0.02,
+        0.05,
+        0.07,
+        0.13
+      ],
+      "fixed_budget_top20": {
+        "reviews": 43,
+        "precision": 0.9767441860465116,
+        "recall": 0.3783783783783784
+      }
+    },
+    "v3_count_proxy": {
+      "AP": 0.8407866376259266,
+      "AUC": 0.8845945945945946,
+      "recall": 0.0,
+      "control_review_rate": 0.0,
+      "review_count": 0,
+      "control_review_ci95": [
+        0.0,
+        0.036993498206983715
+      ],
+      "recall_by_day": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "control_rate_by_day": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed_budget_top20": {
+        "reviews": 43,
+        "precision": 0.8837209302325582,
+        "recall": 0.34234234234234234
+      }
+    },
+    "uncorrected_per_look": {
+      "AP": 0.9669342549889343,
+      "AUC": 0.9686486486486485,
+      "recall": 0.954954954954955,
+      "control_review_rate": 0.25,
+      "review_count": 131,
+      "control_review_ci95": [
+        0.17545211362287852,
+        0.34304463548061337
+      ],
+      "recall_by_day": [
+        0.7747747747747747,
+        0.8018018018018018,
+        0.8648648648648649,
+        0.9369369369369369,
+        0.954954954954955
+      ],
+      "control_rate_by_day": [
+        0.22,
+        0.23,
+        0.24,
+        0.25,
+        0.25
+      ],
+      "fixed_budget_top20": {
+        "reviews": 43,
+        "precision": 0.9767441860465116,
+        "recall": 0.3783783783783784
+      }
+    }
+  },
+  "paired_vs_pooled": {
+    "ap_delta": -0.007688837720460251,
+    "ci95": [
+      -0.020857546764341258,
+      0.005521893562895021
+    ]
+  },
+  "paired_vs_brightness": {
+    "ap_delta": 0.025336301870457767,
+    "ci95": [
+      -0.019994336235984612,
+      0.08213630523007161
+    ]
+  },
+  "runtime": {
+    "checked": 211,
+    "passed": 211,
+    "max_risk_difference": 0.0,
+    "errors": [],
+    "scope": "archived provider snapshots with explicit replay completeness assumption; does not assert live stream completeness"
+  },
+  "v5_primary_failed": {
+    "n": 154,
+    "positive": 72,
+    "control": 82,
+    "auc": 0.9278455284552846,
+    "ap": 0.8902968165790454,
+    "event_recall": 0.0,
+    "control_review_rate": 0.0,
+    "precision": null,
+    "review_count": 0,
+    "median_detection_day": null,
+    "recall_by_day": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "control_rate_by_day": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "model_sha256": "6013361f43086e6602ecf923e422377e8846f8ffcdeedb72167f9d3f8a93d814"
+}

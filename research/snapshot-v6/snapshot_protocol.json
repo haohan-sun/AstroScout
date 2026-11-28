@@ -1,0 +1,97 @@
+{
+  "schema": "archived-snapshot-v6",
+  "start": "2026-11-27T17:00:00+00:00",
+  "end": "2026-11-28T15:00:00+00:00",
+  "budgets_per_survey_per_build": [
+    10,
+    25,
+    50,
+    100
+  ],
+  "policies": [
+    "evidence",
+    "brightness",
+    "recency",
+    "repeat",
+    "broker_sn"
+  ],
+  "matching": "unique exact internal alias plus <=2 arcsec, or unique position <=1 arcsec; distinct official objects for hits",
+  "time": "max(provider build UTC, original archived file modification time); retrospective replay, not prospective detection",
+  "selection": "all distinct 7d new / tns=none provider builds saved before cutoff; ZTF truncated; no full stream claim",
+  "dedup": "one review per survey/object across snapshots per method; TNS outcome dedup by official name; known reports with receipt <= snapshot excluded retrospectively for all methods",
+  "outcome": "later public TNS report through cutoff; unlabeled objects not false positives; receipt not public availability or physical confirmation",
+  "snapshots": [
+    {
+      "survey": "ztf",
+      "build": "2026-11-27T15:35:47+00:00",
+      "truncated": true,
+      "file": "20261127T171541Z\\ztf_bulk.json",
+      "sha256": "070d4404ae412f7ca93caf49fd0354c397676a9dd77de19fa5634ecc1bd0ddc6",
+      "time": "2026-11-27T17:15:49.711334+00:00",
+      "rows": 10100
+    },
+    {
+      "survey": "lsst",
+      "build": "2026-11-27T15:35:47+00:00",
+      "truncated": false,
+      "file": "20261127T171541Z\\rubin_bulk.json",
+      "sha256": "9743f97845865fce4fd73a9eb6d2bb5c0c84fb3aec4cb1a199314276ea0a0db8",
+      "time": "2026-11-27T17:15:53.750033+00:00",
+      "rows": 3051
+    },
+    {
+      "survey": "ztf",
+      "build": "2026-11-28T02:57:26+00:00",
+      "truncated": true,
+      "file": "20261128T040850Z\\ztf_bulk.json",
+      "sha256": "290dfa64707d41c8a3220e87b19b48a785eceb87dc9bb4b7b2376a746b558f69",
+      "time": "2026-11-28T04:08:56.906436+00:00",
+      "rows": 10100
+    },
+    {
+      "survey": "lsst",
+      "build": "2026-11-28T02:57:26+00:00",
+      "truncated": false,
+      "file": "20261128T040850Z\\rubin_bulk.json",
+      "sha256": "b1305b9b1bb88506d37c6e7a2df78427017a9b02faab8c3d6a35647ddeb09950",
+      "time": "2026-11-28T04:09:04.529165+00:00",
+      "rows": 3051
+    },
+    {
+      "survey": "ztf",
+      "build": "2026-11-28T04:57:29+00:00",
+      "truncated": true,
+      "file": "20261128T062332Z\\ztf_bulk.json",
+      "sha256": "9f711ff1ac6b4c1ee0e7e79ead1e518ed2853e87fe67c43a3ff6f33b648f8dc3",
+      "time": "2026-11-28T06:23:40.026196+00:00",
+      "rows": 10100
+    },
+    {
+      "survey": "lsst",
+      "build": "2026-11-28T04:57:29+00:00",
+      "truncated": false,
+      "file": "20261128T062332Z\\rubin_bulk.json",
+      "sha256": "7fc07cb0f52fb9be6727b63a4e388c3ffc4b58e04ad2ad9dc0c16baba06577d5",
+      "time": "2026-11-28T06:23:44.030107+00:00",
+      "rows": 3051
+    },
+    {
+      "survey": "ztf",
+      "build": "2026-11-28T10:57:34+00:00",
+      "truncated": true,
+      "file": "20261128T122437Z\\ztf_bulk.json",
+      "sha256": "ecd33684444a3a79bda61ff8df16093bec6427b28313689351882d5bfabd4cd8",
+      "time": "2026-11-28T12:24:50.308045+00:00",
+      "rows": 10100
+    },
+    {
+      "survey": "lsst",
+      "build": "2026-11-28T10:57:34+00:00",
+      "truncated": false,
+      "file": "20261128T122437Z\\rubin_bulk.json",
+      "sha256": "cef7d65376a875fbe09186e85675f8c9a6b55ad298fed8b5e49d35a2f47cba4d",
+      "time": "2026-11-28T12:24:56.349425+00:00",
+      "rows": 3051
+    }
+  ]
+}

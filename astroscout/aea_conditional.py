@@ -55,9 +55,14 @@ def train_conditional(states,losses,costs,seed=0,penalty=.025,epochs=16):
                     gain+=np.maximum(0,pred[:,future].max(axis=1))
                 q[:,a]=gain
             zz.append(x);yy.append(q)
+        if not zz:return np.empty((0,D+1),np.float32),np.empty((0,4),np.float32)
         return np.concatenate(zz),np.concatenate(yy)
     def fit(x,q,b,s):
-        return MLP(D+1,4,40,s+b).fit(x,q,epochs=epochs,batch=256,seed=s+b)
+        m=MLP(D+1,4,40,s+b)
+        if not len(x):
+            for v in m.params:v.fill(0)
+            return m
+        return m.fit(x,q,epochs=epochs,batch=256,seed=s+b)
     # Build independent lower-budget banks on each fold, with no other fold's
     # labels or evidence in fitting. They are used only for held-out targets.
     banks=[]

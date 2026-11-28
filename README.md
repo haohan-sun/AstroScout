@@ -5,6 +5,7 @@
 <br>
 
 [![Version](https://img.shields.io/badge/version-0.4.0-8b75e8?style=flat-square)](pyproject.toml)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue?style=flat-square)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-optional-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Rubin](https://img.shields.io/badge/Survey-Rubin%20LSST-7055b8?style=flat-square)](https://rubinobservatory.org/)
@@ -323,3 +324,9 @@ Survey products and broker data remain subject to their respective terms and att
 [Report an issue](https://github.com/haohan-sun/AstroScout/issues) · [Source code](https://github.com/haohan-sun/AstroScout)
 
 </div>
+
+## License
+
+AstroScout is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution. Survey data and third-party dependencies remain subject to their own terms.
+
+For academic work using AstroScout, please cite the repository and the specific version or commit used. A formal paper citation will be added when available.

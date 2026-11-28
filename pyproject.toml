@@ -7,6 +7,8 @@ name = "astroscout"
 version = "0.4.0"
 description = "Autonomous Astronomical Discovery Agent"
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.11"
 dependencies = [
   "numpy>=2.2,<3", "scipy>=1.15,<2", "astropy>=7.1,<9",

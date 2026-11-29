@@ -4,7 +4,7 @@
 
 <br>
 
-[![Version](https://img.shields.io/badge/version-0.5.0-8b75e8?style=flat-square)](pyproject.toml)
+[![Version](https://img.shields.io/badge/version-0.6.0-8b75e8?style=flat-square)](pyproject.toml)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue?style=flat-square)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-optional-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)
@@ -39,7 +39,7 @@ Calibrated FITS processing, astrometric registration, PSF-aware difference imagi
 
 ### 02 · Survey intelligence
 
-Rubin alert ingestion, ZTF offline review, exact-ID deduplication, and long-history candidate recovery.
+Rubin alert ingestion, live ZTF recent-object search, exact-ID deduplication, and long-history candidate recovery.
 
 </td>
 </tr>
@@ -62,9 +62,9 @@ Budgeted evidence selection, independent-visit counting, public-report crossmatc
 </table>
 
 
-## V6 research freeze
+## V4–V6 research archive
 
-The software release 0.5.0 includes the experimental V4?V6 review modules and final AEA research code. These modules run locally and do not replace the deployed V3 pipeline.
+The 0.5.0 research freeze introduced experimental V4–V6 review modules and final AEA research code. These remain separately reproducible; the 0.6.0 survey engine uses the established V3 review core.
 
 - [Early brightness prioritization](research/experiments/ztf-priority-v4/report.md): native NumPy inference and independent ZTF image diagnostics.
 - [Nuclear-source trajectory review](research/experiments/discovery-v5.1/report.md): 1,110 selected catalog objects and 198,196 retrieved records; 211 independent held-out objects.
@@ -72,6 +72,24 @@ The software release 0.5.0 includes the experimental V4?V6 review modules and fi
 - [AEA final evaluation](docs/aea_final.md): chronological holdout and external-evidence experiments.
 
 Results include negative findings; none establishes overall superiority over a complete production broker. No specialized, validated classical-nova versus variable-star classifier is included. The original raw archives are not bundled; evaluation scripts require the corresponding local data layout, and published protocols and aggregate results document their scope. No unpublished candidate archives or BTSbot weights are distributed.
+
+## Autonomous Survey Engine (v0.6.0)
+
+The new bounded multi-survey engine queries recent ZTF objects without a broker class requirement, queries Rubin Fink tags, and accepts externally supplied object seeds independently of classification. It records incomplete retrieval, preserves exact source IDs and separates recent-event coverage from historical observations.
+
+```bash
+astroscout-survey --hours 48 --pages 2 --max-objects 200 --output outputs/survey
+```
+
+For private follow-up, supply a user-maintained JSON or JSONL file of object identifiers:
+
+```bash
+astroscout-survey --followup-only --seeds targets.json --output outputs/followup
+```
+
+Optional official TNS cone searches use bot credentials from environment variables, never from source files. The engine does not send discovery reports. See [survey engine documentation](docs/survey_engine.md) for limits, configuration and output schema.
+
+The release branch includes offline CI; provider behavior and full-stream discovery performance still require live validation.
 
 ## Architecture
 
@@ -284,6 +302,7 @@ AstroScout/
 │   ├── agent.py         Adaptive candidate review
 │   ├── transient_evidence.py
 │   ├── transient_search.py
+│   ├── survey_engine.py  Bounded live search and follow-up
 │   ├── transient_review.py
 │   └── data/           Survey and catalog interfaces
 ├── scripts/            Live search and offline review

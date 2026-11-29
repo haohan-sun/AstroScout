@@ -18,11 +18,12 @@ class SchedulerTest(unittest.TestCase):
         selected=plan([job("a",state=state),job("b","v2",state)],1,T+timedelta(hours=2))
         self.assertEqual(selected["selected"][0]["oid"],"b")
         self.assertEqual(selected["selected"][0]["reason"],"new_observation")
-    def test_overdue_beats_high_priority(self):
+    def test_reserved_overdue_slot_beats_high_priority(self):
         old=update_state({},ok(),"v1",T)
-        young=update_state({},ok(),"v1",T+timedelta(hours=22))
-        selected=plan([job("a",state=old),job("b","v2",young,100)],1,T+timedelta(hours=25))
+        young=update_state({},ok(),"v1",T+timedelta(hours=28))
+        selected=plan([job("a",state=old),job("b","v2",young,100)],2,T+timedelta(hours=30))
         self.assertEqual(selected["selected"][0]["oid"],"a")
+        self.assertEqual(selected["selected"][0]["reason"],"fairness_overdue")
     def test_failure_preserves_verified_and_backoff(self):
         old=update_state({},ok(),"v1",T)
         fail=update_state(old,{"official_tns":{"state":"unverified"},

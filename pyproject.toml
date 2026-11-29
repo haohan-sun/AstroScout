@@ -24,6 +24,7 @@ astroscout = "astroscout.cli:main"
 astroscout-survey = "astroscout.survey_engine:main"
 astroscout-xingming = "astroscout.data.xingming:main"
 astroscout-lookup = "astroscout.data.scientific_lookup:main"
+astroscout-lookup = "astroscout.data.scientific_lookup:main"
 [tool.setuptools.packages.find]
 include = ["astroscout*"]
 [tool.pytest.ini_options]

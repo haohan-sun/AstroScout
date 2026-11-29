@@ -101,11 +101,14 @@ def recent(url,cutoff):
     d=time_hint(url)
     return d is None or d>=cutoff
 
+def auxiliary(url):
+    parts=unquote(urlsplit(url).path).lower().split("/")
+    return any(t in {"plan","calibration","calibrate-psp","solvedtxt","flat","flats","bias","dark","darks","temp"} for t in parts)
+
 def crawl_priority(url):
     p=unquote(urlsplit(url).path).lower()
     science="/psp-hmt-data/data/" in p or "/data/" in p
-    noise=any(t in p.split("/") for t in ("plan","calibration","calibrate-psp","solvedtxt"))
-    return (not noise,science,time_hint(url) or date.min,url)
+    return (not auxiliary(url),science,time_hint(url) or date.min,url)
 
 class PublicWeb:
     def __init__(self):
@@ -184,6 +187,7 @@ def discover(projects,days=3,max_pages=24,max_files=200,web=None,today=None):
         observations.append({"url":OFFICIAL,"state":"unavailable","error_type":type(e).__name__})
     queues={p:deque((u,0) for u in sorted(sources[p],key=crawl_priority,reverse=True)) for p in projects}
     files={}
+    auxiliary_links=set()
     visited=set()
     fetched=0
     while fetched<max_pages and len(files)<max_files and any(queues.values()):
@@ -201,6 +205,9 @@ def discover(projects,days=3,max_pages=24,max_files=200,web=None,today=None):
                 found.sort(key=crawl_priority,reverse=True)
                 children=[]
                 for u in found:
+                    if auxiliary(u):
+                        if len(auxiliary_links)<max_files:auxiliary_links.add(u)
+                        continue
                     if not recent(u,cutoff):continue
                     path=unquote(urlsplit(u).path)
                     if FITS.search(path):
@@ -219,6 +226,7 @@ def discover(projects,days=3,max_pages=24,max_files=200,web=None,today=None):
     return {"official_index":OFFICIAL,"cutoff_date_hint":cutoff.isoformat(),
             "projects":sources,"requests":observations,
             "files":sorted(files.values(),key=lambda x:(x["date_hint"] or "",x["url"]),reverse=True),
+            "auxiliary_links":sorted(auxiliary_links),
             "no_verified_entry":[p for p in projects if not sources[p]],
             "budget_exhausted":any(queues.values()) or len(files)>=max_files,
             "scope":"public HTML link discovery only; date hints are not FITS observation epochs"}

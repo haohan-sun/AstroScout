@@ -44,22 +44,25 @@ def _score(value):
     except (ValueError, TypeError):
         return 0.0
 
-def plan(jobs, budget, now, *, refresh_hours=12, overdue_hours=24, mode="adaptive"):
+def plan(jobs, budget, now, *, refresh_hours=12, overdue_hours=24, cadence_hours=2, mode="adaptive"):
     """Return chosen IDs and decision reasons, with finite priority and aging.
 
     Each job has oid, version, priority, and previous state. New observations
     trigger a refresh unless a retry backoff is active. An oldest-attempt
     overdue queue precedes weighted urgency, preventing persistent high-score
     targets from monopolizing capacity when the workload is serviceable.
-    Budget counts target bundles, not individual network calls.
+    The adaptive policy reserves one eighth of capacity for overdue targets;
+    the v1 ablation uses an unconditional overdue queue. Budget counts target
+    bundles, not individual network calls. Cadence must match scheduling.
     """
-    if now.tzinfo is None or budget < 0 or not 0 < refresh_hours <= overdue_hours:
+    if now.tzinfo is None or budget < 0 or not 0 < refresh_hours <= overdue_hours or cadence_hours<=0:
         raise ValueError("invalid scheduler parameters")
-    if mode not in {"adaptive", "age_only", "event_only"}:
+    if mode not in {"adaptive", "adaptive_v1", "age_only", "event_only"}:
         raise ValueError("unknown mode")
     seen = set()
     candidates = []
     skipped = []
+    fairness = []
     for job in jobs:
         oid = str(job["oid"])
         if oid in seen:
@@ -81,7 +84,15 @@ def plan(jobs, budget, now, *, refresh_hours=12, overdue_hours=24, mode="adaptiv
         age_score = min(age/overdue_hours, 1.0)
         priority = _score(job.get("priority",0))
         urgency = (2.0*float(changed)+priority+age_score+0.25*float(retry))
-        if mode == "age_only":
+        if mode == "adaptive":
+            pending = job["version"] != state.get("last_fully_verified_version")
+            # New or not yet verified data outrank periodic refresh; age breaks
+            # ties. A small periodic quota protects overdue targets instead of
+            # forcing all overdue objects ahead of new observations.
+            key = (-float(pending), -float(changed), -min(age/overdue_hours,2.0), -priority, oid)
+            if overdue:
+                fairness.append((-age, -priority, oid))
+        elif mode == "age_only":
             key = (0 if overdue else 1, -age, oid)
         elif mode == "event_only":
             key = (-float(changed), -priority, -age, oid)
@@ -94,7 +105,15 @@ def plan(jobs, budget, now, *, refresh_hours=12, overdue_hours=24, mode="adaptiv
                      "retry" if retry else "refresh_due","age_hours":None if math.isinf(age) else age,
                      "new_observation":changed,"priority_component":priority}))
     candidates.sort(key=lambda p:p[0])
-    selected=[row for _,row in candidates[:budget]]
+    if mode=="adaptive":
+        tick=int(now.timestamp()//(cadence_hours*3600))
+        quota=min(budget,((tick+1)*budget)//8-(tick*budget)//8)
+        fair_ids=[oid for _,_,oid in sorted(fairness)[:quota]]
+        lookup={row["oid"]:row for _,row in candidates}
+        selected=[{**lookup[oid],"reason":"fairness_overdue"} for oid in fair_ids]
+        selected.extend(row for _,row in candidates if row["oid"] not in fair_ids and len(selected)<budget)
+    else:
+        selected=[row for _,row in candidates[:budget]]
     return {"selected":selected,"deferred":len(candidates)-len(selected),
             "skipped":skipped,"budget":budget,"mode":mode}
 

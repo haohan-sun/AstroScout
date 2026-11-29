@@ -1,0 +1,35 @@
+name: Scientific lookup smoke
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'astroscout/data/scientific_lookup.py'
+      - '.github/workflows/scientific-lookup-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  public-known-object:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'requests>=2.32,<3' 'astropy>=7.1,<9'
+      - name: Probe credential-free lookups on published SN 2023ixf
+        run: |
+          python - <<'PY'
+          from astroscout.data.scientific_lookup import tns_lookup,catalogs,skybot
+          t=tns_lookup(210.9107,54.3117,10,api=lambda *a:{"state":"not_configured"})
+          print("TNS public search:", t["state"], t["authority"], [(x["provider"],x["state"],x.get("error")) for x in t["attempts"]])
+          for name,attempts in catalogs(210.9107,54.3117).items():
+              print(name,[(x["provider"],x["state"],x.get("error"),len(x.get("results",[]))) for x in attempts])
+          r=skybot(210.9107,54.3117,2460085.5,"500")
+          print("SkyBoT:",r["state"],r.get("error"))
+          if t["state"]!="match":
+              raise SystemExit("Known public transient not verified by TNS fallback")
+          PY

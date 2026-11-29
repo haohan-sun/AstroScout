@@ -14,9 +14,9 @@ START=datetime(2026,1,1,tzinfo=timezone.utc)
 STEPS=84
 STEP_HOURS=2
 BUDGET=2
-POLICIES=("round_robin","priority_only","age_only","event_only","adaptive")
+POLICIES=("round_robin","priority_only","age_only","event_only","adaptive_v1","adaptive")
 SCENARIOS=("sparse","bursty","outage","overload")
-SEEDS=tuple(range(100,130))
+SEEDS=tuple(range(200,230))
 
 def workload(seed,scenario):
     rng=random.Random(seed)
@@ -118,7 +118,9 @@ def run():
     return {"scope":"synthetic scheduling stress test; not real discovery performance",
         "protocol":{"seeds":list(SEEDS),"steps":STEPS,"step_hours":STEP_HOURS,"budget":BUDGET,
                     "scenarios":list(SCENARIOS),"policies":list(POLICIES),
-                    "primary":"coverage within 12 hours","bootstrap_samples":2000},
+                    "primary":"coverage within 12 hours","bootstrap_samples":2000,
+                    "development_seeds":[100,129],"holdout_seeds":[200,229],
+                    "fairness_quota":"1/8 target-bundle slots"},
         "aggregate":results,"paired_comparisons":comparisons,"per_seed":raw}
 
 def main():

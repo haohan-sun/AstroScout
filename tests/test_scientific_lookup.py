@@ -18,7 +18,7 @@ class Session:
 
 class LookupTest(unittest.TestCase):
     def test_no_key_web_fallback(self):
-        result=q.tns_lookup(10,-20,session=Session(Response(EMPTY)),api=lambda *a:{"state":"not_configured"})
+        result=q.tns_lookup(10,-20,session=Session(Response(EMPTY)),api=lambda *a:{"state":"not_configured"},snapshot=lambda *a:{"state":"unavailable"})
         self.assertEqual(result["state"],"no_match")
         self.assertEqual(result["authority"],"official_public_web")
     def test_verified_nearby(self):
@@ -29,7 +29,7 @@ class LookupTest(unittest.TestCase):
         for html in ("<p>No results found</p>",EMPTY.replace('value="10.0"','value="11.0"'),EMPTY.replace('selected','')):
             with self.assertRaises(ValueError):q.parse_tns_page(html,10,-20,10)
     def test_mirror_not_official(self):
-        result=q.tns_lookup(10,-20,mirror_state="mirror_no_match_only",session=Session(Response("",403)),api=lambda *a:{"state":"not_configured"})
+        result=q.tns_lookup(10,-20,mirror_state="mirror_no_match_only",session=Session(Response("",403)),api=lambda *a:{"state":"not_configured"},snapshot=lambda *a:{"state":"unavailable"})
         self.assertEqual(result["state"],"mirror_no_match_only")
         self.assertEqual(result["authority"],"mirror_only")
     def test_rate_limit_no_web(self):
@@ -39,6 +39,16 @@ class LookupTest(unittest.TestCase):
         self.assertEqual(q.tap(q.GAIA,"select 1","gaia",session=Session(Response("<html/>")))["state"],"unavailable")
     def test_southern_coverage(self):
         self.assertEqual(q.panstarrs(10,-45,5)["state"],"outside_nominal_coverage")
+    def test_staged_match_preferred(self):
+        with patch.object(q,"tns_web",side_effect=AssertionError):
+            result=q.tns_lookup(10,-20,api=lambda *a:{"state":"not_configured"},
+                               snapshot=lambda *a:{"state":"match"})
+        self.assertEqual(result["authority"],"official_staged_csv")
+    def test_staged_negative_not_realtime(self):
+        result=q.tns_lookup(10,-20,session=Session(Response("",403)),api=lambda *a:{"state":"not_configured"},
+             snapshot=lambda *a:{"state":"snapshot_no_match_only","coverage_through_utc":"2026-11-29T06:00:00+00:00"})
+        self.assertEqual(result["state"],"snapshot_no_match_only")
+        self.assertEqual(result["coverage_through_utc"],"2026-11-29T06:00:00+00:00")
     def test_api_preferred(self):
         with patch.object(q,"tns_web",side_effect=AssertionError):
             self.assertEqual(q.tns_lookup(10,-20,api=lambda *a:{"state":"match"})["authority"],"official_api")

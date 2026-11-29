@@ -73,6 +73,17 @@ class SurveyTest(unittest.TestCase):
         r=e.analyze("ztf",ZID,rows,{},61360)
         self.assertEqual(r["quality_nights"],13)
         self.assertTrue(r["review"]["strong_baseline_anomaly"])
+    def test_ztf_sso_sentinel(self):
+        a=ztf(1,61370,ssnamenr="-999")
+        b=ztf(2,61371,ssnamenr="-99")
+        self.assertTrue(e.ztf_quality(a))
+        self.assertFalse(e.ztf_quality(ztf(3,61371,ssnamenr="12345")))
+        self.assertEqual(e.analyze("ztf",ZID,[a,b],{},61360)["review"]["quality_detections"],2)
+    def test_recent_event_nights_not_historical_nights(self):
+        rows=[ztf(i,61300+i) for i in range(12)]+[ztf(99,61370)]
+        r=e.analyze("ztf",ZID,rows,{},61360)
+        self.assertEqual(r["event_nights"],1)
+        self.assertEqual(r["state"],"followup_required")
     def test_failed_provider_not_negative(self):
         def fail(*a,**kw):raise ValueError("bad response")
         self.assertEqual(e.inspect("rubin",OID,61370,fail)["state"],"unavailable")

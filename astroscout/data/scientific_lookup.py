@@ -108,6 +108,8 @@ def parse_tns_page(html,ra,dec,radius):
             raise ValueError("cone not echoed")
     except (KeyError,ValueError,TypeError):
         raise ValueError("unverified search form")
+    if p.units!="arcsec" and p.inputs.get("coords_unit")!="arcsec":
+        raise ValueError("unverified cone units")
     cols=None
     matches=[]
     for row in p.rows:
@@ -151,6 +153,9 @@ def tns_lookup(ra,dec,radius=10,*,mirror_state="unavailable",session=requests,ap
     a=api(ra,dec,radius)
     attempts=[stamp("tns_authenticated",a["state"],**{k:v for k,v in a.items() if k!="state"})]
     if a["state"] in ("match","no_match"):
+        if a["state"]=="no_match" and mirror_state=="match":
+            attempts.append(stamp("broker_mirror","match"))
+            return {"state":"mirror_match","authority":"conflicting_evidence","attempts":attempts}
         return {"state":a["state"],"authority":"official_api","attempts":attempts}
     staged=None
     if a["state"]!="rate_limited":
@@ -161,6 +166,9 @@ def tns_lookup(ra,dec,radius=10,*,mirror_state="unavailable",session=requests,ap
         w=tns_web(ra,dec,radius,session=session)
         attempts.append(w)
         if w["state"] in ("match","no_match"):
+            if w["state"]=="no_match" and mirror_state=="match":
+                attempts.append(stamp("broker_mirror","match"))
+                return {"state":"mirror_match","authority":"conflicting_evidence","attempts":attempts}
             return {"state":w["state"],"authority":"official_public_web","attempts":attempts}
     attempts.append(stamp("broker_mirror",mirror_state))
     if mirror_state=="match":

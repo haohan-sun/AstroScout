@@ -88,6 +88,11 @@ def review_rubin(rows, context=None):
         strongest_evolution=trend,duplicate_state=duplicate,review_notes=notes,
         disposition="known_report" if duplicate=="known_match" else "review" if good else "insufficient_quality")
 
+def ztf_known_sso(row):
+    """ZTF uses negative sentinel IDs for absent solar-system matches."""
+    value=row.get("ssnamenr")
+    return (present(value) and str(value).strip().lower() not in {"-999","-999.0","-99","-99.0"}) or present(row.get("known_sso"))
+
 def review_ztf(detections, history=None, context=None):
     """Stellar anomaly evaluation with measured total-light baseline.
 
@@ -101,7 +106,7 @@ def review_ztf(detections, history=None, context=None):
         if not key or key in seen:continue
         seen.add(key)
         if str(r.get("isdiffpos")).lower() not in {"1","true","t"}:continue
-        if present(r.get("ssnamenr")) or present(r.get("known_sso")):continue
+        if ztf_known_sso(r):continue
         drb=number(r.get("drb"));dm=number(r.get("magpsf"));de=number(r.get("sigmapsf"))
         if drb is None or drb<.9 or dm is None or de is None or not 0<de<=.22:continue
         good.append(r)

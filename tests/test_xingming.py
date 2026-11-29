@@ -16,6 +16,12 @@ class XingmingTest(unittest.TestCase):
         html='<a href="20261128/">today</a><a href="https://evil.example/x.fits">external</a><a href="20261128/a.FIT">fits</a><a href="?sort=date">sort</a>'
         self.assertEqual(x.links(root,html),[root+"20261128/",root+"20261128/a.FIT"])
         self.assertFalse(x.recent(root+"20261001/a.fits",date(2026,11,27)))
+    def test_year_month_and_science_priority(self):
+        root=x.ROOTS["HMT"][1]
+        self.assertFalse(x.recent(root+"2023HMT/",date(2026,11,27)))
+        self.assertFalse(x.recent(root+"2026/10/",date(2026,11,27)))
+        self.assertTrue(x.recent(root+"2026/11/",date(2026,11,27)))
+        self.assertGreater(x.crawl_priority(root),x.crawl_priority("https://download.china-vo.org/psp/hmt/plan/"))
     def test_crawl_recent_public_directory(self):
         root=x.ROOTS["HMT"][1]
         d=root+"20261128/"

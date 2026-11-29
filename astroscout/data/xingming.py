@@ -7,6 +7,7 @@ The inventory is not a detection result. Downloading is opt-in.
 from __future__ import annotations
 import argparse
 from collections import deque
+from calendar import monthrange
 from datetime import date, timedelta
 from html.parser import HTMLParser
 import hashlib
@@ -77,9 +78,34 @@ def dates(url):
         except ValueError:pass
     return found
 
+def time_hint(url):
+    """Use exact date hints first, then dated directory years/months."""
+    exact=dates(url)
+    if exact:
+        return max(exact)
+    parts=unquote(urlsplit(url).path).split("/")
+    hints=[]
+    for i,part in enumerate(parts):
+        m=re.fullmatch(r"(20\d{2})(?:[-_]?([01]\d)|HMT)?",part,re.I)
+        if not m:
+            continue
+        y=int(m.group(1))
+        mo=int(m.group(2)) if m.group(2) else 12
+        if not m.group(2) and i+1<len(parts) and re.fullmatch(r"0?[1-9]|1[0-2]",parts[i+1]):
+            mo=int(parts[i+1])
+        if 1<=mo<=12:
+            hints.append(date(y,mo,monthrange(y,mo)[1]))
+    return max(hints,default=None)
+
 def recent(url,cutoff):
-    d=dates(url)
-    return not d or max(d)>=cutoff
+    d=time_hint(url)
+    return d is None or d>=cutoff
+
+def crawl_priority(url):
+    p=unquote(urlsplit(url).path).lower()
+    science="/psp-hmt-data/data/" in p or "/data/" in p
+    noise=any(t in p.split("/") for t in ("plan","calibration","calibrate-psp","solvedtxt"))
+    return (not noise,science,time_hint(url) or date.min,url)
 
 class PublicWeb:
     def __init__(self):
@@ -156,7 +182,7 @@ def discover(projects,days=3,max_pages=24,max_files=200,web=None,today=None):
         observations.append({"url":OFFICIAL,"state":"ok"})
     except Exception as e:
         observations.append({"url":OFFICIAL,"state":"unavailable","error_type":type(e).__name__})
-    queues={p:deque((u,0) for u in sources[p]) for p in projects}
+    queues={p:deque((u,0) for u in sorted(sources[p],key=crawl_priority,reverse=True)) for p in projects}
     files={}
     visited=set()
     fetched=0
@@ -172,7 +198,8 @@ def discover(projects,days=3,max_pages=24,max_files=200,web=None,today=None):
                 found=links(final,html)
                 observations.append({"project":p,"url":url,"state":"ok","links":len(found)})
                 # Newest dated child directories first; unknown dates remain visible.
-                found.sort(key=lambda u:(max(dates(u),default=date.min),u),reverse=True)
+                found.sort(key=crawl_priority,reverse=True)
+                children=[]
                 for u in found:
                     if not recent(u,cutoff):continue
                     path=unquote(urlsplit(u).path)
@@ -180,12 +207,13 @@ def discover(projects,days=3,max_pages=24,max_files=200,web=None,today=None):
                         if len(files)<max_files:
                             files.setdefault(u,{"project":p,"url":u,
                                 "date_hint":max(dates(u)).isoformat() if dates(u) else None})
-                    elif depth<5 and u not in visited and urlsplit(u).hostname!="xjltp.china-vo.org":
+                    elif depth<7 and u not in visited and urlsplit(u).hostname!="xjltp.china-vo.org" and (path.endswith("/") or path.lower().endswith((".html",".htm"))):
                         # Do not crawl parent directories or unrelated project trees.
                         current=urlsplit(final).path
                         if (urlsplit(u).hostname!=urlsplit(final).hostname or
                             (path.startswith(current.rstrip("/")+"/") and path!=current)):
-                            q.append((u,depth+1))
+                            children.append((u,depth+1))
+                q.extendleft(reversed(children))
             except Exception as e:
                 observations.append({"project":p,"url":url,"state":"unavailable","error_type":type(e).__name__})
     return {"official_index":OFFICIAL,"cutoff_date_hint":cutoff.isoformat(),

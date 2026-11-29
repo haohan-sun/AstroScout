@@ -18,6 +18,7 @@ import requests
 from astropy.time import Time
 from .transient_search import number, present, valid
 from .transient_review import review_rubin, review_ztf
+from .data.tns import cone_search
 
 FINK = "https://api.lsst.fink-portal.org/api/v1/"
 ALERCE = "https://api.alerce.online/ztf/v1/"
@@ -218,12 +219,14 @@ def analyze(survey,oid,rows,context,cutoff_mjd):
         review=review_rubin(rows,context)
         nights=len({int(r["r:visit"])//100000 for r in good})
         history={}
+        event_nights=nights
     else:
         good=[r for r in rows if ztf_quality(r)]
         history=historical_baseline(good,cutoff_mjd)
         recent=[r for r in good if float(r["mjd"])>=cutoff_mjd]
         review=review_ztf(recent or good,history if recent else {},context)
         nights=len({math.floor(float(r["mjd"])-.5) for r in good})
+        event_nights=len({math.floor(float(r["mjd"])-.5) for r in recent})
     pos=position(good,survey)
     if review["disposition"]=="known_report":
         state="known_report"
@@ -231,13 +234,13 @@ def analyze(survey,oid,rows,context,cutoff_mjd):
         state="insufficient_quality"
     elif pos is None or pos["max_offset_arcsec"]>.8:
         state="astrometry_review"
-    elif nights<2:
+    elif event_nights<2:
         state="followup_required"
     else:
         state="candidate_review"
     latest=max((number(r.get("r:midpointMjdTai" if survey=="rubin" else "mjd")) for r in good),default=None)
     recent_cutoff=Time(cutoff_mjd,format="mjd",scale="utc").tai.mjd if survey=="rubin" else cutoff_mjd
-    return {"review":review,"quality_nights":nights,"position":pos,"state":state,
+    return {"review":review,"quality_nights":nights,"event_nights":event_nights,"position":pos,"state":state,
             "latest_quality_mjd":latest,"recent_quality_detection":latest is not None and latest>=recent_cutoff,
             "history":history,"official_tns":"not_checked",
             "minor_planet_ephemeris":"not_checked","rows":rows}
@@ -269,10 +272,11 @@ def main(argv=None):
     p.add_argument("--workers",type=int,default=4)
     p.add_argument("--seeds",type=Path,action="append",default=[])
     p.add_argument("--followup-only",action="store_true")
+    p.add_argument("--tns-limit",type=int,default=0,help="Optional official cone checks for top candidates; requires bot environment")
     p.add_argument("--output",type=Path,required=True)
     a=p.parse_args(argv)
     if not (1<=a.hours<=168 and 1<=a.page_size<=100 and 1<=a.pages<=20
-            and 1<=a.rubin_limit<=1000 and 1<=a.max_objects<=2000 and 1<=a.workers<=8):
+            and 1<=a.rubin_limit<=1000 and 1<=a.max_objects<=2000 and 1<=a.workers<=8 and 0<=a.tns_limit<=10):
         p.error("invalid survey budget")
     now=datetime.now(UTC)
     start=now-timedelta(hours=a.hours)
@@ -307,14 +311,32 @@ def main(argv=None):
     ranked.sort(key=lambda x:(0 if x["state"]=="candidate_review" else 1,
                               not x.get("recent_quality_detection",False),
                               -x.get("review",{}).get("review_priority",0),x["oid"]))
+    checked=0
+    for item in ranked:
+        if checked>=a.tns_limit:
+            break
+        if item["state"]!="candidate_review" or not item.get("position"):
+            continue
+        pos=item["position"]
+        check=cone_search(pos["ra_deg"],pos["dec_deg"])
+        item["official_tns"]=check
+        checked+=1
+        if check["state"]=="match":
+            item["state"]="known_report"
+        if check["state"] in {"rate_limited","not_configured","unavailable"}:
+            break
+        if checked<a.tns_limit:
+            time.sleep(7)
     dump(a.output/"ranked.json",ranked)
     incomplete=any(x["state"]!="ok" for x in manifest) or len(selected)<len(pairs) or any(
         x["state"] in {"unavailable","empty_response"} or x.get("mirror_state")=="unavailable" for x in ranked)
+    if a.tns_limit and any(isinstance(x.get("official_tns"),dict) and x["official_tns"]["state"] not in {"match","no_match"} for x in ranked):
+        incomplete=True
     dump(a.output/"manifest.json",{"run_utc":now.isoformat(),"window_start_utc":start.isoformat(),
          "requests":manifest,"seeds":len(seeds),"objects_identified":len(pairs),
          "objects_inspected":len(selected),"coverage_incomplete":incomplete,
          "scope":"bounded Rubin tags, unclassified ZTF recent-object query, optional external seeds",
-         "official_tns":"not_checked","automatic_submission":False})
+         "official_tns_attempted":checked,"automatic_submission":False})
     print("Objects inspected:",len(selected),"coverage incomplete:",incomplete)
     return 2 if incomplete else 0
 

@@ -16,8 +16,8 @@ from statistics import median
 
 import requests
 from astropy.time import Time
-from .transient_search import number, present, valid, deduplicate
-from .transient_review import review_rubin, review_ztf, sort_key
+from .transient_search import number, present, valid
+from .transient_review import review_rubin, review_ztf
 
 FINK = "https://api.lsst.fink-portal.org/api/v1/"
 ALERCE = "https://api.alerce.online/ztf/v1/"
@@ -222,9 +222,8 @@ def analyze(survey,oid,rows,context,cutoff_mjd):
         good=[r for r in rows if ztf_quality(r)]
         history=historical_baseline(good,cutoff_mjd)
         recent=[r for r in good if float(r["mjd"])>=cutoff_mjd]
-        review=review_ztf(recent,history,context)
-        nights=len({math.floor(float(r["mjd"])-.5) for r in recent})
-        good=recent
+        review=review_ztf(recent or good,history if recent else {},context)
+        nights=len({math.floor(float(r["mjd"])-.5) for r in good})
     pos=position(good,survey)
     if review["disposition"]=="known_report":
         state="known_report"
@@ -236,7 +235,10 @@ def analyze(survey,oid,rows,context,cutoff_mjd):
         state="followup_required"
     else:
         state="candidate_review"
+    latest=max((number(r.get("r:midpointMjdTai" if survey=="rubin" else "mjd")) for r in good),default=None)
+    recent_cutoff=Time(cutoff_mjd,format="mjd",scale="utc").tai.mjd if survey=="rubin" else cutoff_mjd
     return {"review":review,"quality_nights":nights,"position":pos,"state":state,
+            "latest_quality_mjd":latest,"recent_quality_detection":latest is not None and latest>=recent_cutoff,
             "history":history,"official_tns":"not_checked",
             "minor_planet_ephemeris":"not_checked","rows":rows}
 
@@ -288,7 +290,11 @@ def main(argv=None):
         pairs.update(("rubin",x) for x in rub)
         pairs.update(("ztf",x) for x in ztf)
     # Explicit targets are never displaced by a discovery budget.
-    selected=sorted(seeds)+sorted(pairs-seeds)[:a.max_objects-len(seeds)]
+    # Interleave survey candidates to avoid exhausting the budget on one survey.
+    queues={name:sorted(x for x in pairs-seeds if x[0]==name) for name in ("rubin","ztf")}
+    from itertools import zip_longest
+    balanced=[x for group in zip_longest(*queues.values()) for x in group if x is not None]
+    selected=sorted(seeds)+balanced[:a.max_objects-len(seeds)]
     with ThreadPoolExecutor(max_workers=a.workers) as pool:
         results=list(pool.map(lambda pair:inspect(*pair,Time(start).mjd),selected))
     a.output.mkdir(parents=True,exist_ok=True)
@@ -299,6 +305,7 @@ def main(argv=None):
             dump(a.output/"targets"/result["survey"]/result["oid"]/"sources.json",rows)
         ranked.append(result)
     ranked.sort(key=lambda x:(0 if x["state"]=="candidate_review" else 1,
+                              not x.get("recent_quality_detection",False),
                               -x.get("review",{}).get("review_priority",0),x["oid"]))
     dump(a.output/"ranked.json",ranked)
     incomplete=any(x["state"]!="ok" for x in manifest) or len(selected)<len(pairs) or any(

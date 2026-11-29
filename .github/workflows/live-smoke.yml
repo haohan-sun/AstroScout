@@ -62,10 +62,10 @@ jobs:
         run: |
           python - <<'PY'
           from astroscout.data.xingming import discover
-          r = discover(["HMT"], days=3, max_pages=6, max_files=20)
+          r = discover(["HMT"], days=3, max_pages=16, max_files=20)
           print("HMT links", len(r["files"]), "pages", len(r["requests"]))
           for row in r["requests"]:
-              print("project", row.get("project", "official"), "state", row["state"], "links", row.get("links", 0), "error", row.get("error_type", "none"))
+              print("project", row.get("project", "official"), "directory", row["url"], "state", row["state"], "links", row.get("links", 0), "error", row.get("error_type", "none"))
           if not r["files"]:
               raise SystemExit("No accessible recent FITS link verified")
           PY

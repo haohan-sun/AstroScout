@@ -1,0 +1,218 @@
+"""Read-only, credential-optional scientific evidence acquisition.
+
+Known provider adapters, not an unrestricted browser. No login or CAPTCHA
+bypass, no external report submission. Unknown evidence stays unknown.
+"""
+from __future__ import annotations
+import argparse
+import hashlib
+import io
+import json
+import math
+import re
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
+import requests
+from astropy.coordinates import SkyCoord
+from astropy import units as u
+from astropy.io.votable import parse
+from .tns import cone_search
+
+TNS_WEB="https://www.wis-tns.org/search"
+GAIA="https://gea.esac.esa.int/tap-server/tap/sync"
+VIZIER="https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync"
+SIMBAD="https://simbad.cds.unistra.fr/simbad/sim-tap/sync"
+SIMBAD_MIRROR="https://simbad.cfa.harvard.edu/simbad/sim-tap/sync"
+SKYBOT="https://ssp.imcce.fr/webservices/skybot/api/conesearch.php"
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+def validate(ra,dec,radius):
+    if not all(math.isfinite(x) for x in (ra,dec,radius)) or not (0<=ra<360 and -90<=dec<=90 and 0<radius<=60):
+        raise ValueError("invalid cone")
+
+def stamp(provider,state,**kw):
+    return {"provider":provider,"state":state,"checked_utc":now(),**kw}
+
+def get(url,params,session=requests):
+    r=session.get(url,params=params,timeout=(6,20),headers={"User-Agent":"AstroScout/0.6 scientific catalog query"},allow_redirects=False)
+    if r.status_code==429:
+        raise RuntimeError("rate_limited")
+    if r.status_code!=200:
+        raise RuntimeError("http_"+str(r.status_code))
+    if len(r.content)>4*1024*1024:
+        raise ValueError("response too large")
+    return r
+
+def error(exc):
+    return str(exc) if isinstance(exc,RuntimeError) and re.fullmatch(r"http_\d+|rate_limited",str(exc)) else type(exc).__name__
+
+class SearchPage(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.inputs={}
+        self.rows=[]
+        self.row=None
+        self.cell=None
+        self.text=[]
+        self.names=[]
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=="input" and a.get("name"):
+            self.inputs[a["name"]]=a.get("value","")
+        if tag=="tr":
+            self.row=[]
+        if tag in ("td","th") and self.row is not None:
+            self.cell=[]
+        if tag=="a" and self.row is not None:
+            path=urlsplit(a.get("href","")).path
+            m=re.fullmatch(r"/object/(\d{4}[a-z]+)",path)
+            if m:self.names.append(m[1])
+    def handle_data(self,data):
+        self.text.append(data)
+        if self.cell is not None:self.cell.append(data)
+    def handle_endtag(self,tag):
+        if tag in ("td","th") and self.cell is not None and self.row is not None:
+            self.row.append(" ".join("".join(self.cell).split()))
+            self.cell=None
+        if tag=="tr" and self.row is not None:
+            self.rows.append(self.row)
+            self.row=None
+
+def parse_tns_page(html,ra,dec,radius):
+    """Require echoed cone and explicit result evidence, never infer from blank HTML."""
+    p=SearchPage()
+    p.feed(html)
+    text=" ".join(" ".join(p.text).split()).lower()
+    if "captcha" in text or "access denied" in text or "verify you are human" in text:
+        raise ValueError("blocked page")
+    target=SkyCoord(ra*u.deg,dec*u.deg)
+    try:
+        a,b=p.inputs["ra"],p.inputs["decl"]
+        if ":" in a or " " in a.strip():
+            echoed=SkyCoord(a,b,unit=(u.hourangle,u.deg))
+        else:
+            echoed=SkyCoord(float(a)*u.deg,float(b)*u.deg)
+        if target.separation(echoed).arcsec>.1 or abs(float(p.inputs["radius"])-radius)>.001:
+            raise ValueError("cone not echoed")
+    except (KeyError,ValueError,TypeError):
+        raise ValueError("unverified search form")
+    cols=None
+    matches=[]
+    for row in p.rows:
+        normalized=[v.lower().strip() for v in row]
+        if "ra" in normalized and "dec" in normalized and "name" in normalized:
+            cols=[normalized.index(k) for k in ("name","ra","dec")]
+            continue
+        if cols is None or len(row)<=max(cols):continue
+        name,a,b=(row[i] for i in cols)
+        m=re.search(r"\b\d{4}[a-z]+\b",name)
+        if not m:continue
+        try:
+            pos=SkyCoord(a,b,unit=(u.hourangle,u.deg)) if ":" in a or " " in a.strip() else SkyCoord(float(a)*u.deg,float(b)*u.deg)
+            sep=float(target.separation(pos).arcsec)
+        except (ValueError,TypeError):
+            continue
+        if sep<=radius+.15:
+            matches.append({"designation":m[0],"separation_arcsec":sep,"url":"https://www.wis-tns.org/object/"+m[0]})
+    if matches:return "match",matches
+    if "no results found" in text and not p.names:
+        return "no_match",[]
+    raise ValueError("unverified result table")
+
+def tns_web(ra,dec,radius=10,*,session=requests):
+    validate(ra,dec,radius)
+    coord=SkyCoord(ra*u.deg,dec*u.deg)
+    params={"ra":coord.ra.to_string(unit=u.hourangle,sep=":",precision=3,pad=True),
+            "decl":coord.dec.to_string(unit=u.deg,sep=":",precision=2,pad=True,alwayssign=True),
+            "radius":str(radius),"coords_unit":"arcsec","num_page":50,"public":"all","isTNS_AT":"all"}
+    try:
+        r=get(TNS_WEB,params,session)
+        state,rows=parse_tns_page(r.text,ra,dec,radius)
+        return stamp("tns_public_web",state,radius_arcsec=radius,results=rows,
+                     scope="public visible search results",source_url=r.url,
+                     sha256=hashlib.sha256(r.content).hexdigest())
+    except Exception as e:
+        return stamp("tns_public_web","unavailable",error=error(e),source_url=TNS_WEB)
+
+def tns_lookup(ra,dec,radius=10,*,mirror_state="unavailable",session=requests,api=cone_search):
+    validate(ra,dec,radius)
+    a=api(ra,dec,radius)
+    attempts=[stamp("tns_authenticated",a["state"],**{k:v for k,v in a.items() if k!="state"})]
+    if a["state"] in ("match","no_match"):
+        return {"state":a["state"],"authority":"official_api","attempts":attempts}
+    if a["state"]!="rate_limited":
+        w=tns_web(ra,dec,radius,session=session)
+        attempts.append(w)
+        if w["state"] in ("match","no_match"):
+            return {"state":w["state"],"authority":"official_public_web","attempts":attempts}
+    attempts.append(stamp("broker_mirror",mirror_state))
+    return {"state":"mirror_match" if mirror_state=="match" else "mirror_no_match_only" if mirror_state=="mirror_no_match_only" else "unverified","authority":"mirror_only" if mirror_state in ("match","mirror_no_match_only") else "none","attempts":attempts}
+
+def tap(endpoint,query,provider,*,session=requests):
+    try:
+        r=get(endpoint,{"REQUEST":"doQuery","LANG":"ADQL","FORMAT":"votable","QUERY":query},session)
+        v=parse(io.BytesIO(r.content))
+        infos=list(v.infos)
+        for resource in v.resources:
+            infos.extend(resource.infos)
+            for table in resource.tables:infos.extend(table.infos)
+        states=[str(i.value).upper() for i in infos if str(i.name).upper()=="QUERY_STATUS"]
+        if "OK" not in states or any(s not in ("OK",) for s in states):
+            raise ValueError("TAP unsuccessful or overflow")
+        table=v.get_first_table().to_table(use_names_over_ids=True)
+        rows=[]
+        for row in table:
+            item={}
+            for name in table.colnames:
+                value=row[name]
+                if getattr(value,"mask",False):item[name]=None
+                elif isinstance(value,bytes):item[name]=value.decode("utf-8","replace")
+                elif hasattr(value,"item"):item[name]=value.item()
+                else:item[name]=value
+                if isinstance(item[name],float) and not math.isfinite(item[name]):item[name]=None
+            rows.append(item)
+        return stamp(provider,"match" if rows else "no_match",results=rows,
+                     source_url=endpoint,query=query,sha256=hashlib.sha256(r.content).hexdigest(),
+                     truncated=len(rows)>=50)
+    except Exception as e:
+        return stamp(provider,"unavailable",error=error(e),source_url=endpoint)
+
+def adql(ra,dec,radius,table,columns,racol,deccol):
+    validate(ra,dec,radius)
+    return (f"SELECT TOP 50 {columns} FROM {table} WHERE 1=CONTAINS("
+            f"POINT('ICRS',{racol},{deccol}),CIRCLE('ICRS',{ra:.9f},{dec:.9f},{radius/3600:.12f}))")
+
+def catalogs(ra,dec,radius=5,*,session=requests):
+    validate(ra,dec,radius)
+    g=tap(GAIA,adql(ra,dec,radius,"gaiadr3.gaia_source","source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag","ra","dec"),"gaia_dr3",session=session)
+    out={"gaia":[g]}
+    if g["state"]=="unavailable":
+        out["gaia"].append(tap(VIZIER,adql(ra,dec,radius,'"I/355/gaiadr3"',"*","RA_ICRS","DE_ICRS"),"vizier_gaia_dr3",session=session))
+    q=adql(ra,dec,radius,"basic","main_id,ra,dec,otype","ra","dec")
+    s=tap(SIMBAD,q,"simbad",session=session)
+    out["simbad"]=[s]
+    if s["state"]=="unavailable":
+        out["simbad"].append(tap(SIMBAD_MIRROR,q,"simbad_mirror",session=session))
+    out["vsx"]=[tap(VIZIER,adql(ra,dec,radius,'"B/vsx/vsx"',"*","RAJ2000","DEJ2000"),"vizier_vsx",session=session)]
+    return out
+
+def main(argv=None):
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--ra",type=float,required=True)
+    p.add_argument("--dec",type=float,required=True)
+    p.add_argument("--radius",type=float,default=10)
+    p.add_argument("--output",required=True)
+    a=p.parse_args(argv)
+    result={"tns":tns_lookup(a.ra,a.dec,a.radius),"catalogs":catalogs(a.ra,a.dec,min(a.radius,5))}
+    from pathlib import Path
+    path=Path(a.output)
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(json.dumps(result,indent=2,ensure_ascii=False,allow_nan=False)+"\n",encoding="utf-8")
+    print("TNS",result["tns"]["state"],"catalogs",{k:[r["state"] for r in v] for k,v in result["catalogs"].items()})
+    return 0 if result["tns"]["state"] in ("match","no_match") else 2
+
+if __name__=="__main__":
+    raise SystemExit(main())

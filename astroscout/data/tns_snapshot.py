@@ -8,6 +8,8 @@ import csv
 import hashlib
 import io
 import math
+import os
+import json
 import re
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
@@ -31,9 +33,11 @@ def parse_zip(raw):
             if not epochs:raise ValueError("missing staged epoch")
             reader=csv.DictReader(stream)
             fields={x.strip().lower().replace(" ","_"):x for x in reader.fieldnames or []}
+            if len(epochs)==2 and not fields:
+                return epochs,{},0
             def pick(*keys):
                 return next((fields[k] for k in keys if k in fields),None)
-            name,ra,dec=pick("name","objname"),pick("ra","ra_deg"),pick("dec","decl","dec_deg")
+            name,ra,dec=pick("name","objname"),pick("ra","ra_deg"),pick("declination","dec","decl","dec_deg")
             prefix=pick("name_prefix","prefix")
             if not all((name,ra,dec)):raise ValueError("unexpected staged columns")
             rows={}
@@ -59,8 +63,12 @@ def parse_zip(raw):
 
 def fetch_file(filename):
     url=BASE+filename
+    guest=os.environ.get("TNS_GUEST_NAME","").strip()
+    if not guest:
+        raise ValueError("TNS_GUEST_NAME required for official guest downloads")
+    marker="tns_marker"+json.dumps({"tns_id":0,"type":"guest","name":guest},ensure_ascii=True)
     with requests.get(url,timeout=(6,25),stream=True,allow_redirects=False,
-                      headers={"User-Agent":"AstroScout/0.6 public catalog lookup"}) as r:
+                      headers={"User-Agent":marker}) as r:
         if r.status_code!=200:raise RuntimeError("HTTP "+str(r.status_code))
         data=bytearray()
         for chunk in r.iter_content(65536):

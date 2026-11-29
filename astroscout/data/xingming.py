@@ -35,18 +35,26 @@ FITS = re.compile(r"\.(?:fits?|fts)(?:\.(?:gz|fz))?$|\.fz$", re.I)
 DATE = re.compile(r"(?<!\d)(20\d{2})[-_/]?(\d{2})[-_/]?(\d{2})(?!\d)")
 
 def allowed(url):
-    u=urlsplit(url)
-    return (u.scheme=="https" and u.hostname in HOSTS and not u.username and not u.password
-            and u.port in (None,443) and not u.query
-            and (u.path.startswith("/psp/") or
-                 (u.hostname=="xjltp.china-vo.org" and u.path=="/cylj.html")))
+    try:
+        u=urlsplit(url)
+        path=unquote(u.path)
+        return (u.scheme=="https" and u.hostname in HOSTS and not u.username and not u.password
+                and u.port in (None,443) and not u.query
+                and not any(p in {".",".."} for p in path.split("/")) and "\\" not in path
+                and (path.startswith("/psp/") or
+                     (u.hostname=="xjltp.china-vo.org" and path=="/cylj.html")))
+    except ValueError:
+        return False
 
 def clean(base,href):
-    u=urlsplit(urljoin(base,href))
-    if u.scheme=="http" and u.hostname in HOSTS:
-        u=u._replace(scheme="https")
-    url=urlunsplit(u._replace(fragment=""))
-    return url if allowed(url) else None
+    try:
+        u=urlsplit(urljoin(base,href))
+        if u.scheme=="http" and u.hostname in HOSTS:
+            u=u._replace(scheme="https")
+        url=urlunsplit(u._replace(fragment=""))
+        return url if allowed(url) else None
+    except ValueError:
+        return None
 
 class Links(HTMLParser):
     def __init__(self):
@@ -239,6 +247,9 @@ def main(argv=None):
     (a.output/"inventory.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("FITS links:",len(result["files"]),"pages:",len(result["requests"]),
           "downloaded:",sum(x["state"]=="downloaded" for x in result.get("downloads",[])))
-    return 0 if result["files"] else 2
+    incomplete=(bool(result["no_verified_entry"]) or result["budget_exhausted"]
+                or any(x["state"]!="ok" for x in result["requests"])
+                or any(x["state"]!="downloaded" for x in result.get("downloads",[])))
+    return 2 if incomplete or not result["files"] else 0
 if __name__=="__main__":
     raise SystemExit(main())

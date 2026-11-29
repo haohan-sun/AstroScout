@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "astroscout"
-version = "0.5.0"
+version = "0.6.0"
 description = "Autonomous Astronomical Discovery Agent"
 readme = "README.md"
 license = "Apache-2.0"
@@ -21,6 +21,7 @@ research = ["xgboost>=2.1,<4", "scikit-learn>=1.5,<2", "fastavro>=1.9,<2"]
 test = ["pytest>=8,<10"]
 [project.scripts]
 astroscout = "astroscout.cli:main"
+astroscout-survey = "astroscout.survey_engine:main"
 [tool.setuptools.packages.find]
 include = ["astroscout*"]
 [tool.pytest.ini_options]

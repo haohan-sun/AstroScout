@@ -18,7 +18,7 @@ import requests
 from astropy.time import Time
 from .transient_search import number, present, valid
 from .transient_review import review_rubin, review_ztf, ztf_known_sso
-from .data.tns import cone_search
+from .data.scientific_lookup import tns_lookup, catalogs
 
 FINK = "https://api.lsst.fink-portal.org/api/v1/"
 ALERCE = "https://api.alerce.online/ztf/v1/"
@@ -272,13 +272,14 @@ def main(argv=None):
     p.add_argument("--workers",type=int,default=4)
     p.add_argument("--seeds",type=Path,action="append",default=[])
     p.add_argument("--followup-only",action="store_true")
-    p.add_argument("--tns-limit",type=int,default=0,help="Optional official cone checks for top candidates; requires bot environment")
+    p.add_argument("--tns-limit",type=int,default=3,help="Bounded TNS checks, with public web fallback when no bot credentials")
+    p.add_argument("--catalog-limit",type=int,default=1,help="Bounded public catalog lookups for top candidates")
     p.add_argument("--output",type=Path,required=True)
     a=p.parse_args(argv)
     if a.output.exists() and (not a.output.is_dir() or any(a.output.iterdir())):
         p.error("output must be a new or empty directory")
     if not (1<=a.hours<=168 and 1<=a.page_size<=100 and 1<=a.pages<=20
-            and 1<=a.rubin_limit<=1000 and 1<=a.max_objects<=2000 and 1<=a.workers<=8 and 0<=a.tns_limit<=10):
+            and 1<=a.rubin_limit<=1000 and 1<=a.max_objects<=2000 and 1<=a.workers<=8 and 0<=a.tns_limit<=10 and 0<=a.catalog_limit<=5):
         p.error("invalid survey budget")
     now=datetime.now(UTC)
     start=now-timedelta(hours=a.hours)
@@ -314,31 +315,36 @@ def main(argv=None):
                               not x.get("recent_quality_detection",False),
                               -x.get("review",{}).get("review_priority",0),x["oid"]))
     checked=0
+    catalog_checked=0
     for item in ranked:
-        if checked>=a.tns_limit:
+        if checked>=a.tns_limit and catalog_checked>=a.catalog_limit:
             break
         if item["state"]!="candidate_review" or not item.get("position"):
             continue
         pos=item["position"]
-        check=cone_search(pos["ra_deg"],pos["dec_deg"])
-        item["official_tns"]=check
-        checked+=1
-        if check["state"]=="match":
-            item["state"]="known_report"
-        if check["state"] in {"rate_limited","not_configured","unavailable"}:
-            break
         if checked<a.tns_limit:
-            time.sleep(7)
+            check=tns_lookup(pos["ra_deg"],pos["dec_deg"],mirror_state=item.get("mirror_state","unavailable"))
+            item["official_tns"]=check
+            checked+=1
+            if check["state"] in {"match","mirror_match"}:
+                item["state"]="tns_nearby_review"
+            if checked<a.tns_limit:
+                time.sleep(7)
+        if catalog_checked<a.catalog_limit and item["state"]=="candidate_review":
+            item["catalog_evidence"]=catalogs(pos["ra_deg"],pos["dec_deg"])
+            catalog_checked+=1
     dump(a.output/"ranked.json",ranked)
     incomplete=any(x["state"]!="ok" for x in manifest) or len(selected)<len(pairs) or any(
         x["state"] in {"unavailable","empty_response"} or x.get("mirror_state")=="unavailable" for x in ranked)
     if a.tns_limit and any(isinstance(x.get("official_tns"),dict) and x["official_tns"]["state"] not in {"match","no_match"} for x in ranked):
         incomplete=True
+    if any(all(r["state"]=="unavailable" for r in attempts) for x in ranked for attempts in x.get("catalog_evidence",{}).values()):
+        incomplete=True
     dump(a.output/"manifest.json",{"run_utc":now.isoformat(),"window_start_utc":start.isoformat(),
          "requests":manifest,"seeds":len(seeds),"objects_identified":len(pairs),
          "objects_inspected":len(selected),"coverage_incomplete":incomplete,
          "scope":"bounded Rubin tags, unclassified ZTF recent-object query, optional external seeds",
-         "official_tns_attempted":checked,"automatic_submission":False})
+         "official_tns_attempted":checked,"catalog_attempted":catalog_checked,"automatic_submission":False})
     print("Objects inspected:",len(selected),"coverage incomplete:",incomplete)
     return 2 if incomplete else 0
 

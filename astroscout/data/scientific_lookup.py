@@ -40,8 +40,10 @@ def validate(ra,dec,radius):
 def stamp(provider,state,**kw):
     return {"provider":provider,"state":state,"checked_utc":now(),**kw}
 
-def get(url,params,session=requests):
+def get(url,params,session=requests,allow_no_content=False):
     r=session.get(url,params=params,timeout=(6,20),headers={"User-Agent":"AstroScout/0.6 scientific catalog query"},allow_redirects=False)
+    if r.status_code==204 and allow_no_content:
+        return r
     if r.status_code==429:
         raise RuntimeError("rate_limited")
     if r.status_code!=200:
@@ -220,8 +222,8 @@ def skybot(ra,dec,epoch_jd,observer,radius=30,*,session=requests):
     params={"-ep":epoch_jd,"-ra":ra,"-dec":dec,"-rs":radius,"-observer":observer,
             "-mime":"json","-output":"basic","-filter":0,"-from":"AstroScout"}
     try:
-        r=get(SKYBOT,params,session)
-        rows=r.json()
+        r=get(SKYBOT,params,session,allow_no_content=True)
+        rows=[] if r.status_code==204 else r.json()
         if not isinstance(rows,list) or any(not isinstance(x,dict) or not x.get("Name") for x in rows):
             raise ValueError("unexpected SkyBoT response")
         return stamp("skybot","nearby_objects" if rows else "no_match",results=rows,

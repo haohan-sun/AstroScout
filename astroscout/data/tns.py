@@ -1,0 +1,39 @@
+"""Read-only TNS cone search, explicitly distinguishing failure and no match."""
+from __future__ import annotations
+import json
+import math
+import os
+from datetime import datetime, timezone
+import requests
+
+URL="https://www.wis-tns.org/api/get/search"
+
+def cone_search(ra,dec,radius=10,*,environ=None,post=requests.post):
+    if not all(math.isfinite(x) for x in (ra,dec,radius)) or not (0<=ra<360 and -90<=dec<=90 and 0<radius<=60):
+        raise ValueError("invalid cone search coordinates or radius")
+    env=os.environ if environ is None else environ
+    key=env.get("TNS_API_KEY")
+    name=env.get("TNS_BOT_NAME")
+    ident=env.get("TNS_BOT_ID")
+    if not all((key,name,ident)):
+        return {"state":"not_configured"}
+    try:
+        marker="tns_marker"+json.dumps({"tns_id":int(ident),"type":"bot","name":name})
+        resp=post(URL,headers={"User-Agent":marker},data={"api_key":key,
+            "data":json.dumps({"ra":str(ra),"dec":str(dec),"radius":str(radius),"units":"arcsec"})},
+            timeout=(6,18))
+        if resp.status_code==429:
+            return {"state":"rate_limited"}
+        resp.raise_for_status()
+        payload=resp.json()
+        reply=payload.get("data",{}).get("reply")
+        if payload.get("id_code")!=200 or not isinstance(reply,list):
+            raise ValueError("unexpected reply")
+        if any(not isinstance(r,dict) or not r.get("objname") for r in reply):
+            raise ValueError("unexpected search result")
+        return {"state":"match" if reply else "no_match","radius_arcsec":radius,
+                "checked_utc":datetime.now(timezone.utc).isoformat(),"results":reply,
+                "scope":"objects visible to configured TNS bot"}
+    except Exception as exc:
+        # Never expose request details or API keys.
+        return {"state":"unavailable","error_type":type(exc).__name__}

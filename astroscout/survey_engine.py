@@ -1,0 +1,315 @@
+"""Bounded multi-survey candidate search and follow-up.
+
+No credentials are needed for public broker queries. A candidate is not a
+discovery or an official TNS clearance. Raw identifiers are never floats.
+"""
+from __future__ import annotations
+import argparse
+import json
+import math
+import re
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from statistics import median
+
+import requests
+from astropy.time import Time
+from .transient_search import number, present, valid, deduplicate
+from .transient_review import review_rubin, review_ztf, sort_key
+
+FINK = "https://api.lsst.fink-portal.org/api/v1/"
+ALERCE = "https://api.alerce.online/ztf/v1/"
+MIRROR = "https://transients.fyi/api/objects/lookup"
+TAGS = ("most_likely_sn", "sn_near_galaxy_candidate", "hostless_candidate",
+        "extragalactic_new_candidate")
+UTC = timezone.utc
+
+def identifier(value, survey):
+    if isinstance(value, bool) or not isinstance(value, (str, int)):
+        raise ValueError("ID must be a string or exact integer")
+    v = str(value)
+    pattern = r"[0-9]{12,24}" if survey == "rubin" else r"ZTF[0-9]{2}[a-z]{7}" if survey == "ztf" else None
+    if not pattern or not re.fullmatch(pattern, v):
+        raise ValueError("invalid survey or object ID")
+    return v
+
+def request_json(method, url, *, params=None, payload=None):
+    for attempt in range(2):
+        try:
+            r = requests.request(method, url, params=params, json=payload,
+                                 timeout=(6, 18), headers={"Accept": "application/json"})
+            r.raise_for_status()
+            return r.json(parse_constant=lambda _: None)
+        except (requests.RequestException, ValueError):
+            if attempt:
+                raise
+            time.sleep(1)
+
+def records(payload, field=None):
+    if isinstance(payload, dict) and field:
+        payload = payload.get(field)
+    if not isinstance(payload, list) or any(not isinstance(row, dict) for row in payload):
+        raise ValueError("unexpected response schema")
+    return payload
+
+def dump(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False)+"\n", encoding="utf-8")
+    tmp.replace(path)
+
+def discover_ztf(start, end, page_size, max_pages, query=request_json):
+    """Page through recent objects without class or probability constraints."""
+    ids, manifest = set(), []
+    lo, hi = Time(start).mjd, Time(end).mjd
+    previous = None
+    for page in range(1, max_pages+1):
+        try:
+            data = query("GET", ALERCE+"objects/", params={
+                "lastmjd":[lo,hi], "page":page, "page_size":page_size,
+                "order_by":"lastmjd", "order_mode":"DESC"})
+            rows = records(data, "items")
+            current = set()
+            for row in rows:
+                oid = identifier(row["oid"], "ztf")
+                mjd = number(row.get("lastmjd"))
+                if mjd is None:
+                    raise ValueError("missing lastmjd")
+                if lo <= mjd <= hi:
+                    current.add(oid)
+            ids.update(current)
+            state = "ok"
+            if previous is not None and current and current == previous:
+                state = "repeated_page"
+            elif len(rows) >= page_size and page == max_pages:
+                state = "budget_limit"
+            manifest.append({"provider":"alerce", "page":page, "rows":len(rows), "state":state})
+            if state != "ok" or len(rows) < page_size:
+                break
+            previous = current
+        except Exception as exc:
+            manifest.append({"provider":"alerce", "page":page, "state":"unavailable",
+                             "error_type":type(exc).__name__})
+            break
+    return ids, manifest
+
+def discover_rubin(start, end, limit, tags=TAGS, query=request_json):
+    """Tag-selected REST queries. Unfiltered exports can be ingested separately."""
+    ids, manifest = set(), []
+    lo,hi = Time(start).tai.mjd,Time(end).tai.mjd
+    for tag in tags:
+        try:
+            rows=records(query("POST",FINK+"tags",payload={
+                "tag":tag,"n":str(limit),"startdate":start.strftime("%Y-%m-%d %H:%M:%S"),
+                "columns":"r:diaObjectId,r:midpointMjdTai","output-format":"json"}))
+            current=set()
+            for row in rows:
+                oid=identifier(row["r:diaObjectId"],"rubin")
+                mjd=number(row.get("r:midpointMjdTai"))
+                if mjd is None:
+                    raise ValueError("missing alert epoch")
+                if lo <= mjd <= hi:
+                    current.add(oid)
+            ids.update(current)
+            manifest.append({"provider":"fink","tag":tag,"rows":len(rows),
+                             "state":"budget_limit" if len(rows)>=limit else "ok"})
+        except Exception as exc:
+            manifest.append({"provider":"fink","tag":tag,"state":"unavailable",
+                             "error_type":type(exc).__name__})
+    return ids,manifest
+
+def read_seed_file(path):
+    """JSON array or JSONL with survey/oid or native broker object identifiers."""
+    raw=Path(path).read_text(encoding="utf-8-sig")
+    rows=json.loads(raw) if raw.lstrip().startswith("[") else [json.loads(line) for line in raw.splitlines() if line.strip()]
+    pairs=set()
+    for row in records(rows):
+        if "survey" in row:
+            survey=str(row["survey"]).lower()
+            oid=row["oid"]
+        elif "r:diaObjectId" in row:
+            survey,oid="rubin",row["r:diaObjectId"]
+        elif "oid" in row:
+            survey,oid="ztf",row["oid"]
+        else:
+            raise ValueError("unsupported seed schema")
+        pairs.add((survey,identifier(oid,survey)))
+    return pairs
+
+def ztf_quality(row):
+    drb,rb,err,mag=(number(row.get(k)) for k in ("drb","rb","sigmapsf","magpsf"))
+    return (str(row.get("isdiffpos")).lower() in {"1","true","t"}
+            and drb is not None and drb>=.9 and rb is not None and rb>=.65
+            and err is not None and 0<err<=.22 and mag is not None
+            and number(row.get("mjd")) is not None
+            and number(row.get("fid")) in {1,2,3}
+            and not any(present(row.get(k)) for k in ("ssnamenr","known_sso","dubious")))
+
+def unique_rows(rows,survey,oid):
+    unique={}
+    id_key="r:diaSourceId" if survey=="rubin" else "candid"
+    object_key="r:diaObjectId" if survey=="rubin" else "oid"
+    qc=valid if survey=="rubin" else ztf_quality
+    for row in rows:
+        if object_key in row and identifier(row[object_key],survey)!=oid:
+            raise ValueError("provider returned unrelated object")
+        if survey=="rubin" and object_key not in row:
+            raise ValueError("missing Rubin object ID")
+        k=row.get(id_key)
+        if isinstance(k,bool) or not isinstance(k,(int,str)) or not re.fullmatch(r"[0-9]+",str(k)):
+            raise ValueError("missing or inexact source ID")
+        if str(k) not in unique or (qc(row) and not qc(unique[str(k)])):
+            unique[str(k)]=row
+    return list(unique.values())
+
+def position(rows,survey):
+    ra,dec=("r:ra","r:dec") if survey=="rubin" else ("ra","dec")
+    if not rows:
+        return None
+    xy=[(number(r.get(ra)),number(r.get(dec))) for r in rows]
+    if any(a is None or b is None or not 0<=a<360 or not -90<=b<=90 for a,b in xy):
+        return None
+    a0=xy[0][0]
+    a=(a0+median([(x-a0+180)%360-180 for x,y in xy]))%360
+    b=median([y for x,y in xy])
+    offsets=[math.hypot(((x-a+180)%360-180)*math.cos(math.radians(b)),y-b)*3600 for x,y in xy]
+    return {"ra_deg":a,"dec_deg":b,"max_offset_arcsec":max(offsets),
+            "rms_arcsec":math.sqrt(sum(x*x for x in offsets)/len(offsets))}
+
+def historical_baseline(rows,cutoff):
+    """Pre-window corrected positive detections only; not proof of quiescence."""
+    by={}
+    for r in rows:
+        mag,err,mjd=(number(r.get(k)) for k in ("magpsf_corr","sigmapsf_corr","mjd"))
+        fid=number(r.get("fid"))
+        if not ztf_quality(r) or fid not in {1,2,3} or None in (mag,err,mjd) or not 0<err<=.22 or mjd>=cutoff:
+            continue
+        band={1:"g",2:"r",3:"i"}[int(fid)]
+        night=math.floor(mjd-.5)
+        by.setdefault(band,{}).setdefault(night,[]).append(mag)
+    out={}
+    for band,nights in by.items():
+        values=[median(x) for x in nights.values()]
+        if len(values)<10:
+            continue
+        m=median(values)
+        out[band]={"n":len(values),"median":m,"scatter_mad":1.4826*median(abs(x-m) for x in values)}
+    return out
+
+def mirror_context(survey,oid,query):
+    key=("lsst:" if survey=="rubin" else "ztf:")+oid
+    try:
+        data=query("GET",MIRROR,params={"ids":key})
+        for item in records(data,"results"):
+            obj=item.get("object")
+            if item.get("key")==key and isinstance(obj,dict):
+                return {"state":"match" if obj.get("tns_name") else "mirror_no_match_only",
+                        "context":obj}
+    except Exception:
+        pass
+    return {"state":"unavailable","context":{}}
+
+def analyze(survey,oid,rows,context,cutoff_mjd):
+    rows=unique_rows(rows,survey,oid)
+    if survey=="rubin":
+        good=[r for r in rows if valid(r)]
+        review=review_rubin(rows,context)
+        nights=len({int(r["r:visit"])//100000 for r in good})
+        history={}
+    else:
+        good=[r for r in rows if ztf_quality(r)]
+        history=historical_baseline(good,cutoff_mjd)
+        recent=[r for r in good if float(r["mjd"])>=cutoff_mjd]
+        review=review_ztf(recent,history,context)
+        nights=len({math.floor(float(r["mjd"])-.5) for r in recent})
+        good=recent
+    pos=position(good,survey)
+    if review["disposition"]=="known_report":
+        state="known_report"
+    elif not good:
+        state="insufficient_quality"
+    elif pos is None or pos["max_offset_arcsec"]>.8:
+        state="astrometry_review"
+    elif nights<2:
+        state="followup_required"
+    else:
+        state="candidate_review"
+    return {"review":review,"quality_nights":nights,"position":pos,"state":state,
+            "history":history,"official_tns":"not_checked",
+            "minor_planet_ephemeris":"not_checked","rows":rows}
+
+def inspect(survey,oid,cutoff_mjd,query=request_json):
+    try:
+        if survey=="rubin":
+            rows=records(query("POST",FINK+"sources",payload={"diaObjectId":oid,"output-format":"json"}))
+        else:
+            rows=records(query("GET",ALERCE+"objects/"+oid+"/detections"),"detections")
+        if not rows:
+            return {"survey":survey,"oid":oid,"state":"empty_response"}
+        mirror=mirror_context(survey,oid,query)
+        ctx={**mirror["context"],"lookup_ok":mirror["state"]!="unavailable"}
+        result=analyze(survey,oid,rows,ctx,cutoff_mjd)
+        if mirror["state"]=="match":
+            result["state"]="known_report"
+        return {"survey":survey,"oid":oid,"mirror_state":mirror["state"],**result}
+    except Exception as exc:
+        return {"survey":survey,"oid":oid,"state":"unavailable","error_type":type(exc).__name__}
+
+def main(argv=None):
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--hours",type=int,default=48)
+    p.add_argument("--page-size",type=int,default=50)
+    p.add_argument("--pages",type=int,default=2)
+    p.add_argument("--rubin-limit",type=int,default=50)
+    p.add_argument("--max-objects",type=int,default=200)
+    p.add_argument("--workers",type=int,default=4)
+    p.add_argument("--seeds",type=Path,action="append",default=[])
+    p.add_argument("--followup-only",action="store_true")
+    p.add_argument("--output",type=Path,required=True)
+    a=p.parse_args(argv)
+    if not (1<=a.hours<=168 and 1<=a.page_size<=100 and 1<=a.pages<=20
+            and 1<=a.rubin_limit<=1000 and 1<=a.max_objects<=2000 and 1<=a.workers<=8):
+        p.error("invalid survey budget")
+    now=datetime.now(UTC)
+    start=now-timedelta(hours=a.hours)
+    seeds=set().union(*(read_seed_file(x) for x in a.seeds))
+    if a.followup_only and not seeds:
+        p.error("--followup-only requires seeds")
+    if len(seeds)>a.max_objects:
+        p.error("seed count exceeds object budget")
+    manifest=[]
+    pairs=set(seeds)
+    if not a.followup_only:
+        rub,rm=discover_rubin(start,now,a.rubin_limit)
+        ztf,zm=discover_ztf(start,now,a.page_size,a.pages)
+        manifest.extend(rm+zm)
+        pairs.update(("rubin",x) for x in rub)
+        pairs.update(("ztf",x) for x in ztf)
+    # Explicit targets are never displaced by a discovery budget.
+    selected=sorted(seeds)+sorted(pairs-seeds)[:a.max_objects-len(seeds)]
+    with ThreadPoolExecutor(max_workers=a.workers) as pool:
+        results=list(pool.map(lambda pair:inspect(*pair,Time(start).mjd),selected))
+    a.output.mkdir(parents=True,exist_ok=True)
+    ranked=[]
+    for result in results:
+        rows=result.pop("rows",None)
+        if rows is not None:
+            dump(a.output/"targets"/result["survey"]/result["oid"]/"sources.json",rows)
+        ranked.append(result)
+    ranked.sort(key=lambda x:(0 if x["state"]=="candidate_review" else 1,
+                              -x.get("review",{}).get("review_priority",0),x["oid"]))
+    dump(a.output/"ranked.json",ranked)
+    incomplete=any(x["state"]!="ok" for x in manifest) or len(selected)<len(pairs) or any(
+        x["state"] in {"unavailable","empty_response"} or x.get("mirror_state")=="unavailable" for x in ranked)
+    dump(a.output/"manifest.json",{"run_utc":now.isoformat(),"window_start_utc":start.isoformat(),
+         "requests":manifest,"seeds":len(seeds),"objects_identified":len(pairs),
+         "objects_inspected":len(selected),"coverage_incomplete":incomplete,
+         "scope":"bounded Rubin tags, unclassified ZTF recent-object query, optional external seeds",
+         "official_tns":"not_checked","automatic_submission":False})
+    print("Objects inspected:",len(selected),"coverage incomplete:",incomplete)
+    return 2 if incomplete else 0
+
+if __name__=="__main__":
+    raise SystemExit(main())

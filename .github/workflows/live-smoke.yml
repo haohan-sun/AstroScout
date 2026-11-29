@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/live-smoke.yml'
+      - 'astroscout/data/xingming.py'
 permissions:
   contents: read
 jobs:
@@ -61,8 +62,14 @@ jobs:
       - name: Probe HMT official public links (counts only)
         run: |
           python - <<'PY'
-          from astroscout.data.xingming import discover
-          r = discover(["HMT"], days=3, max_pages=16, max_files=20)
+          from astroscout.data.xingming import discover, PublicWeb, links, ROOTS
+          web = PublicWeb()
+          try:
+              final, html = web.page(ROOTS["HMT"][1])
+              print("Science root public directory names:", [u.rsplit("/",2)[-2] for u in links(final,html) if u.endswith("/")][:20])
+          except Exception as exc:
+              print("Science root diagnostic", type(exc).__name__)
+          r = discover(["HMT"], days=3, max_pages=16, max_files=20, web=web)
           print("HMT links", len(r["files"]), "pages", len(r["requests"]))
           for row in r["requests"]:
               print("project", row.get("project", "official"), "directory", row["url"], "state", row["state"], "links", row.get("links", 0), "error", row.get("error_type", "none"))

@@ -44,6 +44,9 @@ class LookupTest(unittest.TestCase):
             self.assertEqual(q.tns_lookup(10,-20,api=lambda *a:{"state":"rate_limited"})["state"],"unverified")
     def test_tap_failure(self):
         self.assertEqual(q.tap(q.GAIA,"select 1","gaia",session=Session(Response("<html/>")))["state"],"unavailable")
+    def test_skybot_http_204(self):
+        result=q.skybot(10,-20,2460085.5,"I41",session=Session(Response("",204)))
+        self.assertEqual(result["state"],"no_match")
     def test_southern_coverage(self):
         self.assertEqual(q.panstarrs(10,-45,5)["state"],"outside_nominal_coverage")
     def test_staged_match_preferred(self):

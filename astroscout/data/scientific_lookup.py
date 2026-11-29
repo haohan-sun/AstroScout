@@ -5,6 +5,7 @@ bypass, no external report submission. Unknown evidence stays unknown.
 """
 from __future__ import annotations
 import argparse
+import csv
 import hashlib
 import io
 import json
@@ -25,6 +26,8 @@ VIZIER="https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync"
 SIMBAD="https://simbad.cds.unistra.fr/simbad/sim-tap/sync"
 SIMBAD_MIRROR="https://simbad.cfa.harvard.edu/simbad/sim-tap/sync"
 SKYBOT="https://ssp.imcce.fr/webservices/skybot/api/conesearch.php"
+NED="https://ned.ipac.caltech.edu/tap/sync"
+PS1="https://catalogs.mast.stsci.edu/api/v0.1/panstarrs/dr2/mean.csv"
 
 def now():
     return datetime.now(timezone.utc).isoformat()
@@ -58,10 +61,14 @@ class SearchPage(HTMLParser):
         self.cell=None
         self.text=[]
         self.names=[]
+        self.select=None
+        self.units=None
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         if tag=="input" and a.get("name"):
             self.inputs[a["name"]]=a.get("value","")
+        if tag=="select":self.select=a.get("name")
+        if tag=="option" and self.select=="coords_unit" and "selected" in a:self.units=a.get("value")
         if tag=="tr":
             self.row=[]
         if tag in ("td","th") and self.row is not None:
@@ -74,6 +81,7 @@ class SearchPage(HTMLParser):
         self.text.append(data)
         if self.cell is not None:self.cell.append(data)
     def handle_endtag(self,tag):
+        if tag=="select":self.select=None
         if tag in ("td","th") and self.cell is not None and self.row is not None:
             self.row.append(" ".join("".join(self.cell).split()))
             self.cell=None
@@ -118,7 +126,7 @@ def parse_tns_page(html,ra,dec,radius):
         if sep<=radius+.15:
             matches.append({"designation":m[0],"separation_arcsec":sep,"url":"https://www.wis-tns.org/object/"+m[0]})
     if matches:return "match",matches
-    if "no results found" in text and not p.names:
+    if "no results found" in text and not p.names and (p.units=="arcsec" or p.inputs.get("coords_unit")=="arcsec"):
         return "no_match",[]
     raise ValueError("unverified result table")
 
@@ -185,6 +193,41 @@ def adql(ra,dec,radius,table,columns,racol,deccol):
     return (f"SELECT TOP 50 {columns} FROM {table} WHERE 1=CONTAINS("
             f"POINT('ICRS',{racol},{deccol}),CIRCLE('ICRS',{ra:.9f},{dec:.9f},{radius/3600:.12f}))")
 
+def skybot(ra,dec,epoch_jd,observer,radius=30,*,session=requests):
+    validate(ra,dec,radius)
+    if not math.isfinite(epoch_jd) or not 2411320<=epoch_jd<=2473540:
+        raise ValueError("invalid epoch JD")
+    if not re.fullmatch(r"[A-Za-z0-9]{3}",observer):
+        raise ValueError("observer MPC code required")
+    params={"-ep":epoch_jd,"-ra":ra,"-dec":dec,"-rs":radius,"-observer":observer,
+            "-mime":"json","-output":"basic","-filter":0,"-from":"AstroScout"}
+    try:
+        r=get(SKYBOT,params,session)
+        rows=r.json()
+        if not isinstance(rows,list) or any(not isinstance(x,dict) or not x.get("Name") for x in rows):
+            raise ValueError("unexpected SkyBoT response")
+        return stamp("skybot","nearby_objects" if rows else "no_match",results=rows,
+                     epoch_jd=epoch_jd,observer=observer,radius_arcsec=radius,source_url=SKYBOT,
+                     sha256=hashlib.sha256(r.content).hexdigest())
+    except Exception as e:
+        return stamp("skybot","unavailable",error=error(e),epoch_jd=epoch_jd,observer=observer)
+
+def panstarrs(ra,dec,radius,*,session=requests):
+    validate(ra,dec,radius)
+    if dec < -30:
+        return stamp("panstarrs_dr2","outside_nominal_coverage")
+    try:
+        r=get(PS1,{"ra":ra,"dec":dec,"radius":radius/3600,"pagesize":50,
+                   "columns":"[objID,raMean,decMean,gMeanPSFMag,rMeanPSFMag,iMeanPSFMag]"},session)
+        reader=csv.DictReader(io.StringIO(r.text))
+        if not {"objID","raMean","decMean"}.issubset(reader.fieldnames or []):
+            raise ValueError("unverified catalog schema")
+        rows=list(reader)
+        return stamp("panstarrs_dr2","match" if rows else "no_match",results=rows,
+                     source_url=PS1,truncated=len(rows)>=50,sha256=hashlib.sha256(r.content).hexdigest())
+    except Exception as e:
+        return stamp("panstarrs_dr2","unavailable",error=error(e))
+
 def catalogs(ra,dec,radius=5,*,session=requests):
     validate(ra,dec,radius)
     g=tap(GAIA,adql(ra,dec,radius,"gaiadr3.gaia_source","source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag","ra","dec"),"gaia_dr3",session=session)
@@ -197,6 +240,8 @@ def catalogs(ra,dec,radius=5,*,session=requests):
     if s["state"]=="unavailable":
         out["simbad"].append(tap(SIMBAD_MIRROR,q,"simbad_mirror",session=session))
     out["vsx"]=[tap(VIZIER,adql(ra,dec,radius,'"B/vsx/vsx"',"*","RAJ2000","DEJ2000"),"vizier_vsx",session=session)]
+    out["ned"]=[tap(NED,adql(ra,dec,radius,"objdir","ra,dec","ra","dec"),"ned_objdir",session=session)]
+    out["panstarrs"]=[panstarrs(ra,dec,radius,session=session)]
     return out
 
 def main(argv=None):
@@ -204,9 +249,13 @@ def main(argv=None):
     p.add_argument("--ra",type=float,required=True)
     p.add_argument("--dec",type=float,required=True)
     p.add_argument("--radius",type=float,default=10)
+    p.add_argument("--epoch-jd",type=float)
+    p.add_argument("--observer",help="MPC observatory code for epoch-specific SkyBoT lookup")
     p.add_argument("--output",required=True)
     a=p.parse_args(argv)
+    if (a.epoch_jd is None)!=(a.observer is None):p.error("provide epoch and observer together")
     result={"tns":tns_lookup(a.ra,a.dec,a.radius),"catalogs":catalogs(a.ra,a.dec,min(a.radius,5))}
+    if a.epoch_jd is not None:result["skybot"]=skybot(a.ra,a.dec,a.epoch_jd,a.observer)
     from pathlib import Path
     path=Path(a.output)
     path.parent.mkdir(parents=True,exist_ok=True)

@@ -1,0 +1,23 @@
+{
+  "hashes": {
+    "astroscout/ato.py": "f6fd06ead48a2690c0d0aaf420f2a9bbb3a3fbd9e96cf3732008cc89bb288eaa",
+    "astroscout/ato_v2.py": "51f4393a16cd681308b2f23b967a943e0e010bba0a556cff4194e71e5c3d1fca",
+    "astroscout/apes.py": "5f9714fad41ddcd4bd29f52eae5ff0330338ba0c6b8cc9b1ae17d0d940d2b0e9",
+    "scripts/replay_ato_v2.py": "00ae155b4d9e7771bf30d203c4ee9c2459907cf4f2083ab235a3f6326d3c6535",
+    "scripts/replay_trace.py": "3a17036dce74e18d31aad754f0e6012665fe654b6d3e80cdaf6c1839f7ffdf75",
+    "scripts/macro_revision.py": "0fc66a19e5e381533dfeea4424295d8a41340d95c562fb1d2a7468618466c7b1",
+    "scripts/revision_experiments.py": "a8dda69bbd0ffa9748dec3c382d59c51ebce5f33d9adbbea1fbe25a0aa871686",
+    "scripts/benchmark_apes.py": "7f16ff0006e24090146d87dd5865bf6ed6116518addde7be0dab87e151751616"
+  },
+  "dev": [
+    100,
+    129
+  ],
+  "eval": [
+    200,
+    229
+  ],
+  "protocol": "all predeclared settings retained; no holdout tuning",
+  "drift": "SIMBAD and Gaia primary p=.15 then .90; alternate .90 then .15; independent 8h route blocks; measured latency retained",
+  "primary": "B1/B2 contextual 6h and strict .85 12h: ato vs fixed, req_only, static_pilot, ts, mw_ato; cached vs ato strict; drift ato vs no_discount,no_probe,static_pilot,ts; macro overload apes vs maxweight and variants"
+}

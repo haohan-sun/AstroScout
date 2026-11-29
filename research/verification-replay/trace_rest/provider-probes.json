@@ -1,0 +1,444 @@
+[
+  {
+    "probe": 0,
+    "provider": "TNS",
+    "started_utc": "2026-11-29T08:57:41.763076+00:00",
+    "seconds": 0.5788514439999979,
+    "state": "unavailable",
+    "error": "http_403",
+    "source_url": "https://www.wis-tns.org/search"
+  },
+  {
+    "probe": 0,
+    "provider": "Gaia",
+    "started_utc": "2026-11-29T08:57:41.764087+00:00",
+    "seconds": 3.4514096710000004,
+    "state": "unavailable",
+    "error": "ValueError",
+    "source_url": "https://gea.esac.esa.int/tap-server/tap/sync"
+  },
+  {
+    "probe": 0,
+    "provider": "SIMBAD",
+    "started_utc": "2026-11-29T08:57:41.765606+00:00",
+    "seconds": 1.4081816899999993,
+    "state": "unavailable",
+    "error": "http_404",
+    "source_url": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync"
+  },
+  {
+    "probe": 0,
+    "provider": "NED",
+    "started_utc": "2026-11-29T08:57:41.768389+00:00",
+    "seconds": 0.845003608999999,
+    "state": "match",
+    "error": null,
+    "source_url": "https://ned.ipac.caltech.edu/tap/sync"
+  },
+  {
+    "probe": 0,
+    "provider": "Pan-STARRS",
+    "started_utc": "2026-11-29T08:57:41.769291+00:00",
+    "seconds": 0.42685819300000105,
+    "state": "match",
+    "error": null,
+    "source_url": "https://catalogs.mast.stsci.edu/api/v0.1/panstarrs/dr2/mean.csv"
+  },
+  {
+    "probe": 0,
+    "provider": "SkyBoT",
+    "started_utc": "2026-11-29T08:57:41.770229+00:00",
+    "seconds": 2.985040682000001,
+    "state": "unavailable",
+    "error": "ValueError",
+    "source_url": null
+  },
+  {
+    "probe": 1,
+    "provider": "TNS",
+    "started_utc": "2026-11-29T08:57:45.216395+00:00",
+    "seconds": 0.5331996759999988,
+    "state": "unavailable",
+    "error": "http_403",
+    "source_url": "https://www.wis-tns.org/search"
+  },
+  {
+    "probe": 1,
+    "provider": "Gaia",
+    "started_utc": "2026-11-29T08:57:45.217998+00:00",
+    "seconds": 3.1234598899999995,
+    "state": "unavailable",
+    "error": "ValueError",
+    "source_url": "https://gea.esac.esa.int/tap-server/tap/sync"
+  },
+  {
+    "probe": 1,
+    "provider": "SIMBAD",
+    "started_utc": "2026-11-29T08:57:45.218999+00:00",
+    "seconds": 0.7480056829999988,
+    "state": "unavailable",
+    "error": "http_404",
+    "source_url": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync"
+  },
+  {
+    "probe": 1,
+    "provider": "NED",
+    "started_utc": "2026-11-29T08:57:45.219990+00:00",
+    "seconds": 0.9410110540000005,
+    "state": "match",
+    "error": null,
+    "source_url": "https://ned.ipac.caltech.edu/tap/sync"
+  },
+  {
+    "probe": 1,
+    "provider": "Pan-STARRS",
+    "started_utc": "2026-11-29T08:57:45.220721+00:00",
+    "seconds": 0.3808993799999989,
+    "state": "match",
+    "error": null,
+    "source_url": "https://catalogs.mast.stsci.edu/api/v0.1/panstarrs/dr2/mean.csv"
+  },
+  {
+    "probe": 1,
+    "provider": "SkyBoT",
+    "started_utc": "2026-11-29T08:57:45.221893+00:00",
+    "seconds": 3.6770632190000008,
+    "state": "no_match",
+    "error": null,
+    "source_url": "https://ssp.imcce.fr/webservices/skybot/api/conesearch.php"
+  },
+  {
+    "probe": 2,
+    "provider": "TNS",
+    "started_utc": "2026-11-29T08:57:48.899942+00:00",
+    "seconds": 0.6039876859999964,
+    "state": "unavailable",
+    "error": "http_403",
+    "source_url": "https://www.wis-tns.org/search"
+  },
+  {
+    "probe": 2,
+    "provider": "Gaia",
+    "started_utc": "2026-11-29T08:57:48.900875+00:00",
+    "seconds": 3.098571416999995,
+    "state": "unavailable",
+    "error": "ValueError",
+    "source_url": "https://gea.esac.esa.int/tap-server/tap/sync"
+  },
+  {
+    "probe": 2,
+    "provider": "SIMBAD",
+    "started_utc": "2026-11-29T08:57:48.902494+00:00",
+    "seconds": 0.7755100700000028,
+    "state": "unavailable",
+    "error": "http_404",
+    "source_url": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync"
+  },
+  {
+    "probe": 2,
+    "provider": "NED",
+    "started_utc": "2026-11-29T08:57:48.903487+00:00",
+    "seconds": 0.9375476539999994,
+    "state": "match",
+    "error": null,
+    "source_url": "https://ned.ipac.caltech.edu/tap/sync"
+  },
+  {
+    "probe": 2,
+    "provider": "Pan-STARRS",
+    "started_utc": "2026-11-29T08:57:48.904487+00:00",
+    "seconds": 0.3912005089999937,
+    "state": "match",
+    "error": null,
+    "source_url": "https://catalogs.mast.stsci.edu/api/v0.1/panstarrs/dr2/mean.csv"
+  },
+  {
+    "probe": 2,
+    "provider": "SkyBoT",
+    "started_utc": "2026-11-29T08:57:48.905453+00:00",
+    "seconds": 2.165100489000004,
+    "state": "unavailable",
+    "error": "ValueError",
+    "source_url": null
+  },
+  {
+    "probe": 3,
+    "provider": "Gaia",
+    "started_utc": "2026-11-29T09:08:52.810025+00:00",
+    "seconds": 2.9055091039999965,
+    "state": "unavailable",
+    "error": "ValueError"
+  },
+  {
+    "probe": 3,
+    "provider": "Gaia_VizieR",
+    "started_utc": "2026-11-29T09:08:52.810438+00:00",
+    "seconds": 6.121412964000001,
+    "state": "unavailable",
+    "error": "ConnectTimeout"
+  },
+  {
+    "probe": 3,
+    "provider": "SIMBAD",
+    "started_utc": "2026-11-29T09:08:52.810911+00:00",
+    "seconds": 1.0156515940000048,
+    "state": "unavailable",
+    "error": "http_404"
+  },
+  {
+    "probe": 3,
+    "provider": "SIMBAD_mirror",
+    "started_utc": "2026-11-29T09:08:52.814935+00:00",
+    "seconds": 0.27112832000000253,
+    "state": "match",
+    "error": null
+  },
+  {
+    "probe": 3,
+    "provider": "NED",
+    "started_utc": "2026-11-29T09:08:53.086090+00:00",
+    "seconds": 0.926566250999997,
+    "state": "match",
+    "error": null
+  },
+  {
+    "probe": 3,
+    "provider": "Pan-STARRS",
+    "started_utc": "2026-11-29T09:08:53.826589+00:00",
+    "seconds": 0.2819356259999992,
+    "state": "match",
+    "error": null
+  },
+  {
+    "probe": 3,
+    "provider": "SkyBoT",
+    "started_utc": "2026-11-29T09:08:54.012683+00:00",
+    "seconds": 3.8323060809999987,
+    "state": "no_match",
+    "error": null
+  },
+  {
+    "probe": 4,
+    "provider": "Gaia",
+    "started_utc": "2026-11-29T09:08:59.933328+00:00",
+    "seconds": 2.420952768999996,
+    "state": "unavailable",
+    "error": "ValueError"
+  },
+  {
+    "probe": 4,
+    "provider": "Gaia_VizieR",
+    "started_utc": "2026-11-29T09:08:59.934853+00:00",
+    "seconds": 6.113520278000003,
+    "state": "unavailable",
+    "error": "ConnectTimeout"
+  },
+  {
+    "probe": 4,
+    "provider": "SIMBAD",
+    "started_utc": "2026-11-29T09:08:59.936091+00:00",
+    "seconds": 0.44605195100000117,
+    "state": "unavailable",
+    "error": "http_404"
+  },
+  {
+    "probe": 4,
+    "provider": "SIMBAD_mirror",
+    "started_utc": "2026-11-29T09:08:59.937287+00:00",
+    "seconds": 0.2277301379999983,
+    "state": "match",
+    "error": null
+  },
+  {
+    "probe": 4,
+    "provider": "NED",
+    "started_utc": "2026-11-29T09:09:00.165040+00:00",
+    "seconds": 1.067165935999995,
+    "state": "match",
+    "error": null
+  },
+  {
+    "probe": 4,
+    "provider": "Pan-STARRS",
+    "started_utc": "2026-11-29T09:09:00.382163+00:00",
+    "seconds": 0.15879682599999967,
+    "state": "match",
+    "error": null
+  },
+  {
+    "probe": 4,
+    "provider": "SkyBoT",
+    "started_utc": "2026-11-29T09:09:00.540989+00:00",
+    "seconds": 2.2465501710000026,
+    "state": "no_match",
+    "error": null
+  },
+  {
+    "probe": 5,
+    "provider": "Gaia",
+    "started_utc": "2026-11-29T09:09:07.050267+00:00",
+    "seconds": 2.3458869480000075,
+    "state": "unavailable",
+    "error": "ValueError"
+  },
+  {
+    "probe": 5,
+    "provider": "Gaia_VizieR",
+    "started_utc": "2026-11-29T09:09:07.051835+00:00",
+    "seconds": 6.345637963999998,
+    "state": "unavailable",
+    "error": "ConnectTimeout"
+  },
+  {
+    "probe": 5,
+    "provider": "SIMBAD",
+    "started_utc": "2026-11-29T09:09:07.053170+00:00",
+    "seconds": 0.4491401080000017,
+    "state": "unavailable",
+    "error": "http_404"
+  },
+  {
+    "probe": 5,
+    "provider": "SIMBAD_mirror",
+    "started_utc": "2026-11-29T09:09:07.054492+00:00",
+    "seconds": 0.11079230300000376,
+    "state": "match",
+    "error": null
+  },
+  {
+    "probe": 5,
+    "provider": "NED",
+    "started_utc": "2026-11-29T09:09:07.165299+00:00",
+    "seconds": 1.039389026000002,
+    "state": "match",
+    "error": null
+  },
+  {
+    "probe": 5,
+    "provider": "Pan-STARRS",
+    "started_utc": "2026-11-29T09:09:07.502330+00:00",
+    "seconds": 0.15332390600000423,
+    "state": "match",
+    "error": null
+  },
+  {
+    "probe": 5,
+    "provider": "SkyBoT",
+    "started_utc": "2026-11-29T09:09:07.655675+00:00",
+    "seconds": 4.341942568,
+    "state": "unavailable",
+    "error": "ValueError"
+  },
+  {
+    "probe": 6,
+    "provider": "Gaia",
+    "started_utc": "2026-11-29T09:09:14.399523+00:00",
+    "seconds": 2.288534475000006,
+    "state": "unavailable",
+    "error": "ValueError"
+  },
+  {
+    "probe": 6,
+    "provider": "Gaia_VizieR",
+    "started_utc": "2026-11-29T09:09:14.400754+00:00",
+    "seconds": 6.330367535999997,
+    "state": "unavailable",
+    "error": "ConnectTimeout"
+  },
+  {
+    "probe": 6,
+    "provider": "SIMBAD",
+    "started_utc": "2026-11-29T09:09:14.402049+00:00",
+    "seconds": 0.3286260069999969,
+    "state": "unavailable",
+    "error": "http_404"
+  },
+  {
+    "probe": 6,
+    "provider": "SIMBAD_mirror",
+    "started_utc": "2026-11-29T09:09:14.403382+00:00",
+    "seconds": 0.14568752700000687,
+    "state": "match",
+    "error": null
+  },
+  {
+    "probe": 6,
+    "provider": "NED",
+    "started_utc": "2026-11-29T09:09:14.549086+00:00",
+    "seconds": 0.9285311789999895,
+    "state": "match",
+    "error": null
+  },
+  {
+    "probe": 6,
+    "provider": "Pan-STARRS",
+    "started_utc": "2026-11-29T09:09:14.730693+00:00",
+    "seconds": 0.1493602330000101,
+    "state": "match",
+    "error": null
+  },
+  {
+    "probe": 6,
+    "provider": "SkyBoT",
+    "started_utc": "2026-11-29T09:09:14.880074+00:00",
+    "seconds": 6.331311782,
+    "state": "no_match",
+    "error": null
+  },
+  {
+    "probe": 7,
+    "provider": "Gaia",
+    "started_utc": "2026-11-29T09:09:22.214139+00:00",
+    "seconds": 2.057354244999999,
+    "state": "unavailable",
+    "error": "ValueError"
+  },
+  {
+    "probe": 7,
+    "provider": "Gaia_VizieR",
+    "started_utc": "2026-11-29T09:09:22.215262+00:00",
+    "seconds": 6.0103079269999995,
+    "state": "unavailable",
+    "error": "ConnectTimeout"
+  },
+  {
+    "probe": 7,
+    "provider": "SIMBAD",
+    "started_utc": "2026-11-29T09:09:22.216405+00:00",
+    "seconds": 0.33194709499998964,
+    "state": "unavailable",
+    "error": "http_404"
+  },
+  {
+    "probe": 7,
+    "provider": "SIMBAD_mirror",
+    "started_utc": "2026-11-29T09:09:22.217893+00:00",
+    "seconds": 0.11606935599999701,
+    "state": "match",
+    "error": null
+  },
+  {
+    "probe": 7,
+    "provider": "NED",
+    "started_utc": "2026-11-29T09:09:22.333981+00:00",
+    "seconds": 0.9853331919999988,
+    "state": "match",
+    "error": null
+  },
+  {
+    "probe": 7,
+    "provider": "Pan-STARRS",
+    "started_utc": "2026-11-29T09:09:22.548371+00:00",
+    "seconds": 0.1850775930000026,
+    "state": "match",
+    "error": null
+  },
+  {
+    "probe": 7,
+    "provider": "SkyBoT",
+    "started_utc": "2026-11-29T09:09:22.733476+00:00",
+    "seconds": 2.3221371110000035,
+    "state": "unavailable",
+    "error": "ValueError"
+  }
+]

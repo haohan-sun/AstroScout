@@ -1,0 +1,39 @@
+{
+  "summary_cells": 10404,
+  "paired_deltas": 25300,
+  "bootstrap_intervals": 25300,
+  "exact_primary_tests": 38,
+  "holm_significant": 21,
+  "equal_maxweight_rate": 0.30640668523676884,
+  "coincidence_exact_by_seed": true,
+  "coincidence_calls": [
+    703.0,
+    2672.0
+  ],
+  "coincidence_pending_hours": [
+    7952.0,
+    7956.0
+  ],
+  "frozen_hashes": {
+    "tables/coverage_compact.tex": true,
+    "tables/latency_compact.tex": true,
+    "results/holdout_raw.csv": true,
+    "results/holdout_summary.csv": true,
+    "results/sensitivity_raw.csv": true,
+    "results/sensitivity_summary.csv": true,
+    "results/extension/guard_raw.csv": true,
+    "results/extension/guard_summary.csv": true,
+    "code/astroscout/apes.py": true,
+    "code/scripts/replay_trace.py": true,
+    "code/scripts/benchmark_apes.py": true,
+    "code/scripts/guard_experiments.py": true,
+    "figures/synthetic_horizons.png": true,
+    "figures/synthetic_horizons.pdf": true,
+    "figures/synthetic_paired_intervals.png": true,
+    "figures/synthetic_paired_intervals.pdf": true,
+    "figures/synthetic_fairness_tradeoff.png": true,
+    "figures/synthetic_fairness_tradeoff.pdf": true,
+    "figures/synthetic_sensitivity.png": true,
+    "figures/synthetic_sensitivity.pdf": true
+  }
+}

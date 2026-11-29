@@ -1,0 +1,2437 @@
+{
+  "start": "2022-11-01T00:00:00+00:00",
+  "end": "2022-11-22T00:00:00+00:00",
+  "scope": "retrospective positive-enriched cohort, six hash sampled among first 50 new objects per day; incomplete stream",
+  "time_basis": "observation MJD not delivery time",
+  "label_archive": "https://raw.githubusercontent.com/sbrriver/sift/5d7fcbf95f673db9a68e7109e5b6229c307ca101/only%20sn%20-%20tns_public_objects.csv",
+  "archive_sha256": "110a0a86bbf8677b5ba837606633559a56a9f20f07e836e8a9b7f57847d354ac",
+  "tns_labels": 80,
+  "matched_labels": 80,
+  "sampled_background": 108,
+  "objects_with_observations": 188,
+  "observations": 859,
+  "status": "acquired",
+  "day_log": [
+    {
+      "day": 0,
+      "returned": 50,
+      "sampled": 6,
+      "state": "ok"
+    },
+    {
+      "day": 1,
+      "returned": 50,
+      "sampled": 6,
+      "state": "ok"
+    },
+    {
+      "day": 2,
+      "returned": 0,
+      "sampled": 0,
+      "state": "ok"
+    },
+    {
+      "day": 3,
+      "returned": 50,
+      "sampled": 6,
+      "state": "ok"
+    },
+    {
+      "day": 4,
+      "returned": 50,
+      "sampled": 6,
+      "state": "ok"
+    },
+    {
+      "day": 5,
+      "returned": 50,
+      "sampled": 6,
+      "state": "ok"
+    },
+    {
+      "day": 6,
+      "returned": 50,
+      "sampled": 6,
+      "state": "ok"
+    },
+    {
+      "day": 7,
+      "returned": 0,
+      "sampled": 0,
+      "state": "ok"
+    },
+    {
+      "day": 8,
+      "returned": 0,
+      "sampled": 0,
+      "state": "ok"
+    },
+    {
+      "day": 9,
+      "returned": 50,
+      "sampled": 6,
+      "state": "ok"
+    },
+    {
+      "day": 10,
+      "returned": 50,
+      "sampled": 6,
+      "state": "ok"
+    },
+    {
+      "day": 11,
+      "returned": 50,
+      "sampled": 6,
+      "state": "ok"
+    },
+    {
+      "day": 12,
+      "returned": 50,
+      "sampled": 6,
+      "state": "ok"
+    },
+    {
+      "day": 13,
+      "returned": 50,
+      "sampled": 6,
+      "state": "ok"
+    },
+    {
+      "day": 14,
+      "returned": 50,
+      "sampled": 6,
+      "state": "ok"
+    },
+    {
+      "day": 15,
+      "returned": 50,
+      "sampled": 6,
+      "state": "ok"
+    },
+    {
+      "day": 16,
+      "returned": 50,
+      "sampled": 6,
+      "state": "ok"
+    },
+    {
+      "day": 17,
+      "returned": 50,
+      "sampled": 6,
+      "state": "ok"
+    },
+    {
+      "day": 18,
+      "returned": 50,
+      "sampled": 6,
+      "state": "ok"
+    },
+    {
+      "day": 19,
+      "returned": 50,
+      "sampled": 6,
+      "state": "ok"
+    },
+    {
+      "day": 20,
+      "returned": 50,
+      "sampled": 6,
+      "state": "ok"
+    }
+  ],
+  "files": {
+    "labels.json": "23dd5d70a89ee04bf6ad89e34f76885391c8e1116fdff633b3c5ab46854cd563",
+    "observations.csv": "e2859f154e635f74ba247df9e2b79ce4398c3b50792ef78dee9480fc8d192075"
+  },
+  "requests": [
+    {
+      "url": "https://raw.githubusercontent.com/sbrriver/sift/5d7fcbf95f673db9a68e7109e5b6229c307ca101/only%20sn%20-%20tns_public_objects.csv",
+      "params": null,
+      "started_utc": "2026-11-29T09:03:58.910379+00:00",
+      "status": 200,
+      "bytes": 5379213,
+      "sha256": "110a0a86bbf8677b5ba837606633559a56a9f20f07e836e8a9b7f57847d354ac",
+      "retry_after": null,
+      "seconds": 0.4800158830000214
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/",
+      "params": {
+        "firstmjd": [
+          59884.0,
+          59885.0
+        ],
+        "page": 1,
+        "page_size": 50,
+        "order_by": "firstmjd",
+        "order_mode": "ASC"
+      },
+      "started_utc": "2026-11-29T09:03:59.530700+00:00",
+      "status": 200,
+      "bytes": 25972,
+      "sha256": "c8710e07980bee23b5080c411eb12ca18ae81f52080f884de9a7f5fc5bdb5584",
+      "retry_after": null,
+      "seconds": 0.9251116540000055
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/",
+      "params": {
+        "firstmjd": [
+          59885.0,
+          59886.0
+        ],
+        "page": 1,
+        "page_size": 50,
+        "order_by": "firstmjd",
+        "order_mode": "ASC"
+      },
+      "started_utc": "2026-11-29T09:04:00.757502+00:00",
+      "status": 200,
+      "bytes": 24267,
+      "sha256": "a5467635a9b7c01ce39a096718b04c31129eb2a717cb31227d60f9298f3b4598",
+      "retry_after": null,
+      "seconds": 0.890603585000008
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/",
+      "params": {
+        "firstmjd": [
+          59886.0,
+          59887.0
+        ],
+        "page": 1,
+        "page_size": 50,
+        "order_by": "firstmjd",
+        "order_mode": "ASC"
+      },
+      "started_utc": "2026-11-29T09:04:01.949832+00:00",
+      "status": 200,
+      "bytes": 108,
+      "sha256": "31c30ea4acc860358cf840f997ed98cae5e8a25433956397f3f06fc4243d78c0",
+      "retry_after": null,
+      "seconds": 0.7407856690000187
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/",
+      "params": {
+        "firstmjd": [
+          59887.0,
+          59888.0
+        ],
+        "page": 1,
+        "page_size": 50,
+        "order_by": "firstmjd",
+        "order_mode": "ASC"
+      },
+      "started_utc": "2026-11-29T09:04:02.992055+00:00",
+      "status": 200,
+      "bytes": 24234,
+      "sha256": "38f216c07ae7a6fe9ad5ca66182216c5bdac3092e6c8c75cb5ee3677da5106e5",
+      "retry_after": null,
+      "seconds": 0.7534768710000037
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/",
+      "params": {
+        "firstmjd": [
+          59888.0,
+          59889.0
+        ],
+        "page": 1,
+        "page_size": 50,
+        "order_by": "firstmjd",
+        "order_mode": "ASC"
+      },
+      "started_utc": "2026-11-29T09:04:04.047175+00:00",
+      "status": 200,
+      "bytes": 24016,
+      "sha256": "b99b7d55b3eb498deae2c259945523e6acd723d9a8ea93208932b38eef73a45b",
+      "retry_after": null,
+      "seconds": 0.7154292589999898
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/",
+      "params": {
+        "firstmjd": [
+          59889.0,
+          59890.0
+        ],
+        "page": 1,
+        "page_size": 50,
+        "order_by": "firstmjd",
+        "order_mode": "ASC"
+      },
+      "started_utc": "2026-11-29T09:04:05.064223+00:00",
+      "status": 200,
+      "bytes": 23957,
+      "sha256": "baefe51985d3bc37b418ef42bbf9f69354a88eec810ed8523a6bdabc201be6e5",
+      "retry_after": null,
+      "seconds": 0.7416732709999962
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/",
+      "params": {
+        "firstmjd": [
+          59890.0,
+          59891.0
+        ],
+        "page": 1,
+        "page_size": 50,
+        "order_by": "firstmjd",
+        "order_mode": "ASC"
+      },
+      "started_utc": "2026-11-29T09:04:06.107497+00:00",
+      "status": 200,
+      "bytes": 24198,
+      "sha256": "5e32f55343ea8772353075c99badfe0d76f0585aa4a4bf2bdccb550a09f6f67b",
+      "retry_after": null,
+      "seconds": 0.7783083660000045
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/",
+      "params": {
+        "firstmjd": [
+          59891.0,
+          59892.0
+        ],
+        "page": 1,
+        "page_size": 50,
+        "order_by": "firstmjd",
+        "order_mode": "ASC"
+      },
+      "started_utc": "2026-11-29T09:04:07.187813+00:00",
+      "status": 200,
+      "bytes": 108,
+      "sha256": "31c30ea4acc860358cf840f997ed98cae5e8a25433956397f3f06fc4243d78c0",
+      "retry_after": null,
+      "seconds": 0.750913278000013
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/",
+      "params": {
+        "firstmjd": [
+          59892.0,
+          59893.0
+        ],
+        "page": 1,
+        "page_size": 50,
+        "order_by": "firstmjd",
+        "order_mode": "ASC"
+      },
+      "started_utc": "2026-11-29T09:04:08.240080+00:00",
+      "status": 200,
+      "bytes": 108,
+      "sha256": "31c30ea4acc860358cf840f997ed98cae5e8a25433956397f3f06fc4243d78c0",
+      "retry_after": null,
+      "seconds": 0.7242992160000199
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/",
+      "params": {
+        "firstmjd": [
+          59893.0,
+          59894.0
+        ],
+        "page": 1,
+        "page_size": 50,
+        "order_by": "firstmjd",
+        "order_mode": "ASC"
+      },
+      "started_utc": "2026-11-29T09:04:09.265764+00:00",
+      "status": 200,
+      "bytes": 24733,
+      "sha256": "b42afde55d5d0608f963dcb5cfdcf7e30364fd966d97d31d0ab85e652bb27b95",
+      "retry_after": null,
+      "seconds": 0.7557332970000061
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/",
+      "params": {
+        "firstmjd": [
+          59894.0,
+          59895.0
+        ],
+        "page": 1,
+        "page_size": 50,
+        "order_by": "firstmjd",
+        "order_mode": "ASC"
+      },
+      "started_utc": "2026-11-29T09:04:10.323140+00:00",
+      "status": 200,
+      "bytes": 24078,
+      "sha256": "be46e97de5ad58a3a1d89180f072737df9a604a15d044883444bf11952f5bf8e",
+      "retry_after": null,
+      "seconds": 0.7334010240000168
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/",
+      "params": {
+        "firstmjd": [
+          59895.0,
+          59896.0
+        ],
+        "page": 1,
+        "page_size": 50,
+        "order_by": "firstmjd",
+        "order_mode": "ASC"
+      },
+      "started_utc": "2026-11-29T09:04:11.358258+00:00",
+      "status": 200,
+      "bytes": 24034,
+      "sha256": "d37c6404e4bdee4fded64dd0d52fed0c57c8e11532dd450b3ac94ee0d042d5ab",
+      "retry_after": null,
+      "seconds": 0.7209944350000228
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/",
+      "params": {
+        "firstmjd": [
+          59896.0,
+          59897.0
+        ],
+        "page": 1,
+        "page_size": 50,
+        "order_by": "firstmjd",
+        "order_mode": "ASC"
+      },
+      "started_utc": "2026-11-29T09:04:12.380895+00:00",
+      "status": 200,
+      "bytes": 24412,
+      "sha256": "7c7f956d00750b2e97ac0adc5d20c2d69de2d5179e34fc99007f6c5cbb5e8981",
+      "retry_after": null,
+      "seconds": 0.8587825710000061
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/",
+      "params": {
+        "firstmjd": [
+          59897.0,
+          59898.0
+        ],
+        "page": 1,
+        "page_size": 50,
+        "order_by": "firstmjd",
+        "order_mode": "ASC"
+      },
+      "started_utc": "2026-11-29T09:04:13.541360+00:00",
+      "status": 200,
+      "bytes": 24121,
+      "sha256": "7a9331ff5de9a24a4f5f49dee6de083b9f88b9e9eb3845dc23ac2f115073cea1",
+      "retry_after": null,
+      "seconds": 0.7637342929999988
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/",
+      "params": {
+        "firstmjd": [
+          59898.0,
+          59899.0
+        ],
+        "page": 1,
+        "page_size": 50,
+        "order_by": "firstmjd",
+        "order_mode": "ASC"
+      },
+      "started_utc": "2026-11-29T09:04:14.606769+00:00",
+      "status": 200,
+      "bytes": 24088,
+      "sha256": "d94d51a362e57eb017a63fa4ef0b7c952906304bca6759739eb8fdd41ecc1161",
+      "retry_after": null,
+      "seconds": 0.7151428930000066
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/",
+      "params": {
+        "firstmjd": [
+          59899.0,
+          59900.0
+        ],
+        "page": 1,
+        "page_size": 50,
+        "order_by": "firstmjd",
+        "order_mode": "ASC"
+      },
+      "started_utc": "2026-11-29T09:04:15.623604+00:00",
+      "status": 200,
+      "bytes": 24108,
+      "sha256": "6bfcdd1e63619a74577aae301abc4edea43f66638efecfd3f8fbe81022936dd0",
+      "retry_after": null,
+      "seconds": 0.7523484550000035
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/",
+      "params": {
+        "firstmjd": [
+          59900.0,
+          59901.0
+        ],
+        "page": 1,
+        "page_size": 50,
+        "order_by": "firstmjd",
+        "order_mode": "ASC"
+      },
+      "started_utc": "2026-11-29T09:04:16.677591+00:00",
+      "status": 200,
+      "bytes": 25449,
+      "sha256": "a005044bef8c86f2092582b415e31a735b30e9a4d368d7f6775f565b8f44884e",
+      "retry_after": null,
+      "seconds": 0.8647697549999975
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/",
+      "params": {
+        "firstmjd": [
+          59901.0,
+          59902.0
+        ],
+        "page": 1,
+        "page_size": 50,
+        "order_by": "firstmjd",
+        "order_mode": "ASC"
+      },
+      "started_utc": "2026-11-29T09:04:17.844092+00:00",
+      "status": 200,
+      "bytes": 24855,
+      "sha256": "2344df07aa630cca739b87badf8b8792a1e2ef725be2614fef47fb18a8de345c",
+      "retry_after": null,
+      "seconds": 0.8971390080000106
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/",
+      "params": {
+        "firstmjd": [
+          59902.0,
+          59903.0
+        ],
+        "page": 1,
+        "page_size": 50,
+        "order_by": "firstmjd",
+        "order_mode": "ASC"
+      },
+      "started_utc": "2026-11-29T09:04:19.042868+00:00",
+      "status": 200,
+      "bytes": 23979,
+      "sha256": "ddf7d37fad362af4a080a65f5520390a5cbe99cfd0e88484587e66d4dee86e6b",
+      "retry_after": null,
+      "seconds": 0.7261837119999939
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/",
+      "params": {
+        "firstmjd": [
+          59903.0,
+          59904.0
+        ],
+        "page": 1,
+        "page_size": 50,
+        "order_by": "firstmjd",
+        "order_mode": "ASC"
+      },
+      "started_utc": "2026-11-29T09:04:20.070673+00:00",
+      "status": 200,
+      "bytes": 23941,
+      "sha256": "4d0febd03b0afd7799ce0743570a140267f47c85ab11e692f5296414221700ee",
+      "retry_after": null,
+      "seconds": 0.7824464509999984
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/",
+      "params": {
+        "firstmjd": [
+          59904.0,
+          59905.0
+        ],
+        "page": 1,
+        "page_size": 50,
+        "order_by": "firstmjd",
+        "order_mode": "ASC"
+      },
+      "started_utc": "2026-11-29T09:04:21.154807+00:00",
+      "status": 200,
+      "bytes": 23859,
+      "sha256": "645f6552d0404324ec6f52d3a98eb57e8cf58d491bf8b2873584c9785e05ef5c",
+      "retry_after": null,
+      "seconds": 0.7154955530000109
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF18aajkcdn/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:22.174198+00:00",
+      "status": 200,
+      "bytes": 6004,
+      "sha256": "6f52218a0c545a3827b62dff80e8e89ce691a2242665c6a324ff065dfbd5eb34",
+      "retry_after": null,
+      "seconds": 0.891505780000017
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF18aatsgwp/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:22.175429+00:00",
+      "status": 200,
+      "bytes": 1219,
+      "sha256": "5db22f681e99738dd223b908ed8aa2cf401f8c17a847a973e26772ff58cb086b",
+      "retry_after": null,
+      "seconds": 0.8923973889999957
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF18aajjoko/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:22.172971+00:00",
+      "status": 200,
+      "bytes": 1834,
+      "sha256": "f1371a149168f8f1b3164c6ccc0bc0afc9a6be69c7906ec682a28f5c8bf7288f",
+      "retry_after": null,
+      "seconds": 0.8987865180000085
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF18aawobzr/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:23.066896+00:00",
+      "status": 200,
+      "bytes": 611,
+      "sha256": "524be5fbba29ddd96dc5761da1af2d2bfd704cdc9f2343fe05598087835a0deb",
+      "retry_after": null,
+      "seconds": 0.8439884119999874
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF18acforeh/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:23.072514+00:00",
+      "status": 200,
+      "bytes": 603,
+      "sha256": "1990626ee08e9516fbd771baacb6b50a2dfd97f8e926b889badea7322e0d1283",
+      "retry_after": null,
+      "seconds": 0.8387579490000121
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF18abzzkyg/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:23.068909+00:00",
+      "status": 200,
+      "bytes": 12844,
+      "sha256": "33064e48a24424c38a90a33c28c7273721f77519a9d9ae893ca714180d934314",
+      "retry_after": null,
+      "seconds": 0.8503300950000039
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF18acqlqsf/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:23.912109+00:00",
+      "status": 200,
+      "bytes": 1836,
+      "sha256": "334bbe6f196119f2401212617dac60e70f2981eb62c4ed904d7e4fc33ad6d7ce",
+      "retry_after": null,
+      "seconds": 0.8877580070000022
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF18acvxaqn/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:23.920202+00:00",
+      "status": 200,
+      "bytes": 615,
+      "sha256": "e7e61e0d38744e56b1e1729baa6c7d234661e34ef8ee1b8439e256d4520ed6b0",
+      "retry_after": null,
+      "seconds": 0.8840825310000184
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF18acqnzso/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:23.912947+00:00",
+      "status": 200,
+      "bytes": 10292,
+      "sha256": "d3e4d30e4632695ebb01290339cc7609a19d33c6792679d2d11d6e5e45649d12",
+      "retry_after": null,
+      "seconds": 0.8932473300000083
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF19abbasok/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:24.800699+00:00",
+      "status": 200,
+      "bytes": 603,
+      "sha256": "53368134e6f1bf822e067a8f1b18fbe9deaccd179778ad83c967eb56d01e0af8",
+      "retry_after": null,
+      "seconds": 0.8594197449999967
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF19abckvee/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:24.805074+00:00",
+      "status": 200,
+      "bytes": 606,
+      "sha256": "f48ccf0f3c10aa462478c8d193ee6f8b27532172e00c9a7ecd8cd6b3491144f6",
+      "retry_after": null,
+      "seconds": 0.8723399350000136
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF19abjhark/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:24.807261+00:00",
+      "status": 200,
+      "bytes": 1207,
+      "sha256": "ce01cefe274a238c1e6d35bd028bec658c6ac911bbe76608cdd98ba3f2843754",
+      "retry_after": null,
+      "seconds": 0.8772824579999963
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF19abuvcrn/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:25.660959+00:00",
+      "status": 200,
+      "bytes": 520,
+      "sha256": "41a782a44d8b477f02f708da1fae6b2b66d8ca0274faf04259de85396bf1dcaf",
+      "retry_after": null,
+      "seconds": 0.8571136159999924
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF19abvcqvq/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:25.678275+00:00",
+      "status": 200,
+      "bytes": 1215,
+      "sha256": "56453d469f87f41cd0b88f2d34f5e80a2f7d88dc8f867354aa1cc85f291320c5",
+      "retry_after": null,
+      "seconds": 0.8420592790000114
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF19abwfuqx/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:25.685269+00:00",
+      "status": 200,
+      "bytes": 1744,
+      "sha256": "5042ef533e45a4530ed1bb2055d1c200c9909f29f8976d7b50ba1cb87f594aaa",
+      "retry_after": null,
+      "seconds": 0.8607246370000041
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF19acvfixx/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:26.521236+00:00",
+      "status": 200,
+      "bytes": 1822,
+      "sha256": "40d17bda6b7ecdd19f4650127035ac1735729805f3639110fa1b20512f41eb20",
+      "retry_after": null,
+      "seconds": 0.8453502970000102
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF19acqdwjr/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:26.518881+00:00",
+      "status": 200,
+      "bytes": 615,
+      "sha256": "2a158193531f5dd0459a0a7805130b70140d80752126146eb9ae0e11ae3c13ea",
+      "retry_after": null,
+      "seconds": 0.8524895230000027
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF19acxqmof/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:26.546874+00:00",
+      "status": 200,
+      "bytes": 1825,
+      "sha256": "10af489e97d2f14dcf1a0ff9c6ca92267dc0ee8a31ec1f9f6e693748dc55dd95",
+      "retry_after": null,
+      "seconds": 0.8646280090000005
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF19adgaofc/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:27.367429+00:00",
+      "status": 200,
+      "bytes": 1220,
+      "sha256": "6abe344b7dcd42b530b5b21d1ce1b63354cda13d9355cf518dd0e3b8955be843",
+      "retry_after": null,
+      "seconds": 0.8541503640000201
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF19adhxxnq/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:27.372273+00:00",
+      "status": 200,
+      "bytes": 607,
+      "sha256": "2a59bf5feb092c1e5f030f922e0688c2c6ea32b46ca84be5c65d856246d27a51",
+      "retry_after": null,
+      "seconds": 0.8722598679999862
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF20acgxyon/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:27.412316+00:00",
+      "status": 200,
+      "bytes": 1742,
+      "sha256": "09281b70dc287fa2f7570173a8064fb9af3f92e4712cd3732670b465556800c9",
+      "retry_after": null,
+      "seconds": 0.8385066280000046
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF20acwtsrj/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:28.222475+00:00",
+      "status": 200,
+      "bytes": 7610,
+      "sha256": "084a7b41bfc0129c735528413beade1568bf154d5b5d77d8c7e40a6679093645",
+      "retry_after": null,
+      "seconds": 0.861683706000008
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF20adayhfj/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:28.245365+00:00",
+      "status": 200,
+      "bytes": 609,
+      "sha256": "cd8aedddcdabdf48303080a565e438eaecd94c4ccd3bf576c1944d4e10807f1e",
+      "retry_after": null,
+      "seconds": 0.8469702459999837
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abqwahz/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:28.251595+00:00",
+      "status": 200,
+      "bytes": 10427,
+      "sha256": "77b431f842cb8b02cd86d20f658a1dbe87a64e050a940d8463792c0febf64e4d",
+      "retry_after": null,
+      "seconds": 0.8475861080000016
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abrredj/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:29.085159+00:00",
+      "status": 200,
+      "bytes": 11270,
+      "sha256": "919eceac37afa86f10bb7c8520d479b93f1fa79ea15fac7632f796b470dba0d4",
+      "retry_after": null,
+      "seconds": 0.8643435700000168
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abrreei/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:29.093094+00:00",
+      "status": 200,
+      "bytes": 13386,
+      "sha256": "dc5743dd2c93d415d6e4f020e11eee91b10757e4482566eaf53f4e03148ebb42",
+      "retry_after": null,
+      "seconds": 0.864853729999993
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absdier/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:29.100046+00:00",
+      "status": 200,
+      "bytes": 12988,
+      "sha256": "d09b1dd473719383244b001ddb9b8150afa3e4d4a669c75a3da95493c4062f04",
+      "retry_after": null,
+      "seconds": 0.8724365850000027
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abseymh/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:29.950487+00:00",
+      "status": 200,
+      "bytes": 10380,
+      "sha256": "38a64dbd617bae10be4774c51d6a6c87b6cc1e5f7e980e5ebaabebe0a447a6cc",
+      "retry_after": null,
+      "seconds": 0.8483364170000129
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absibqa/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:29.958878+00:00",
+      "status": 200,
+      "bytes": 6245,
+      "sha256": "16e59bc21933289bb6fda2b73f5ec0eeab65fdcdb926175e4e4d1b2b6e02b685",
+      "retry_after": null,
+      "seconds": 0.8478483789999984
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absmbsy/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:29.973358+00:00",
+      "status": 200,
+      "bytes": 519,
+      "sha256": "2bf3883b620883e1203a2a45108a4ed7163881c15531f7c1a6546ca881c14b34",
+      "retry_after": null,
+      "seconds": 0.8439640470000143
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absnguo/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:30.807639+00:00",
+      "status": 200,
+      "bytes": 515,
+      "sha256": "48f96f6c1d32f210062bd7696f3319a50048fd6ab773a0a6e3c1d34820458b22",
+      "retry_after": null,
+      "seconds": 0.8473445420000019
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absmdsy/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:30.799797+00:00",
+      "status": 200,
+      "bytes": 11443,
+      "sha256": "f5dc27725159fc480e0351206a9352d77486261fc5755f16ae5a6d22bcf43143",
+      "retry_after": null,
+      "seconds": 0.8605301030000021
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absngvi/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:30.818147+00:00",
+      "status": 200,
+      "bytes": 524,
+      "sha256": "4b342d806292ef5eb1c50f3d4238d4c9d84be84871897becfd563a510265bd7c",
+      "retry_after": null,
+      "seconds": 0.9945524620000015
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absngvk/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:31.655892+00:00",
+      "status": 200,
+      "bytes": 525,
+      "sha256": "76964f3ea7219b816360dfd64c6bff1039d8cb3121b2a495fe8de26008c0c8d9",
+      "retry_after": null,
+      "seconds": 0.8375350289999801
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absngvv/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:31.661383+00:00",
+      "status": 200,
+      "bytes": 524,
+      "sha256": "75d3b3fe6ff5332880bbaaa92514da67017ccae0e78c8046e23360b818f3b605",
+      "retry_after": null,
+      "seconds": 0.854440459999978
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absomsj/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:31.813492+00:00",
+      "status": 200,
+      "bytes": 518,
+      "sha256": "3922dc1a6e074711cce74ce90785379e954dac357db607a2137cf208e6236a8a",
+      "retry_after": null,
+      "seconds": 0.8445667240000034
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absonbb/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:32.494330+00:00",
+      "status": 200,
+      "bytes": 525,
+      "sha256": "589880eb17ad97b60dadc2ec49c0eaec7df12460ed71b89d2e5c3bb8d923f319",
+      "retry_after": null,
+      "seconds": 0.8397911929999964
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absoncg/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:32.516605+00:00",
+      "status": 200,
+      "bytes": 526,
+      "sha256": "6e4208405c3afc7f0a611ff822faab11259689f90f2eaf463a0990894dc1b063",
+      "retry_after": null,
+      "seconds": 0.8546024370000112
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absonda/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:32.658904+00:00",
+      "status": 200,
+      "bytes": 524,
+      "sha256": "92d5423f93dfd70c44ae9aa14de7097a54727e1bb602794cda785b2cb1112371",
+      "retry_after": null,
+      "seconds": 0.8461250540000265
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absonfm/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:33.335027+00:00",
+      "status": 200,
+      "bytes": 523,
+      "sha256": "d7d20d5a080d7c4f529508310316e4d260d710e0946deac29e20805bf208cef1",
+      "retry_after": null,
+      "seconds": 0.8460755769999935
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absphlp/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:33.372113+00:00",
+      "status": 200,
+      "bytes": 8281,
+      "sha256": "db5bbb482f0b1f1a8d454798f61248303220b160c13d619c3a2824df9f85ab42",
+      "retry_after": null,
+      "seconds": 0.8517319810000004
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absphuu/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:33.505890+00:00",
+      "status": 200,
+      "bytes": 11447,
+      "sha256": "71e63174a0e6a77a002641e1baf574450254b69c0407251e41106ffc1cc0d744",
+      "retry_after": null,
+      "seconds": 0.859616831000011
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absqhkw/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:34.182010+00:00",
+      "status": 200,
+      "bytes": 17361,
+      "sha256": "a15573d2400fa785a8566160596c32b83ff01a74577a69908a1a7b10415e3570",
+      "retry_after": null,
+      "seconds": 0.8583892249999963
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abssiet/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:34.366420+00:00",
+      "status": 200,
+      "bytes": 13927,
+      "sha256": "eb81a5732f86f882640911628a53d458d041806a353741cdaecd0ebd24093769",
+      "retry_after": null,
+      "seconds": 0.8702643229999865
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absqpsa/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:34.224838+00:00",
+      "status": 200,
+      "bytes": 28548,
+      "sha256": "c60a23f38c0c860a9938a046ae42b7c5a37a76a26f618726a2b142d1b4626837",
+      "retry_after": null,
+      "seconds": 1.0171548400000177
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absstju/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:35.041481+00:00",
+      "status": 200,
+      "bytes": 9703,
+      "sha256": "a3cc7b5e891280c6439a26c6945b223407b8ec77288e47ed189984e108f99708",
+      "retry_after": null,
+      "seconds": 0.8575890599999809
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abstbym/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:35.237858+00:00",
+      "status": 200,
+      "bytes": 21825,
+      "sha256": "98d08e865db26a85e41f7df94cf67f364f628791ecacdcc1d994ccea339e9e80",
+      "retry_after": null,
+      "seconds": 0.8445526019999932
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abstcjq/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:35.243048+00:00",
+      "status": 200,
+      "bytes": 19088,
+      "sha256": "e3ca94f076fcc3f7d81789aed2f9afa93f428ee1779f414d652174e2764221f6",
+      "retry_after": null,
+      "seconds": 0.8496325769999942
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abstdmf/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:35.900029+00:00",
+      "status": 200,
+      "bytes": 4869,
+      "sha256": "98ff25540efe741e2205314f96d897e3ebd0feed198d31926dda1bc67123161a",
+      "retry_after": null,
+      "seconds": 0.8462958479999827
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absttfk/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:36.093677+00:00",
+      "status": 200,
+      "bytes": 522,
+      "sha256": "7e448708b2aaadccab9754bae403cd2d3f16b4ce8b641e6fa6d29ccd5a1b91bb",
+      "retry_after": null,
+      "seconds": 0.8371938689999752
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absttdm/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:36.083535+00:00",
+      "status": 200,
+      "bytes": 522,
+      "sha256": "f49c1952a4199ae212d4b60cd4b7cffb6941927c688d3f3d45460128722c3ab8",
+      "retry_after": null,
+      "seconds": 0.8498442679999982
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absttiv/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:36.747296+00:00",
+      "status": 200,
+      "bytes": 607,
+      "sha256": "d885b8e323d34f4083afb032de2be41b805c3a9144786ce40b537fbbf5f22d5f",
+      "retry_after": null,
+      "seconds": 0.8833638859999837
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abstuia/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:36.934239+00:00",
+      "status": 200,
+      "bytes": 523,
+      "sha256": "fe94d4edb8b09e54a5be2e15b96a69b4c78e782d654de20d0d583b39e1384057",
+      "retry_after": null,
+      "seconds": 0.8395202639999866
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absttwq/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:36.931774+00:00",
+      "status": 200,
+      "bytes": 523,
+      "sha256": "8eced8ff9e7e8de2a96889e17f0452c2a825def0a88dd7c7272d11b55bc67750",
+      "retry_after": null,
+      "seconds": 0.8440221570000119
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abstunt/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:37.631525+00:00",
+      "status": 200,
+      "bytes": 603,
+      "sha256": "bb224d8778ecc4e2b0861527abdc8a757f556ccc2ddace10e5b6445e60720ca6",
+      "retry_after": null,
+      "seconds": 0.8420296889999861
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abswuyy/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:37.776973+00:00",
+      "status": 200,
+      "bytes": 14550,
+      "sha256": "4e67459161d61b4a32ff79023f71b602694a3e7d7a732c2d904425518d7cabd0",
+      "retry_after": null,
+      "seconds": 0.8481386210000039
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abswuoz/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:37.774642+00:00",
+      "status": 200,
+      "bytes": 8499,
+      "sha256": "6a5427985197bbd2f75d97377d75499e7486e8e5968997d426cbdec05fb4b813",
+      "retry_after": null,
+      "seconds": 0.8530285679999849
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abswzyp/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:38.474390+00:00",
+      "status": 200,
+      "bytes": 10701,
+      "sha256": "fb9678b0b869d3f053904c72c3d6d2476074a5f3d49c8eeca964fcee510d3cb9",
+      "retry_after": null,
+      "seconds": 0.846279783
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absxatm/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:38.626191+00:00",
+      "status": 200,
+      "bytes": 7302,
+      "sha256": "aaec914d2efcc145cfabd51978f8fd6d43697bc8692f033ed1f8af24af6dd370",
+      "retry_after": null,
+      "seconds": 0.8383858400000008
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absxaxv/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:38.628682+00:00",
+      "status": 200,
+      "bytes": 12841,
+      "sha256": "d1695ca82009542bd95bf3fee37935647a5dc542c4622162904bd0100a96ce6c",
+      "retry_after": null,
+      "seconds": 0.8626014250000082
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absxtdq/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:39.321619+00:00",
+      "status": 200,
+      "bytes": 525,
+      "sha256": "3a4c4a36de1cde1f3993cc3fa529f045e0deb17a10fdf4dd7a03029178ff49d3",
+      "retry_after": null,
+      "seconds": 0.8968111739999927
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absxtfw/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:39.465513+00:00",
+      "status": 200,
+      "bytes": 521,
+      "sha256": "a17aea9fae6e2dc3c0238f3f18d341759f4b7135368857fca1840256eaea776d",
+      "retry_after": null,
+      "seconds": 0.8548358580000013
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absxtge/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:39.492282+00:00",
+      "status": 200,
+      "bytes": 524,
+      "sha256": "3333fb13e04c7a8c7b1f41bbb115590523989e1d9a6220f8851fb7498bef5c9b",
+      "retry_after": null,
+      "seconds": 0.8420814060000055
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absxtgg/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:40.219305+00:00",
+      "status": 200,
+      "bytes": 517,
+      "sha256": "caa1f8f7824507a5f2e985f73c28c626f6a0a406d442d3bd03014c2c68f55278",
+      "retry_after": null,
+      "seconds": 0.8465890690000037
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absxthg/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:40.335215+00:00",
+      "status": 200,
+      "bytes": 612,
+      "sha256": "df42c178e52633019f812ed440a3b8cdb9094a1601ae74c7d864bddd48b99716",
+      "retry_after": null,
+      "seconds": 0.8429908210000008
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absxtgl/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:40.321261+00:00",
+      "status": 200,
+      "bytes": 523,
+      "sha256": "bbe58f3ea306700739ae8a5e0e7f8b194ec92ce7f671a1bec0d9b95cd86283ed",
+      "retry_after": null,
+      "seconds": 0.8622201629999893
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absxxub/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:41.066787+00:00",
+      "status": 200,
+      "bytes": 8531,
+      "sha256": "d517dec15a8967ae3d8acec2832d564fe30f9d7b4fd53bfebf7a0fbe17699a3f",
+      "retry_after": null,
+      "seconds": 0.8702809620000096
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22absygcs/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:41.179038+00:00",
+      "status": 200,
+      "bytes": 11448,
+      "sha256": "e18847fc6d6027c61515bf4d322059b838ec5e2226320e878e7318f0f7d7b049",
+      "retry_after": null,
+      "seconds": 0.8439699250000103
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtbjbo/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:41.184369+00:00",
+      "status": 200,
+      "bytes": 3997,
+      "sha256": "670dd3e5c666d24e0182d7fb96f5199b23aea09c5b60f51797a0ed16304cf4a3",
+      "retry_after": null,
+      "seconds": 0.8586766089999855
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtclqv/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:41.938018+00:00",
+      "status": 200,
+      "bytes": 524,
+      "sha256": "382e1743ee769919386bc6c0c153afdf06973cb6b0e7492e6b069306f6023d7c",
+      "retry_after": null,
+      "seconds": 0.846947125000014
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtclrp/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:42.023961+00:00",
+      "status": 200,
+      "bytes": 525,
+      "sha256": "e8cedfe701a7d8fb0dad7f532661cd7b198ea674a323a1a836de521f337703ab",
+      "retry_after": null,
+      "seconds": 0.8577886520000106
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtclrz/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:42.043847+00:00",
+      "status": 200,
+      "bytes": 523,
+      "sha256": "27ef8074898ce2599393f8785e735ed94f1dd2d9add133a62b8bbec703693537",
+      "retry_after": null,
+      "seconds": 0.8409350619999998
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtclsh/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:42.785935+00:00",
+      "status": 200,
+      "bytes": 522,
+      "sha256": "e666e382775f8b7cefbf3ca7714011f64f1f350a0bd6427725fb86f52fd1b3d1",
+      "retry_after": null,
+      "seconds": 0.8345986669999945
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtclxo/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:42.882557+00:00",
+      "status": 200,
+      "bytes": 523,
+      "sha256": "6b0b0c49849d4c0cabff63573f6bacdbad6dd5bb8a4f744e2195ce0d23a14671",
+      "retry_after": null,
+      "seconds": 0.8403899009999805
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtclxs/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:42.885603+00:00",
+      "status": 200,
+      "bytes": 1045,
+      "sha256": "b1da70635c479b79c6d4db1f45df483b3f6c8393399ed6074ca88f5fa9683975",
+      "retry_after": null,
+      "seconds": 0.8533037429999979
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtcoaf/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:43.621406+00:00",
+      "status": 200,
+      "bytes": 524,
+      "sha256": "4800264a095d47cf97a4550ee09362c9c014930509765b084905f677d16154f6",
+      "retry_after": null,
+      "seconds": 0.8436980650000123
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtcoah/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:43.723836+00:00",
+      "status": 200,
+      "bytes": 521,
+      "sha256": "f6e31453e36684cb249a62daf8916e65b72a71aceb5edb34a8ca6eff815cd477",
+      "retry_after": null,
+      "seconds": 0.8466549770000142
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtcoex/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:43.739730+00:00",
+      "status": 200,
+      "bytes": 522,
+      "sha256": "a8fd8e54e79cf7dbd1ba336731a26f8733063e63e259aa7e8ce01fbd2705cc24",
+      "retry_after": null,
+      "seconds": 0.8400041010000052
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtcojy/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:44.466039+00:00",
+      "status": 200,
+      "bytes": 520,
+      "sha256": "7a6235f1dcfd848ce2ee684eb2c52aaba78094cd96809c7fea6deffd0e68a1e5",
+      "retry_after": null,
+      "seconds": 0.8453853630000197
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtcsar/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:44.580529+00:00",
+      "status": 200,
+      "bytes": 10826,
+      "sha256": "4139e6e4473d16a14f481117082748e1f35bc54e285fe62a76363e9c791764e9",
+      "retry_after": null,
+      "seconds": 0.8588088719999973
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtcpig/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:44.571310+00:00",
+      "status": 200,
+      "bytes": 72139,
+      "sha256": "0aae248b2029d9cd6cce0073c8bdccc8829475a97944e3bec8049de6016b6422",
+      "retry_after": null,
+      "seconds": 1.219263235999989
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtctfn/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:45.312357+00:00",
+      "status": 200,
+      "bytes": 11983,
+      "sha256": "657779b19100186f1c4e6a6af465c40ef83a4c46bcf105db58bbe464340face4",
+      "retry_after": null,
+      "seconds": 0.8456154379999816
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtctvo/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:45.440244+00:00",
+      "status": 200,
+      "bytes": 12732,
+      "sha256": "a21e9cba28ab0248c84463e994a247a57125f28a40104768735aa3b97fa6f7ab",
+      "retry_after": null,
+      "seconds": 0.8558611500000097
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtcyhv/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:45.792094+00:00",
+      "status": 200,
+      "bytes": 32236,
+      "sha256": "99f4deb10712beedd1c249ac6a083d0344e0b45e19273d2c1ef87237073a8039",
+      "retry_after": null,
+      "seconds": 0.8921794670000054
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtdarf/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:46.158952+00:00",
+      "status": 200,
+      "bytes": 10944,
+      "sha256": "a1a43d4afd50ffae7d5111b170493e9992f988e2fbc2f3924ae1e3c4fe078e41",
+      "retry_after": null,
+      "seconds": 0.8640652440000167
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtdbnx/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:46.297071+00:00",
+      "status": 200,
+      "bytes": 21349,
+      "sha256": "c2872b0d79df4622a37f57c56589c2f54005fd163416aec173c8a2e0816f79fe",
+      "retry_after": null,
+      "seconds": 1.0137889979999954
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtdkcq/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:46.685694+00:00",
+      "status": 200,
+      "bytes": 611,
+      "sha256": "22e0728df928021a05086427e938d66f66222219cae16c3033b032521ad34bc4",
+      "retry_after": null,
+      "seconds": 0.8439755619999971
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtdklg/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:47.023993+00:00",
+      "status": 200,
+      "bytes": 523,
+      "sha256": "748ecd387fcba8c8474c691b8cfc62cf203567ca416b1981e4e1290291da0dbe",
+      "retry_after": null,
+      "seconds": 0.8396944449999921
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtdksg/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:47.311933+00:00",
+      "status": 200,
+      "bytes": 522,
+      "sha256": "18e21e76676505b288e7a130dad82612822071fb1047575f04dd7cfe54cfa172",
+      "retry_after": null,
+      "seconds": 0.863557462000017
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtdkur/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:47.530582+00:00",
+      "status": 200,
+      "bytes": 521,
+      "sha256": "a685201f07b870cd747a5c7f4fc885302f53778945a4f6fe11b5730668a2aa8c",
+      "retry_after": null,
+      "seconds": 0.8404316950000066
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtdkvi/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:47.864567+00:00",
+      "status": 200,
+      "bytes": 604,
+      "sha256": "f6c39cab8407b6a9125493bd4010b8cda903fe138b718248b6045978c3ba2283",
+      "retry_after": null,
+      "seconds": 0.8624565899999936
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtdldk/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:48.176337+00:00",
+      "status": 200,
+      "bytes": 517,
+      "sha256": "2000693f26d57827b9a1b574972ca4dc4a57d56b887957c47684d7f60db34595",
+      "retry_after": null,
+      "seconds": 0.846812473
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtdoxf/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:48.371895+00:00",
+      "status": 200,
+      "bytes": 10134,
+      "sha256": "f79f807ce82f260ef4b1afbc4d3f0bbb3f3594b94f2372ea59b96e4b073d8fb8",
+      "retry_after": null,
+      "seconds": 0.8682492920000016
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abteetl/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:48.727949+00:00",
+      "status": 200,
+      "bytes": 11973,
+      "sha256": "2777064fa3249b2bcae8e58079470e9a2098e8e3ea5cbb9faaddccba0e5772e9",
+      "retry_after": null,
+      "seconds": 0.8578274570000133
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abteujl/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:49.024060+00:00",
+      "status": 200,
+      "bytes": 13738,
+      "sha256": "0b795f34446244a4e85721cd3207996128b7f0d0c20c95954d5cef8084f92260",
+      "retry_after": null,
+      "seconds": 0.8651311499999963
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtfczg/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:49.241091+00:00",
+      "status": 200,
+      "bytes": 16383,
+      "sha256": "9b12bbd568a18e64bd59490b81bf43da90336e4059fb6d1bffe978f3c5197f66",
+      "retry_after": null,
+      "seconds": 0.8492809640000019
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtgsam/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:49.586780+00:00",
+      "status": 200,
+      "bytes": 523,
+      "sha256": "ee93bdd24ed25cc005fedb094523527ea6442395dd284f63a1e254b4185a3317",
+      "retry_after": null,
+      "seconds": 0.8551039029999856
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtgsuc/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:49.890249+00:00",
+      "status": 200,
+      "bytes": 523,
+      "sha256": "1a4f60b38a457d3c6e8d06674239740772b0bde4d11402633033c73a95cd1b4a",
+      "retry_after": null,
+      "seconds": 0.8447948829999916
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtgsvl/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:50.091404+00:00",
+      "status": 200,
+      "bytes": 522,
+      "sha256": "1c83d324857bb8d591fd8cabf9ec292d7dddf9d2583881a931391ef3507758d8",
+      "retry_after": null,
+      "seconds": 0.83582143000001
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtgtdo/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:50.442771+00:00",
+      "status": 200,
+      "bytes": 522,
+      "sha256": "d651f24c2697529bfcde9dc350d204f44a7c7af98061085efdb531f3477674e7",
+      "retry_after": null,
+      "seconds": 0.8519750940000108
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtgtiw/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:50.735956+00:00",
+      "status": 200,
+      "bytes": 520,
+      "sha256": "dc66f828ba8c6c445e8aadb64fab1c5e128b55f72b205d2675093c533167a10d",
+      "retry_after": null,
+      "seconds": 0.8430359060000114
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abthoha/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:50.928146+00:00",
+      "status": 200,
+      "bytes": 4164,
+      "sha256": "d06007656f4cfb8ab03791666ec165517f0c8b8e5776008ab4a6622bae8e3302",
+      "retry_after": null,
+      "seconds": 0.8408702430000119
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtjefa/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:51.295698+00:00",
+      "status": 200,
+      "bytes": 54725,
+      "sha256": "16619cadd7fe7a0255c27852c1c32f7e41a93d70586f05fc89445c9ea75516a7",
+      "retry_after": null,
+      "seconds": 1.0569307540000068
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtkkgo/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:51.579867+00:00",
+      "status": 200,
+      "bytes": 10540,
+      "sha256": "7db7bbb42ee24930cce4b2b57efbeb049d78b93c7b7c4d0c4b28731d00162cc7",
+      "retry_after": null,
+      "seconds": 0.8461095279999995
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtkkxz/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:51.769934+00:00",
+      "status": 200,
+      "bytes": 26573,
+      "sha256": "1eeec7decd95a80975bd99f40c60c9df9c9bb045dc9fbc61af6a68a18d7d25a2",
+      "retry_after": null,
+      "seconds": 0.9804290760000072
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtknum/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:52.354046+00:00",
+      "status": 200,
+      "bytes": 22983,
+      "sha256": "81e2812604633bdfa71f428cd8d76b831f80b428dbbe78e96a67f62f6ca3df44",
+      "retry_after": null,
+      "seconds": 0.8719667260000108
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtkuiv/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:52.426899+00:00",
+      "status": 200,
+      "bytes": 519,
+      "sha256": "eec9bb57cad2944bcaf3aee4b622bf931f86f9533b1d1a65eca855a346cf2199",
+      "retry_after": null,
+      "seconds": 0.8607168030000025
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtkujw/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:52.751528+00:00",
+      "status": 200,
+      "bytes": 610,
+      "sha256": "254113b46581b2a3ab93f3e033adefbfbf6e305b7dbfd40db0b2a4f1c5bcd448",
+      "retry_after": null,
+      "seconds": 0.8446468310000057
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtkwjk/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:53.227077+00:00",
+      "status": 200,
+      "bytes": 3039,
+      "sha256": "425a589df22e4e9375dc56eb81d93a6374d18fbe0ace1a0b962bec1dd07bc2dd",
+      "retry_after": null,
+      "seconds": 0.8374164999999891
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtlaew/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:53.288407+00:00",
+      "status": 200,
+      "bytes": 13268,
+      "sha256": "4c0e8c53cfc6dd3c034bfebba743e057db593a3a25a10e9b21e9f32f41f1cc59",
+      "retry_after": null,
+      "seconds": 0.851137279999989
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtlsvn/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:53.597096+00:00",
+      "status": 200,
+      "bytes": 9347,
+      "sha256": "34d773d39f242d3625e83406e65c59f24bea1688ae32a41a7c65bfcc92694a5a",
+      "retry_after": null,
+      "seconds": 0.8510180130000151
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtlsxw/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:54.065376+00:00",
+      "status": 200,
+      "bytes": 6478,
+      "sha256": "7466a9d3485b13fcc6f0235e9141a87020daf9d8fd3103bc240de6951ef36af2",
+      "retry_after": null,
+      "seconds": 0.8480214759999853
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtomri/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:54.140548+00:00",
+      "status": 200,
+      "bytes": 13375,
+      "sha256": "f587edd2f5fbdaa51c359de1d8dbd7070c225745a7fa72eece181a0a8b27fb8b",
+      "retry_after": null,
+      "seconds": 0.8513235260000158
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtoqfj/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:54.449103+00:00",
+      "status": 200,
+      "bytes": 5293,
+      "sha256": "dfdadc83a2df4a4a7e1740d43be70103b4b1b18e5ed5cdca5a7553f24dce7530",
+      "retry_after": null,
+      "seconds": 0.8547613370000136
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtotgu/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:54.914352+00:00",
+      "status": 200,
+      "bytes": 11918,
+      "sha256": "445c27f7b79b80aae2f6bce97fdde5f3acd58467e6625b9502ceb3252807ade2",
+      "retry_after": null,
+      "seconds": 0.8542789099999766
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtoves/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:54.992877+00:00",
+      "status": 200,
+      "bytes": 9350,
+      "sha256": "fad62fe9c58f04430007229294a2cad28eadb5ecaa8414ea0370a2d7de779e54",
+      "retry_after": null,
+      "seconds": 0.8476462330000061
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtowei/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:55.304764+00:00",
+      "status": 200,
+      "bytes": 20277,
+      "sha256": "c25b78fe4fbc6a4e30cae5f8ed5663296623fa02a7d1655ffd3d3b212cf87aa6",
+      "retry_after": null,
+      "seconds": 0.9911858529999904
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtpgeo/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:55.769745+00:00",
+      "status": 200,
+      "bytes": 524,
+      "sha256": "c3e90942798b6214a3bedcebe5d1860e9c5159e17817cd6c2097674e20ec2ee3",
+      "retry_after": null,
+      "seconds": 0.851965167000003
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtpgff/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:55.841546+00:00",
+      "status": 200,
+      "bytes": 522,
+      "sha256": "52dbb74e5dd5802defe977d953e2bed79d50110bf8c98492a42599d82815462d",
+      "retry_after": null,
+      "seconds": 0.8604252490000022
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtpgfh/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:56.297003+00:00",
+      "status": 200,
+      "bytes": 525,
+      "sha256": "46759f96cceafb5807c926847f985b6b9a1a62f2507e4b59e25c673c375b1025",
+      "retry_after": null,
+      "seconds": 0.8555987309999864
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtpggz/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:56.622681+00:00",
+      "status": 200,
+      "bytes": 523,
+      "sha256": "a1c9fc866daad39bb7652e7731c419b8e840125c524639a07bbf64da22ae6ef5",
+      "retry_after": null,
+      "seconds": 0.8546186450000164
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtpghz/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:56.702865+00:00",
+      "status": 200,
+      "bytes": 525,
+      "sha256": "f800f0358e703f45ead31ea69a59ab06c4ce15704ba3f720b24245fccad8d1e1",
+      "retry_after": null,
+      "seconds": 0.858873621000015
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtpgkh/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:57.153455+00:00",
+      "status": 200,
+      "bytes": 523,
+      "sha256": "e903b842afa84c83726de18177cad539b2b4bd685f44071872d9d44e42badc27",
+      "retry_after": null,
+      "seconds": 0.8416059989999951
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtprtn/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:57.478208+00:00",
+      "status": 200,
+      "bytes": 8501,
+      "sha256": "e317b67183af85a4a43da46fc28e2f0b245c1dfda5518cedccbf1dfb07e8cf0d",
+      "retry_after": null,
+      "seconds": 0.8392963729999963
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtspsw/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:57.562598+00:00",
+      "status": 200,
+      "bytes": 13532,
+      "sha256": "cb7a18dc503b167363fbc79ecbe2a6937f3c015b8640120d9861ff1303ee1bcd",
+      "retry_after": null,
+      "seconds": 0.8542679619999944
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtsqjo/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:57.995949+00:00",
+      "status": 200,
+      "bytes": 7316,
+      "sha256": "41a1f4bfca4078a535bac43cac0e6bc185a60f1a3d4e52c5adf44096adcae3e2",
+      "retry_after": null,
+      "seconds": 0.8441595080000184
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtsttg/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:58.318421+00:00",
+      "status": 200,
+      "bytes": 9911,
+      "sha256": "4e56626c6863fd12cb2f3d8aba43736164831cbd957674eaacae59143ba89e57",
+      "retry_after": null,
+      "seconds": 0.8667177270000082
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abttbmf/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:58.417872+00:00",
+      "status": 200,
+      "bytes": 10202,
+      "sha256": "ab064321a57a924689e4e36c47c974373b525e0cb791b8fba1f0bb4bbca23462",
+      "retry_after": null,
+      "seconds": 0.8456987120000008
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abttsxs/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:58.841123+00:00",
+      "status": 200,
+      "bytes": 521,
+      "sha256": "66cb1df8d13dd8a5235f574aac73efdcef89ceff4327e84554b163a37ead835d",
+      "retry_after": null,
+      "seconds": 0.8788006199999927
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtttar/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:59.186128+00:00",
+      "status": 200,
+      "bytes": 522,
+      "sha256": "ece91ad2e498b364a0c9601b7343d2aa6f9be23835a54877ac2c0200668b5202",
+      "retry_after": null,
+      "seconds": 0.863011623999995
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtttas/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:59.264505+00:00",
+      "status": 200,
+      "bytes": 521,
+      "sha256": "81118cdb72687040d10eb6a6e4b15db25a15cfbb6392e526ce2c87e7b7c5aca6",
+      "retry_after": null,
+      "seconds": 0.8437513650000028
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtttau/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:04:59.720856+00:00",
+      "status": 200,
+      "bytes": 522,
+      "sha256": "7426a2d6b835bc349e70fb81da5284a542dc35dce2a555c9a4cbc500cfec07ea",
+      "retry_after": null,
+      "seconds": 0.8555092530000081
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtttik/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:00.050114+00:00",
+      "status": 200,
+      "bytes": 524,
+      "sha256": "7ece8cd098c6379d5d9be925f48e5093514ce1568047256e0b457004684b8bf2",
+      "retry_after": null,
+      "seconds": 0.857719641000017
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtttnm/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:00.109102+00:00",
+      "status": 200,
+      "bytes": 513,
+      "sha256": "ac5d1e6963086eb616e6d90557b88ab61939b579a74501e278892b64dd2a59bf",
+      "retry_after": null,
+      "seconds": 0.8378212819999931
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtusmd/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:00.577260+00:00",
+      "status": 200,
+      "bytes": 5979,
+      "sha256": "9503d2304e2277bac6e89eb114410ccd717acd627070e898cfb41e8d57c8e4d5",
+      "retry_after": null,
+      "seconds": 0.8618159850000211
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtvgfs/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:00.908761+00:00",
+      "status": 200,
+      "bytes": 10903,
+      "sha256": "463fdfaf20327fc00fd2d773b8b4cf2e973f97fe85e83195768af719e22d12eb",
+      "retry_after": null,
+      "seconds": 0.8463963720000152
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtvkap/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:00.947847+00:00",
+      "status": 200,
+      "bytes": 6741,
+      "sha256": "5937fc80501cb08e8ac386f39c1de4b2e59d80e44171f6af5c7ee27dca09e5a0",
+      "retry_after": null,
+      "seconds": 0.842759749999999
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtvkgk/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:01.440159+00:00",
+      "status": 200,
+      "bytes": 9853,
+      "sha256": "9c08aeb0c5aef5db9be75b21defd08f72233fcb264dc654089c8ebca196c24b0",
+      "retry_after": null,
+      "seconds": 0.853561548000016
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abubewk/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:01.791596+00:00",
+      "status": 200,
+      "bytes": 600,
+      "sha256": "b14dafe10a55096e25c8dd0646d15b0c970ebbda633be06de11b552cf9500a53",
+      "retry_after": null,
+      "seconds": 0.8390304080000135
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abtybkh/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:01.756131+00:00",
+      "status": 200,
+      "bytes": 13029,
+      "sha256": "9ad57c8d0295c21899c5287fabaa69c14d704493910a7bf889ca1305444e2b9b",
+      "retry_after": null,
+      "seconds": 0.8834583150000128
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abubfsp/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:02.294713+00:00",
+      "status": 200,
+      "bytes": 513,
+      "sha256": "24b93ad0ccab11947e51be019c515eedf4458716d0e9cd2f285b7f61ea2fe1a1",
+      "retry_after": null,
+      "seconds": 0.8659899710000047
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abubfst/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:02.631475+00:00",
+      "status": 200,
+      "bytes": 519,
+      "sha256": "ffdf3d5b591576d38b8476db66bc093540f3e1c8a84bb1d43a70c745fe0768cd",
+      "retry_after": null,
+      "seconds": 0.8387886790000039
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abubfuh/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:02.640505+00:00",
+      "status": 200,
+      "bytes": 523,
+      "sha256": "80ea545da7f2c3977772fa9faec5c5f8ee023571e23ff0243368279940909c9d",
+      "retry_after": null,
+      "seconds": 0.8500234489999912
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abubrek/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:03.161566+00:00",
+      "status": 200,
+      "bytes": 9959,
+      "sha256": "a4579fa91f8e4aa9e92466d607e3542ca6595e9d882f69d9ec75a39bfdc30a2a",
+      "retry_after": null,
+      "seconds": 0.859826121999987
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abucnqf/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:03.471128+00:00",
+      "status": 200,
+      "bytes": 4173,
+      "sha256": "bc83305301c83307c2ac8a4aa6d831cf8ffe95cb9578c5bbbcaf5b31299b9783",
+      "retry_after": null,
+      "seconds": 0.8557517689999941
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abueufz/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:03.491274+00:00",
+      "status": 200,
+      "bytes": 7839,
+      "sha256": "51c04fbff5f28908ed0c5282a5aa0768e144e5f64d0412d1386171604b432fd0",
+      "retry_after": null,
+      "seconds": 0.8571358240000109
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abugzav/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:04.022346+00:00",
+      "status": 200,
+      "bytes": 524,
+      "sha256": "b0a7b8dcd0d195e629bb7af766091861b32b6997c673d0cf43f830fdb1fff384",
+      "retry_after": null,
+      "seconds": 0.8702025080000055
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abuhblt/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:04.327775+00:00",
+      "status": 200,
+      "bytes": 519,
+      "sha256": "f69bfcb956559851b1d56cfb7eefaabf4297ae4558d0218cee0681112a16321d",
+      "retry_after": null,
+      "seconds": 0.8393304770000043
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abuhbpb/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:04.349429+00:00",
+      "status": 200,
+      "bytes": 509,
+      "sha256": "387d408bc5548c4ed2c10d179c2dbd962f01d13952f32faa0dc5cfa40c101bf0",
+      "retry_after": null,
+      "seconds": 0.8418434310000009
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abuhfdv/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:04.893429+00:00",
+      "status": 200,
+      "bytes": 5716,
+      "sha256": "ba40d7318346c78b8b1d978e104b3e19d0497ed4b73e611a6882b1d04ebfdf44",
+      "retry_after": null,
+      "seconds": 0.8497796599999958
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abulmbx/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:05.168014+00:00",
+      "status": 200,
+      "bytes": 10422,
+      "sha256": "b8fa86cb580162fa0cd71f724c6085704f52028a1a5826237dbf32f8b19858fb",
+      "retry_after": null,
+      "seconds": 0.8445550269999842
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abulusd/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:05.192102+00:00",
+      "status": 200,
+      "bytes": 11375,
+      "sha256": "4ac6f558ab1d77bdb55c32275bf7e844d48086a2e6d8d32b6b8b0237e99350cb",
+      "retry_after": null,
+      "seconds": 0.8470861280000008
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abunjts/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:05.744168+00:00",
+      "status": 200,
+      "bytes": 18497,
+      "sha256": "cfa58c944b353ff106ca7d38c3557c97623757860d2f4b967c25459b02f38571",
+      "retry_after": null,
+      "seconds": 0.8658653900000104
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abunrnh/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:06.040102+00:00",
+      "status": 200,
+      "bytes": 34841,
+      "sha256": "7fda7ae488d5a3808f35b665611200ef1f6d50fb37ae275840dc87bbcfde7b0b",
+      "retry_after": null,
+      "seconds": 0.8522440570000072
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abunrdy/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:06.013582+00:00",
+      "status": 200,
+      "bytes": 51568,
+      "sha256": "7f345925667efcfa60e49d6be91a26c11b0b15456d38f136f536e6ee64e3ff77",
+      "retry_after": null,
+      "seconds": 1.0066591010000252
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abuoeey/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:06.611091+00:00",
+      "status": 200,
+      "bytes": 518,
+      "sha256": "c9a094d4df9c89933b087beed011a0757dc424a89dd832dc0b0130cbd3d71291",
+      "retry_after": null,
+      "seconds": 0.8618557620000047
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abuoeqr/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:06.893591+00:00",
+      "status": 200,
+      "bytes": 615,
+      "sha256": "6cadc3328183b692aef472429eae2a95aed7c0ac6e1f07f4b3eaaf7c3ee4075c",
+      "retry_after": null,
+      "seconds": 0.8626640909999992
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abuofwe/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:07.021564+00:00",
+      "status": 200,
+      "bytes": 1205,
+      "sha256": "6fcc93b4e9b229ee16c0c0467816d87271013a1337c26d1931b90fea4e575937",
+      "retry_after": null,
+      "seconds": 0.8586408319999919
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abuofyp/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:07.473792+00:00",
+      "status": 200,
+      "bytes": 519,
+      "sha256": "3b4d513ecfec43b9506db6cbd326df0292b98c24aee7234bafd547fae466ad01",
+      "retry_after": null,
+      "seconds": 0.8399723809999955
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abuofzc/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:07.757151+00:00",
+      "status": 200,
+      "bytes": 609,
+      "sha256": "6ef4695a3529654bbe5ff734485e6da7bcb4708b90619604269df61a3f19b6ba",
+      "retry_after": null,
+      "seconds": 0.85476362899999
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abuygtu/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:07.881154+00:00",
+      "status": 200,
+      "bytes": 12134,
+      "sha256": "d4608925b3acd801acdeaf8f6198e5bf99318f8a8098950f91669333a33e1fd9",
+      "retry_after": null,
+      "seconds": 0.8557445040000005
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvasxc/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:08.314688+00:00",
+      "status": 200,
+      "bytes": 8861,
+      "sha256": "459cecd822a34d14637bb0096ca7de6bc0c974a904c51cd7256de5a86baea3c3",
+      "retry_after": null,
+      "seconds": 0.8449435579999829
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvaxqi/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:08.612785+00:00",
+      "status": 200,
+      "bytes": 14580,
+      "sha256": "887919fd845b120f47629221d88720aee60faa6c50531a1e16e7b664f16189e8",
+      "retry_after": null,
+      "seconds": 0.8425896239999986
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvbpik/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:08.737908+00:00",
+      "status": 200,
+      "bytes": 518,
+      "sha256": "cafc03eb355353dbf353459a185f453caa13f3f7e333c83ba401cd9c26ea7164",
+      "retry_after": null,
+      "seconds": 0.8450676350000208
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvbpkf/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:09.160616+00:00",
+      "status": 200,
+      "bytes": 515,
+      "sha256": "1f6c36e8068623ec6b292c11c68dd7c6cab70af00a233cf1fbbd2ce10d29076f",
+      "retry_after": null,
+      "seconds": 0.8568916519999732
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvbpoc/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:09.456391+00:00",
+      "status": 200,
+      "bytes": 517,
+      "sha256": "8e5ef2ddbaf31b2d4dd79ce263ebc292b41d60be7d0b57defa39a9d82a2c5733",
+      "retry_after": null,
+      "seconds": 0.8397174970000094
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvbppl/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:09.583890+00:00",
+      "status": 200,
+      "bytes": 524,
+      "sha256": "4fedde6b74cb47191e77a5c56554c11a335a5bb14bf93596a8939f60a2b6c9fc",
+      "retry_after": null,
+      "seconds": 0.8444144130000097
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvbprd/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:10.018349+00:00",
+      "status": 200,
+      "bytes": 524,
+      "sha256": "be7e66fc2da7be8871e791ad1b8fe8a15244dd26df48dc7877bc96b0a9d56b38",
+      "retry_after": null,
+      "seconds": 0.8577982250000105
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvciba/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:10.296978+00:00",
+      "status": 200,
+      "bytes": 9332,
+      "sha256": "6d892e734afba36d4f2540fbb4fc689b395077cc0d8264a54a19668b120a81d0",
+      "retry_after": null,
+      "seconds": 0.8460505519999799
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvdwik/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:10.429169+00:00",
+      "status": 200,
+      "bytes": 9858,
+      "sha256": "fb3aa7ef4cbc967490877e76c6d9f6aaefdfe4df63595abf456d86bc8742fe6f",
+      "retry_after": null,
+      "seconds": 0.853650359999989
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvgzna/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:10.877042+00:00",
+      "status": 200,
+      "bytes": 524,
+      "sha256": "96768e3e91c05e06acecf03316820c63f552f448a624b485379b4a2283619498",
+      "retry_after": null,
+      "seconds": 0.8451543409999829
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvgzrn/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:11.143970+00:00",
+      "status": 200,
+      "bytes": 609,
+      "sha256": "cd226d1b506cf4c124855f70892335fcee92f18b490050f267e0f75ec0c47f69",
+      "retry_after": null,
+      "seconds": 0.8341921800000023
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvgzru/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:11.283750+00:00",
+      "status": 200,
+      "bytes": 521,
+      "sha256": "0b2c38784eee093f5088462e56cf84cb07051169f893e6a4505e0d12110b02cf",
+      "retry_after": null,
+      "seconds": 0.8521837909999874
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvgzzk/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:11.723245+00:00",
+      "status": 200,
+      "bytes": 521,
+      "sha256": "8e467e73cf1323ca94169e4906df1fc6a053157e3839013bacadcc1777ecc1e6",
+      "retry_after": null,
+      "seconds": 0.8485245710000129
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvhacq/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:11.979060+00:00",
+      "status": 200,
+      "bytes": 514,
+      "sha256": "fcc5a2198d6dfece14daf47a09e96b4cf07149895a35c09f392cadd4895d30b2",
+      "retry_after": null,
+      "seconds": 0.8424560130000032
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvhafl/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:12.136776+00:00",
+      "status": 200,
+      "bytes": 514,
+      "sha256": "d9124f312dc427361497a46ada1cc2555abaecba9e9322f72de8a39f22917ede",
+      "retry_after": null,
+      "seconds": 0.845017366999997
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvkkgu/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:12.572691+00:00",
+      "status": 200,
+      "bytes": 12496,
+      "sha256": "77c8f6f43d5ea3ba4c2426df99390236b828e4bdf7f9c4cdd76b6858f282ee1f",
+      "retry_after": null,
+      "seconds": 0.8490997190000087
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvkpbj/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:12.822381+00:00",
+      "status": 200,
+      "bytes": 2084,
+      "sha256": "a7687ffa82dc0482ce85f79ed9bf1dc37ae1a2c0624652884132a9f97160367e",
+      "retry_after": null,
+      "seconds": 0.8435971739999957
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvmasw/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:12.982670+00:00",
+      "status": 200,
+      "bytes": 7813,
+      "sha256": "fc7cfc9e56ba297753978595bfa2ecec46062fe9ff0836e8ec830373dbca3b26",
+      "retry_after": null,
+      "seconds": 0.8569680399999982
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvmsds/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:13.422833+00:00",
+      "status": 200,
+      "bytes": 524,
+      "sha256": "2164d4a71b068269780f08ddf9b26167aabb347603de797bd16e39d74213dbfb",
+      "retry_after": null,
+      "seconds": 0.8532111760000021
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvmsew/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:13.666911+00:00",
+      "status": 200,
+      "bytes": 524,
+      "sha256": "292784b1c22a358451a88184b427f6b7d46211366795cb52b0cd3b2ed5537de2",
+      "retry_after": null,
+      "seconds": 0.8539861689999952
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvmsfy/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:13.840580+00:00",
+      "status": 200,
+      "bytes": 523,
+      "sha256": "0cadc42ea5d50663e8bbff2629353743e440132ce2bc6f74345b238fbf6d420b",
+      "retry_after": null,
+      "seconds": 0.8551409349999801
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvmsfz/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:14.277025+00:00",
+      "status": 200,
+      "bytes": 521,
+      "sha256": "96f87604439b4c27a5b3c2954503271819a9b49ca4db9083a2c217900cb606b1",
+      "retry_after": null,
+      "seconds": 0.8619494799999927
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvmsiu/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:14.521776+00:00",
+      "status": 200,
+      "bytes": 521,
+      "sha256": "f702048d37d274f716028fbeaf010606a9f90a91599aad279aade042b7edcc47",
+      "retry_after": null,
+      "seconds": 0.8439959260000194
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvmsnp/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:14.696640+00:00",
+      "status": 200,
+      "bytes": 525,
+      "sha256": "f309af613cb09804d1f1095fc504d6fcd3a0b08123ddc55af412e86b4c041e90",
+      "retry_after": null,
+      "seconds": 0.846495434000019
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abvnonf/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:15.139863+00:00",
+      "status": 200,
+      "bytes": 9030,
+      "sha256": "e489daa5ffccd84dcb43cc1dcec2282389914da2f7c952b5da1d3b82ead9623d",
+      "retry_after": null,
+      "seconds": 0.8381770850000123
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abxwhmn/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:15.366626+00:00",
+      "status": 200,
+      "bytes": 2062,
+      "sha256": "a477ffb576630c649b07f9639ef14238d6b5b07923d76dfe78bf7a3d816f6ca8",
+      "retry_after": null,
+      "seconds": 0.8700217919999886
+    },
+    {
+      "url": "https://api.alerce.online/ztf/v1/objects/ZTF22abxztht/detections",
+      "params": null,
+      "started_utc": "2026-11-29T09:05:15.544002+00:00",
+      "status": 200,
+      "bytes": 2059,
+      "sha256": "23347a9e9c88c21b70ab5fc799efa8f5107accb3fad6d51a228f0b42d3cdb10b",
+      "retry_after": null,
+      "seconds": 0.8390574009999909
+    }
+  ]
+}

@@ -1,0 +1,642 @@
+[
+  {
+    "oid": "ZTF22absphlp",
+    "name": "2022zwx",
+    "type": "SN Ia",
+    "report_utc": "2022-11-11T16:36:12+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-11 8:08:18"
+  },
+  {
+    "oid": "ZTF22abtcsar",
+    "name": "2022zvu",
+    "type": "SN Ia-91bg-like",
+    "report_utc": "2022-11-10T15:03:18+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-10 10:35:07"
+  },
+  {
+    "oid": "ZTF22abtlsxw",
+    "name": "2022aadr",
+    "type": "SN Ia",
+    "report_utc": "2022-11-13T21:32:30+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-13 5:16:58"
+  },
+  {
+    "oid": "ZTF22abtspsw",
+    "name": "2022aagp",
+    "type": "SN II",
+    "report_utc": "2022-11-14T13:58:58+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-14 9:25:38"
+  },
+  {
+    "oid": "ZTF22abucnqf",
+    "name": "2022aaog",
+    "type": "SN Ia",
+    "report_utc": "2022-11-17T15:40:12+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-16 2:42:53"
+  },
+  {
+    "oid": "ZTF22absibqa",
+    "name": "2022zlz",
+    "type": "SN Ic",
+    "report_utc": "2022-11-04T11:22:45+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-04 6:11:38"
+  },
+  {
+    "oid": "ZTF18aajkcdn",
+    "name": "2022abfd",
+    "type": "SN Ia",
+    "report_utc": "2022-11-21T22:22:30+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-21 10:20:38"
+  },
+  {
+    "oid": "ZTF22abvasxc",
+    "name": "2022aasv",
+    "type": "SN Ia",
+    "report_utc": "2022-11-18T22:54:58+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-18 12:11:42"
+  },
+  {
+    "oid": "ZTF22abtcpig",
+    "name": "2022zyd",
+    "type": "SN IIn",
+    "report_utc": "2022-11-12T12:21:54+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-10 9:44:38"
+  },
+  {
+    "oid": "ZTF22abtknum",
+    "name": "2022zut",
+    "type": "SN Ia",
+    "report_utc": "2022-11-09T17:59:39+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-09 14:36:57"
+  },
+  {
+    "oid": "ZTF22abtprtn",
+    "name": "2022aana",
+    "type": "SN Ia-pec",
+    "report_utc": "2022-11-16T22:24:18+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-14 3:59:02"
+  },
+  {
+    "oid": "ZTF22abvkpbj",
+    "name": "2022abdh",
+    "type": "SN Ia",
+    "report_utc": "2022-11-21T14:21:45+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-21 10:30:43"
+  },
+  {
+    "oid": "ZTF22abtoqfj",
+    "name": "2022abab",
+    "type": "SN Ia",
+    "report_utc": "2022-11-20T13:00:35+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-20 11:52:58"
+  },
+  {
+    "oid": "ZTF22abswuoz",
+    "name": "2022zsl",
+    "type": "SN Ia",
+    "report_utc": "2022-11-06T16:16:37+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-06 11:47:27"
+  },
+  {
+    "oid": "ZTF22abtsqjo",
+    "name": "2022aakd",
+    "type": "SN Ia",
+    "report_utc": "2022-11-15T20:22:07+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-14 9:34:34"
+  },
+  {
+    "oid": "ZTF22abtkkxz",
+    "name": "2022aacq",
+    "type": "SN Ia",
+    "report_utc": "2022-11-13T16:21:44+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-12 13:01:55"
+  },
+  {
+    "oid": "ZTF22abvdwik",
+    "name": "2022abfi",
+    "type": "SN Ia",
+    "report_utc": "2022-11-21T22:23:56+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-19 4:53:46"
+  },
+  {
+    "oid": "ZTF22abtotgu",
+    "name": "2022aahz",
+    "type": "SN Ia",
+    "report_utc": "2022-11-14T20:22:57+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-12 12:44:38"
+  },
+  {
+    "oid": "ZTF22abrredj",
+    "name": "2022zob",
+    "type": "SN Ia",
+    "report_utc": "2022-11-05T17:16:03+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-05 10:58:26"
+  },
+  {
+    "oid": "ZTF22abtlsvn",
+    "name": "2022aaiy",
+    "type": "SN IIP",
+    "report_utc": "2022-11-15T16:35:09+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-14 9:08:19"
+  },
+  {
+    "oid": "ZTF22abtvkap",
+    "name": "2022aajd",
+    "type": "SN IIb",
+    "report_utc": "2022-11-15T16:52:31+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-14 6:58:20"
+  },
+  {
+    "oid": "ZTF22abtsttg",
+    "name": "2022aahi",
+    "type": "SN II",
+    "report_utc": "2022-11-14T19:38:25+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-14 10:13:55"
+  },
+  {
+    "oid": "ZTF22absqhkw",
+    "name": "2022zkc",
+    "type": "SN II",
+    "report_utc": "2022-11-02T21:27:51+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-02 5:01:31"
+  },
+  {
+    "oid": "ZTF22abtkkgo",
+    "name": "2022aacs",
+    "type": "SN Ia",
+    "report_utc": "2022-11-13T18:22:24+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-12 12:50:24"
+  },
+  {
+    "oid": "ZTF22abtctfn",
+    "name": "2022zwa",
+    "type": "SN Ia",
+    "report_utc": "2022-11-10T21:02:16+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-10 10:57:07"
+  },
+  {
+    "oid": "ZTF22absstju",
+    "name": "2022zru",
+    "type": "SN Ia",
+    "report_utc": "2022-11-06T12:20:56+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-04 12:01:26"
+  },
+  {
+    "oid": "ZTF22abulmbx",
+    "name": "2022aaoj",
+    "type": "SN Ia",
+    "report_utc": "2022-11-17T16:21:21+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-17 9:43:12"
+  },
+  {
+    "oid": "ZTF22abtlaew",
+    "name": "2022aany",
+    "type": "SN Ia",
+    "report_utc": "2022-11-17T15:17:48+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-17 6:42:28"
+  },
+  {
+    "oid": "ZTF22absxxub",
+    "name": "2022zsk",
+    "type": "SN Ia",
+    "report_utc": "2022-11-06T16:16:37+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-06 2:59:09"
+  },
+  {
+    "oid": "ZTF18aajjoko",
+    "name": "2022zkb",
+    "type": "SN II",
+    "report_utc": "2022-11-02T21:10:09+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-01 12:27:51"
+  },
+  {
+    "oid": "ZTF22absygcs",
+    "name": "2022zsy",
+    "type": "SN Ia-91T-like",
+    "report_utc": "2022-11-07T14:42:21+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-07 9:03:20"
+  },
+  {
+    "oid": "ZTF22abunrdy",
+    "name": "2022aapf",
+    "type": "SN II",
+    "report_utc": "2022-11-17T18:28:11+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-17 13:07:25"
+  },
+  {
+    "oid": "ZTF22abtctvo",
+    "name": "2022zwb",
+    "type": "SN Ia",
+    "report_utc": "2022-11-10T21:02:28+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-10 11:11:39"
+  },
+  {
+    "oid": "ZTF22abvnonf",
+    "name": "2022abeg",
+    "type": "SN Ia",
+    "report_utc": "2022-11-21T21:50:47+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-19 6:39:13"
+  },
+  {
+    "oid": "ZTF22absxatm",
+    "name": "2022zoa",
+    "type": "SN Ia",
+    "report_utc": "2022-11-05T17:16:03+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-05 11:27:48"
+  },
+  {
+    "oid": "ZTF22abtusmd",
+    "name": "2022aaxr",
+    "type": "SN Ia",
+    "report_utc": "2022-11-19T22:24:01+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-17 6:13:21"
+  },
+  {
+    "oid": "ZTF22abunrnh",
+    "name": "2022aapg",
+    "type": "SN II",
+    "report_utc": "2022-11-17T19:29:41+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-17 13:07:25"
+  },
+  {
+    "oid": "ZTF22abulusd",
+    "name": "2022aatx",
+    "type": "SN II",
+    "report_utc": "2022-11-19T14:20:40+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-19 10:39:22"
+  },
+  {
+    "oid": "ZTF22abuhfdv",
+    "name": "2022aaif",
+    "type": "SN Ia",
+    "report_utc": "2022-11-14T20:41:35+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-14 5:47:52"
+  },
+  {
+    "oid": "ZTF22abtbjbo",
+    "name": "2022aagr",
+    "type": "SN Ia",
+    "report_utc": "2022-11-14T14:22:48+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-06 11:58:34"
+  },
+  {
+    "oid": "ZTF22abswzyp",
+    "name": "2022zvq",
+    "type": "SN Ia",
+    "report_utc": "2022-11-10T12:21:11+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-05 11:25:26"
+  },
+  {
+    "oid": "ZTF22abubrek",
+    "name": "2022aagc",
+    "type": "SN Ia-91T-like",
+    "report_utc": "2022-11-14T10:33:27+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-14 5:01:05"
+  },
+  {
+    "oid": "ZTF22abunjts",
+    "name": "2022aaok",
+    "type": "SN Ia-91bg-like",
+    "report_utc": "2022-11-17T16:21:49+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-17 9:50:24"
+  },
+  {
+    "oid": "ZTF22abtowei",
+    "name": "2022aadl",
+    "type": "SN Ia",
+    "report_utc": "2022-11-13T21:32:30+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-13 13:13:23"
+  },
+  {
+    "oid": "ZTF22abteujl",
+    "name": "2022zvx",
+    "type": "SN II",
+    "report_utc": "2022-11-10T20:36:58+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-10 10:04:27"
+  },
+  {
+    "oid": "ZTF22abvkkgu",
+    "name": "2022abcv",
+    "type": "SN Ia",
+    "report_utc": "2022-11-21T11:00:57+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-20 8:52:47"
+  },
+  {
+    "oid": "ZTF22abtybkh",
+    "name": "2022aajn",
+    "type": "SN Ia",
+    "report_utc": "2022-11-15T18:23:52+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-15 9:49:16"
+  },
+  {
+    "oid": "ZTF22absxaxv",
+    "name": "2022znz",
+    "type": "SN Ia",
+    "report_utc": "2022-11-05T17:16:03+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-05 11:29:50"
+  },
+  {
+    "oid": "ZTF22abtjefa",
+    "name": "2022aaad",
+    "type": "SN II",
+    "report_utc": "2022-11-12T22:39:10+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-12 13:43:32"
+  },
+  {
+    "oid": "ZTF22abttbmf",
+    "name": "2022aahg",
+    "type": "SN II",
+    "report_utc": "2022-11-14T18:02:25+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-14 11:43:41"
+  },
+  {
+    "oid": "ZTF22abtcyhv",
+    "name": "2022zxr",
+    "type": "SN II",
+    "report_utc": "2022-11-11T23:01:58+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-10 11:46:32"
+  },
+  {
+    "oid": "ZTF22abstdmf",
+    "name": "2022zig",
+    "type": "SN Ia",
+    "report_utc": "2022-11-01T23:33:44+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-01 14:53:49"
+  },
+  {
+    "oid": "ZTF22abvmasw",
+    "name": "2022zzz",
+    "type": "SN II",
+    "report_utc": "2022-11-12T20:42:48+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-12 19:46:16"
+  },
+  {
+    "oid": "ZTF22abteetl",
+    "name": "2022zwz",
+    "type": "SN Ia",
+    "report_utc": "2022-11-11T18:21:25+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-11 3:57:36"
+  },
+  {
+    "oid": "ZTF22abuygtu",
+    "name": "2022aart",
+    "type": "SN Ia",
+    "report_utc": "2022-11-18T18:22:59+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-14 10:59:31"
+  },
+  {
+    "oid": "ZTF22abvaxqi",
+    "name": "2022aasd",
+    "type": "SN II",
+    "report_utc": "2022-11-18T22:36:22+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-16 12:20:56"
+  },
+  {
+    "oid": "ZTF22abthoha",
+    "name": "2022zyb",
+    "type": "SN Ia",
+    "report_utc": "2022-11-12T12:21:14+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-12 3:38:53"
+  },
+  {
+    "oid": "ZTF22abtvkgk",
+    "name": "2022aaoz",
+    "type": "SN Ia",
+    "report_utc": "2022-11-17T18:24:10+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-15 5:12:29"
+  },
+  {
+    "oid": "ZTF22abtoves",
+    "name": "2022aaij",
+    "type": "SN Ia",
+    "report_utc": "2022-11-14T22:21:00+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-13 13:06:14"
+  },
+  {
+    "oid": "ZTF22abtfczg",
+    "name": "2022zxa",
+    "type": "SN II",
+    "report_utc": "2022-11-11T18:21:39+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-11 7:09:07"
+  },
+  {
+    "oid": "ZTF22abstbym",
+    "name": "2022zmv",
+    "type": "SN Ia",
+    "report_utc": "2022-11-04T17:34:33+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-04 12:58:02"
+  },
+  {
+    "oid": "ZTF22abtomri",
+    "name": "2022aber",
+    "type": "SN II",
+    "report_utc": "2022-11-21T21:50:47+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-18 11:16:42"
+  },
+  {
+    "oid": "ZTF22abtvgfs",
+    "name": "2022aapa",
+    "type": "SN Ia",
+    "report_utc": "2022-11-17T18:24:21+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-15 4:58:05"
+  },
+  {
+    "oid": "ZTF22abtdoxf",
+    "name": "2022aadb",
+    "type": "SN Ia",
+    "report_utc": "2022-11-13T18:24:48+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-11 3:56:10"
+  },
+  {
+    "oid": "ZTF22abqwahz",
+    "name": "2022zmf",
+    "type": "SN Ia",
+    "report_utc": "2022-11-04T16:22:05+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-10-27 12:08:38"
+  },
+  {
+    "oid": "ZTF22abtdbnx",
+    "name": "2022zvr",
+    "type": "SN Ia",
+    "report_utc": "2022-11-10T13:56:44+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-10 12:42:49"
+  },
+  {
+    "oid": "ZTF22abvciba",
+    "name": "2022aaum",
+    "type": "SN Ia",
+    "report_utc": "2022-11-19T15:39:10+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-15 5:29:38"
+  },
+  {
+    "oid": "ZTF22abswuyy",
+    "name": "2022zqu",
+    "type": "SN Ia",
+    "report_utc": "2022-11-06T11:53:37+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-06 6:30:29"
+  },
+  {
+    "oid": "ZTF22absqpsa",
+    "name": "2022zmx",
+    "type": "SN Ia",
+    "report_utc": "2022-11-04T17:34:33+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-04 8:44:38"
+  },
+  {
+    "oid": "ZTF22abstcjq",
+    "name": "2022zse",
+    "type": "SN Ia",
+    "report_utc": "2022-11-06T14:21:06+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-04 12:57:36"
+  },
+  {
+    "oid": "ZTF22absmdsy",
+    "name": "2022zjt",
+    "type": "SN II",
+    "report_utc": "2022-11-02T21:10:09+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-01 12:25:08"
+  },
+  {
+    "oid": "ZTF22abtdarf",
+    "name": "2022zue",
+    "type": "SN Ia",
+    "report_utc": "2022-11-08T20:08:34+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-08 8:06:39"
+  },
+  {
+    "oid": "ZTF22abssiet",
+    "name": "2022zmb",
+    "type": "SN II",
+    "report_utc": "2022-11-04T14:15:39+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-04 11:21:44"
+  },
+  {
+    "oid": "ZTF22absphuu",
+    "name": "2022zpp",
+    "type": "SN Ib",
+    "report_utc": "2022-11-06T10:20:46+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-04 6:33:07"
+  },
+  {
+    "oid": "ZTF22abueufz",
+    "name": "2022aamo",
+    "type": "SN Ia",
+    "report_utc": "2022-11-16T22:20:48+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-16 9:38:53"
+  },
+  {
+    "oid": "ZTF18abzzkyg",
+    "name": "2022aakg",
+    "type": "SN Ia",
+    "report_utc": "2022-11-15T20:23:16+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-14 6:05:46"
+  },
+  {
+    "oid": "ZTF22abrreei",
+    "name": "2022zjz",
+    "type": "SN Ia",
+    "report_utc": "2022-11-02T21:10:09+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-01 12:25:08"
+  },
+  {
+    "oid": "ZTF18acqnzso",
+    "name": "2022zwu",
+    "type": "SN Ia",
+    "report_utc": "2022-11-11T16:22:36+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-11-04 8:48:29"
+  },
+  {
+    "oid": "ZTF22abseymh",
+    "name": "2022zxc",
+    "type": "SN Ia",
+    "report_utc": "2022-11-11T18:22:31+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-10-31 5:49:55"
+  },
+  {
+    "oid": "ZTF22absdier",
+    "name": "2022znd",
+    "type": "SN Ia",
+    "report_utc": "2022-11-05T10:20:24+00:00",
+    "time_field": "time_received",
+    "discovery_utc": "2022-10-29 8:23:59"
+  }
+]

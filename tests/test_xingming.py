@@ -37,6 +37,14 @@ class XingmingTest(unittest.TestCase):
         self.assertEqual(r["files"],[])
         self.assertEqual(r["no_verified_entry"],["KATS"])
         self.assertTrue(all(i["state"]=="unavailable" for i in r["requests"]))
+    def test_auxiliary_excluded(self):
+        root=x.ROOTS["HMT"][1]
+        web=FakeWeb({x.OFFICIAL:"<html></html>",x.ROOTS["HMT"][0]:"<html></html>",
+                     root:'<a href="flat/">flat</a><a href="20261128/">science</a>',
+                     root+"20261128/":'<a href="a.fits">science</a>'})
+        r=x.discover(["HMT"],web=web,today=date(2026,11,29))
+        self.assertEqual([f["url"] for f in r["files"]],[root+"20261128/a.fits"])
+        self.assertIn(root+"flat/",r["auxiliary_links"])
     def test_budget(self):
         root=x.ROOTS["PSP"][0]
         web=FakeWeb({x.OFFICIAL:"<html></html>",root:'<a href="a.fits">a</a><a href="b.fits">b</a>'})

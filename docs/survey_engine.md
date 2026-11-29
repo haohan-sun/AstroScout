@@ -30,14 +30,36 @@ Explicit seed targets have priority over discovered targets. The discovery
 budget is balanced across surveys. A truncated page, repeated page, failed
 request or missing mirror context is recorded as incomplete coverage.
 
-## Official TNS checks
+## Credential-optional scientific lookup
 
-Set `TNS_API_KEY`, `TNS_BOT_ID`, and `TNS_BOT_NAME` in the execution environment
-using authorized bot credentials. Opt in with `--tns-limit 5`. The engine
-performs a bounded, read-only cone query for top review candidates. Missing
-credentials, a rate limit or a malformed response are not negative matches.
-A positive search result is routed to known-report review; nearby objects
-require manual positional confirmation. No submission endpoint is implemented.
+The automatic lookup engine prefers the authorized TNS API if bot credentials
+are configured. Without a key, it queries the official public HTML search,
+checks the echoed coordinates, units and radius, parses nearby records, and
+requires an explicit verified empty-result message before recording no match.
+If neither route succeeds, the broker mirror can supply advisory evidence only.
+A positive mirror match conflicting with an official negative is retained for
+manual review. Rate limiting is respected; no login or CAPTCHA is bypassed.
+
+```bash
+astroscout-lookup --ra 210.9107 --dec 54.3117 --radius 10 --output outputs/lookup.json
+```
+
+Public Gaia DR3 TAP, VizieR (Gaia fallback and VSX), SIMBAD TAP and mirror,
+NED TAP, Pan-STARRS DR2 cone search and epoch-specific SkyBoT lookup do not
+require a personal API key. For moving-object evidence, provide the actual
+observation Julian day and MPC observatory code with `--epoch-jd` and
+`--observer`. Pan-STARRS coverage is explicitly limited by declination.
+A nearby catalog object is evidence, not proof of the candidate's identity.
+Provider failures, conflicting evidence, missing coverage and successful
+queries are kept separate; sources, query timestamps, parameters and response
+hashes are retained where available.
+
+The survey command defaults to three TNS and one catalog lookup per run;
+`--tns-limit` and `--catalog-limit` control this budget. The private archive
+scheduler can use the same library without a TNS account. The implementation
+uses known provider adapters and fallback rules, not unrestricted web search
+or an LLM browser. Live availability and HTML parsing are provider-dependent;
+no automated discovery report is submitted.
 
 ## Evidence model
 

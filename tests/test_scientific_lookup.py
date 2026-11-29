@@ -32,6 +32,13 @@ class LookupTest(unittest.TestCase):
         result=q.tns_lookup(10,-20,mirror_state="mirror_no_match_only",session=Session(Response("",403)),api=lambda *a:{"state":"not_configured"},snapshot=lambda *a:{"state":"unavailable"})
         self.assertEqual(result["state"],"mirror_no_match_only")
         self.assertEqual(result["authority"],"mirror_only")
+    def test_conflicting_positive_mirror(self):
+        for api in (lambda *a:{"state":"no_match"},lambda *a:{"state":"not_configured"}):
+            result=q.tns_lookup(10,-20,mirror_state="match",session=Session(Response(EMPTY)),api=api)
+            self.assertEqual(result["state"],"mirror_match")
+            self.assertEqual(result["authority"],"conflicting_evidence")
+    def test_match_wrong_units_rejected(self):
+        with self.assertRaises(ValueError):q.parse_tns_page(MATCH.replace('value="arcsec"','value="deg"'),10,-20,10)
     def test_rate_limit_no_web(self):
         with patch.object(q,"tns_web",side_effect=AssertionError):
             self.assertEqual(q.tns_lookup(10,-20,api=lambda *a:{"state":"rate_limited"})["state"],"unverified")

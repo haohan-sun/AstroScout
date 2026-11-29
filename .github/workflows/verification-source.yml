@@ -1,0 +1,42 @@
+name: Export verification source
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verification-source.yml']
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Export generic public verification implementation
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import shutil, subprocess
+          out=Path("verification-source")
+          out.mkdir()
+          for p in Path("astroscout").rglob("*.py"):
+              if p.name == "xingming.py": continue
+              dest=out/p
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copy2(p,dest)
+          for name in ("acquire_historical_rest","acquire_historical_trace","profile_replay_tools","public_image_provenance"):
+              dest=out/"scripts"/(name+".py")
+              dest.parent.mkdir(exist_ok=True)
+              shutil.copy2(Path("scripts")/dest.name,dest)
+          for name in ("LICENSE","NOTICE"):
+              shutil.copy2(name,out/name)
+          p=Path("pyproject.toml").read_text()
+          (out/"pyproject.toml").write_text("\n".join(l for l in p.splitlines() if "xingming" not in l.lower())+"\n")
+          (out/"source-revision.txt").write_text(subprocess.check_output(["git","rev-parse","HEAD"],text=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verification-source
+          path: verification-source/
+          retention-days: 3

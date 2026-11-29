@@ -19,6 +19,7 @@ from astropy.coordinates import SkyCoord
 from astropy import units as u
 from astropy.io.votable import parse
 from .tns import cone_search
+from .tns_snapshot import snapshot_lookup
 
 TNS_WEB="https://www.wis-tns.org/search"
 GAIA="https://gea.esac.esa.int/tap-server/tap/sync"
@@ -145,18 +146,27 @@ def tns_web(ra,dec,radius=10,*,session=requests):
     except Exception as e:
         return stamp("tns_public_web","unavailable",error=error(e),source_url=TNS_WEB)
 
-def tns_lookup(ra,dec,radius=10,*,mirror_state="unavailable",session=requests,api=cone_search):
+def tns_lookup(ra,dec,radius=10,*,mirror_state="unavailable",session=requests,api=cone_search,snapshot=snapshot_lookup):
     validate(ra,dec,radius)
     a=api(ra,dec,radius)
     attempts=[stamp("tns_authenticated",a["state"],**{k:v for k,v in a.items() if k!="state"})]
     if a["state"] in ("match","no_match"):
         return {"state":a["state"],"authority":"official_api","attempts":attempts}
+    staged=None
     if a["state"]!="rate_limited":
+        staged=snapshot(ra,dec,radius)
+        attempts.append(staged)
+        if staged["state"]=="match":
+            return {"state":"match","authority":"official_staged_csv","attempts":attempts}
         w=tns_web(ra,dec,radius,session=session)
         attempts.append(w)
         if w["state"] in ("match","no_match"):
             return {"state":w["state"],"authority":"official_public_web","attempts":attempts}
     attempts.append(stamp("broker_mirror",mirror_state))
+    if mirror_state=="match":
+        return {"state":"mirror_match","authority":"mirror_only","attempts":attempts}
+    if staged and staged["state"]=="snapshot_no_match_only":
+        return {"state":"snapshot_no_match_only","authority":"official_staged_csv","coverage_through_utc":staged["coverage_through_utc"],"attempts":attempts}
     return {"state":"mirror_match" if mirror_state=="match" else "mirror_no_match_only" if mirror_state=="mirror_no_match_only" else "unverified","authority":"mirror_only" if mirror_state in ("match","mirror_no_match_only") else "none","attempts":attempts}
 
 def tap(endpoint,query,provider,*,session=requests):

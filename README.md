@@ -91,6 +91,15 @@ Optional official TNS cone searches use bot credentials from environment variabl
 
 The release branch includes offline CI; provider behavior and full-stream discovery performance still require live validation.
 
+### Xingming Observatory public archive discovery
+
+```bash
+astroscout-xingming --projects PSP NEXT HMT CSP PAT EAST KATS \
+  --days 3 --max-pages 24 --output outputs/xingming
+```
+
+The bounded web discovery module reads official public archive links when no API is available, follows eligible HTML directory links and records FITS resources. Use `--download 3 --max-mib 100` to download a small sample and inspect FITS headers. Unavailable sources and unverified endpoints are recorded explicitly; a raw image is not a confirmed transient. See [Xingming archive integration](docs/xingming.md).
+
 ## Architecture
 
 ```mermaid

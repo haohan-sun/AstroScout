@@ -1,0 +1,38 @@
+name: Key-free scientific evidence smoke
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/key-free-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  public-catalogs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'requests>=2.32,<3' 'astropy>=7.1,<9'
+      - name: Verify public lookup on a historically reported supernova
+        run: |
+          python - <<'PY'
+          from astroscout.data.scientific_lookup import tns_lookup,catalogs,skybot
+          # Public SN 2023ixf position; never use an unpublished target.
+          result=tns_lookup(210.9106667,54.3116667,10)
+          print("TNS",result["state"],result["authority"])
+          for a in result["attempts"]:
+              print(a["provider"],a["state"],a.get("records"),a.get("coverage_through_utc"),a.get("error_type",a.get("error")))
+          cat=catalogs(210.9106667,54.3116667)
+          for name,attempts in cat.items():
+              print(name,[(a["state"],len(a.get("results",[])),a.get("error")) for a in attempts])
+          moving=skybot(210.9106667,54.3116667,2460085.5,"I41")
+          print("SkyBoT",moving["state"],moving.get("error"))
+          if result["state"]!="match":
+              raise SystemExit("TNS public lookup not verified on known historical object")
+          PY

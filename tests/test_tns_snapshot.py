@@ -11,11 +11,16 @@ def zipped(text):
 
 class SnapshotTest(unittest.TestCase):
     def test_parse(self):
-        data=zipped('2026-11-29 00:00:00\nname,ra,decl\nAT 2026example,10.0,-20.0\n')
+        data=zipped('2026-11-29 00:00:00\nname,ra,declination\nAT 2026example,10.0,-20.0\n')
         times,rows,skipped=parse_zip(data)
         self.assertEqual(len(rows),1)
         self.assertEqual(times[0].hour,0)
         self.assertEqual(skipped,0)
+    def test_empty_hourly_delta(self):
+        data=zipped('2026-11-29 05:00:00 - 2026-11-29 06:00:00\n')
+        times,rows,skipped=parse_zip(data)
+        self.assertEqual(len(times),2)
+        self.assertEqual(rows,{})
     def test_snapshot_negative_has_cutoff(self):
         when=datetime(2026,11,29,6,tzinfo=timezone.utc)
         r=snapshot_lookup(10,-20,clock=when,loader=lambda _: (when,{},[]))

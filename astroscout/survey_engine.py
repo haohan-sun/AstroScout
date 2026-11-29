@@ -17,7 +17,7 @@ from statistics import median
 import requests
 from astropy.time import Time
 from .transient_search import number, present, valid
-from .transient_review import review_rubin, review_ztf
+from .transient_review import review_rubin, review_ztf, ztf_known_sso
 from .data.tns import cone_search
 
 FINK = "https://api.lsst.fink-portal.org/api/v1/"
@@ -146,7 +146,7 @@ def ztf_quality(row):
             and err is not None and 0<err<=.22 and mag is not None
             and number(row.get("mjd")) is not None
             and number(row.get("fid")) in {1,2,3}
-            and not any(present(row.get(k)) for k in ("ssnamenr","known_sso","dubious")))
+            and not ztf_known_sso(row) and not present(row.get("dubious")))
 
 def unique_rows(rows,survey,oid):
     unique={}
@@ -275,6 +275,8 @@ def main(argv=None):
     p.add_argument("--tns-limit",type=int,default=0,help="Optional official cone checks for top candidates; requires bot environment")
     p.add_argument("--output",type=Path,required=True)
     a=p.parse_args(argv)
+    if a.output.exists() and (not a.output.is_dir() or any(a.output.iterdir())):
+        p.error("output must be a new or empty directory")
     if not (1<=a.hours<=168 and 1<=a.page_size<=100 and 1<=a.pages<=20
             and 1<=a.rubin_limit<=1000 and 1<=a.max_objects<=2000 and 1<=a.workers<=8 and 0<=a.tns_limit<=10):
         p.error("invalid survey budget")

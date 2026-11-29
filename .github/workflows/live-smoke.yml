@@ -2,7 +2,7 @@ name: Live provider smoke
 on:
   workflow_dispatch:
   push:
-    branches: ['release/v0.6.0-survey-engine']
+    branches: [main]
     paths:
       - '.github/workflows/live-smoke.yml'
 permissions:
@@ -46,4 +46,26 @@ jobs:
               else:
                   print(name, "history not exercised: empty discovery window")
           raise SystemExit(1 if failed else 0)
+          PY
+  xingming-public-index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'requests>=2.32,<3'
+      - name: Probe HMT official public links (counts only)
+        run: |
+          python - <<'PY'
+          from astroscout.data.xingming import discover
+          r = discover(["HMT"], days=3, max_pages=6, max_files=20)
+          print("HMT links", len(r["files"]), "pages", len(r["requests"]))
+          for row in r["requests"]:
+              print("project", row.get("project", "official"), "state", row["state"], "links", row.get("links", 0), "error", row.get("error_type", "none"))
+          if not r["files"]:
+              raise SystemExit("No accessible recent FITS link verified")
           PY

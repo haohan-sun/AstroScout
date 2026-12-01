@@ -1,0 +1,20 @@
+name: Candidate review policy tests
+on:
+  push:
+    branches: ['feature/autonomous-candidate-review']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run synthetic policy experiments
+        run: python -m unittest discover -s tests -p test_candidate_review.py -v

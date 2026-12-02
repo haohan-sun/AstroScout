@@ -40,13 +40,21 @@ class RuntimeTests(unittest.TestCase):
     def tearDown(self):
         self.store.close()
         self.t.cleanup()
+    def enable_numbering(self):
+        from unittest.mock import patch
+        from astroscout.checkpoints import bind
+        root=self.root/"durable"
+        with patch("astroscout.checkpoints.canonical_archive"):
+            return bind(self.store,root,self.archive,initialize=not (root/"CURRENT.json").exists(),expected_head="a"*40)
     def test_registry_restart_and_permanent_ids(self):
         self.store.import_archive(self.archive)
+        self.enable_numbering()
         x=self.store.allocate("ztf","ZTF26abcdefg")
         self.assertEqual(x,"AS-002")
         self.store.close()
         self.store=Store(self.state)
         self.store.import_archive(self.archive)
+        self.enable_numbering()
         self.assertEqual(self.store.allocate("ztf","ZTF26abcdefg"),x)
         self.assertEqual(self.store.allocate("ztf","ZTF26abcdefh"),"AS-003")
     def test_legacy_xmo_import(self):
@@ -54,10 +62,12 @@ class RuntimeTests(unittest.TestCase):
         folder=self.archive/(alias+"_"+oid);folder.mkdir()
         (folder/"target.json").write_text(json.dumps({"AS_alias":alias,"object_id":oid,"folder":folder.name,"survey":"XMO"}))
         self.store.import_archive(self.archive)
+        self.enable_numbering()
         self.assertEqual(len(self.store.summary()["targets"]),2)
         self.assertEqual(self.store.allocate("ztf","ZTF26abcdefg"),"AS-022")
     def test_atomic_conflict(self):
         self.store.import_archive(self.archive)
+        self.enable_numbering()
         self.store.allocate("ztf","ZTF26abcdefg")
         self.store.db.execute("BEGIN IMMEDIATE")
         try:
@@ -73,6 +83,10 @@ class RuntimeTests(unittest.TestCase):
             calls.append(task)
             if task=="sync":return {"state":"complete","snapshot":snap}
             if task=="tns":return {"state":"unavailable"}
+            if task=="broker_crosscheck":
+                ids=[str(x["r:diaSourceId"]) for x in prior["rows"]]
+                return {"state":"complete","response":{"state":"complete","shared_source_ids":ids,
+                    "compared_fields":3*len(ids),"conflicts":[],"response_sha256":"a"*64}}
             return {"state":"complete"}
         tick(self.store,self.archive,live=True,adapter=adapter,rounds=1)
         self.assertEqual(len(calls),len(review.TASKS))
@@ -96,6 +110,7 @@ class RuntimeTests(unittest.TestCase):
                     pass
     def test_archive_generated_only(self):
         self.store.import_archive(self.archive)
+        self.enable_numbering()
         before=(self.archive/ROW["folder"]/"target.json").read_bytes()
         alias=self.store.allocate("ztf","ZTF26abcdefg")
         paths=prepare(self.archive,self.store)
@@ -153,11 +168,20 @@ class RuntimeTests(unittest.TestCase):
                  "r:visit":2026112000001+i*100000,"r:midpointMjdTai":61360.+i,"r:psfFlux":0.,
                  "r:psfFluxErr":10.,"r:ra":20.,"r:dec":30.,"r:band":"r"} for i in range(3)]
         def r(state,**kw):return {"state":state,"version":v,"checked_utc":ts,**kw}
-        results={"sync":r("complete"),"tns":r("no_match",response={"authority":"official_api"}),
-                 "minor_planet":r("complete",all_no_match=True),"broker_crosscheck":r("complete"),
+        from astropy.time import Time
+        official={"authority":"official_api","attempts":[{"provider":"tns_authenticated","state":"no_match","results":[],
+                  "query_ra_deg":20.,"query_dec_deg":30.,"radius_arcsec":10,"sha256":"b"*64}]}
+        epochs=[{"state":"no_match","observer":"X05","epoch_jd":float(Time(x["r:midpointMjdTai"],format="mjd",scale="tai").utc.jd),
+                 "query_ra_deg":20.,"query_dec_deg":30.,"sha256":"c"*64,"results":[]} for x in rows]
+        results={"sync":r("complete"),"tns":r("no_match",response=official),
+                 "minor_planet":r("complete",all_no_match=True,observer="X05",response=epochs),"broker_crosscheck":r("complete",response={"state":"complete","shared_source_ids":[x["r:diaSourceId"] for x in rows],
+                     "compared_fields":3*len(rows),"conflicts":[],"response_sha256":"a"*64}),
                  "image":r("multi_night_point_source",response=[
-                     {"source_id":str(i),"night":i,"status":"point_source_supported","astrometry_verified":True,
-                      "mask_verified":True,"triplet_complete":True} for i in (1,2)]),
+                     {"source_id":x["r:diaSourceId"],"visit":str(x["r:visit"]),"night":x["r:visit"]//100000,
+                      "row_digest":policy.digest(x),"native_psf":True,"status":"point_source_supported","astrometry_verified":True,
+                      "mask_verified":True,"triplet_complete":True,"triplet":{k:{"source_id":x["r:diaSourceId"],
+                      "oid":oid,"kind":k,"sha256":policy.digest([x["r:diaSourceId"],k])} for k in ("Difference","Science","Template")}}
+                     for x in rows]),
                  "history":r("earlier_coverage",response=forced),
                  "catalogs":r("complete",response={k:[{"state":"no_match"}] for k in ("vsx","gaia","simbad","milliquas")})}
         a=assess(ROW,snap,results,v)

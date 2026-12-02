@@ -1,6 +1,7 @@
 """Read-only TNS cone search, explicitly distinguishing failure and no match."""
 from __future__ import annotations
 import json
+import hashlib
 import math
 import os
 from datetime import datetime, timezone
@@ -21,10 +22,11 @@ def cone_search(ra,dec,radius=10,*,environ=None,post=requests.post):
         marker="tns_marker"+json.dumps({"tns_id":int(ident),"type":"bot","name":name})
         resp=post(URL,headers={"User-Agent":marker},data={"api_key":key,
             "data":json.dumps({"ra":str(ra),"dec":str(dec),"radius":str(radius),"units":"arcsec"})},
-            timeout=(6,18))
+            timeout=(6,18),allow_redirects=False)
         if resp.status_code==429:
             return {"state":"rate_limited"}
-        resp.raise_for_status()
+        if resp.status_code!=200:
+            return {"state":"unavailable","error_type":"unexpected_http_status"}
         payload=resp.json()
         reply=payload.get("data",{}).get("reply")
         if payload.get("id_code")!=200 or not isinstance(reply,list):
@@ -33,6 +35,8 @@ def cone_search(ra,dec,radius=10,*,environ=None,post=requests.post):
             raise ValueError("unexpected search result")
         return {"state":"match" if reply else "no_match","radius_arcsec":radius,
                 "checked_utc":datetime.now(timezone.utc).isoformat(),"results":reply,
+                "query_ra_deg":ra,"query_dec_deg":dec,
+                "sha256":hashlib.sha256(json.dumps(payload,sort_keys=True,allow_nan=False).encode()).hexdigest(),
                 "scope":"objects visible to configured TNS bot"}
     except Exception as exc:
         # Never expose request details or API keys.

@@ -13,10 +13,12 @@ def build_report(row,result,config):
     if row["survey"].lower()!="rubin":
         raise ValueError("no admitted photometric report builder for this survey")
     from astropy.time import Time
-    from .transient_search import valid
+    from .temporal_witness import canonical_rows
     from .tns_outbox import validate
     snap=result["snapshot"]
-    good=sorted((r for r in snap["rows"] if valid(r)),key=lambda r:r["r:midpointMjdTai"])
+    good,conflicts=canonical_rows(snap["rows"])
+    if conflicts:
+        raise ValueError("inconsistent repeated exposure photometry")
     if not good:
         raise ValueError("no validated detection")
     first=good[0]

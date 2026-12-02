@@ -80,8 +80,12 @@ def version(row,snap):
 def json_native(value):
     """Convert scientific derived scalars, never round source IDs."""
     def scalar(x):
-        if type(x).__module__.split(".")[0]=="numpy" and hasattr(x,"item"):
-            return x.item()
+        if type(x).__module__.split(".")[0]=="numpy":
+            import numpy as np
+            if isinstance(x,np.generic):
+                result=x.item()
+                if type(result) in (bool,int,float,str):
+                    return result
         raise TypeError("non-JSON value")
     return json.loads(json.dumps(value,default=scalar,allow_nan=False))
 
@@ -191,10 +195,11 @@ class Live:
                 jd=float(Time(mjd,format="mjd",scale="tai" if survey=="rubin" else "utc").utc.jd)
                 xy=(r.get("r:ra"),r.get("r:dec")) if survey=="rubin" else (r.get("ra"),r.get("dec"))
                 epochs.add((jd,*xy))
-            responses=[sl.skybot(x,y,jd,observer) for jd,x,y in sorted(epochs,key=str) if x is not None and y is not None]
+            responses=[dict(sl.skybot(x,y,jd,observer),query_ra_deg=x,query_dec_deg=y)
+                       for jd,x,y in sorted(epochs,key=str) if x is not None and y is not None]
             ok=bool(responses) and not missing_epochs and len(responses)==len(epochs) and all(complete(x) for x in responses)
             return {"state":"complete" if ok else "incomplete","response":responses,
-                    "all_no_match":ok and all(x["state"]=="no_match" for x in responses)}
+                    "observer":observer,"all_no_match":ok and all(x["state"]=="no_match" for x in responses)}
         if task=="history":
             if survey=="ztf":
                 raw=se.request_json("GET",se.ALERCE+"objects/"+oid+"/non_detections")
@@ -251,7 +256,7 @@ class Live:
             return {"state":state,"response":items,"summary":summary,"available_nights":len(nights),"sampled_nights":len(keys)}
         raise ValueError("unknown task")
 
-def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkpoint=None):
+def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkpoint=None,repair_stats=None):
     try:
         snap=read(folder/"cloud-followup"/"latest.json")
     except (OSError,ValueError):
@@ -267,8 +272,16 @@ def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkp
         snap=previous
     initial=version(row,snap)
     results,attempts,checks={},[],{}
+    from .evidence_graph import audit as audit_graph
+    previous=(prior.get("assessment") or {}).get("evidence_graph") or prior.get("prior_evidence_graph") or {}
+    from .repair_memory import observations as repair_observations,plan as repair_plan
+    retry_tasks=set(previous.get("retry_tasks",[]))
+    current_graph=previous
+    repairs=[]
     if initial:
         for task,item in prior.get("results",{}).items():
+            if task in retry_tasks:
+                continue
             if task=="sync" or task not in TASKS or not isinstance(item,dict) or item.get("version")!=initial or not complete(item):
                 continue
             try:
@@ -280,11 +293,12 @@ def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkp
                 pass
     if adapter:
         for turn in range(rounds):
-            pending=[k for k in TASKS if not complete(results.get(k,{}))
+            pending=[k for k in TASKS if (not complete(results.get(k,{})) or k in retry_tasks)
                      and not results.get(k,{}).get("defer_retry")]
             if not pending:
                 break
             ordered=order_tasks(pending,advisor,{k:v.get("state") for k,v in results.items()})
+            ordered=repair_plan(ordered,current_graph,repair_stats or {})
             for task in ordered:
                 try:
                     item=adapter(task,row,snap)
@@ -309,15 +323,23 @@ def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkp
                     "version":item["version"],"response_sha256":policy.digest(item),"result":item})
                 if checkpoint:
                     checkpoint(snap,results,attempts[-1])
+            graph,_=audit_graph(row,snap,results,version(row,snap))
+            repairs.extend(repair_observations(current_graph,graph))
+            current_graph=graph
+            retry_tasks=set(graph["retry_tasks"])
     v=version(row,snap)
     from .scientific_assessment import assess
+    from .evidence_graph import revision
     assessment=assess(row,snap,results,v)
+    graph=assessment["evidence_graph"]
+    previous=(prior.get("assessment") or {}).get("evidence_graph") or prior.get("prior_evidence_graph")
+    assessment["revision"]=revision(previous,graph)
     checks=assessment["checks"]
     decision=policy.decide(row,snap,{"checks":checks},now=datetime.now(UTC))
     return {"alias":row["AS_alias"],"oid":row["object_id"],"survey":row["survey"],
             "initial_version":initial,"version":v,"snapshot":snap,"decision":decision,
-            "results":results,"attempts":attempts,"pending":[k for k in TASKS if not complete(results.get(k,{}))],
-            "checks":checks,"assessment":assessment,"submitted":0}
+            "results":results,"attempts":attempts,"pending":[k for k in TASKS if not complete(results.get(k,{})) or k in graph["retry_tasks"]],
+            "checks":checks,"assessment":assessment,"repair_observations":repairs,"submitted":0}
 
 def labels(rows,results,historical):
     out=[]

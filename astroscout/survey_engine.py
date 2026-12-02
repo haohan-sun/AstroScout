@@ -58,7 +58,8 @@ def records(payload, field=None):
 def dump(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False)+"\n", encoding="utf-8")
+    from .review_agent import json_native
+    tmp.write_text(json.dumps(json_native(data), ensure_ascii=False, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     tmp.replace(path)
 
 def discover_ztf(start, end, page_size, max_pages, query=request_json):
@@ -241,7 +242,7 @@ def analyze(survey,oid,rows,context,cutoff_mjd):
     latest=max((number(r.get("r:midpointMjdTai" if survey=="rubin" else "mjd")) for r in good),default=None)
     recent_cutoff=Time(cutoff_mjd,format="mjd",scale="utc").tai.mjd if survey=="rubin" else cutoff_mjd
     return {"review":review,"quality_nights":nights,"event_nights":event_nights,"position":pos,"state":state,
-            "latest_quality_mjd":latest,"recent_quality_detection":latest is not None and latest>=recent_cutoff,
+            "latest_quality_mjd":latest,"recent_quality_detection":bool(latest is not None and latest>=recent_cutoff),
             "history":history,"official_tns":"not_checked",
             "minor_planet_ephemeris":"not_checked","rows":rows}
 
@@ -302,49 +303,57 @@ def main(argv=None):
     from itertools import zip_longest
     balanced=[x for group in zip_longest(*queues.values()) for x in group if x is not None]
     selected=sorted(seeds)+balanced[:a.max_objects-len(seeds)]
-    with ThreadPoolExecutor(max_workers=a.workers) as pool:
-        results=list(pool.map(lambda pair:inspect(*pair,Time(start).mjd),selected))
     a.output.mkdir(parents=True,exist_ok=True)
-    ranked=[]
-    for result in results:
-        rows=result.pop("rows",None)
-        if rows is not None:
-            dump(a.output/"targets"/result["survey"]/result["oid"]/"sources.json",rows)
-        ranked.append(result)
-    ranked.sort(key=lambda x:(0 if x["state"]=="candidate_review" else 1,
-                              not x.get("recent_quality_detection",False),
-                              -x.get("review",{}).get("review_priority",0),x["oid"]))
-    checked=0
-    catalog_checked=0
-    for item in ranked:
-        if checked>=a.tns_limit and catalog_checked>=a.catalog_limit:
-            break
-        if item["state"]!="candidate_review" or not item.get("position"):
-            continue
-        pos=item["position"]
-        if checked<a.tns_limit:
-            check=tns_lookup(pos["ra_deg"],pos["dec_deg"],mirror_state=item.get("mirror_state","unavailable"))
-            item["official_tns"]=check
-            checked+=1
-            if check["state"] in {"match","mirror_match"}:
-                item["state"]="tns_nearby_review"
+    failure={"run_utc":now.isoformat(),"window_start_utc":start.isoformat(),
+             "requests":manifest,"objects_identified":len(pairs),"objects_selected":len(selected),
+             "coverage_incomplete":True,"persistence_state":"in_progress","automatic_submission":False}
+    dump(a.output/"manifest.json",failure)
+    try:
+        with ThreadPoolExecutor(max_workers=a.workers) as pool:
+            results=list(pool.map(lambda pair:inspect(*pair,Time(start).mjd),selected))
+        ranked=[]
+        for result in results:
+            rows=result.pop("rows",None)
+            if rows is not None:
+                dump(a.output/"targets"/result["survey"]/result["oid"]/"sources.json",rows)
+            ranked.append(result)
+        ranked.sort(key=lambda x:(0 if x["state"]=="candidate_review" else 1,
+                                  not x.get("recent_quality_detection",False),
+                                  -x.get("review",{}).get("review_priority",0),x["oid"]))
+        checked=0
+        catalog_checked=0
+        for item in ranked:
+            if checked>=a.tns_limit and catalog_checked>=a.catalog_limit:
+                break
+            if item["state"]!="candidate_review" or not item.get("position"):
+                continue
+            pos=item["position"]
             if checked<a.tns_limit:
-                time.sleep(7)
-        if catalog_checked<a.catalog_limit and item["state"]=="candidate_review":
-            item["catalog_evidence"]=catalogs(pos["ra_deg"],pos["dec_deg"])
-            catalog_checked+=1
-    dump(a.output/"ranked.json",ranked)
-    incomplete=any(x["state"]!="ok" for x in manifest) or len(selected)<len(pairs) or any(
-        x["state"] in {"unavailable","empty_response"} or x.get("mirror_state")=="unavailable" for x in ranked)
-    if a.tns_limit and any(isinstance(x.get("official_tns"),dict) and x["official_tns"]["state"] not in {"match","no_match"} for x in ranked):
-        incomplete=True
-    if any(all(r["state"]=="unavailable" for r in attempts) for x in ranked for attempts in x.get("catalog_evidence",{}).values()):
-        incomplete=True
-    dump(a.output/"manifest.json",{"run_utc":now.isoformat(),"window_start_utc":start.isoformat(),
-         "requests":manifest,"seeds":len(seeds),"objects_identified":len(pairs),
-         "objects_inspected":len(selected),"coverage_incomplete":incomplete,
-         "scope":"bounded Rubin tags, unclassified ZTF recent-object query, optional external seeds",
-         "official_tns_attempted":checked,"catalog_attempted":catalog_checked,"automatic_submission":False})
+                check=tns_lookup(pos["ra_deg"],pos["dec_deg"],mirror_state=item.get("mirror_state","unavailable"))
+                item["official_tns"]=check
+                checked+=1
+                if check["state"] in {"match","mirror_match"}:
+                    item["state"]="tns_nearby_review"
+                if checked<a.tns_limit:
+                    time.sleep(7)
+            if catalog_checked<a.catalog_limit and item["state"]=="candidate_review":
+                item["catalog_evidence"]=catalogs(pos["ra_deg"],pos["dec_deg"])
+                catalog_checked+=1
+        dump(a.output/"ranked.json",ranked)
+        incomplete=any(x["state"]!="ok" for x in manifest) or len(selected)<len(pairs) or any(
+            x["state"] in {"unavailable","empty_response"} or x.get("mirror_state")=="unavailable" for x in ranked)
+        if a.tns_limit and any(isinstance(x.get("official_tns"),dict) and x["official_tns"]["state"] not in {"match","no_match"} for x in ranked):
+            incomplete=True
+        if any(all(r["state"]=="unavailable" for r in attempts) for x in ranked for attempts in x.get("catalog_evidence",{}).values()):
+            incomplete=True
+        dump(a.output/"manifest.json",{"run_utc":now.isoformat(),"window_start_utc":start.isoformat(),
+             "persistence_state":"complete","requests":manifest,"seeds":len(seeds),"objects_identified":len(pairs),
+             "objects_inspected":len(selected),"coverage_incomplete":incomplete,
+             "scope":"bounded Rubin tags, unclassified ZTF recent-object query, optional external seeds",
+             "official_tns_attempted":checked,"catalog_attempted":catalog_checked,"automatic_submission":False})
+    except BaseException as exc:
+        dump(a.output/"manifest.json",dict(failure,persistence_state="failed",error=type(exc).__name__))
+        raise
     print("Objects inspected:",len(selected),"coverage incomplete:",incomplete)
     return 2 if incomplete else 0
 

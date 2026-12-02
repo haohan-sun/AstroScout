@@ -107,11 +107,11 @@ The development branch extends the research engine with a persistent, evidence-g
 
 | Capability | Implementation |
 | :--- | :--- |
-| Long-running survey | SQLite registry, scan inbox, bounded retries, restart recovery and daily database backups |
-| Scientific review | Exact observation IDs, version-bound evidence, multi-round checks, explicit unresolved states |
+| Long-running survey | SQLite registry, scan inbox, bounded retries, restart recovery and immutable per-cycle checkpoints |
+| Scientific review | Evidence Revision Graph, exposure-level temporal witnesses, contradiction-aware retries and explicit unresolved states |
 | Pixel evidence | Rubin native PSF/WCS/mask diagnostics, original ZTF AVRO triplets, local Xingming difference photometry |
-| Repository maintenance | Permanent numbering, private archive staging, fast-forward-only synchronization |
-| Experimental learning | Frozen-data checksums, chronological training, shadow model registry and independent admission criteria |
+| Repository maintenance | Verified durable checkpoint lease before numbering, private archive staging, fast-forward-only synchronization |
+| Experimental learning | Observed conflict-repair yield, frozen-data checksums, chronological training and independent shadow-model admission |
 | Reporting | Rubin candidate payload builder, durable TNS outbox, receipt polling, explicit approval and duplicate protection |
 
 ```mermaid
@@ -119,7 +119,10 @@ flowchart TD
     A[Bounded survey ingestion] --> B[Persistent registry and task queue]
     B --> C[Observation refresh and version check]
     C --> D[Broker, catalogue, image and history evidence]
-    D --> E{Scientific evidence gate}
+    D --> J[Evidence revision and temporal witnesses]
+    J --> E{Scientific evidence gate}
+    J --> K[Observed repair outcomes]
+    K --> B
     E -->|Unresolved| B
     E -->|Report preparation eligible| F[Version-bound candidate payload]
     F --> G[Explicitly approved TNS outbox]
@@ -136,18 +139,19 @@ Use a dedicated private archive checkout and a separate writable state directory
 python -m pip install -e ".[learning,test]"
 # Offline registry audit (no network polling or report submission).
 astroscout-bot --archive /srv/astroscout/archive --state /var/lib/astroscout
-# Bounded live candidate-mode cycle.
+# Bounded live candidate-mode cycle; discovery numbering disabled without durable checkpoints.
 astroscout-bot --archive /srv/astroscout/archive --state /var/lib/astroscout --live --discover
-# Continuous candidate mode on a persistent host.
+# Continuous candidate mode on a persistent host; numbering still disabled by default.
 astroscout-bot --archive /srv/astroscout/archive --state /var/lib/astroscout --live --discover --daemon
 ```
 
-See [autonomous review documentation](docs/autonomous_candidate_review.md) and the [deployment guide](deploy/README.md) for optional API credentials, private archive synchronization, local FITS roots and TNS controls. The default daemon does not send external reports or modify human-authored evidence.
+See [autonomous review documentation](docs/autonomous_candidate_review.md) and the [deployment guide](deploy/README.md) for optional API credentials, private archive synchronization, local FITS roots and TNS controls. The default daemon does not send external reports, allocate discovery aliases or modify human-authored evidence. Private Xingming coordinates are not transmitted without an explicit per-record egress grant. See the deployment guide before enabling allocation or publication.
 
 ### Validation and release boundaries
 
-The final local regression run on 2026-12-03 passed all 199 tests with Python 3.11 and PyTorch 2.12.0+cu130 (CUDA available), with no skipped tests. This is software verification, not a measurement of survey completeness or astrophysical accuracy.
+The final local regression run on 2026-12-03 passed all 209 tests plus 11 subtests with PyTorch 2.12.0+cu130 (CUDA available), with no skipped tests. This is software verification, not a measurement of survey completeness or astrophysical accuracy.
 
+- The evidence revision fault-injection benchmark contains 416 constructed cases. Both methods retain 64 clean controls; the legacy gate admits 352 targeted fault cases, while the revision gate admits none. This is a targeted software stress experiment, not real-sky precision or recall. A separate public Rubin replay processed 20 objects and 197 alert rows. See [research notes and reproduction](docs/evidence_revision.md).
 - Original ZTF packet parsing and Xingming fixed-position difference photometry have been exercised on real archived observations. Missing WCS, mask, passband or timing evidence is not cleared by a successful fit.
 - The experimental ZTF ranking baseline measures recorded-positive versus unlabeled-background discrimination (chronological holdout proxy AUC 0.689), not calibrated transient classification.
 - Rubin tag-selected retrieval is not a complete alert stream. Additional broker and catalogue adapters may require credentials or encounter incomplete responses.

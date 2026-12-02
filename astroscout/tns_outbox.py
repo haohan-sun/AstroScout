@@ -89,7 +89,12 @@ def fresh_ready(store,alias,version):
         raise ValueError("source version changed")
     original=json.loads(row["row_json"])
     # Recompute from current evidence, never trust an old grade.
-    decision=policy.decide(original,snapshot,{"checks":latest.get("checks",{})},now=datetime.now(timezone.utc))
+    from .scientific_assessment import assess
+    at=datetime.now(timezone.utc)
+    assessment=assess(original,snapshot,latest.get("results",{}),version,now=at)
+    if assessment["evidence_graph"]["retry_tasks"]:
+        raise ValueError("unresolved evidence dependency conflict")
+    decision=policy.decide(original,snapshot,assessment,now=at)
     if decision.get("version")!=version or decision.get("grade")!="S" or not decision["report_allowed"] or latest.get("pending"):
         raise ValueError("scientific gate not satisfied")
     return latest
@@ -173,11 +178,16 @@ def send(store,event,approval,*,transport=client,duplicate=None):
         check=duplicate(number(p["ra"]["value"]),number(p["dec"]["value"]),10)
         if check.get("state")!="no_match":
             raise ValueError("final authenticated TNS duplicate check did not clear")
+    # A real transport requires the durable lease, not just a local SQLite file.
+    if transport is client and store.allocation_checkpoint is None:
+        raise ValueError("submission requires a verified durable checkpoint lease")
     # Commit pre-send intent before any network side effect.
     with store.db:
         cursor=store.db.execute("UPDATE outbox SET state='sending',updated=? WHERE event=? AND state='queued'",(now(),event))
         if cursor.rowcount!=1:
             raise ValueError("outbox claim lost")
+    if store.allocation_checkpoint:
+        store.allocation_checkpoint()
     try:
         response=transport(mode,"set/bulk-report",{"data":dumps(payload)})
         rid=(response.get("data") or {}).get("report_id")
@@ -188,6 +198,8 @@ def send(store,event,approval,*,transport=client,duplicate=None):
             change(store,event,"needs_reconciliation",response)
     except Exception as e:
         change(store,event,"needs_reconciliation",{"error":type(e).__name__})
+    if store.allocation_checkpoint:
+        store.allocation_checkpoint()
     return store.db.execute("SELECT state FROM outbox WHERE event=?",(event,)).fetchone()[0]
 
 def messages(value):
@@ -252,6 +264,8 @@ def recover(store):
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--state",required=True,type=Path)
+    p.add_argument("--checkpoint-dir",type=Path)
+    p.add_argument("--archive",type=Path)
     cmd=p.add_subparsers(dest="command",required=True)
     q=cmd.add_parser("queue")
     q.add_argument("--mode",choices=HOSTS,required=True)
@@ -265,18 +279,32 @@ def main(argv=None):
     b.add_argument("--event",required=True)
     cmd.add_parser("status")
     args=p.parse_args(argv)
-    with exclusive(args.state/"runtime.lock"):
+    if args.command!="status" and (not args.checkpoint_dir or not args.archive):
+        p.error("outbox mutation requires verified durable checkpoint and canonical archive")
+    import contextlib
+    with contextlib.ExitStack() as stack:
+        if args.checkpoint_dir:
+            stack.enter_context(exclusive(args.checkpoint_dir/"writer.lock"))
+        stack.enter_context(exclusive(args.state/"runtime.lock"))
         store=Store(args.state)
         try:
-            recover(store)
+            advance=None
+            if args.command!="status":
+                from .checkpoints import bind
+                advance=bind(store,args.checkpoint_dir,args.archive)
+                recover(store)
+                advance()
             if args.command=="queue":
                 payload=json.loads(args.payload.read_text(encoding="utf-8"))
                 event=queue(store,args.mode,args.alias,args.version,payload)
+                advance()
                 print(dumps({"event":event,"digest":policy.digest(payload)}))
             elif args.command=="send":
                 print(send(store,args.event,args.approve_sha256))
             elif args.command=="poll":
-                print(poll(store,args.event))
+                result=poll(store,args.event)
+                advance()
+                print(result)
             else:
                 print(dumps([dict(x) for x in store.db.execute("SELECT event,version,digest,state,remote_id,updated FROM outbox")]))
         finally:

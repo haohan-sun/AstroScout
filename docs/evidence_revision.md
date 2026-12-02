@@ -1,0 +1,46 @@
+# Evidence Revision Graph: exposure-bound and revisable scientific claims
+
+**Development research note, 2026-12-03.** This is a candidate method for a second study, not a claim of established novelty, scientific discovery accuracy, or unattended reporting readiness.
+
+## Motivation and related work
+
+- *Reliable Agentic Data Systems: Challenges, Principles, and a Research Agenda* (preprint, 2026-11-27), https://arxiv.org/abs/2611.36738. Completeness, provenance, state changes, and authorization belong in the data system rather than being inferred from model prose.
+- *DISCERN: Can AI Agents Work Like Scientists and Guide Discovery?* (preprint, 2026-09-27), https://arxiv.org/abs/2609.33357. Counterfactual evidence and data integrity are central evaluation axes; successful task execution does not imply sound hypothesis revision.
+- *DiscoveryAgent: A Framework for Scientist-centric Agentic AI* (preprint, 2026-11-16), https://arxiv.org/abs/2611.21950. Inspectable scientific authority and evidence remain important even for autonomous exploration.
+- *Agentic Data Cleaning Without a Clean Reference: An Experimental Study of Capabilities and Trade-offs* (preprint, 2026-08-14), https://arxiv.org/abs/2608.14765. Verification, reversible repair and provenance are useful where direct ground truth is unavailable.
+- *The automation of optical transient discovery and classification in Rubin-era time-domain astronomy* (Nature Astronomy 9, 1764–1769, 2025), https://doi.org/10.1038/s41550-025-02720-6. Astronomical discovery is a multi-stage observing and classification problem; alert processing is not equivalent to classification.
+
+We instantiate these principles for evolving optical-transient evidence. This differs from the submitted AstroScout scheduling/ATO work: the new question is **whether the current scientific claim is justified under changed, duplicated, contradictory or expired evidence**, rather than generic selection of the next retrieval task.
+
+## Method
+
+1. Bind the evidence to exact object and observation identities, content digests, task versions and validity intervals. Group photometry and image products by physical exposure, not by number of brokers or APIs returning them.
+2. Audit the identity, provenance and cross-provider consistency of native image products, forced photometry, catalogues, broker comparisons, TNS and epoch-specific ephemeris results. Preserve unavailable results and conflicting observations separately from negative scientific evidence.
+3. Recompute same-band temporal evolution from one quality-selected measurement per exact Rubin visit. For duplicate measurements of the same visit, select the lowest reported uncertainty deterministically instead of averaging them as independent. Reject contradictory repeated photometry; report a bounded leave-one-night-out sensitivity analysis. This is not a calibrated probability and need not survive removal of a night for two-night candidates.
+4. Construct claims from admissible task results. Counterfactually remove each task in turn and re-evaluate the claims to identify necessary dependencies. Invalidating a prerequisite causes affected claims to be withdrawn, never automatically rejected as false astrophysical events. Save the prior and revised graph identities and claims in the SQLite journal.
+5. Recheck contradiction-affected tasks within bounded rounds and subsequent cycles. Estimate observed repair yield using Beta(1,1) smoothing, from actual same-version retries, one recorded trial per object/version/task/fault. Use prior outcomes from other targets to rank conflict repairs, with a neutral estimate for fewer than three examples. Preserve mandatory tasks, respect deferred retries, and keep sync first. This learner cannot promote a model or grant reporting eligibility.
+6. Before report submission, reconstruct the assessment from raw task records rather than trusting stored S grades or old derived checks. The production route remains experimental and all authorization gates still apply.
+
+## Experiments
+
+```bash
+python -m scripts.benchmark_evidence_revision --seeds 32 --output research/evidence-revision/controlled_faults.json
+python -m pytest -q
+~~~
+
+The paired controlled experiment uses 32 parameterized synthetic object fixtures, each with a clean control, an exact-repeat control and 11 deliberately constructed fault types. The baseline is the preceding scientific gate, exposed as _assess_base, not an external competing broker. This is targeted regression and falsification testing, not a representative population benchmark.
+
+| Case | Legacy gate admits | Revision gate admits |
+| --- | ---: | ---: |
+| Clean and exact-repeat controls | 64 / 64 | 64 / 64 |
+| Injected conflicts and provenance faults | 352 / 352 | 0 / 352 |
+
+Faults include contradictory catalogue responses, conflicting forced measurements, wrong observation binding, relabelled image source, repeated image bytes under distinct exposures, broker ID-only and conflicting comparisons, registry conflict, expired catalogue response, contradictory ephemeris summary and missing native triplet. The synthetic accepted controls only show that the stricter software gate retains its intended narrow path.
+
+A separate live public Rubin scan (2026-12-03) identifies 37 objects and inspects 20 under the explicit query budget. All 20 source files and both output JSON files persist successfully. On these 20 objects the exposure-witness replay processes 197 input rows and 138 quality visits. It identifies no same-visit conflicts and no significant same-band trend under the current thresholds. This is an unlabeled, non-random sample. No scientific recall or precision can be computed from it. The aggregate is stored in research/evidence-revision/public_replay_summary.json; the raw public responses were not committed.
+
+The full local regression run passed 209 tests plus 11 subtests (PyTorch 2.12.0+cu130, CUDA available). Checkpoint and privacy regressions exercise synthetic records and mocked provider authorization, not a verified Dot cloud filesystem. No real TNS report was sent.
+
+## Next empirical evaluation (not completed)
+
+Freeze the implementation, collect prospective time-stamped snapshots under independent labels, and compare (a) old scientific gate, (b) provenance-only audit, (c) exposure witness, (d) revision without repair learner, and (e) revision with repair learner. Report false-clearance and abstention rates, actual conflicts repaired, time to stable decision, cost and provider coverage. Separate same-event detection from astrophysical classification, count one physical exposure once, and separate TNS reported status from independent class labels. Include naturally occurring conflicts, repeated records and clean controls not designed around our own rules. No claim of a superior classifier or a publishable breakthrough is justified by the synthetic experiment alone.

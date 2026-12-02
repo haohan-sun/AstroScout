@@ -145,6 +145,7 @@ def tns_web(ra,dec,radius=10,*,session=requests):
         r=get(TNS_WEB,params,session)
         state,rows=parse_tns_page(r.text,ra,dec,radius)
         return stamp("tns_public_web",state,radius_arcsec=radius,results=rows,
+                     query_ra_deg=ra,query_dec_deg=dec,
                      scope="public visible search results",source_url=r.url,
                      sha256=hashlib.sha256(r.content).hexdigest())
     except Exception as e:

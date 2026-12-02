@@ -1,0 +1,72 @@
+{
+  "protocol": "deterministic synthetic controlled counterfactual evidence faults",
+  "seeds": 32,
+  "cases": 416,
+  "valid_controls": 64,
+  "fault_cases": 352,
+  "admitted_by_case": {
+    "clean": {
+      "previous": 32,
+      "revision": 32
+    },
+    "exact_repeat": {
+      "previous": 32,
+      "revision": 32
+    },
+    "catalog_conflict": {
+      "previous": 32,
+      "revision": 0
+    },
+    "forced_conflict": {
+      "previous": 32,
+      "revision": 0
+    },
+    "image_wrong_row": {
+      "previous": 32,
+      "revision": 0
+    },
+    "image_relabelled": {
+      "previous": 32,
+      "revision": 0
+    },
+    "duplicate_exposure_bytes": {
+      "previous": 32,
+      "revision": 0
+    },
+    "broker_id_only": {
+      "previous": 32,
+      "revision": 0
+    },
+    "broker_conflict": {
+      "previous": 32,
+      "revision": 0
+    },
+    "registry_conflict": {
+      "previous": 32,
+      "revision": 0
+    },
+    "stale_catalog": {
+      "previous": 32,
+      "revision": 0
+    },
+    "ephemeris_conflict": {
+      "previous": 32,
+      "revision": 0
+    },
+    "missing_triplet": {
+      "previous": 32,
+      "revision": 0
+    }
+  },
+  "summary": {
+    "previous": {
+      "clean_admitted": 64,
+      "fault_admitted": 352
+    },
+    "revision": {
+      "clean_admitted": 64,
+      "fault_admitted": 0
+    }
+  },
+  "limits": "Constructed faults and positive controls; not independent astrophysical labels, not real-sky precision or recall."
+}

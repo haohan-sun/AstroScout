@@ -19,6 +19,10 @@ class AgentTests(unittest.TestCase):
             calls.append(task)
             if task=="sync":
                 return {"state":"complete","snapshot":SNAP}
+            if task=="broker_crosscheck":
+                ids=[str(x["r:diaSourceId"]) for x in snap["rows"]]
+                return {"state":"complete","response":{"state":"complete","shared_source_ids":ids,
+                    "compared_fields":3*len(ids),"conflicts":[],"response_sha256":"a"*64}}
             if task=="catalogs" and calls.count(task)==1:
                 return {"state":"incomplete"}
             return {"state":"complete"}

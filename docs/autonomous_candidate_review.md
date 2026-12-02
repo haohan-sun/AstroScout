@@ -100,3 +100,7 @@ The daemon does not send reports automatically. TNS Sandbox and production are s
 Private archive export uses a dedicated Git checkout and explicit opt-in remote publication. It does not force-push or overwrite existing human-authored evidence. Credentials and unpublished observations must remain outside this public repository. The experimental model registry can train candidates and assess independently confirmed prospective labels, but no automatic scientific model promotion is enabled.
 
 See [deployment instructions](../deploy/README.md) for commands, limits and outstanding acceptance checks.
+
+## Evidence revision and durable cloud safety
+
+The latest development runtime adds a versioned evidence dependency graph, exact exposure-level photometric witnesses, conflict-driven claim withdrawal and bounded repair-outcome learning. See [methods and experiments](evidence_revision.md). Discovery numbering now requires a verified durable checkpoint lease; XMO external coordinates are default-deny. See [deployment acceptance and restore procedure](../deploy/README.md). These gates do not establish scientific correctness or imply a successful real submission.

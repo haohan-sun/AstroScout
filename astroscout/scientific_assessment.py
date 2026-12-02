@@ -30,7 +30,7 @@ def tns_identity(oid,official):
             return name
     return None
 
-def assess(row,snapshot,results,version,now=None):
+def _assess_base(row,snapshot,results,version,now=None):
     now=now or datetime.now(UTC)
     oid=row["object_id"]
     checks={}
@@ -145,3 +145,19 @@ def assess(row,snapshot,results,version,now=None):
     if "identity" not in checks:
         notes.append("event_reportability_not_established")
     return {"checks":checks,"hypotheses":candidates,"notes":notes}
+
+
+def assess(row,snapshot,results,version,now=None):
+    from .evidence_graph import audit,annotate
+    now=now or datetime.now(UTC)
+    graph,clean=audit(row,snapshot,results,version,now)
+    validated_snapshot=snapshot
+    if graph.get("temporal_witness") is not None:
+        from .temporal_witness import canonical_rows
+        rows,_=canonical_rows(snapshot.get("rows",[]))
+        validated_snapshot=dict(snapshot,rows=rows,review=dict(snapshot.get("review") or {},
+            strongest_evolution=graph["temporal_witness"]["strongest_evolution"]))
+    result=_assess_base(row,validated_snapshot,clean,version,now)
+    result["evidence_graph"]=annotate(graph,result["checks"],lambda task:
+        _assess_base(row,validated_snapshot,{k:v for k,v in clean.items() if k!=task},version,now)["checks"])
+    return result

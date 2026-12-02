@@ -55,6 +55,7 @@ def exclusive(path):
 class Store:
     def __init__(self, root):
         self.root=Path(root).resolve()
+        self.allocation_checkpoint=None
         self.root.mkdir(parents=True,exist_ok=True)
         self.db=sqlite3.connect(self.root/"state.sqlite3",timeout=30)
         self.db.row_factory=sqlite3.Row
@@ -74,6 +75,10 @@ class Store:
           time REAL NOT NULL, task TEXT NOT NULL, version TEXT, state TEXT NOT NULL,
           sha TEXT NOT NULL, payload TEXT NOT NULL);
         CREATE INDEX IF NOT EXISTS attempts_alias ON attempts(alias,id);
+        CREATE TABLE IF NOT EXISTS repair_observations(
+          alias TEXT NOT NULL REFERENCES targets(alias), version TEXT NOT NULL,
+          task TEXT NOT NULL, code TEXT NOT NULL, success INTEGER NOT NULL CHECK(success IN (0,1)),
+          time REAL NOT NULL, PRIMARY KEY(alias,version,task,code));
         CREATE TABLE IF NOT EXISTS scans(
           id INTEGER PRIMARY KEY, provider TEXT NOT NULL, start REAL NOT NULL,
           end REAL NOT NULL, state TEXT NOT NULL, manifest TEXT NOT NULL);
@@ -126,6 +131,10 @@ class Store:
         unknown=set(a["unindexed_numbered_folders"])-recognized
         if unknown:
             raise ValueError("unrecognized numbered folders: "+str(sorted(unknown)))
+        imported_aliases={r["AS_alias"] for r in rows}
+        archived={r[0] for r in self.db.execute("SELECT alias FROM targets WHERE origin='archive'")}
+        if archived-imported_aliases:
+            raise ValueError("canonical archive missing previously registered aliases")
         self.db.execute("BEGIN IMMEDIATE")
         try:
             for r in rows:
@@ -160,7 +169,9 @@ class Store:
         return alias
 
     def allocate(self,survey,oid):
-        """Single database allocator. No cross-survey merge by proximity."""
+        """New aliases require a verified, durable checkpoint lease."""
+        if self.allocation_checkpoint is None or not self.getmeta("archive_imported"):
+            raise ValueError("numbering blocked: no verified checkpoint and canonical archive")
         self.db.execute("BEGIN IMMEDIATE")
         try:
             old=self.db.execute("SELECT alias,survey FROM targets WHERE oid=?",(oid,)).fetchone()
@@ -175,9 +186,12 @@ class Store:
                    "status":"followup_unresolved","external_TNS":""}
                 self._register(r,"discovery",now())
             self.db.commit()
-            return alias
         except BaseException:
             self.db.rollback(); raise
+        if not old:
+            # Commit the new number to durable storage before exposing it.
+            self.allocation_checkpoint()
+        return alias
 
     def due(self,limit,at=None):
         at=now() if at is None else at
@@ -195,11 +209,21 @@ class Store:
             old=self.db.execute("SELECT latest_json FROM targets WHERE alias=?",(alias,)).fetchone()[0]
             current=json.loads(old) if old else {}
             # A partial review must never inherit a previously approved payload.
+            previous=(current.get("assessment") or {}).get("evidence_graph")
+            if previous:
+                current["prior_evidence_graph"]=previous
             for field in ("decision","checks","assessment","report_payload","report_preparation_error","version"):
                 current.pop(field,None)
             current.update(snapshot=snapshot,results=results,review_in_progress=True,
                            pending=["review_in_progress"])
             self.db.execute("UPDATE targets SET latest_json=? WHERE alias=?",(dumps(current),alias))
+
+    def repair_stats(self,exclude_alias):
+        # One observed repair outcome per object/version/fault, exclude current object.
+        # No scientific class labels, and no inference from merely missing data.
+        return {(t,c):(n,k) for t,c,n,k in self.db.execute(
+            "SELECT task,code,count(*),sum(success) FROM repair_observations WHERE alias!=? GROUP BY task,code",
+            (exclude_alias,))}
 
     def finish(self,alias,result,at=None):
         at=now() if at is None else at
@@ -215,6 +239,18 @@ class Store:
             if grade in ("R","P","D"): interval=86400
             if failed and grade not in ("R","P","D"):
                 interval=min(interval, min(3600,300*2**min(fail,4)))
+            for trial in result.get("repair_observations",[]):
+                if trial.get("version") and trial.get("task") in review.TASKS and type(trial.get("success")) is int and trial["success"] in (0,1):
+                    self.db.execute("INSERT OR IGNORE INTO repair_observations(alias,version,task,code,success,time) VALUES (?,?,?,?,?,?)",
+                        (alias,trial["version"],trial["task"],trial["code"],trial["success"],at))
+            assessment=result.get("assessment") or {}
+            graph=assessment.get("evidence_graph")
+            if graph:
+                event={"task":"evidence_revision","version":result.get("version"),
+                       "state":"unresolved" if graph.get("retry_tasks") else "evaluated",
+                       "graph":graph,"revision":assessment.get("revision"),"decision":result["decision"]}
+                self.db.execute("INSERT INTO attempts(alias,time,task,version,state,sha,payload) VALUES (?,?,?,?,?,?,?)",
+                    (alias,at,event["task"],event["version"],event["state"],policy.digest(event),dumps(event)))
             self.db.execute("UPDATE targets SET latest_json=?,grade=?,last_review=?,next_due=?,failures=? WHERE alias=?",
                             (dumps(result),grade,at,at+interval,fail,alias))
 
@@ -255,6 +291,9 @@ class Store:
                 "inbox":dict(self.db.execute("SELECT state,count(*) FROM inbox GROUP BY state").fetchall()),
                 "scans":[dict(x) for x in self.db.execute("SELECT provider,start,end,state FROM scans ORDER BY id DESC LIMIT 20")],
                 "last_scan":self.getmeta("last_scan"),"last_cycle":self.getmeta("last_cycle"),
+                "allocation_blocked":self.getmeta("allocation_blocked"),
+                "checkpoint_generation":self.getmeta("checkpoint_generation"),
+                "observed_repair_trials":self.db.execute("SELECT count(*) FROM repair_observations").fetchone()[0],
                 "archive_sync":self.getmeta("archive_sync"),"archive_sync_error":self.getmeta("archive_sync_error"),
                 "shadow_model":self.getmeta("shadow_model"),"training_error":self.getmeta("training_error"),
                 "archive_audit":self.getmeta("archive_audit"),
@@ -267,10 +306,9 @@ class Store:
     def backup(self):
         target=self.root/"backups"
         target.mkdir(exist_ok=True)
-        tag=datetime.now(UTC).strftime("%Y%m%d")
+        import uuid
+        tag=datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")+"-"+uuid.uuid4().hex[:12]
         path=target/(tag+".sqlite3")
-        if path.exists():
-            return
         tmp=target/(tag+".tmp")
         conn=sqlite3.connect(tmp)
         try:
@@ -281,6 +319,8 @@ class Store:
         finally:
             conn.close()
         os.replace(tmp,path)
+        review.atomic(target/"latest.json",{"file":path.name,"sha256":hashlib.sha256(path.read_bytes()).hexdigest()})
+        return path
 
     def export_labels(self):
         labels=[]
@@ -336,16 +376,22 @@ def qualify(store,adapter,limit=20):
             else:
                 store.inbox_result(x,"followup",r)
         except Exception as e:
+            if store.allocation_checkpoint is None:
+                raise
             store.inbox_result(x,"retry",{"error":type(e).__name__})
 
-def xmo_review(row,folder,prior,image_archive=None):
+def xmo_review(row,folder,prior,image_archive=None,egress=None):
     """Audit XMO archives and requery TNS/catalogs, but no invented image coverage."""
     from .data import scientific_lookup as sl
     target=review.read(folder/"target.json")
     ra,dec=target.get("ra_deg"),target.get("dec_deg")
     results={}
     if ra is not None and dec is not None:
+        from .privacy import permitted
         for name,call in (("tns",lambda:sl.tns_lookup(ra,dec)),("catalogs",lambda:sl.catalogs(ra,dec))):
+            if not permitted(egress,row,ra,dec,name):
+                results[name]={"state":"privacy_blocked","reason":"private_coordinate_egress_not_authorized"}
+                continue
             try:
                 result=review.json_native(call())
                 results[name]={"state":result.get("state","queried"),"response":result}
@@ -360,11 +406,12 @@ def xmo_review(row,folder,prior,image_archive=None):
         results["image_coverage"]={"state":"not_configured"}
     # Keep measurement and event reportability separate, even with local coverage.
     return {"alias":row["AS_alias"],"oid":row["object_id"],"survey":row["survey"],
-            "version":None,"snapshot":{},"results":results,"pending":["image_coverage","epoch_ephemeris","historical_photometry","event_identity"],
+            "version":None,"snapshot":{},"results":results,"pending":["image_coverage","epoch_ephemeris","historical_photometry","event_identity"]+
+            [k for k,v in results.items() if v.get("state")=="privacy_blocked"],
             "decision":{"grade":"C","report_allowed":False,"decision":"xmo_followup","archive_disposition":target.get("current_report_disposition")}}
 
 def tick(store,archive,*,live=False,discover=False,limit=10,rounds=2,advisor=False,
-         observers=None,adapter=None,wall_seconds=900,report_config=None,xmo_root=None):
+         observers=None,adapter=None,wall_seconds=900,report_config=None,xmo_root=None,xmo_egress=None):
     deadline=time.monotonic()+wall_seconds
     store.import_archive(archive)
     if not live:
@@ -376,7 +423,13 @@ def tick(store,archive,*,live=False,discover=False,limit=10,rounds=2,advisor=Fal
     if discover and now()-(store.getmeta("last_scan",0) or 0)>=1800:
         discovery(store)
     if discover:
-        qualify(store,adapter,limit=min(limit,10))
+        if store.allocation_checkpoint is None:
+            with store.db:
+                store.setmeta("allocation_blocked","verified_durable_checkpoint_required")
+        else:
+            with store.db:
+                store.setmeta("allocation_blocked",None)
+            qualify(store,adapter,limit=min(limit,10))
     entries=store.due(limit)
     image_archive=None
     if xmo_root and any(e["survey"].startswith("XMO") for e in entries):
@@ -394,9 +447,10 @@ def tick(store,archive,*,live=False,discover=False,limit=10,rounds=2,advisor=Fal
                     store.journal(alias,item)
                     store.checkpoint(alias,snap,results)
                 result=review.review_one(row,archive/row["folder"],adapter,rounds=rounds,
-                    advisor=review.api_advisor if advisor else None,prior=prior,checkpoint=checkpoint)
+                    advisor=review.api_advisor if advisor else None,prior=prior,checkpoint=checkpoint,
+                    repair_stats=store.repair_stats(alias))
             else:
-                result=xmo_review(row,archive/row["folder"],prior,image_archive)
+                result=xmo_review(row,archive/row["folder"],prior,image_archive,xmo_egress)
             if report_config and result.get("decision",{}).get("report_allowed") and not result.get("pending"):
                 from .report_builder import build_report
                 try:
@@ -422,9 +476,13 @@ def main(argv=None):
     p.add_argument("--discover",action="store_true")
     p.add_argument("--daemon",action="store_true")
     p.add_argument("--advisor",action="store_true")
+    p.add_argument("--checkpoint-dir",type=Path,help="Verified private durable shared filesystem; enables numbering")
+    p.add_argument("--initialize-checkpoint",action="store_true",help="Explicit one-time bootstrap from verified canonical archive")
+    p.add_argument("--canonical-archive-head",help="Exact approved remote private archive commit for initial checkpoint")
     p.add_argument("--archive-remote",help="Explicit private GitHub origin; enables verified fast-forward publication")
     p.add_argument("--archive-branch",default="main")
     p.add_argument("--xmo-root",type=Path,help="Explicit local Xingming FITS archive root")
+    p.add_argument("--xmo-egress-policy",type=Path,help="Private per-record coordinate egress authorization; default deny")
     p.add_argument("--report-config",type=Path,help="Operator-verified TNS auxiliary ID mapping; no credentials")
     p.add_argument("--train-trace",type=Path,help="Optional frozen labeled replay trace for weekly shadow-candidate training")
     p.add_argument("--limit",type=int,default=10)
@@ -437,20 +495,41 @@ def main(argv=None):
         p.error("state must be outside private archive")
     if not 1<=a.limit<=100 or not 1<=a.rounds<=5 or a.interval<30:
         p.error("invalid runtime budget")
-    if a.archive_remote and not a.live:
-        p.error("archive publication requires live mode")
+    if a.archive_remote and (not a.live or not a.checkpoint_dir):
+        p.error("archive publication requires live mode and a verified checkpoint directory")
+    if a.initialize_checkpoint and (not a.checkpoint_dir or not a.canonical_archive_head or not a.live):
+        p.error("checkpoint initialization requires live mode, durable directory and exact canonical archive commit")
+    if a.checkpoint_dir and (a.checkpoint_dir.resolve().is_relative_to(a.state.resolve()) or
+        a.state.resolve().is_relative_to(a.checkpoint_dir.resolve()) or
+        a.checkpoint_dir.resolve().is_relative_to(a.archive.resolve()) or
+        a.archive.resolve().is_relative_to(a.checkpoint_dir.resolve())):
+        p.error("checkpoint directory must be separate from runtime and archive")
     if (a.daemon or a.discover) and not a.live:
         p.error("daemon/discovery requires live mode")
     report_config=review.read(a.report_config) if a.report_config else None
+    xmo_egress=review.read(a.xmo_egress_policy) if a.xmo_egress_policy else None
     stop=False
     def shutdown(*_):
         nonlocal stop
         stop=True
     signal.signal(signal.SIGINT,shutdown)
     signal.signal(signal.SIGTERM,shutdown)
-    with exclusive(a.state/"runtime.lock"):
+    with contextlib.ExitStack() as stack:
+        if a.checkpoint_dir:
+            stack.enter_context(exclusive(a.checkpoint_dir/"writer.lock"))
+        stack.enter_context(exclusive(a.state/"runtime.lock"))
+        advance=None
+        if a.checkpoint_dir and not a.initialize_checkpoint:
+            from .checkpoints import verify,restore
+            verify(a.checkpoint_dir)
+            if not (a.state/"state.sqlite3").exists():
+                restore(a.checkpoint_dir,a.state)
         store=Store(a.state)
         try:
+            if a.checkpoint_dir:
+                from .checkpoints import bind
+                advance=bind(store,a.checkpoint_dir,a.archive,initialize=a.initialize_checkpoint,
+                             expected_head=a.canonical_archive_head)
             while not stop:
                 # Refresh private checkout before any number allocation.
                 if a.archive_remote:
@@ -463,7 +542,10 @@ def main(argv=None):
                         raise
                 summary=tick(store,a.archive,live=a.live,discover=a.discover,limit=a.limit,
                     rounds=a.rounds,advisor=a.advisor,observers={"rubin":a.rubin_observer,"ztf":a.ztf_observer},
-                    report_config=report_config,xmo_root=a.xmo_root)
+                    report_config=report_config,xmo_root=a.xmo_root,xmo_egress=xmo_egress)
+                # Preserve cycle state before any remote publication.
+                if advance:
+                    advance()
                 if a.archive_remote:
                     from .archive_sync import sync
                     try:
@@ -476,7 +558,7 @@ def main(argv=None):
                             store.setmeta("archive_sync_error",type(e).__name__)
                 # Poll known receipts only. Never auto-send on daemon startup.
                 from .tns_outbox import recover,poll
-                if a.live:
+                if a.live and advance:
                     recover(store)
                     for entry in store.db.execute("SELECT event FROM outbox WHERE state='awaiting_reply'").fetchall():
                         poll(store,entry[0])
@@ -493,6 +575,8 @@ def main(argv=None):
                     except Exception as e:
                         with store.db:
                             store.setmeta("training_error",type(e).__name__)
+                if advance:
+                    advance()
                 store.export()
                 summary=store.summary()
                 print(dumps({k:summary[k] for k in ("counts","inbox","last_cycle","submitted")}),flush=True)

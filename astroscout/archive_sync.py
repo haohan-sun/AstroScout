@@ -138,6 +138,8 @@ def sync(store,archive,remote,branch="main",*,push=False):
     if git(archive,"branch","--show-current")!=branch:
         raise ValueError("wrong archive branch")
     if push:
+        if store.allocation_checkpoint is None:
+            raise ValueError("private publication requires a verified durable checkpoint lease")
         check_private(remote)
     git(archive,"fetch","origin",branch)
     head=git(archive,"rev-parse","HEAD")
@@ -176,11 +178,24 @@ def main(argv=None):
     p.add_argument("--remote",required=True)
     p.add_argument("--branch",default="main")
     p.add_argument("--push",action="store_true")
+    p.add_argument("--checkpoint-dir",type=Path)
     a=p.parse_args(argv)
-    with exclusive(a.state/"runtime.lock"):
+    if a.push and not a.checkpoint_dir:
+        p.error("publication requires a verified checkpoint directory")
+    import contextlib
+    with contextlib.ExitStack() as stack:
+        if a.checkpoint_dir:
+            stack.enter_context(exclusive(a.checkpoint_dir/"writer.lock"))
+        stack.enter_context(exclusive(a.state/"runtime.lock"))
         store=Store(a.state)
         try:
-            print(dumps(sync(store,a.archive,a.remote,a.branch,push=a.push)))
+            advance=None
+            if a.checkpoint_dir:
+                from .checkpoints import bind
+                advance=bind(store,a.checkpoint_dir,a.archive)
+            result=sync(store,a.archive,a.remote,a.branch,push=a.push)
+            if advance:advance()
+            print(dumps(result))
         finally:
             store.close()
     return 0

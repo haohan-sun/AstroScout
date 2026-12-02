@@ -1,0 +1,10 @@
+{
+  "source": "public bounded Rubin CLI replay, 2026-12-03",
+  "objects": 20,
+  "input_rows": 197,
+  "quality_visits": 138,
+  "objects_with_visit_conflicts": 0,
+  "significant_trend_objects": 0,
+  "trend_objects_surviving_all_tested_nights": 0,
+  "scope": "public alert sample; no labels, not a discovery precision evaluation"
+}

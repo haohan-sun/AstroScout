@@ -14,18 +14,16 @@ python -m astroscout.bot_runtime --archive /srv/astroscout/archive --state /var/
 Next run a single live cycle, inspect status.json and the SQLite journal, and
 only then install the service after editing the paths. The default service
 does not write to the archive remotely and never submits TNS reports.
-For automatic archive sync, add --archive-remote <verified private origin>
---archive-branch main after configuring a private-repo verification token.
+For automatic archive sync, a verified durable checkpoint directory is required in addition to --archive-remote and the private-repo verification token. See the checkpoint procedure below. Without it, discovery numbering and private publication stay disabled.
 For API planning, add --advisor after configuring the endpoint. For weekly
 experimental candidate training, add --train-trace /opt/astroscout/research/verification-replay/trace_rest.
 The report config example intentionally contains no invented TNS IDs.
 
 Inspect status.json for per-target review age, pending tasks, scan coverage,
-outbox states and failures. Backups are private daily SQLite snapshots;
+outbox states and failures. Backups are private immutable per-cycle SQLite snapshots;
 monitor disk growth and manage retention according to local policy.
 A scan can be incomplete even when the process exits successfully. Rubin REST
-tags are a selected stream, not complete alert coverage. XMO has catalog/TNS
-review and optional local image coverage/forced photometry via --xmo-root; fully calibrated multi-epoch event interpretation is still outstanding.
+tags are a selected stream, not complete alert coverage. XMO has default-deny external catalog/TNS queries and optional local image coverage/forced photometry via --xmo-root; fully calibrated multi-epoch event interpretation is still outstanding.
 A narrow Rubin automatic S path is experimental and must be validated on
 representative independent real positives/negatives before unattended reports.
 ZTF cutout Gaussian proxies do not prove native WCS/mask validation.
@@ -39,8 +37,7 @@ requires an exact prepared payload, current scientific gate, matching sandbox
 acceptance, explicit enable flag, digest approval, and immediate official
 duplicate check. Never place credentials in a code or evidence repository.
 
-Dot may inspect health, review logs and initiate permitted development jobs,
-but the daemon must run on a persistent VM or equivalent service host.
+Dot may execute independent bounded read-only scheduled scans without a VM or Codex. Only a verified durable shared filesystem with a single-writer lease can enable numbered candidate mode. A Library file upload alone is not such a filesystem.
 This directory is a deployment template, not an installed service.
 
 ## Original ZTF and Xingming evidence
@@ -53,7 +50,7 @@ The runtime reads matching AVRO packets from the private archive, validates exac
 | Check | Status |
 | --- | --- |
 | Persistent registry, restart recovery, numbered archive import and outbox state transitions | Local regression tested |
-| Full local test suite (2026-12-03, Python 3.11, PyTorch 2.12.0+cu130) | 199 passed; no failures or skips |
+| Full local test suite (2026-12-03, Python 3.11, PyTorch 2.12.0+cu130) | 209 passed plus 11 subtests; no failures or skips |
 | Original alert and local Xingming photometry | Real-data sample tested |
 | Rubin automatic S candidate path | Synthetic positive-path tested; independent real-data validation outstanding |
 | Additional catalogues and authenticated Rubin broker | Adapter implemented; live responses or credentials outstanding |
@@ -61,7 +58,7 @@ The runtime reads matching AVRO packets from the private archive, validates exac
 | Private remote write and API advisor integration | Credentials and live acceptance outstanding |
 | Multi-day runtime soak, coverage and recovery measurement | Outstanding |
 
-Use a private state directory, monitor due-task age and incomplete windows, and size worker budgets against observed throughput. A five-hour full-registry pass is a target, not a guaranteed service-level result. The default systemd unit is candidate-only, with no remote publication and no submission. Dot can supervise and inspect the service after connectivity has been established. Do not use this checklist as a claim of completed deployment.
+Use a private state directory, monitor due-task age and incomplete windows, and size worker budgets against observed throughput. A five-hour full-registry pass is a target, not a guaranteed service-level result. The default systemd unit has discovery numbering, remote publication and submission disabled. Dot can supervise and inspect the service after connectivity has been established. Do not use this checklist as a claim of completed deployment.
 
 To run all tests including PyTorch, install the learning extra in the test environment and run:
 
@@ -69,3 +66,32 @@ To run all tests including PyTorch, install the learning extra in the test envir
 python -m pip install -e ".[learning,test]"
 python -m pytest -q
 ```
+
+
+## Dot issues #2, #3, #4 and safe scheduled execution
+
+### Public read-only scan
+
+```bash
+astroscout-survey --hours 48 --pages 2 --page-size 30 --rubin-limit 40 --max-objects 20 --workers 4 --tns-limit 0 --catalog-limit 0 --output /private/new-run-directory
+```
+
+A new run writes an in-progress manifest before result persistence, then records complete or failed persistence. Exit code 2 denotes incomplete bounded coverage, not necessarily a persistence failure. Check manifest.persistence_state and ranked.json, and retain provider source JSON. In a real local re-run on 2026-12-03, 37 public Rubin IDs were identified and 20 inspected. All 20 raw source files, ranked.json and manifest.json were saved; coverage remained incomplete by budget. NumPy scalars are converted explicitly; exact integer IDs are preserved and NaN is rejected.
+
+### Numbered mode: operator prerequisites
+
+1. Use a clean, dedicated checkout of the canonical private archive, including all numbered targets. Verify the exact remote HEAD and repository privacy. Never reinitialize automatically after checkpoint loss.
+2. Provide a private durable filesystem that survives replacement of the executor, supports an exclusive cross-process writer lock and atomic rename, and is accessible to every allocating job. Verify the behavior in the actual deployment environment. An ordinary Library upload, a local ephemeral directory or separate per-worker folders do not establish these properties.
+3. Only on intentional first initialization, add --checkpoint-dir /private/durable/astroscout --initialize-checkpoint --canonical-archive-head <approved-full-commit> to a live runtime command. The checkpoint must be outside both archive and runtime state paths. Repository privacy verification requires ASTROSCOUT_ARCHIVE_TOKEN or GH_TOKEN. Do not reuse the initialization flag in scheduled commands.
+4. Subsequent cycles use --checkpoint-dir without --initialize-checkpoint or a pinned old archive head. On a fresh local state directory, the runtime verifies and restores the latest immutable database and referenced image/model blobs automatically. A stale local generation, corrupt or absent pointer, missing evidence, or incomplete canonical archive blocks allocation. Reconcile rather than reset the numbering.
+5. Before private publication, require the same writer lease for all allocating jobs. The standalone archive-sync and outbox mutation commands also require a verified checkpoint. A real TNS send durably checkpoints send intent before transport. Sandbox acceptance and explicit digest approval remain required; the daemon never sends. No new production credentials or submission were used in local tests.
+
+Each completed cycle and new allocation advances an immutable generation. The pointer is updated atomically after integrity and hash checks. Local tests cover restore in another workspace, stale-generation rejection, multiple same-day backups, and corrupt blobs. Crash recovery and shared-filesystem locking still need validation on the target cloud storage. Keep a retention plan; full databases and cached evidence use disk space. External original XMO files must be separately retained.
+
+### Private XMO coordinates
+
+External TNS and catalogue queries are denied by default and marked privacy_blocked, not no_match. Local FITS reanalysis remains available. An optional --xmo-egress-policy file must be operator-approved, private, and outside public Git. Its schema is astroscout-xmo-egress-v1 with grants containing exact alias, object_id, survey, ra_deg, dec_deg, expires_utc, tasks, and destinations. Each grant must cover the full allowlisted destination set for the named task. Inspect astroscout/privacy.py for the current allowlist; do not grant wildcard or blanket permissions. No private target coordinates were transmitted during the regression tests.
+
+### Research upgrade
+
+See [Evidence Revision Graph and reproducible experiments](../docs/evidence_revision.md). The repair learner records observed, same-version task-resolution outcomes only, never treats a report or a failed query as a confirmed class, and cannot bypass the scientific gate. The local regression run passed 209 tests plus 11 subtests with CUDA-enabled PyTorch. Dot cloud acceptance, canonical archive credentials and storage behavior, representative real scientific labels and real TNS Sandbox acceptance remain outstanding.

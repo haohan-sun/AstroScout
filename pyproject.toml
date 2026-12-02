@@ -21,6 +21,7 @@ research = ["xgboost>=2.1,<4", "scikit-learn>=1.5,<2", "fastavro>=1.9,<2"]
 test = ["pytest>=8,<10"]
 [project.scripts]
 astroscout = "astroscout.cli:main"
+astroscout-review-agent = "astroscout.review_agent:main"
 astroscout-survey = "astroscout.survey_engine:main"
 astroscout-xingming = "astroscout.data.xingming:main"
 astroscout-lookup = "astroscout.data.scientific_lookup:main"

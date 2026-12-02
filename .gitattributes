@@ -1,0 +1,3 @@
+
+# Preserve exact frozen trace bytes on all platforms.
+research/verification-replay/trace_rest/** -text

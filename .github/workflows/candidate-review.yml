@@ -17,4 +17,6 @@ jobs:
         with:
           python-version: '3.11'
       - name: Run synthetic policy experiments
-        run: python -m unittest discover -s tests -p test_candidate_review.py -v
+        run: |
+          python -m unittest discover -s tests -p test_candidate_review.py -v
+          python -m unittest discover -s tests -p test_review_agent.py -v

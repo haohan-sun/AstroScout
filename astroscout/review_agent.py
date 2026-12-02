@@ -129,6 +129,10 @@ class Live:
     def __init__(self,work,observers):
         self.work,self.observers=work,observers
 
+    def epoch_lookup(self,ra,dec,jd,observer):
+        from .data.scientific_lookup import skybot
+        return skybot(ra,dec,jd,observer)
+
     def __call__(self,task,row,snap):
         from . import survey_engine as se
         from .data import scientific_lookup as sl
@@ -195,11 +199,12 @@ class Live:
                 jd=float(Time(mjd,format="mjd",scale="tai" if survey=="rubin" else "utc").utc.jd)
                 xy=(r.get("r:ra"),r.get("r:dec")) if survey=="rubin" else (r.get("ra"),r.get("dec"))
                 epochs.add((jd,*xy))
-            responses=[dict(sl.skybot(x,y,jd,observer),query_ra_deg=x,query_dec_deg=y)
+            responses=[dict(self.epoch_lookup(x,y,jd,observer),query_ra_deg=x,query_dec_deg=y)
                        for jd,x,y in sorted(epochs,key=str) if x is not None and y is not None]
             ok=bool(responses) and not missing_epochs and len(responses)==len(epochs) and all(complete(x) for x in responses)
             return {"state":"complete" if ok else "incomplete","response":responses,
-                    "observer":observer,"all_no_match":ok and all(x["state"]=="no_match" for x in responses)}
+                    "observer":observer,"all_no_match":ok and all(x["state"]=="no_match" for x in responses),
+                    "epoch_queries":len(epochs),"epoch_cache_hits":sum(x.get("cache_reused") is True for x in responses)}
         if task=="history":
             if survey=="ztf":
                 raw=se.request_json("GET",se.ALERCE+"objects/"+oid+"/non_detections")
@@ -317,6 +322,8 @@ def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkp
                             results.clear()
                             ordered.extend(k for k in TASKS if k not in ordered)
                         snap=new
+                if item.get("state") in ("not_configured","permission_required","rate_limited","privacy_blocked"):
+                    item=dict(item,defer_retry=True)
                 item=dict(item,checked_utc=datetime.now(UTC).isoformat(),version=version(row,snap))
                 results[task]=item
                 attempts.append({"round":turn+1,"task":task,"state":item["state"],
@@ -336,9 +343,13 @@ def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkp
     assessment["revision"]=revision(previous,graph)
     checks=assessment["checks"]
     decision=policy.decide(row,snap,{"checks":checks},now=datetime.now(UTC))
+    pending=[k for k in TASKS if not complete(results.get(k,{})) or k in graph["retry_tasks"]]
+    if pending and decision.get("report_allowed"):
+        decision.update(grade="A",decision="followup",report_allowed=False)
+        decision["missing"]=sorted(set(decision.get("missing",[])+pending))
     return {"alias":row["AS_alias"],"oid":row["object_id"],"survey":row["survey"],
             "initial_version":initial,"version":v,"snapshot":snap,"decision":decision,
-            "results":results,"attempts":attempts,"pending":[k for k in TASKS if not complete(results.get(k,{})) or k in graph["retry_tasks"]],
+            "results":results,"attempts":attempts,"pending":pending,
             "checks":checks,"assessment":assessment,"repair_observations":repairs,"submitted":0}
 
 def labels(rows,results,historical):

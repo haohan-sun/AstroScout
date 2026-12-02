@@ -1,0 +1,10 @@
+{
+  "protocol": "four growing observation prefixes, simulated transport, one hour between prefixes",
+  "targets": 19,
+  "unique_exact_epoch_queries": 138,
+  "baseline_requests": 366,
+  "incremental_requests": 138,
+  "cache_hits": 228,
+  "request_reduction_fraction": 0.6229508196721312,
+  "scope": "real public Rubin observation times and positions; simulated provider results; not real-sky accuracy or measured network speed"
+}

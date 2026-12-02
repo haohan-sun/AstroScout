@@ -88,7 +88,11 @@ def fresh_ready(store,alias,version):
     if latest.get("version")!=version or not version:
         raise ValueError("source version changed")
     original=json.loads(row["row_json"])
-    # Recompute from current evidence, never trust an old grade.
+    # Recompute from current evidence, never trust an old grade or pending list.
+    from .review_agent import TASKS,complete
+    results=latest.get("results",{})
+    if not all(complete(results.get(task,{})) for task in TASKS):
+        raise ValueError("required retrieval tasks are incomplete")
     from .scientific_assessment import assess
     at=datetime.now(timezone.utc)
     assessment=assess(original,snapshot,latest.get("results",{}),version,now=at)

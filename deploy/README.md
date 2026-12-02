@@ -50,7 +50,7 @@ The runtime reads matching AVRO packets from the private archive, validates exac
 | Check | Status |
 | --- | --- |
 | Persistent registry, restart recovery, numbered archive import and outbox state transitions | Local regression tested |
-| Full local test suite (2026-12-03, Python 3.11, PyTorch 2.12.0+cu130) | 209 passed plus 11 subtests; no failures or skips |
+| Full local test suite (2026-12-03, Python 3.11, PyTorch 2.12.0+cu130) | 215 passed plus 11 subtests; no failures or skips |
 | Original alert and local Xingming photometry | Real-data sample tested |
 | Rubin automatic S candidate path | Synthetic positive-path tested; independent real-data validation outstanding |
 | Additional catalogues and authenticated Rubin broker | Adapter implemented; live responses or credentials outstanding |
@@ -94,4 +94,8 @@ External TNS and catalogue queries are denied by default and marked privacy_bloc
 
 ### Research upgrade
 
-See [Evidence Revision Graph and reproducible experiments](../docs/evidence_revision.md). The repair learner records observed, same-version task-resolution outcomes only, never treats a report or a failed query as a confirmed class, and cannot bypass the scientific gate. The local regression run passed 209 tests plus 11 subtests with CUDA-enabled PyTorch. Dot cloud acceptance, canonical archive credentials and storage behavior, representative real scientific labels and real TNS Sandbox acceptance remain outstanding.
+See [Evidence Revision Graph and reproducible experiments](../docs/evidence_revision.md). The repair learner records observed, same-version task-resolution outcomes only, never treats a report or a failed query as a confirmed class, and cannot bypass the scientific gate. The local regression run passed 215 tests plus 11 subtests with CUDA-enabled PyTorch. Dot cloud acceptance, canonical archive credentials and storage behavior, representative real scientific labels and real TNS Sandbox acceptance remain outstanding.
+
+### Incremental ephemeris verification
+
+The private FITS cache directory also contains the exact-epoch SkyBoT cache. Keep this directory inside the durable checkpoint scope. Its original provider timestamps are preserved and expire after six hours. The cache never turns a failed request into a negative match. The status and generated archive distinguish last_completed_grade from current readiness. Unconfigured or rate-limited endpoints defer within a bounded review cycle. See docs/evidence_revision.md for request-count replay results.

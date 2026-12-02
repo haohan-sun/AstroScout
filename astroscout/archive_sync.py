@@ -51,6 +51,7 @@ def prepare(root,store):
         raise ValueError("unsafe generated directory")
     base.mkdir(exist_ok=True)
     summary=store.summary()
+    current={x["alias"]:x for x in summary["targets"]}
     registry=[]
     paths=[]
     for target in store.db.execute("SELECT * FROM targets ORDER BY alias"):
@@ -74,9 +75,9 @@ def prepare(root,store):
         # New snapshots and decisions are written only to agent-owned files.
         if latest.get("snapshot") or latest.get("results"):
             payload={"alias":alias,"oid":r["object_id"],"version":latest.get("version"),
-                     "snapshot":latest.get("snapshot",{}),"decision":latest.get("decision"),
+                     "snapshot":latest.get("snapshot",{}),"decision":current[alias]["decision"],
                      "review_in_progress":bool(latest.get("review_in_progress")),
-                     "pending":latest.get("pending"),"assessment":latest.get("assessment"),
+                     "pending":current[alias]["pending"],"assessment":latest.get("assessment"),
                      "checks":latest.get("checks"),
                      "result_digests":{k:digest(v) for k,v in latest.get("results",{}).items()}}
             p=base/"targets"/(alias+".json")
@@ -85,7 +86,8 @@ def prepare(root,store):
             review.atomic(p,payload)
             paths.append(str(p.relative_to(root)))
         registry.append({"alias":alias,"oid":r["object_id"],"survey":r["survey"],"folder":r["folder"],
-                         "grade":target["grade"],"version":latest.get("version"),"origin":target["origin"]})
+                         "grade":current[alias]["grade"],"last_completed_grade":target["grade"],
+                         "version":latest.get("version"),"origin":target["origin"]})
     # Preserve existing CSV fieldnames, order, and values. Append only newly
     # allocated survey IDs, with a verified unique alias/object/folder.
     csvpath=root/"targets.csv"

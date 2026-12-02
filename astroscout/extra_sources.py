@@ -5,6 +5,7 @@ the environment. Empty catalog results are cone-query results, not coverage.
 """
 from __future__ import annotations
 import hashlib
+import math
 import os
 import re
 from concurrent.futures import ThreadPoolExecutor
@@ -41,24 +42,32 @@ def lasair_rubin(oid,rows,session=None,token=None):
         if not isinstance(candidates,list):
             raise ValueError("missing source list")
         remote={}
+        duplicates=set()
         for x in candidates:
             if not isinstance(x,dict):
                 continue
             source=x.get("diaSourceId",x.get("candid"))
             if source is not None:
-                remote[exact_id(source)]=x
+                sid=exact_id(source)
+                if sid in remote and any(remote[sid].get(k,remote[sid].get("r:"+k))!=x.get(k,x.get("r:"+k))
+                                         for k in ("psfFlux","psfFluxErr","midpointMjdTai")):
+                    duplicates.add(sid)
+                remote[sid]=x
         expected={exact_id(x["r:diaSourceId"]):x for x in rows}
         shared=set(expected)&set(remote)
         if not shared:
             return {"state":"incomplete","source_url":LASAIR,"reason":"no_exact_shared_source_ids",
                     "remote_sources":len(remote)}
-        conflicts=[]
+        conflicts=[{"source_id":sid,"field":"duplicate_source"} for sid in sorted(duplicates & shared)]
         compared=set()
         for sid in shared:
             a,b=expected[sid],remote[sid]
             for key in ("psfFlux","psfFluxErr","midpointMjdTai"):
                 v=b.get(key,b.get("r:"+key))
                 if v is not None and a.get("r:"+key) is not None:
+                    if isinstance(v,bool) or isinstance(a["r:"+key],bool) or not all(math.isfinite(float(z)) for z in (v,a["r:"+key])):
+                        conflicts.append({"source_id":sid,"field":key,"reason":"nonfinite_or_boolean"})
+                        continue
                     compared.add((sid,key))
                     delta=abs(float(v)-float(a["r:"+key]))
                     tolerance=1e-6 if key=="midpointMjdTai" else max(.001,abs(float(v))*.001)

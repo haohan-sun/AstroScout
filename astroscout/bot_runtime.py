@@ -285,6 +285,25 @@ class Store:
             item["pending"]=sorted(set(latest.get("pending",[])+
                                        (latest.get("decision") or {}).get("missing",[])))
             item["review_in_progress"]=bool(latest.get("review_in_progress"))
+            item["last_completed_grade"]=item["grade"]
+            if item["review_in_progress"]:
+                item["grade"]="reviewing"
+            elif item["grade"]=="S":
+                # A historic S is never presented as current report readiness.
+                try:
+                    tns=latest["results"]["tns"]
+                    age=(datetime.now(UTC)-policy.instant(tns["checked_utc"])).total_seconds()
+                    from .evidence_graph import audit
+                    original=json.loads(self.db.execute("SELECT row_json FROM targets WHERE alias=?",(item["alias"],)).fetchone()[0])
+                    graph,_=audit(original,latest["snapshot"],latest["results"],latest["version"])
+                    if not 0<=age<=600 or item["pending"] or graph["retry_tasks"]:
+                        item["grade"]="A"
+                        item["pending"]=sorted(set(item["pending"]+graph["retry_tasks"]+["refresh_required"]))
+                        item["decision"]=dict(item["decision"] or {},grade="A",report_allowed=False,decision="refresh_required")
+                except (KeyError,TypeError,ValueError,AttributeError):
+                    item["grade"]="A"
+                    item["pending"]=sorted(set(item["pending"]+["refresh_required"]))
+                    item["decision"]=dict(item["decision"] or {},grade="A",report_allowed=False,decision="refresh_required")
             items.append(item)
         return {"schema":SCHEMA,"as_of":datetime.now(UTC).isoformat(),
                 "targets":items,"counts":dict(Counter(x["grade"] for x in items)),

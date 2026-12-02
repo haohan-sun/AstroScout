@@ -44,3 +44,16 @@ The full local regression run passed 209 tests plus 11 subtests (PyTorch 2.12.0+
 ## Next empirical evaluation (not completed)
 
 Freeze the implementation, collect prospective time-stamped snapshots under independent labels, and compare (a) old scientific gate, (b) provenance-only audit, (c) exposure witness, (d) revision without repair learner, and (e) revision with repair learner. Report false-clearance and abstention rates, actual conflicts repaired, time to stable decision, cost and provider coverage. Separate same-event detection from astrophysical classification, count one physical exposure once, and separate TNS reported status from independent class labels. Include naturally occurring conflicts, repeated records and clean controls not designed around our own rules. No claim of a superior classifier or a publishable breakthrough is justified by the synthetic experiment alone.
+
+
+## Incremental exact-epoch verification
+
+A changed observation-set version does not necessarily invalidate every underlying ephemeris query. The runtime now binds cached SkyBoT evidence to the exact coordinates, UTC Julian date, MPC observer code and cone radius. Reuse is limited to six hours from the original provider timestamp, including across restarts or observation-set revisions. Positive matches are cached under the same constraints; transport errors, malformed records and unavailable results are never cached as scientific negatives. Content digests and exact query equality are checked before reuse.
+
+The public-sample replay in research/evidence-revision/incremental_epoch_replay.json uses four increasing observation prefixes, one hour apart, for 19 eligible Rubin objects. It compares full ephemeris re-query against incremental exact-query reuse, using real public observation coordinates and times but a simulated provider. The request count decreases from 366 to 138 (228 reused queries, 62.3% reduction). This is not measured network latency, an astrophysical accuracy result, or an estimate of savings for all future workloads.
+
+Reproduce with python -m scripts.benchmark_incremental_epoch --input <public-survey-run-directory> --output <result.json>.
+
+Permission-required, unconfigured, privacy-blocked and rate-limited tasks defer until a subsequent review cycle. Missing retrieval tasks cannot produce S readiness. The runtime and generated archive distinguish the last completed grade from current readiness; an expired S becomes a follow-up status, and in-progress review is explicitly marked. The production outbox also rechecks the retrieval tasks and their scientific evidence before submission. Broker comparisons reject contradictory duplicate source IDs and nonfinite or boolean scientific fields.
+
+Incremental revision regression: 215 tests and 11 subtests passed locally with PyTorch 2.12.0+cu130 and CUDA available.

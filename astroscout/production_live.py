@@ -180,6 +180,10 @@ class ProductionLive(ra.Live):
     def __init__(self,work,observers,*,image_budget=6,archive=None):
         super().__init__(work,observers)
         self.cache=ImageCache(work,budget=image_budget,archive=archive)
+        from .epoch_cache import EpochCache
+        self.epoch_cache=EpochCache(Path(work)/"_epoch_cache")
+    def epoch_lookup(self,ra,dec,jd,observer):
+        return self.epoch_cache.query(float(ra),float(dec),float(jd),observer)
     def __call__(self,task,row,snap):
         if task=="image" and ra.version(row,snap):
             return self.cache.inspect(row,snap)

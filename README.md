@@ -108,7 +108,7 @@ The development branch extends the research engine with a persistent, evidence-g
 | Capability | Implementation |
 | :--- | :--- |
 | Long-running survey | SQLite registry, scan inbox, bounded retries, restart recovery and immutable per-cycle checkpoints |
-| Scientific review | Evidence Revision Graph, exposure-level temporal witnesses, contradiction-aware retries and explicit unresolved states |
+| Scientific review | Evidence Revision Graph, exposure-level temporal witnesses, contradiction-aware retries, incremental exact-epoch verification and explicit unresolved states |
 | Pixel evidence | Rubin native PSF/WCS/mask diagnostics, original ZTF AVRO triplets, local Xingming difference photometry |
 | Repository maintenance | Verified durable checkpoint lease before numbering, private archive staging, fast-forward-only synchronization |
 | Experimental learning | Observed conflict-repair yield, frozen-data checksums, chronological training and independent shadow-model admission |
@@ -149,9 +149,10 @@ See [autonomous review documentation](docs/autonomous_candidate_review.md) and t
 
 ### Validation and release boundaries
 
-The final local regression run on 2026-12-03 passed all 209 tests plus 11 subtests with PyTorch 2.12.0+cu130 (CUDA available), with no skipped tests. This is software verification, not a measurement of survey completeness or astrophysical accuracy.
+The final local regression run on 2026-12-03 passed all 215 tests plus 11 subtests with PyTorch 2.12.0+cu130 (CUDA available), with no skipped tests. This is software verification, not a measurement of survey completeness or astrophysical accuracy.
 
 - The evidence revision fault-injection benchmark contains 416 constructed cases. Both methods retain 64 clean controls; the legacy gate admits 352 targeted fault cases, while the revision gate admits none. This is a targeted software stress experiment, not real-sky precision or recall. A separate public Rubin replay processed 20 objects and 197 alert rows. See [research notes and reproduction](docs/evidence_revision.md).
+- Incremental ephemeris replay on 19 eligible public Rubin objects reduces simulated provider requests from 366 to 138 (62.3%); original evidence timestamps and exact query identities are preserved. This is a request-count experiment, not real-provider latency or scientific accuracy.
 - Original ZTF packet parsing and Xingming fixed-position difference photometry have been exercised on real archived observations. Missing WCS, mask, passband or timing evidence is not cleared by a successful fit.
 - The experimental ZTF ranking baseline measures recorded-positive versus unlabeled-background discrimination (chronological holdout proxy AUC 0.689), not calibrated transient classification.
 - Rubin tag-selected retrieval is not a complete alert stream. Additional broker and catalogue adapters may require credentials or encounter incomplete responses.

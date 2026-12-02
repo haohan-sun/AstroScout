@@ -211,7 +211,18 @@ def audit(row,snapshot,results,version,now=None):
             if r.get("epoch_jd") is not None:root("ephemeris",str(r.get("observer"))+":"+str(r["epoch_jd"]),"minor_planet")
         if minor.get("all_no_match") is True:
             replies=records(minor.get("response"))
-            if not replies or any(r.get("state")!="no_match" or r.get("results")!=[] or
+            from .epoch_cache import TTL_SECONDS
+            def fresh_epoch(r):
+                # Legacy/synthetic non-cache replies lack this field; live cache
+                # responses carry their original provider timestamps.
+                if "cache_reused" not in r:
+                    return True
+                try:
+                    age=(now-policy.instant(r["checked_utc"])).total_seconds()
+                    return 0<=age<=TTL_SECONDS
+                except (KeyError,TypeError,ValueError,AttributeError):
+                    return False
+            if not replies or any(not fresh_epoch(r) or r.get("state")!="no_match" or r.get("results")!=[] or
                 not sha(r.get("sha256")) or r.get("observer")!=minor.get("observer") for r in replies):
                 reject("minor_planet","ephemeris_summary_conflicts_with_results")
             if survey=="rubin":

@@ -28,10 +28,7 @@ archived raw responses are still required. See candidate_review.py for R/P/D
 conditions. Existing cloud checks are not automatically promoted to these
 assertions because their identity and observation-version binding varies.
 
-The initial implementation deliberately does not submit reports. A future
-adapter must produce complete TNS payloads, recheck official identity and
-duplicate status, use a persistent idempotent outbox and poll submission
-replies. Validate in TNS sandbox before enabling production credentials.
+The initial read-only implementation deliberately does not submit reports. The later persistent runtime and outbox described below add explicit report preparation and submission commands; actual Sandbox acceptance is still required.
 No scheduled job or private archive write is installed by this branch.
 The policy fixture experiment enumerates all 64 missing/complete masks; it
 tests software readiness logic, not astrophysical precision or recall.
@@ -88,7 +85,18 @@ for commit. Numbering conflicts and unindexed folders block publication.
 No push, overwrite of human grades, renumbering, deletion or production TNS
 submission occurs. Legacy unindexed XMO entries are audited but require
 an XMO-specific retrieval adapter and registry reconciliation before full review.
-The agent emits diagnostic evidence only; image WCS/mask validation, event-level
-identity, historical interpretation, complete non-detection constraints and
-a persistent submission outbox are not yet implemented as trusted assertions.
+The standalone v2 command is retained for bounded diagnostic reviews. The newer persistent runtime adds stricter native image diagnostics and a narrow experimental Rubin candidate route; it does not establish general-purpose classification or automatic reportability.
 Do not interpret a lower automated grade as an astrophysical rejection.
+
+
+## Persistent runtime (development branch)
+
+Use the deployment guide for the current service entry point. The SQLite registry imports indexed Rubin/ZTF candidates and recognized legacy Xingming folders, allocates permanent identifiers transactionally and records attempt history. Completed tasks may be reused only for the same observation version and within their freshness interval. An interrupted checkpoint explicitly invalidates prior approval and payload data; the outbox recomputes the scientific decision and version before sending. Offline audit does not poll network receipts.
+
+The runtime distinguishes retrieval completion from scientific completeness. S is report preparation eligibility, not a verified astronomical classification or a TNS receipt. The narrow Rubin path requires all six policy checks and has a synthetic positive-path test; representative independent real-data validation is still required. ZTF original alert packets are bound to exact source and exposure IDs, but authentic cutouts without WCS/masks remain insufficient for native image clearance. Optional local Xingming FITS follow-up measures signed difference flux at a WCS-verified position; missing calibration and conflicting timing remain explicit limitations.
+
+The daemon does not send reports automatically. TNS Sandbox and production are separate, each submission requires an exact payload digest approval, and production requires a current scientific gate, matching Sandbox acceptance, explicit enable flag and fresh official duplicate search. A crash after send intent is reconciled rather than blindly retried.
+
+Private archive export uses a dedicated Git checkout and explicit opt-in remote publication. It does not force-push or overwrite existing human-authored evidence. Credentials and unpublished observations must remain outside this public repository. The experimental model registry can train candidates and assess independently confirmed prospective labels, but no automatic scientific model promotion is enabled.
+
+See [deployment instructions](../deploy/README.md) for commands, limits and outstanding acceptance checks.

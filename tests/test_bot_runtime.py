@@ -171,6 +171,31 @@ class RuntimeTests(unittest.TestCase):
         results["image"]["response"][0]["mask_verified"]=False
         d=policy.decide(ROW,snap,assess(ROW,snap,results,v),now=datetime.now(timezone.utc))
         self.assertFalse(d["report_allowed"])
+    def test_checkpoint_invalidates_previous_report(self):
+        from astroscout.tns_outbox import fresh_ready
+        self.store.import_archive(self.archive)
+        alias=ROW["AS_alias"]
+        old={"version":"old","decision":{"grade":"S","report_allowed":True},
+             "report_payload":payload(),"checks":{"tns":{}},"pending":[]}
+        with self.store.db:
+            self.store.db.execute("UPDATE targets SET latest_json=? WHERE alias=?",(json.dumps(old),alias))
+        self.store.checkpoint(alias,SNAP,{"sync":{"state":"complete"}})
+        latest=json.loads(self.store.db.execute("SELECT latest_json FROM targets WHERE alias=?",(alias,)).fetchone()[0])
+        self.assertTrue(latest["review_in_progress"])
+        self.assertNotIn("report_payload",latest)
+        self.assertNotIn("checks",latest)
+        with self.assertRaisesRegex(ValueError,"review in progress"):
+            fresh_ready(self.store,alias,"old")
+    def test_offline_cli_does_not_poll(self):
+        from unittest.mock import patch
+        from astroscout.bot_runtime import main
+        p=payload()
+        event=queue(self.store,"sandbox","AS-001","version",p)
+        with self.store.db:
+            self.store.db.execute("UPDATE outbox SET state='awaiting_reply',remote_id='123' WHERE event=?",(event,))
+        with patch("astroscout.tns_outbox.poll") as poller:
+            self.assertEqual(main(["--archive",str(self.archive),"--state",str(self.state)]),0)
+            poller.assert_not_called()
     def test_backup_and_labels(self):
         self.store.import_archive(self.archive)
         self.store.backup()

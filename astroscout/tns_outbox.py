@@ -83,12 +83,14 @@ def fresh_ready(store,alias,version):
         raise ValueError("unknown/unreviewed target")
     latest=json.loads(row["latest_json"])
     snapshot=latest.get("snapshot",{})
+    if latest.get("review_in_progress"):
+        raise ValueError("review in progress")
     if latest.get("version")!=version or not version:
         raise ValueError("source version changed")
     original=json.loads(row["row_json"])
     # Recompute from current evidence, never trust an old grade.
     decision=policy.decide(original,snapshot,{"checks":latest.get("checks",{})},now=datetime.now(timezone.utc))
-    if decision.get("grade")!="S" or not decision["report_allowed"] or latest.get("pending"):
+    if decision.get("version")!=version or decision.get("grade")!="S" or not decision["report_allowed"] or latest.get("pending"):
         raise ValueError("scientific gate not satisfied")
     return latest
 

@@ -25,7 +25,7 @@ outbox states and failures. Backups are private daily SQLite snapshots;
 monitor disk growth and manage retention according to local policy.
 A scan can be incomplete even when the process exits successfully. Rubin REST
 tags are a selected stream, not complete alert coverage. XMO has catalog/TNS
-review but still requires independent image coverage/forced-photometry tooling.
+review and optional local image coverage/forced photometry via --xmo-root; fully calibrated multi-epoch event interpretation is still outstanding.
 A narrow Rubin automatic S path is experimental and must be validated on
 representative independent real positives/negatives before unattended reports.
 ZTF cutout Gaussian proxies do not prove native WCS/mask validation.
@@ -46,3 +46,26 @@ This directory is a deployment template, not an installed service.
 ## Original ZTF and Xingming evidence
 
 The runtime reads matching AVRO packets from the private archive, validates exact object/source/exposure IDs, epoch, filter, position and photometry, and falls back to exact IRSA exposure metadata and a bounded alerts.tar.gz retrieval. Missing WCS or mask planes remain unverified even in authentic packets. Use --xmo-root with an explicitly designated local FITS directory to enable fixed-position reanalysis of Xingming candidates. Image coverage requires celestial WCS and unmasked pixels; unknown passband, contradictory times and uncalibrated counts are not silently promoted to reportable photometry. LASAIR_RUBIN_TOKEN enables the additional authenticated Rubin broker; Fink-derived mirrors do not count as independent broker corroboration. GCVS, Legacy Surveys DR10, AllWISE and 2MASS cone evidence is explicitly tracked. A catalogue no-match is not proof of exposure coverage.
+
+
+## Pre-deployment acceptance checklist
+
+| Check | Status |
+| --- | --- |
+| Persistent registry, restart recovery, numbered archive import and outbox state transitions | Local regression tested |
+| Full local test suite (2026-12-03, Python 3.11, PyTorch 2.12.0+cu130) | 199 passed; no failures or skips |
+| Original alert and local Xingming photometry | Real-data sample tested |
+| Rubin automatic S candidate path | Synthetic positive-path tested; independent real-data validation outstanding |
+| Additional catalogues and authenticated Rubin broker | Adapter implemented; live responses or credentials outstanding |
+| TNS Sandbox round trip and verified reporting configuration | Outstanding |
+| Private remote write and API advisor integration | Credentials and live acceptance outstanding |
+| Multi-day runtime soak, coverage and recovery measurement | Outstanding |
+
+Use a private state directory, monitor due-task age and incomplete windows, and size worker budgets against observed throughput. A five-hour full-registry pass is a target, not a guaranteed service-level result. The default systemd unit is candidate-only, with no remote publication and no submission. Dot can supervise and inspect the service after connectivity has been established. Do not use this checklist as a claim of completed deployment.
+
+To run all tests including PyTorch, install the learning extra in the test environment and run:
+
+```bash
+python -m pip install -e ".[learning,test]"
+python -m pytest -q
+```

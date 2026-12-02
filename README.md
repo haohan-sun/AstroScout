@@ -14,7 +14,7 @@
 
 **Discover the unexpected in time-domain astronomy.**
 
-[Overview](#overview) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Methods](#methods) · [Training](#training--evaluation) · [AEA Research](#active-evidence-acquisition) · [References](#references)
+[Overview](#overview) · [Architecture](#architecture) · [Autonomous Bot](#persistent-autonomous-bot) · [Quickstart](#quickstart) · [Methods](#methods) · [Training](#training--evaluation) · [AEA Research](#active-evidence-acquisition) · [References](#references)
 
 </div>
 
@@ -99,6 +99,61 @@ astroscout-xingming --projects PSP NEXT HMT CSP PAT EAST KATS \
 ```
 
 The bounded web discovery module reads official public archive links when no API is available, follows eligible HTML directory links and records FITS resources. Use `--download 3 --max-mib 100` to download a small sample and inspect FITS headers. Unavailable sources and unverified endpoints are recorded explicitly; a raw image is not a confirmed transient. See [Xingming archive integration](docs/xingming.md).
+
+
+## Persistent autonomous Bot
+
+The development branch extends the research engine with a persistent, evidence-gated candidate-review service. It is ready for controlled candidate-mode deployment tests; unattended scientific reporting is not yet validated.
+
+| Capability | Implementation |
+| :--- | :--- |
+| Long-running survey | SQLite registry, scan inbox, bounded retries, restart recovery and daily database backups |
+| Scientific review | Exact observation IDs, version-bound evidence, multi-round checks, explicit unresolved states |
+| Pixel evidence | Rubin native PSF/WCS/mask diagnostics, original ZTF AVRO triplets, local Xingming difference photometry |
+| Repository maintenance | Permanent numbering, private archive staging, fast-forward-only synchronization |
+| Experimental learning | Frozen-data checksums, chronological training, shadow model registry and independent admission criteria |
+| Reporting | Rubin candidate payload builder, durable TNS outbox, receipt polling, explicit approval and duplicate protection |
+
+```mermaid
+flowchart TD
+    A[Bounded survey ingestion] --> B[Persistent registry and task queue]
+    B --> C[Observation refresh and version check]
+    C --> D[Broker, catalogue, image and history evidence]
+    D --> E{Scientific evidence gate}
+    E -->|Unresolved| B
+    E -->|Report preparation eligible| F[Version-bound candidate payload]
+    F --> G[Explicitly approved TNS outbox]
+    B --> H[Private archive and audit records]
+    H --> I[Experimental training and independent validation]
+    I --> B
+```
+
+### Run the Bot
+
+Use a dedicated private archive checkout and a separate writable state directory. Install optional learning dependencies when training or testing the PyTorch detector.
+
+```bash
+python -m pip install -e ".[learning,test]"
+# Offline registry audit (no network polling or report submission).
+astroscout-bot --archive /srv/astroscout/archive --state /var/lib/astroscout
+# Bounded live candidate-mode cycle.
+astroscout-bot --archive /srv/astroscout/archive --state /var/lib/astroscout --live --discover
+# Continuous candidate mode on a persistent host.
+astroscout-bot --archive /srv/astroscout/archive --state /var/lib/astroscout --live --discover --daemon
+```
+
+See [autonomous review documentation](docs/autonomous_candidate_review.md) and the [deployment guide](deploy/README.md) for optional API credentials, private archive synchronization, local FITS roots and TNS controls. The default daemon does not send external reports or modify human-authored evidence.
+
+### Validation and release boundaries
+
+The final local regression run on 2026-12-03 passed all 199 tests with Python 3.11 and PyTorch 2.12.0+cu130 (CUDA available), with no skipped tests. This is software verification, not a measurement of survey completeness or astrophysical accuracy.
+
+- Original ZTF packet parsing and Xingming fixed-position difference photometry have been exercised on real archived observations. Missing WCS, mask, passband or timing evidence is not cleared by a successful fit.
+- The experimental ZTF ranking baseline measures recorded-positive versus unlabeled-background discrimination (chronological holdout proxy AUC 0.689), not calibrated transient classification.
+- Rubin tag-selected retrieval is not a complete alert stream. Additional broker and catalogue adapters may require credentials or encounter incomplete responses.
+- Real TNS Sandbox acceptance, authenticated private archive publication, representative end-to-end scientific validation and long-running operational acceptance remain deployment gates.
+
+No private candidate identifiers, unpublished observations, credentials or trained weights are included in the public release.
 
 ## Architecture
 
@@ -313,8 +368,15 @@ AstroScout/
 │   ├── transient_search.py
 │   ├── survey_engine.py  Bounded live search and follow-up
 │   ├── transient_review.py
+│   ├── bot_runtime.py   Persistent survey and numbered registry
+│   ├── production_live.py
+│   ├── scientific_assessment.py
+│   ├── archive_sync.py
+│   ├── model_registry.py
+│   ├── tns_outbox.py
 │   └── data/           Survey and catalog interfaces
 ├── scripts/            Live search and offline review
+├── deploy/             Candidate-mode service and configuration
 ├── tests/              Regression tests
 └── pyproject.toml
 ```

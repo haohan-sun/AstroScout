@@ -194,7 +194,11 @@ class Store:
         with self.db:
             old=self.db.execute("SELECT latest_json FROM targets WHERE alias=?",(alias,)).fetchone()[0]
             current=json.loads(old) if old else {}
-            current.update(snapshot=snapshot,results=results)
+            # A partial review must never inherit a previously approved payload.
+            for field in ("decision","checks","assessment","report_payload","report_preparation_error","version"):
+                current.pop(field,None)
+            current.update(snapshot=snapshot,results=results,review_in_progress=True,
+                           pending=["review_in_progress"])
             self.db.execute("UPDATE targets SET latest_json=? WHERE alias=?",(dumps(current),alias))
 
     def finish(self,alias,result,at=None):
@@ -242,7 +246,9 @@ class Store:
             item=dict(r)
             latest=json.loads(item.pop("latest_json")) if r["latest_json"] else {}
             item["decision"]=latest.get("decision")
-            item["pending"]=latest.get("pending",[])
+            item["pending"]=sorted(set(latest.get("pending",[])+
+                                       (latest.get("decision") or {}).get("missing",[])))
+            item["review_in_progress"]=bool(latest.get("review_in_progress"))
             items.append(item)
         return {"schema":SCHEMA,"as_of":datetime.now(UTC).isoformat(),
                 "targets":items,"counts":dict(Counter(x["grade"] for x in items)),
@@ -470,9 +476,10 @@ def main(argv=None):
                             store.setmeta("archive_sync_error",type(e).__name__)
                 # Poll known receipts only. Never auto-send on daemon startup.
                 from .tns_outbox import recover,poll
-                recover(store)
-                for entry in store.db.execute("SELECT event FROM outbox WHERE state='awaiting_reply'").fetchall():
-                    poll(store,entry[0])
+                if a.live:
+                    recover(store)
+                    for entry in store.db.execute("SELECT event FROM outbox WHERE state='awaiting_reply'").fetchall():
+                        poll(store,entry[0])
                 store.export_labels()
                 if a.live:
                     store.backup()
@@ -487,6 +494,7 @@ def main(argv=None):
                         with store.db:
                             store.setmeta("training_error",type(e).__name__)
                 store.export()
+                summary=store.summary()
                 print(dumps({k:summary[k] for k in ("counts","inbox","last_cycle","submitted")}),flush=True)
                 if not a.daemon:
                     break

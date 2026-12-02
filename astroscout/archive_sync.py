@@ -72,9 +72,10 @@ def prepare(root,store):
         elif not folder.is_dir():
             raise ValueError("candidate folder missing")
         # New snapshots and decisions are written only to agent-owned files.
-        if latest.get("snapshot"):
+        if latest.get("snapshot") or latest.get("results"):
             payload={"alias":alias,"oid":r["object_id"],"version":latest.get("version"),
-                     "snapshot":latest["snapshot"],"decision":latest.get("decision"),
+                     "snapshot":latest.get("snapshot",{}),"decision":latest.get("decision"),
+                     "review_in_progress":bool(latest.get("review_in_progress")),
                      "pending":latest.get("pending"),"assessment":latest.get("assessment"),
                      "checks":latest.get("checks"),
                      "result_digests":{k:digest(v) for k,v in latest.get("results",{}).items()}}

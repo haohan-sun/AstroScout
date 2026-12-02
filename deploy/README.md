@@ -42,3 +42,7 @@ duplicate check. Never place credentials in a code or evidence repository.
 Dot may inspect health, review logs and initiate permitted development jobs,
 but the daemon must run on a persistent VM or equivalent service host.
 This directory is a deployment template, not an installed service.
+
+## Original ZTF and Xingming evidence
+
+The runtime reads matching AVRO packets from the private archive, validates exact object/source/exposure IDs, epoch, filter, position and photometry, and falls back to exact IRSA exposure metadata and a bounded alerts.tar.gz retrieval. Missing WCS or mask planes remain unverified even in authentic packets. Use --xmo-root with an explicitly designated local FITS directory to enable fixed-position reanalysis of Xingming candidates. Image coverage requires celestial WCS and unmasked pixels; unknown passband, contradictory times and uncalibrated counts are not silently promoted to reportable photometry. LASAIR_RUBIN_TOKEN enables the additional authenticated Rubin broker; Fink-derived mirrors do not count as independent broker corroboration. GCVS, Legacy Surveys DR10, AllWISE and 2MASS cone evidence is explicitly tracked. A catalogue no-match is not proof of exposure coverage.

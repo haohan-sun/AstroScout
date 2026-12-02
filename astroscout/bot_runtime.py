@@ -332,7 +332,7 @@ def qualify(store,adapter,limit=20):
         except Exception as e:
             store.inbox_result(x,"retry",{"error":type(e).__name__})
 
-def xmo_review(row,folder,prior):
+def xmo_review(row,folder,prior,image_archive=None):
     """Audit XMO archives and requery TNS/catalogs, but no invented image coverage."""
     from .data import scientific_lookup as sl
     target=review.read(folder/"target.json")
@@ -345,12 +345,20 @@ def xmo_review(row,folder,prior):
                 results[name]={"state":result.get("state","queried"),"response":result}
             except Exception as e:
                 results[name]={"state":"unavailable","error":type(e).__name__}
+    if image_archive is not None and ra is not None and dec is not None:
+        try:
+            results["image_coverage"]=review.json_native(image_archive.review(row["AS_alias"],float(ra),float(dec)))
+        except Exception as e:
+            results["image_coverage"]={"state":"unavailable","error":type(e).__name__}
+    else:
+        results["image_coverage"]={"state":"not_configured"}
+    # Keep measurement and event reportability separate, even with local coverage.
     return {"alias":row["AS_alias"],"oid":row["object_id"],"survey":row["survey"],
             "version":None,"snapshot":{},"results":results,"pending":["image_coverage","epoch_ephemeris","historical_photometry","event_identity"],
             "decision":{"grade":"C","report_allowed":False,"decision":"xmo_followup","archive_disposition":target.get("current_report_disposition")}}
 
 def tick(store,archive,*,live=False,discover=False,limit=10,rounds=2,advisor=False,
-         observers=None,adapter=None,wall_seconds=900,report_config=None):
+         observers=None,adapter=None,wall_seconds=900,report_config=None,xmo_root=None):
     deadline=time.monotonic()+wall_seconds
     store.import_archive(archive)
     if not live:
@@ -358,12 +366,17 @@ def tick(store,archive,*,live=False,discover=False,limit=10,rounds=2,advisor=Fal
         return store.summary()
     if adapter is None:
         from .production_live import ProductionLive
-        adapter=ProductionLive(store.root/"fits",observers or {})
+        adapter=ProductionLive(store.root/"fits",observers or {},archive=archive)
     if discover and now()-(store.getmeta("last_scan",0) or 0)>=1800:
         discovery(store)
     if discover:
         qualify(store,adapter,limit=min(limit,10))
-    for entry in store.due(limit):
+    entries=store.due(limit)
+    image_archive=None
+    if xmo_root and any(e["survey"].startswith("XMO") for e in entries):
+        from .xmo_followup import LocalXMO
+        image_archive=LocalXMO(xmo_root,store.root/"xmo")
+    for entry in entries:
         if time.monotonic()>=deadline:
             break
         row=json.loads(entry["row_json"])
@@ -377,7 +390,7 @@ def tick(store,archive,*,live=False,discover=False,limit=10,rounds=2,advisor=Fal
                 result=review.review_one(row,archive/row["folder"],adapter,rounds=rounds,
                     advisor=review.api_advisor if advisor else None,prior=prior,checkpoint=checkpoint)
             else:
-                result=xmo_review(row,archive/row["folder"],prior)
+                result=xmo_review(row,archive/row["folder"],prior,image_archive)
             if report_config and result.get("decision",{}).get("report_allowed") and not result.get("pending"):
                 from .report_builder import build_report
                 try:
@@ -405,6 +418,7 @@ def main(argv=None):
     p.add_argument("--advisor",action="store_true")
     p.add_argument("--archive-remote",help="Explicit private GitHub origin; enables verified fast-forward publication")
     p.add_argument("--archive-branch",default="main")
+    p.add_argument("--xmo-root",type=Path,help="Explicit local Xingming FITS archive root")
     p.add_argument("--report-config",type=Path,help="Operator-verified TNS auxiliary ID mapping; no credentials")
     p.add_argument("--train-trace",type=Path,help="Optional frozen labeled replay trace for weekly shadow-candidate training")
     p.add_argument("--limit",type=int,default=10)
@@ -443,7 +457,7 @@ def main(argv=None):
                         raise
                 summary=tick(store,a.archive,live=a.live,discover=a.discover,limit=a.limit,
                     rounds=a.rounds,advisor=a.advisor,observers={"rubin":a.rubin_observer,"ztf":a.ztf_observer},
-                    report_config=report_config)
+                    report_config=report_config,xmo_root=a.xmo_root)
                 if a.archive_remote:
                     from .archive_sync import sync
                     try:

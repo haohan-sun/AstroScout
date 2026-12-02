@@ -71,9 +71,10 @@ def native_diagnostics(raw,row):
                     native_psf=True)
 
 class ImageCache:
-    def __init__(self,root,budget=6):
+    def __init__(self,root,budget=6,archive=None):
         self.root=Path(root)
         self.budget=budget
+        self.archive=archive
     def get(self,survey,oid,sid,kind):
         from .survey_engine import FINK
         from .data.catalogs import fink_cutout
@@ -128,7 +129,7 @@ class ImageCache:
             version=policy.digest(r)
             try:
                 prior=ra.read(cache)
-                if prior.get("row_digest")==version and prior.get("status")!="unavailable":
+                if prior.get("row_digest")==version and prior.get("status")!="unavailable" and (survey!="ztf" or prior.get("packet_identity_verified") is True):
                     items.append(prior);continue
             except (OSError,ValueError):
                 pass
@@ -137,6 +138,16 @@ class ImageCache:
             new+=1
             d={"source_id":sid,"night":night(r),"visit":str(r.get("r:visit",sid)),"row_digest":version}
             try:
+                if survey=="ztf":
+                    from .ztf_original import acquire
+                    original=acquire(self.archive,cache.parent,oid,r)
+                    if original.get("packet_identity_verified"):
+                        d.update(original)
+                        if original["triplet_complete"] and original.get("status")!="unavailable":
+                            ra.atomic(cache,d)
+                        items.append(d)
+                        continue
+                    d["original_alert_attempt"]=original
                 raw,meta=self.get(survey,oid,sid,"Difference")
                 if survey=="rubin":
                     result=native_diagnostics(raw,r)
@@ -166,13 +177,18 @@ class ImageCache:
                 "response":items,"summary":summary,"available_sources":len(good),"missing_sources":missing}
 
 class ProductionLive(ra.Live):
-    def __init__(self,work,observers,*,image_budget=6):
+    def __init__(self,work,observers,*,image_budget=6,archive=None):
         super().__init__(work,observers)
-        self.cache=ImageCache(work,budget=image_budget)
+        self.cache=ImageCache(work,budget=image_budget,archive=archive)
     def __call__(self,task,row,snap):
         if task=="image" and ra.version(row,snap):
             return self.cache.inspect(row,snap)
         result=super().__call__(task,row,snap)
+        if task=="broker_crosscheck" and row["survey"].lower()=="rubin":
+            from .extra_sources import lasair_rubin
+            other=lasair_rubin(row["object_id"],snap.get("rows",[]))
+            result={"state":other["state"],"response":other,
+                    "mirror_context":result,"scope":"same survey; independent broker, not independent exposure"}
         if task=="catalogs":
             from .data import scientific_lookup as sl
             pos=(snap.get("review") or {}).get("position") or snap.get("position") or {}
@@ -181,6 +197,14 @@ class ProductionLive(ra.Live):
                 query=sl.adql(x,y,5,'"VII/294/catalog"',"*","RAJ2000","DEJ2000")
                 q=sl.tap(sl.VIZIER,query,"vizier_milliquas")
                 result["response"]["milliquas"]=[q]
+                from .extra_sources import extra_catalogs
+                extras=extra_catalogs(x,y)
+                result["response"].update(extras)
+                # Additional sources are tracked explicitly; no-match is not assumed coverage.
+                for source,attempts in extras.items():
+                    if not any(a.get("state") in ("match","no_match") and not a.get("truncated") for a in attempts):
+                        result["state"]="incomplete"
+                        result.setdefault("missing",[]).append(source)
                 if q.get("state") not in ("match","no_match") or q.get("truncated"):
                     result["state"]="incomplete"
                     result.setdefault("missing",[]).append("milliquas")

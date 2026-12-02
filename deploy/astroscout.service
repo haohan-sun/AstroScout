@@ -1,0 +1,25 @@
+[Unit]
+Description=AstroScout persistent survey bot (candidate mode)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=astroscout
+Group=astroscout
+WorkingDirectory=/opt/astroscout
+EnvironmentFile=-/etc/astroscout/bot.env
+ExecStart=/opt/astroscout/.venv/bin/python -m astroscout.bot_runtime --archive /srv/astroscout/archive --state /var/lib/astroscout --live --discover --daemon --limit 10 --rounds 2
+Restart=on-failure
+RestartSec=60
+TimeoutStopSec=300
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/astroscout /srv/astroscout/archive
+StateDirectory=astroscout
+
+[Install]
+WantedBy=multi-user.target

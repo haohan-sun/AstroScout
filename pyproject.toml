@@ -22,6 +22,10 @@ test = ["pytest>=8,<10"]
 [project.scripts]
 astroscout = "astroscout.cli:main"
 astroscout-review-agent = "astroscout.review_agent:main"
+astroscout-bot = "astroscout.bot_runtime:main"
+astroscout-tns-outbox = "astroscout.tns_outbox:main"
+astroscout-archive-sync = "astroscout.archive_sync:main"
+astroscout-train-registry = "astroscout.model_registry:main"
 astroscout-survey = "astroscout.survey_engine:main"
 astroscout-xingming = "astroscout.data.xingming:main"
 astroscout-lookup = "astroscout.data.scientific_lookup:main"

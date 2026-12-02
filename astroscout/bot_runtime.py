@@ -1,0 +1,487 @@
+"""Private persistent runtime for the autonomous survey agent.
+
+One writer per state directory, SQLite transactions, versioned evidence,
+fair retry scheduling, explicit scan coverage, and read-only default mode.
+No production TNS submission in the daemon.
+"""
+from __future__ import annotations
+import argparse
+import contextlib
+import csv
+import hashlib
+import json
+import math
+import os
+import re
+import signal
+import sqlite3
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from collections import Counter
+from . import candidate_review as policy
+from . import review_agent as review
+
+UTC=timezone.utc
+SCHEMA=1
+XMO=re.compile(r"XMO\d{8}J\d{8}[PN]\d{7,8}")
+def now():
+    return time.time()
+
+def dumps(x):
+    return json.dumps(x,sort_keys=True,ensure_ascii=False,allow_nan=False)
+
+@contextlib.contextmanager
+def exclusive(path):
+    """Kernel releases lock even if process is killed. Do not unlink lockfile."""
+    path.parent.mkdir(parents=True,exist_ok=True)
+    with path.open("a+b") as f:
+        f.seek(0,2)
+        if f.tell()==0:
+            f.write(b"0"); f.flush()
+        f.seek(0)
+        if os.name=="nt":
+            import msvcrt
+            msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1)
+            try: yield
+            finally:
+                f.seek(0); msvcrt.locking(f.fileno(),msvcrt.LK_UNLCK,1)
+        else:
+            import fcntl
+            fcntl.flock(f.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+            try: yield
+            finally: fcntl.flock(f.fileno(),fcntl.LOCK_UN)
+
+class Store:
+    def __init__(self, root):
+        self.root=Path(root).resolve()
+        self.root.mkdir(parents=True,exist_ok=True)
+        self.db=sqlite3.connect(self.root/"state.sqlite3",timeout=30)
+        self.db.row_factory=sqlite3.Row
+        self.db.execute("PRAGMA journal_mode=WAL")
+        self.db.execute("PRAGMA synchronous=FULL")
+        self.db.execute("PRAGMA foreign_keys=ON")
+        if self.db.execute("PRAGMA user_version").fetchone()[0] not in (0,SCHEMA):
+            raise ValueError("unsupported database schema")
+        self.db.executescript("""
+        CREATE TABLE IF NOT EXISTS targets(
+          alias TEXT PRIMARY KEY, oid TEXT NOT NULL UNIQUE, survey TEXT NOT NULL,
+          row_json TEXT NOT NULL, origin TEXT NOT NULL, next_due REAL NOT NULL,
+          last_review REAL, grade TEXT NOT NULL DEFAULT 'unreviewed', failures INTEGER NOT NULL DEFAULT 0,
+          latest_json TEXT);
+        CREATE TABLE IF NOT EXISTS attempts(
+          id INTEGER PRIMARY KEY, alias TEXT NOT NULL REFERENCES targets(alias),
+          time REAL NOT NULL, task TEXT NOT NULL, version TEXT, state TEXT NOT NULL,
+          sha TEXT NOT NULL, payload TEXT NOT NULL);
+        CREATE INDEX IF NOT EXISTS attempts_alias ON attempts(alias,id);
+        CREATE TABLE IF NOT EXISTS scans(
+          id INTEGER PRIMARY KEY, provider TEXT NOT NULL, start REAL NOT NULL,
+          end REAL NOT NULL, state TEXT NOT NULL, manifest TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS inbox(
+          survey TEXT NOT NULL, oid TEXT NOT NULL, first_seen REAL NOT NULL,
+          next_due REAL NOT NULL, attempts INTEGER NOT NULL DEFAULT 0,
+          state TEXT NOT NULL DEFAULT 'pending', payload TEXT,
+          PRIMARY KEY(survey,oid));
+        CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS outbox(
+          event TEXT PRIMARY KEY, version TEXT NOT NULL, digest TEXT NOT NULL,
+          payload TEXT NOT NULL, state TEXT NOT NULL, remote_id TEXT, response TEXT,
+          updated REAL NOT NULL);
+        PRAGMA user_version=1;
+        """)
+        self.db.commit()
+
+    def close(self):
+        self.db.close()
+
+    def setmeta(self,k,v):
+        self.db.execute("INSERT INTO meta VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",(k,dumps(v)))
+
+    def getmeta(self,k,default=None):
+        r=self.db.execute("SELECT value FROM meta WHERE key=?",(k,)).fetchone()
+        return json.loads(r[0]) if r else default
+
+    def import_archive(self,archive):
+        rows=policy.index(archive)
+        a=review.audit(archive,rows)
+        if a["duplicate_aliases"] or a["metadata_mismatches"]:
+            raise ValueError("archive identity conflicts")
+        # Import validated legacy XMO folders, not just indexed rows.
+        for entry in a["legacy_entries"]:
+            if entry["survey"] not in ("XMO","XMO-HMT") or not XMO.fullmatch(entry["oid"]):
+                continue
+            alias,oid=entry["alias"],entry["oid"]
+            if not policy.ALIAS.fullmatch(alias):
+                continue
+            folder=archive/(alias+"_"+oid)
+            if folder.is_symlink() or not folder.resolve().is_relative_to(archive.resolve()):
+                raise ValueError("unsafe legacy folder")
+            if (folder/"target.json").is_symlink():
+                raise ValueError("unsafe legacy target metadata")
+            t=review.read(folder/"target.json")
+            rows.append({"AS_alias":alias,"object_id":oid,"survey":entry["survey"],
+                         "folder":folder.name,"status":t.get("status","followup_unresolved"),
+                         "external_TNS":t.get("external_TNS") or ""})
+        recognized={r["folder"] for r in rows}
+        unknown=set(a["unindexed_numbered_folders"])-recognized
+        if unknown:
+            raise ValueError("unrecognized numbered folders: "+str(sorted(unknown)))
+        self.db.execute("BEGIN IMMEDIATE")
+        try:
+            for r in rows:
+                self._register(r,"archive",now())
+            self.setmeta("archive_audit",a)
+            self.setmeta("archive_imported",now())
+            self.db.commit()
+        except BaseException:
+            self.db.rollback(); raise
+        return a
+
+    def _register(self,r,origin,due):
+        alias,oid,survey=r["AS_alias"],r["object_id"],r["survey"]
+        if not policy.ALIAS.fullmatch(alias) or r["folder"]!=alias+"_"+oid:
+            raise ValueError("invalid identity")
+        if not ((survey.lower() in ("ztf","rubin") and policy.OID.fullmatch(oid)
+                 and (survey.lower()=="ztf")==oid.startswith("ZTF")) or
+                (survey in ("XMO","XMO-HMT") and XMO.fullmatch(oid))):
+            raise ValueError("invalid survey/object")
+        existing=self.db.execute("SELECT * FROM targets WHERE alias=? OR oid=?",(alias,oid)).fetchall()
+        if existing:
+            if len(existing)!=1 or existing[0]["alias"]!=alias or existing[0]["oid"]!=oid or existing[0]["survey"].lower()!=survey.lower():
+                raise ValueError("permanent numbering conflict")
+            if origin=="archive":
+                self.db.execute("UPDATE targets SET row_json=?,origin='archive' WHERE alias=?",(dumps(r),alias))
+                if r.get("status")=="externally_reported" and policy.TNS_NAME.fullmatch(r.get("external_TNS") or ""):
+                    self.db.execute("UPDATE targets SET grade='R' WHERE alias=?",(alias,))
+            return alias
+        grade="R" if r.get("status")=="externally_reported" and policy.TNS_NAME.fullmatch(r.get("external_TNS") or "") else "unreviewed"
+        self.db.execute("INSERT INTO targets(alias,oid,survey,row_json,origin,next_due,grade) VALUES (?,?,?,?,?,?,?)",
+                        (alias,oid,survey,dumps(r),origin,due,grade))
+        return alias
+
+    def allocate(self,survey,oid):
+        """Single database allocator. No cross-survey merge by proximity."""
+        self.db.execute("BEGIN IMMEDIATE")
+        try:
+            old=self.db.execute("SELECT alias,survey FROM targets WHERE oid=?",(oid,)).fetchone()
+            if old:
+                if old["survey"].lower()!=survey.lower():
+                    raise ValueError("object collision")
+                alias=old["alias"]
+            else:
+                maximum=max((int(r[0][3:]) for r in self.db.execute("SELECT alias FROM targets")),default=0)
+                alias=f"AS-{maximum+1:03d}"
+                r={"AS_alias":alias,"object_id":oid,"survey":survey,"folder":alias+"_"+oid,
+                   "status":"followup_unresolved","external_TNS":""}
+                self._register(r,"discovery",now())
+            self.db.commit()
+            return alias
+        except BaseException:
+            self.db.rollback(); raise
+
+    def due(self,limit,at=None):
+        at=now() if at is None else at
+        # Oldest due first; avoids starvation of C-grade entries.
+        return self.db.execute("SELECT * FROM targets WHERE next_due<=? ORDER BY next_due,alias LIMIT ?",(at,limit)).fetchall()
+
+    def journal(self,alias,item):
+        sha=policy.digest(item)
+        with self.db:
+            self.db.execute("INSERT INTO attempts(alias,time,task,version,state,sha,payload) VALUES (?,?,?,?,?,?,?)",
+                (alias,now(),item["task"],item.get("version"),item["state"],sha,dumps(item)))
+
+    def checkpoint(self,alias,snapshot,results):
+        with self.db:
+            old=self.db.execute("SELECT latest_json FROM targets WHERE alias=?",(alias,)).fetchone()[0]
+            current=json.loads(old) if old else {}
+            current.update(snapshot=snapshot,results=results)
+            self.db.execute("UPDATE targets SET latest_json=? WHERE alias=?",(dumps(current),alias))
+
+    def finish(self,alias,result,at=None):
+        at=now() if at is None else at
+        grade=result["decision"]["grade"]
+        pending=result.get("pending",[])
+        if grade not in ("R","P","D"):
+            pending=list(pending)+list(result["decision"].get("missing",[]))
+        failed=bool(pending)
+        with self.db:
+            prior=self.db.execute("SELECT failures FROM targets WHERE alias=?",(alias,)).fetchone()[0]
+            fail=prior+1 if failed else 0
+            interval=3600 if grade in ("A","A+","S") else 18000
+            if grade in ("R","P","D"): interval=86400
+            if failed and grade not in ("R","P","D"):
+                interval=min(interval, min(3600,300*2**min(fail,4)))
+            self.db.execute("UPDATE targets SET latest_json=?,grade=?,last_review=?,next_due=?,failures=? WHERE alias=?",
+                            (dumps(result),grade,at,at+interval,fail,alias))
+
+    def enqueue(self,survey,oids,manifest,start,end):
+        state="complete_window" if manifest and all(x["state"]=="ok" for x in manifest) else "incomplete_window"
+        with self.db:
+            self.db.execute("INSERT INTO scans(provider,start,end,state,manifest) VALUES (?,?,?,?,?)",
+                            (survey,start,end,state,dumps(manifest)))
+            for oid in sorted(oids):
+                self.db.execute("INSERT OR IGNORE INTO inbox(survey,oid,first_seen,next_due) VALUES (?,?,?,?)",
+                                (survey,oid,now(),now()))
+            if state=="complete_window":
+                self.setmeta("watermark:"+survey,end)
+        return state
+
+    def pending_inbox(self,limit):
+        return self.db.execute("SELECT * FROM inbox WHERE state!='registered' AND next_due<=? ORDER BY next_due,first_seen LIMIT ?",
+                               (now(),limit)).fetchall()
+
+    def inbox_result(self,row,state,payload):
+        with self.db:
+            self.db.execute("UPDATE inbox SET state=?,payload=?,attempts=attempts+1,next_due=? WHERE survey=? AND oid=?",
+                            (state,dumps(payload),now()+min(86400,900*2**min(row["attempts"],6)),row["survey"],row["oid"]))
+
+    def summary(self):
+        rows=self.db.execute("SELECT alias,oid,survey,origin,grade,last_review,next_due,failures,latest_json FROM targets ORDER BY alias").fetchall()
+        items=[]
+        for r in rows:
+            item=dict(r)
+            latest=json.loads(item.pop("latest_json")) if r["latest_json"] else {}
+            item["decision"]=latest.get("decision")
+            item["pending"]=latest.get("pending",[])
+            items.append(item)
+        return {"schema":SCHEMA,"as_of":datetime.now(UTC).isoformat(),
+                "targets":items,"counts":dict(Counter(x["grade"] for x in items)),
+                "inbox":dict(self.db.execute("SELECT state,count(*) FROM inbox GROUP BY state").fetchall()),
+                "scans":[dict(x) for x in self.db.execute("SELECT provider,start,end,state FROM scans ORDER BY id DESC LIMIT 20")],
+                "last_scan":self.getmeta("last_scan"),"last_cycle":self.getmeta("last_cycle"),
+                "archive_sync":self.getmeta("archive_sync"),"archive_sync_error":self.getmeta("archive_sync_error"),
+                "shadow_model":self.getmeta("shadow_model"),"training_error":self.getmeta("training_error"),
+                "archive_audit":self.getmeta("archive_audit"),
+                "outbox":dict(self.db.execute("SELECT state,count(*) FROM outbox GROUP BY state").fetchall()),
+                "submitted":self.db.execute("SELECT count(*) FROM outbox WHERE state='production_confirmed'").fetchone()[0]}
+
+    def export(self):
+        review.atomic(self.root/"status.json",self.summary())
+
+    def backup(self):
+        target=self.root/"backups"
+        target.mkdir(exist_ok=True)
+        tag=datetime.now(UTC).strftime("%Y%m%d")
+        path=target/(tag+".sqlite3")
+        if path.exists():
+            return
+        tmp=target/(tag+".tmp")
+        conn=sqlite3.connect(tmp)
+        try:
+            self.db.backup(conn)
+            check=conn.execute("PRAGMA integrity_check").fetchone()[0]
+            if check!="ok":
+                raise ValueError("backup integrity check failed")
+        finally:
+            conn.close()
+        os.replace(tmp,path)
+
+    def export_labels(self):
+        labels=[]
+        for t in self.db.execute("SELECT * FROM targets ORDER BY alias"):
+            r=json.loads(t["row_json"])
+            latest=json.loads(t["latest_json"]) if t["latest_json"] else {}
+            reported=r.get("status")=="externally_reported" and policy.TNS_NAME.fullmatch(r.get("external_TNS") or "")
+            labels.append({"oid":t["oid"],"survey":t["survey"],"group":t["oid"],
+                           "label":"reported_candidate" if reported else None,
+                           "label_source":"archive_external_report" if reported else "unlabeled",
+                           "version":latest.get("version")})
+        review.atomic(self.root/"labels.json",labels)
+
+def discovery(store, *, hours=6, pages=5, limit=100):
+    from . import survey_engine as se
+    end=now()
+    for survey in ("ztf","rubin"):
+        # Explicitly overlap windows; do not advance on truncated or failed query.
+        watermark=store.getmeta("watermark:"+survey)
+        desired=(watermark-1800) if watermark is not None else end-hours*3600
+        start=max(end-7*86400,desired)
+        a,b=datetime.fromtimestamp(start,UTC),datetime.fromtimestamp(end,UTC)
+        if survey=="ztf":
+            ids,manifest=se.discover_ztf(a,b,100,pages)
+        else:
+            ids,manifest=se.discover_rubin(a,b,limit)
+            # Tag-filtered REST is not a complete unfiltered alert feed.
+            manifest.append({"provider":"fink","state":"tag_selected_scope"})
+        if desired<start:
+            manifest.append({"provider":survey,"state":"older_gap_unresolved","start":desired,"end":start})
+        store.enqueue(survey,ids,manifest,start,end)
+    with store.db:
+        store.setmeta("last_scan",end)
+
+def qualify(store,adapter,limit=20):
+    for x in store.pending_inbox(limit):
+        oid,survey=x["oid"],x["survey"]
+        old=store.db.execute("SELECT alias FROM targets WHERE oid=?",(oid,)).fetchone()
+        if old:
+            store.inbox_result(x,"registered",{"alias":old[0]}); continue
+        try:
+            r=review.json_native(adapter("sync",{"survey":survey,"object_id":oid},{}))
+            snap=r.get("snapshot",{})
+            rr=snap.get("review",{})
+            pos=snap.get("position") or {}
+            nights=snap.get("event_nights",rr.get("independent_nights",0))
+            if (r.get("state")=="complete" and review.version({"survey":survey,"object_id":oid},snap)
+                    and rr.get("disposition")=="review" and nights>=2
+                    and isinstance(pos.get("max_offset_arcsec"),(int,float)) and pos["max_offset_arcsec"]<=.8):
+                alias=store.allocate(survey,oid)
+                store.checkpoint(alias,snap,{})
+                store.inbox_result(x,"registered",{"alias":alias,"version":review.version({"survey":survey,"object_id":oid},snap)})
+            else:
+                store.inbox_result(x,"followup",r)
+        except Exception as e:
+            store.inbox_result(x,"retry",{"error":type(e).__name__})
+
+def xmo_review(row,folder,prior):
+    """Audit XMO archives and requery TNS/catalogs, but no invented image coverage."""
+    from .data import scientific_lookup as sl
+    target=review.read(folder/"target.json")
+    ra,dec=target.get("ra_deg"),target.get("dec_deg")
+    results={}
+    if ra is not None and dec is not None:
+        for name,call in (("tns",lambda:sl.tns_lookup(ra,dec)),("catalogs",lambda:sl.catalogs(ra,dec))):
+            try:
+                result=review.json_native(call())
+                results[name]={"state":result.get("state","queried"),"response":result}
+            except Exception as e:
+                results[name]={"state":"unavailable","error":type(e).__name__}
+    return {"alias":row["AS_alias"],"oid":row["object_id"],"survey":row["survey"],
+            "version":None,"snapshot":{},"results":results,"pending":["image_coverage","epoch_ephemeris","historical_photometry","event_identity"],
+            "decision":{"grade":"C","report_allowed":False,"decision":"xmo_followup","archive_disposition":target.get("current_report_disposition")}}
+
+def tick(store,archive,*,live=False,discover=False,limit=10,rounds=2,advisor=False,
+         observers=None,adapter=None,wall_seconds=900,report_config=None):
+    deadline=time.monotonic()+wall_seconds
+    store.import_archive(archive)
+    if not live:
+        store.export()
+        return store.summary()
+    if adapter is None:
+        from .production_live import ProductionLive
+        adapter=ProductionLive(store.root/"fits",observers or {})
+    if discover and now()-(store.getmeta("last_scan",0) or 0)>=1800:
+        discovery(store)
+    if discover:
+        qualify(store,adapter,limit=min(limit,10))
+    for entry in store.due(limit):
+        if time.monotonic()>=deadline:
+            break
+        row=json.loads(entry["row_json"])
+        prior=json.loads(entry["latest_json"]) if entry["latest_json"] else {}
+        alias=entry["alias"]
+        try:
+            if row["survey"].lower() in ("ztf","rubin"):
+                def checkpoint(snap,results,item):
+                    store.journal(alias,item)
+                    store.checkpoint(alias,snap,results)
+                result=review.review_one(row,archive/row["folder"],adapter,rounds=rounds,
+                    advisor=review.api_advisor if advisor else None,prior=prior,checkpoint=checkpoint)
+            else:
+                result=xmo_review(row,archive/row["folder"],prior)
+            if report_config and result.get("decision",{}).get("report_allowed") and not result.get("pending"):
+                from .report_builder import build_report
+                try:
+                    result["report_payload"]=build_report(row,result,report_config)
+                except Exception as e:
+                    result["report_preparation_error"]=type(e).__name__
+            store.finish(alias,result)
+        except Exception as e:
+            # Keep last good data, record failure without advancing a scientific grade.
+            store.journal(alias,{"task":"runtime","state":"unavailable","error":type(e).__name__})
+            with store.db:
+                store.db.execute("UPDATE targets SET next_due=?,failures=failures+1 WHERE alias=?",(now()+600,alias))
+    with store.db:
+        store.setmeta("last_cycle",now())
+    store.export()
+    return store.summary()
+
+def main(argv=None):
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--archive",type=Path,required=True)
+    p.add_argument("--state",type=Path,required=True)
+    p.add_argument("--live",action="store_true")
+    p.add_argument("--discover",action="store_true")
+    p.add_argument("--daemon",action="store_true")
+    p.add_argument("--advisor",action="store_true")
+    p.add_argument("--archive-remote",help="Explicit private GitHub origin; enables verified fast-forward publication")
+    p.add_argument("--archive-branch",default="main")
+    p.add_argument("--report-config",type=Path,help="Operator-verified TNS auxiliary ID mapping; no credentials")
+    p.add_argument("--train-trace",type=Path,help="Optional frozen labeled replay trace for weekly shadow-candidate training")
+    p.add_argument("--limit",type=int,default=10)
+    p.add_argument("--rounds",type=int,default=2)
+    p.add_argument("--interval",type=int,default=60)
+    p.add_argument("--rubin-observer",default="X05")
+    p.add_argument("--ztf-observer",default="I41")
+    a=p.parse_args(argv)
+    if a.state.resolve().is_relative_to(a.archive.resolve()):
+        p.error("state must be outside private archive")
+    if not 1<=a.limit<=100 or not 1<=a.rounds<=5 or a.interval<30:
+        p.error("invalid runtime budget")
+    if a.archive_remote and not a.live:
+        p.error("archive publication requires live mode")
+    if (a.daemon or a.discover) and not a.live:
+        p.error("daemon/discovery requires live mode")
+    report_config=review.read(a.report_config) if a.report_config else None
+    stop=False
+    def shutdown(*_):
+        nonlocal stop
+        stop=True
+    signal.signal(signal.SIGINT,shutdown)
+    signal.signal(signal.SIGTERM,shutdown)
+    with exclusive(a.state/"runtime.lock"):
+        store=Store(a.state)
+        try:
+            while not stop:
+                # Refresh private checkout before any number allocation.
+                if a.archive_remote:
+                    from .archive_sync import sync
+                    try:
+                        sync(store,a.archive,a.archive_remote,a.archive_branch,push=False)
+                    except Exception as e:
+                        with store.db:
+                            store.setmeta("archive_sync_error",type(e).__name__)
+                        raise
+                summary=tick(store,a.archive,live=a.live,discover=a.discover,limit=a.limit,
+                    rounds=a.rounds,advisor=a.advisor,observers={"rubin":a.rubin_observer,"ztf":a.ztf_observer},
+                    report_config=report_config)
+                if a.archive_remote:
+                    from .archive_sync import sync
+                    try:
+                        published=sync(store,a.archive,a.archive_remote,a.archive_branch,push=True)
+                        with store.db:
+                            store.setmeta("archive_sync",published)
+                            store.setmeta("archive_sync_error",None)
+                    except Exception as e:
+                        with store.db:
+                            store.setmeta("archive_sync_error",type(e).__name__)
+                # Poll known receipts only. Never auto-send on daemon startup.
+                from .tns_outbox import recover,poll
+                recover(store)
+                for entry in store.db.execute("SELECT event FROM outbox WHERE state='awaiting_reply'").fetchall():
+                    poll(store,entry[0])
+                store.export_labels()
+                if a.live:
+                    store.backup()
+                if a.train_trace and a.live and now()-(store.getmeta("last_training",0) or 0)>=7*86400:
+                    from .model_registry import train
+                    try:
+                        mid,_=train(a.train_trace,store.root/"models")
+                        with store.db:
+                            store.setmeta("last_training",now())
+                            store.setmeta("shadow_model",mid)
+                    except Exception as e:
+                        with store.db:
+                            store.setmeta("training_error",type(e).__name__)
+                store.export()
+                print(dumps({k:summary[k] for k in ("counts","inbox","last_cycle","submitted")}),flush=True)
+                if not a.daemon:
+                    break
+                end=time.monotonic()+a.interval
+                while not stop and time.monotonic()<end:
+                    time.sleep(1)
+        finally:
+            store.close()
+    return 0
+
+if __name__=="__main__":
+    raise SystemExit(main())

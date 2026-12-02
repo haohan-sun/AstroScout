@@ -17,7 +17,7 @@ TASKS = ("sync", "broker_crosscheck", "tns", "catalogs", "history", "minor_plane
 CATALOGS = ("gaia", "simbad", "vsx", "ned", "panstarrs")
 DONE = {"complete", "match", "no_match", "nearby_objects", "outside_nominal_coverage",
         "earlier_coverage", "earlier_signal_review", "no_pre_discovery_coverage",
-        "point_source", "multi_night_point_source"}
+        "point_source", "multi_night_point_source", "unverified_or_ambiguous"}
 
 def read(path):
     return policy.read_json(path)
@@ -140,6 +140,9 @@ class Live:
             if survey=="ztf":
                 item["rows"]=[dict(r,oid=r.get("oid",oid)) for r in item["rows"]]
             item["fetched_utc"]=now.isoformat()
+            if isinstance(item.get("review"),dict):
+                item["review"]["quality_nights"]=item.get("event_nights",0)
+                item["review"]["quality_rows"]=item["review"].get("quality_detections",0)
             return {"state":"complete","snapshot":item}
         if not version(row,snap):
             return {"state":"not_checked","reason":"no_valid_snapshot"}
@@ -248,13 +251,33 @@ class Live:
             return {"state":state,"response":items,"summary":summary,"available_nights":len(nights),"sampled_nights":len(keys)}
         raise ValueError("unknown task")
 
-def review_one(row,folder,adapter=None,*,rounds=3,advisor=None):
+def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkpoint=None):
     try:
         snap=read(folder/"cloud-followup"/"latest.json")
     except (OSError,ValueError):
         snap={}
+    prior=prior or {}
+    previous=prior.get("snapshot",{})
+    def timestamp(s):
+        try:
+            return policy.instant(s["fetched_utc"])
+        except (KeyError,ValueError,TypeError,AttributeError):
+            return datetime.min.replace(tzinfo=UTC)
+    if version(row,previous) and timestamp(previous)>=timestamp(snap):
+        snap=previous
     initial=version(row,snap)
     results,attempts,checks={},[],{}
+    if initial:
+        for task,item in prior.get("results",{}).items():
+            if task=="sync" or task not in TASKS or not isinstance(item,dict) or item.get("version")!=initial or not complete(item):
+                continue
+            try:
+                age=(datetime.now(UTC)-policy.instant(item["checked_utc"])).total_seconds()
+                ttl=600 if task=="tns" else 21600 if task=="catalogs" else 86400
+                if 0<=age<=ttl:
+                    results[task]=item
+            except (ValueError,TypeError,KeyError,AttributeError):
+                pass
     if adapter:
         for turn in range(rounds):
             pending=[k for k in TASKS if not complete(results.get(k,{}))
@@ -284,26 +307,17 @@ def review_one(row,folder,adapter=None,*,rounds=3,advisor=None):
                 results[task]=item
                 attempts.append({"round":turn+1,"task":task,"state":item["state"],
                     "version":item["version"],"response_sha256":policy.digest(item),"result":item})
+                if checkpoint:
+                    checkpoint(snap,results,attempts[-1])
     v=version(row,snap)
-    def record(task,state,provider):
-        item=results[task]
-        return {"state":state,"provider":provider,"oid":row["object_id"],"version":v,
-                "reference":"report.json/results/"+task,"response_sha256":policy.digest(item),
-                "checked_utc":item["checked_utc"]}
-    tns=results.get("tns",{})
-    response=tns.get("response",{})
-    synced=results.get("sync",{}).get("state")=="complete"
-    if v and synced and tns.get("state")=="no_match" and response.get("authority") in ("official_api","official_public_web"):
-        checks["tns"]=record("tns","no_match",response["authority"])
-    minor=results.get("minor_planet",{})
-    if v and synced and minor.get("state")=="complete" and minor.get("all_no_match") is True:
-        checks["minor_planet"]=record("minor_planet","no_match_verified","skybot")
-    # Fit, history and catalog proximity alone are not identity verification.
+    from .scientific_assessment import assess
+    assessment=assess(row,snap,results,v)
+    checks=assessment["checks"]
     decision=policy.decide(row,snap,{"checks":checks},now=datetime.now(UTC))
     return {"alias":row["AS_alias"],"oid":row["object_id"],"survey":row["survey"],
             "initial_version":initial,"version":v,"snapshot":snap,"decision":decision,
             "results":results,"attempts":attempts,"pending":[k for k in TASKS if not complete(results.get(k,{}))],
-            "checks":checks,"submitted":0}
+            "checks":checks,"assessment":assessment,"submitted":0}
 
 def labels(rows,results,historical):
     out=[]

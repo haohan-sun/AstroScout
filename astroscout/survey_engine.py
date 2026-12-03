@@ -30,6 +30,7 @@ UTC = timezone.utc
 INSPECTION_RETRY_STATES = {"unavailable","empty_response","observation_conflict"}
 TNS_COMPLETED_STATES = {"match","no_match"}
 CATALOG_COMPLETED_STATES = TNS_COMPLETED_STATES | {"outside_nominal_coverage"}
+REQUIRED_PUBLIC_CATALOGS = frozenset(("gaia","simbad","vsx","ned","panstarrs"))
 
 def identifier(value, survey):
     if isinstance(value, bool) or not isinstance(value, (str, int)):
@@ -124,8 +125,10 @@ def discover_rubin(start, end, limit, tags=TAGS, query=request_json):
         try:
             rows=records(query("POST",FINK+"tags",payload={
                 "tag":tag,"n":str(limit),"startdate":start.strftime("%Y-%m-%d %H:%M:%S"),
+                "stopdate":end.strftime("%Y-%m-%d %H:%M:%S"),
                 "columns":"r:diaObjectId,r:midpointMjdTai","output-format":"json"}))
             current=set()
+            outside=0
             for row in rows:
                 oid=identifier(row["r:diaObjectId"],"rubin")
                 mjd=number(row.get("r:midpointMjdTai"))
@@ -133,9 +136,12 @@ def discover_rubin(start, end, limit, tags=TAGS, query=request_json):
                     raise ValueError("missing alert epoch")
                 if lo <= mjd <= hi:
                     current.add(oid)
+                elif mjd < lo-1e-6 or mjd > hi+1e-6:
+                    outside+=1
             ids.update(current)
             manifest.append({"provider":"fink","tag":tag,"rows":len(rows),"in_window_objects":len(current),
-                             "state":"budget_limit" if len(rows)>=limit else "ok"})
+                             "outside_window_rows":outside,
+                             "state":"window_mismatch" if outside else "budget_limit" if len(rows)>=limit else "ok"})
         except Exception as exc:
             manifest.append({"provider":"fink","tag":tag,"state":"unavailable",
                              "error_type":type(exc).__name__})
@@ -341,20 +347,33 @@ def inspect(survey,oid,cutoff_mjd,query=request_json,*,end_mjd=None):
         return {"survey":survey,"oid":oid,"state":"unavailable","error_type":type(exc).__name__}
 
 
-def inspection_needs_retry(item):
-    return (
-        item["state"] in INSPECTION_RETRY_STATES or item.get("mirror_state")=="unavailable"
-        or (isinstance(item.get("official_tns"),dict)
-            and item["official_tns"]["state"] not in TNS_COMPLETED_STATES)
-        or any(not any(r["state"] in CATALOG_COMPLETED_STATES and not r.get("truncated") for r in attempts)
-               for attempts in item.get("catalog_evidence",{}).values())
-    )
+def verification_tasks(item,tns_limit=0,catalog_limit=0):
+    candidate=item.get("state")=="candidate_review"
+    eligible=candidate and bool(item.get("position"))
+    out={}
+    tns=item.get("official_tns")
+    if isinstance(tns,dict):
+        out["tns"]="complete" if tns.get("state") in TNS_COMPLETED_STATES else "retry"
+    else:
+        out["tns"]=("pending_budget" if eligible else "missing_position") if candidate and tns_limit else "disabled" if candidate else "not_applicable"
+    cat=item.get("catalog_evidence")
+    if isinstance(cat,dict) and cat:
+        out["catalogs"]="complete" if REQUIRED_PUBLIC_CATALOGS<=cat.keys() and all(
+            isinstance(cat[k],list) and any(isinstance(r,dict) and r.get("state") in CATALOG_COMPLETED_STATES and not r.get("truncated") for r in cat[k])
+            for k in REQUIRED_PUBLIC_CATALOGS) else "retry"
+    else:
+        out["catalogs"]=("pending_budget" if eligible else "missing_position") if candidate and catalog_limit else "disabled" if candidate else "not_applicable"
+    return out
+
+def inspection_needs_retry(item,tns_limit=0,catalog_limit=0):
+    return (item["state"] in INSPECTION_RETRY_STATES or item.get("mirror_state")=="unavailable"
+            or any(v in ("retry","pending_budget","missing_position") for v in verification_tasks(item,tns_limit,catalog_limit).values()))
 
 
 def coverage_receipt(channels, pairs, selected, results, tns_limit, catalog_limit):
     scheduled=set(selected)
     completed={(item["survey"],item["oid"]) for item in results}
-    retry={(item["survey"],item["oid"]) for item in results if inspection_needs_retry(item)}
+    retry={(item["survey"],item["oid"]) for item in results if inspection_needs_retry(item,tns_limit,catalog_limit)}
     def targets(ids):
         return [{"survey":survey,"oid":oid} for survey,oid in sorted(ids)]
     return {
@@ -363,6 +382,7 @@ def coverage_receipt(channels, pairs, selected, results, tns_limit, catalog_limi
         "pending_inspections":targets(scheduled-completed),
         "retry_targets":targets(retry),
         "inspection_states":dict(Counter(item["state"] for item in results)),
+        "verification_tasks":[{"survey":item["survey"],"oid":item["oid"],**verification_tasks(item,tns_limit,catalog_limit)} for item in results],
         "mirror_unavailable":sum(item.get("mirror_state")=="unavailable" for item in results),
         "tns":{"state":"enabled" if tns_limit else "disabled","limit":tns_limit,
                "results":dict(Counter(item["official_tns"]["state"] for item in results
@@ -454,6 +474,12 @@ def main(argv=None):
                                   -x.get("review",{}).get("review_priority",0),x["oid"]))
         checked=0
         catalog_checked=0
+        def persist_verification(item):
+            item["verification_tasks"]=verification_tasks(item,a.tns_limit,a.catalog_limit)
+            dump(a.output/"targets"/item["survey"]/item["oid"]/"inspection.json",item)
+            active=receipt("in_progress",phase="verification")
+            save_followup(active)
+            dump(path,active)
         for item in ranked:
             if checked>=a.tns_limit and catalog_checked>=a.catalog_limit:
                 break
@@ -466,14 +492,19 @@ def main(argv=None):
                 checked+=1
                 if check["state"] in {"match","mirror_match"}:
                     item["state"]="tns_nearby_review"
+                persist_verification(item)
                 if checked<a.tns_limit:
                     time.sleep(7)
             if catalog_checked<a.catalog_limit and item["state"]=="candidate_review":
                 item["catalog_evidence"]=catalogs(pos["ra_deg"],pos["dec_deg"],extended=True)
                 catalog_checked+=1
+            persist_verification(item)
+        for item in ranked:
+            item["verification_tasks"]=verification_tasks(item,a.tns_limit,a.catalog_limit)
+            dump(a.output/"targets"/item["survey"]/item["oid"]/"inspection.json",item)
         dump(a.output/"ranked.json",ranked)
         incomplete=(any(x["state"]!="ok" for x in manifest) or len(selected)<len(pairs)
-                    or any(inspection_needs_retry(item) for item in ranked))
+                    or any(inspection_needs_retry(item,a.tns_limit,a.catalog_limit) for item in ranked))
         completed=receipt("complete",phase="complete",seeds=len(seeds),
              scope="public seed follow-up only" if a.followup_only else
                    "bounded Rubin tags, unclassified ZTF recent-object query, optional external seeds",
@@ -483,6 +514,7 @@ def main(argv=None):
         dump(path,completed)
     except BaseException as exc:
         lost=receipt("failed",error=type(exc).__name__)
+        save_followup(lost)
         dump(path,lost)
         raise
     print("Objects inspected:",len(selected),"coverage incomplete:",incomplete)

@@ -29,6 +29,8 @@ SCAN_SCOPES={"ztf":"alerce_recent_objects", "rubin":"fink_selected_tags"}
 SCAN_OVERLAP=1800
 SCAN_LOOKBACK=7*86400
 MIN_ZTF_SCAN_SPAN=300
+MIN_RUBIN_SCAN_SPAN=60
+MAX_RUBIN_LIMIT=1000
 def now():
     return time.time()
 
@@ -409,19 +411,23 @@ class Store:
 
 def discovery(store, *, hours=6, pages=5, limit=100):
     from . import survey_engine as se
-    if not math.isfinite(hours) or not 0<hours<=168 or pages<1 or limit<1:
+    if not math.isfinite(hours) or not 0<hours<=168 or pages<1 or not 1<=limit<=MAX_RUBIN_LIMIT:
         raise ValueError("invalid discovery budget")
-    cycle_end=now()
+    cycle_end=math.floor(now())
     span=hours*3600
     for survey in SCAN_SCOPES:
         coverage=store.scan_coverage(survey)
         covered=coverage["covered_through"]
         pending=coverage["oldest_pending"]
-        probe_span=min(span,coverage.get("ztf_scan_span_seconds",span))
-        overlap=min(SCAN_OVERLAP,probe_span/4) if survey=="ztf" else SCAN_OVERLAP
+        span_key=survey+"_scan_span_seconds"
+        min_span=MIN_ZTF_SCAN_SPAN if survey=="ztf" else MIN_RUBIN_SCAN_SPAN
+        probe_span=min(span,coverage.get(span_key,span))
+        overlap=min(SCAN_OVERLAP,probe_span/4)
         desired=pending if pending is not None else covered-overlap if covered is not None else cycle_end-span
-        start=max(cycle_end-SCAN_LOOKBACK,desired)
-        end=min(cycle_end,start+probe_span) if survey=="ztf" else cycle_end
+        # Provider dates have second precision. Never advance beyond the
+        # actual requested end; overlap fractional legacy cursor boundaries.
+        start=math.floor(max(cycle_end-SCAN_LOOKBACK,desired))
+        end=math.floor(min(cycle_end,start+probe_span))
         if start>=end:
             continue
         a=datetime.fromtimestamp(start,UTC)
@@ -429,17 +435,23 @@ def discovery(store, *, hours=6, pages=5, limit=100):
         if survey=="ztf":
             ids,manifest=se.discover_ztf(a,b,100,pages)
         else:
-            ids,manifest=se.discover_rubin(a,b,limit)
+            rubin_limit=max(limit,min(MAX_RUBIN_LIMIT,coverage.get("rubin_request_limit",limit)))
+            ids,manifest=se.discover_rubin(a,b,rubin_limit)
 
         requests=manifest
         states=Counter(entry["state"] for entry in requests)
         successful=bool(states) and set(states)=={"ok"}
-        if survey=="ztf":
-            if states.keys() & {"budget_limit","repeated_page"}:
-                coverage["ztf_scan_span_seconds"]=min(span,max(MIN_ZTF_SCAN_SPAN,(end-start)/2))
-            elif successful:
-                coverage["ztf_scan_span_seconds"]=min(span,probe_span*2)
-        else:
+        if states.keys() & {"budget_limit","repeated_page"}:
+            coverage[span_key]=min(span,max(min_span,(end-start)/2))
+            if survey=="rubin" and end-start<=min_span:
+                coverage["rubin_request_limit"]=min(MAX_RUBIN_LIMIT,rubin_limit*2)
+                coverage["saturation_at_minimum_span"]=rubin_limit>=MAX_RUBIN_LIMIT
+        elif successful:
+            coverage[span_key]=min(span,probe_span*2)
+            if survey=="rubin":
+                coverage["rubin_request_limit"]=limit
+                coverage["saturation_at_minimum_span"]=False
+        if survey=="rubin":
             # Successful tag requests contribute to scoped coverage, not the
             # existing scan state's unfiltered-alert completeness semantics.
             manifest=[*manifest,{"provider":"fink","state":"tag_selected_scope"}]
@@ -464,6 +476,20 @@ def discovery(store, *, hours=6, pages=5, limit=100):
                                     "state":"ok" if successful else "incomplete",
                                     "states":dict(states) or {"empty_manifest":1},"requests":requests}
         store.enqueue(survey,ids,manifest,start,end,coverage=coverage)
+        # An unrecoverable old Rubin burst must not block discovery of new
+        # public candidates. A separate bounded probe never advances the
+        # contiguous coverage cursor or erases the unresolved older window.
+        if survey=="rubin" and coverage.get("saturation_at_minimum_span") and end<cycle_end:
+            live_start=max(end,cycle_end-math.ceil(span))
+            if live_start<cycle_end:
+                live_ids,live_manifest=se.discover_rubin(datetime.fromtimestamp(live_start,UTC),
+                    datetime.fromtimestamp(cycle_end,UTC),limit)
+                live_states=Counter(x["state"] for x in live_manifest)
+                coverage["latest_live_probe"]={"at":cycle_end,"start":live_start,"end":cycle_end,
+                    "objects":len(live_ids),"states":dict(live_states) or {"empty_manifest":1},
+                    "requests":live_manifest,"advances_contiguous_coverage":False}
+                store.enqueue(survey,live_ids,[*live_manifest,{"provider":"fink","state":"tag_selected_live_probe"}],
+                    live_start,cycle_end,coverage=coverage)
     with store.db:
         store.setmeta("last_scan",cycle_end)
 

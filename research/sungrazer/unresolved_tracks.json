@@ -1,0 +1,175 @@
+{
+  "scope": "unverified public smoke tracklets, no known-object clearance or report permission",
+  "tracks": [
+    {
+      "velocity_px_hour": [
+        -3.76555148108135,
+        3.7682365289272416e-14
+      ],
+      "rms_px": 0.5745466719652986,
+      "median_peak": 537.5497741699219,
+      "observations": [
+        {
+          "frame": "33896922.fts",
+          "sha256": "680390889369dc17c95f491631326fd1d0d5d4cf36e50c420fc2d3785831d8e7",
+          "utc": "2026-12-02T22:06:25.647000+00:00",
+          "x_fits_1based": 488.0,
+          "y_fits_1based": 821.0,
+          "solar_x_arcsec": -354.8077967555437,
+          "solar_y_arcsec": -16190.639865902815,
+          "peak_mad_score": 793.0925903320312
+        },
+        {
+          "frame": "33896923.fts",
+          "sha256": "30a892ffd42bce435f1175b4fd259ba3133858a65bea4092cc5bfd7cb3e46d58",
+          "utc": "2026-12-02T22:18:11.138000+00:00",
+          "x_fits_1based": 486.9949821833052,
+          "y_fits_1based": 820.9994379601922,
+          "solar_x_arcsec": -299.28040022701066,
+          "solar_y_arcsec": -16197.899909619147,
+          "peak_mad_score": 545.4967041015625
+        },
+        {
+          "frame": "33896924.fts",
+          "sha256": "ba73547a08231ac00a8f3aa1c085e839d913518d1be736b436588e3ab44b56b8",
+          "utc": "2026-12-02T22:30:25.429000+00:00",
+          "x_fits_1based": 486.9949821833052,
+          "y_fits_1based": 820.9994379601922,
+          "solar_x_arcsec": -299.28040022701066,
+          "solar_y_arcsec": -16197.899909619147,
+          "peak_mad_score": 582.54150390625
+        },
+        {
+          "frame": "33896927.fts",
+          "sha256": "13ae64abdbd7259cb6245478d8dac8962ac0cf1b3ad6d93f04133f0a2081c71a",
+          "utc": "2026-12-02T22:54:28.613000+00:00",
+          "x_fits_1based": 485.9949821834575,
+          "y_fits_1based": 820.9994205068997,
+          "solar_x_arcsec": -243.75300369847787,
+          "solar_y_arcsec": -16205.15995333548,
+          "peak_mad_score": 337.104248046875
+        },
+        {
+          "frame": "33896935.fts",
+          "sha256": "2f204f69718a7736dda3199dfc82b895a46ae6bc8a19dfc828622fd78bbf30f0",
+          "utc": "2026-12-02T23:18:25.595000+00:00",
+          "x_fits_1based": 482.99498218391443,
+          "y_fits_1based": 820.9993681470221,
+          "solar_x_arcsec": -77.17081411287904,
+          "solar_y_arcsec": -16226.94008448448,
+          "peak_mad_score": 271.7914733886719
+        },
+        {
+          "frame": "33896936.fts",
+          "sha256": "13bfa0696f1b4858d453c4d4c92dcef154b1193974b73ed027235cf0afba36fa",
+          "utc": "2026-12-02T23:30:10.487000+00:00",
+          "x_fits_1based": 481.9949821840667,
+          "y_fits_1based": 820.9993506937295,
+          "solar_x_arcsec": -21.643417584346025,
+          "solar_y_arcsec": -16234.200128200813,
+          "peak_mad_score": 360.412353515625
+        },
+        {
+          "frame": "33896937.fts",
+          "sha256": "e0aac35586ebff943eb1586a9ca4106337e037829118cfd0f81e286ccd678412",
+          "utc": "2026-12-02T23:42:25.678000+00:00",
+          "x_fits_1based": 481.9949821840667,
+          "y_fits_1based": 820.9993506937295,
+          "solar_x_arcsec": -21.643417584346025,
+          "solar_y_arcsec": -16234.200128200813,
+          "peak_mad_score": 529.6028442382812
+        },
+        {
+          "frame": "33896938.fts",
+          "sha256": "777b00af6ebbb27c5d1d0960252e304c9987996deab68f96ff5fec392e76e850",
+          "utc": "2026-12-02T23:54:12.070000+00:00",
+          "x_fits_1based": 481.9949821840667,
+          "y_fits_1based": 820.9993506937295,
+          "solar_x_arcsec": -21.643417584346025,
+          "solar_y_arcsec": -16234.200128200813,
+          "peak_mad_score": 594.8372192382812
+        }
+      ],
+      "inward": false,
+      "velocity_solar_arcsec_hour": [
+        209.09127023861075,
+        -27.33806836875271
+      ],
+      "state": "shared_motion_unresolved",
+      "known_object_check": "not_run",
+      "report_allowed": false,
+      "similar_motion_tracklets": 6,
+      "camera": "c3"
+    },
+    {
+      "velocity_px_hour": [
+        5.422251273191707e-06,
+        2.400003822157708
+      ],
+      "rms_px": 0.6928205154946735,
+      "median_peak": 43.62531661987305,
+      "observations": [
+        {
+          "frame": "CCOR2_1A_20261203T014514_V00_NC.fits",
+          "sha256": "d0952d86840419e37d20a84390280279eef40746ebcb80b30df8218945c098cc",
+          "utc": "2026-12-03T01:45:28.848000+00:00",
+          "x_fits_1based": 495.00069214577775,
+          "y_fits_1based": 852.9956572909377,
+          "solar_x_arcsec": -12558.104467810517,
+          "solar_y_arcsec": -462.90058558925494,
+          "peak_mad_score": 44.948387145996094
+        },
+        {
+          "frame": "CCOR2_1A_20261203T020014_V00_NC.fits",
+          "sha256": "74fb5f89a2b5170ecb6a9da6deb8a00765f5d5ae4d508c6c372b2ce0411b84b1",
+          "utc": "2026-12-03T02:00:28.858000+00:00",
+          "x_fits_1based": 497.0008431476605,
+          "y_fits_1based": 854.994598170364,
+          "solar_x_arcsec": -12504.397033133318,
+          "solar_y_arcsec": -420.6883607158885,
+          "peak_mad_score": 43.62531661987305
+        },
+        {
+          "frame": "CCOR2_1A_20261203T021514_V00_NC.fits",
+          "sha256": "e9dde23f265e9ffa684470a6a3b0a1be4f08429162ea8e019a52d1b63eab851c",
+          "utc": "2026-12-03T02:15:28.864000+00:00",
+          "x_fits_1based": 497.0010107760294,
+          "y_fits_1based": 854.9935242633636,
+          "solar_x_arcsec": -12504.397033133318,
+          "solar_y_arcsec": -420.6883607158885,
+          "peak_mad_score": 43.83272171020508
+        },
+        {
+          "frame": "CCOR2_1A_20261203T023014_V00_NC.fits",
+          "sha256": "5b321e2b3cae6416240450d7a797eea79edf6f72185807be86724c44884ad384",
+          "utc": "2026-12-03T02:30:28.848000+00:00",
+          "x_fits_1based": 497.0011780653358,
+          "y_fits_1based": 854.9924525433499,
+          "solar_x_arcsec": -12504.397033133318,
+          "solar_y_arcsec": -420.6883607158885,
+          "peak_mad_score": 25.826784133911133
+        },
+        {
+          "frame": "CCOR2_1A_20261203T024514_V00_NC.fits",
+          "sha256": "5c47b7b23fbf267728ce05355bfa333387f8e88b83f7a8885a53ac52ae5a9705",
+          "utc": "2026-12-03T02:45:28.845000+00:00",
+          "x_fits_1based": 495.0012774702856,
+          "y_fits_1based": 858.9913491828404,
+          "solar_x_arcsec": -12540.622270443919,
+          "solar_y_arcsec": -318.6966837779991,
+          "peak_mad_score": 29.458816528320312
+        }
+      ],
+      "inward": true,
+      "velocity_solar_arcsec_hour": [
+        13.98603978408864,
+        115.3632734210392
+      ],
+      "state": "unverified_tracklet",
+      "known_object_check": "not_run",
+      "report_allowed": false,
+      "similar_motion_tracklets": 1,
+      "camera": "ccor2"
+    }
+  ]
+}

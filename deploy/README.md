@@ -6,6 +6,11 @@ survey revision in read-only mode. Promote only after the replay and scheduled
 run checks pass. Roll back by restoring the prior pin and retaining both audit
 logs. No state migration is required for the TNS directory cache.
 
+Run the coronagraph search in a separate research checkout with staged public
+FITS and a separate output directory. The optional GPU reranker is offline
+and requires the learning dependencies. Keep the scheduled survey on its pinned
+revision and leave all report controls in force.
+
 Do not enable production TNS submissions until the real sandbox round trip,
 instrument mapping, science validation, and operational soak tests pass.
 Install the code in a dedicated checkout, use Python 3.11+ and pip install -e
@@ -196,3 +201,7 @@ The new cost-sensitive stopping study is an offline benchmark, not a production 
 After a preregistered study closes and durable storage is validated, use the private cohort audit session CLI to freeze the paired cohort and request blind random adjudication. The certificate is finite-cohort only and never permits automatic reporting. See [audit protocol](../docs/cohort_audit.md). Keep the existing deployment acceptance version pinned.
 
 New closed-study audit sessions default to targeted false-clearance auditing. Use --design uniform for class-conditional risks; both are research certificates, never reporting authorization.
+
+## Integrated development branch
+
+The feature/science-integration branch combines the reviewed transient and comet heads. Follow [integration repairs](../docs/integration_repairs.md). Keep current scheduled Bot pinned; validate persistence and read-only recovery before a rollout. Comet screening remains separate and unverified.

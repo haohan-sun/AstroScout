@@ -1,0 +1,27 @@
+{
+  "original_manifest": "unresolved_tracks.json",
+  "assessment_scope": "Historical public data and the originally selected two tracklets",
+  "report_allowed": false,
+  "tracks": [
+    {
+      "camera": "c3",
+      "time_window_utc": ["2026-12-02T22:06:00Z", "2026-12-02T23:55:00Z"],
+      "state": "bright_source_row_bleed",
+      "original_exposures": 8,
+      "compatible_exposures_reviewed": 14,
+      "original_exposures_flagged_by_native_mask": 8,
+      "evidence": "All eight original science images show a bright core and long native detector-row plateau. The differential response traces the same feature. The new native mask includes every original detection and the original track does not recur in the masked replay.",
+      "source_identity": "JPL Horizons SOHO observer projection is consistent with Antares within several LASCO pixels, allowing for uncalibrated legacy coordinates and centroid saturation. Mercury, Venus and Mars ephemerides are distant. A calibrated plate solve has not been performed.",
+      "references": ["https://sungrazer.nrl.navy.mil/soho_guide", "https://sungrazer.nrl.navy.mil/transits_2026", "https://ssd-api.jpl.nasa.gov/doc/horizons.html"]
+    },
+    {
+      "camera": "ccor2",
+      "time_window_utc": ["2026-12-03T01:45:00Z", "2026-12-03T02:46:00Z"],
+      "state": "moving_dark_feature_residual",
+      "original_exposures": 5,
+      "compatible_exposures_reviewed": 13,
+      "evidence": "The original native science pixels have only +0.2 to +0.5 local MAD at the candidate positions. An adjacent depression is 15.3 to 17.6 local MAD below background throughout. Three consecutive median difference images show positive and negative neighboring lobes. The depression remains visible before and after the fit window and the exact instrumental cause is unresolved.",
+      "references": ["https://www.spaceweather.gov/products/coronagraph"]
+    }
+  ]
+}

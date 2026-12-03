@@ -437,3 +437,7 @@ Survey products and broker data remain subject to their respective terms and att
 AstroScout is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution. Survey data and third-party dependencies remain subject to their own terms.
 
 For academic work using AstroScout, please cite the repository and the specific version or commit used. A formal paper citation will be added when available.
+
+## Prospective scientific evaluation
+
+Optional shadow studies freeze first-review evidence and paired assessment decisions before independent adjudication. Sharp finite-cohort bounds retain unlabeled cases, and disagreement-first audit allocation reduces uncertainty in paired error differences without assuming random follow-up. See [protocol and reproducible controlled simulation](docs/prospective_evaluation.md). This does not change report eligibility or establish real-sky accuracy.

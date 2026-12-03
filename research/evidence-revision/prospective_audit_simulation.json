@@ -1,0 +1,14 @@
+{
+  "seeds": 500,
+  "objects_per_seed": 200,
+  "additional_adjudications": 20,
+  "mean": {
+    "initial_width": 0.28314,
+    "random_width": 0.2439,
+    "disagreement_width": 0.08382,
+    "naive_false_clearance_absolute_error": 0.39892999444062666
+  },
+  "paired_interval_containment_violations": 0,
+  "relative_width_reduction_vs_random": 0.6563345633456334,
+  "scope": "synthetic binary decisions and selective labels; not astrophysical accuracy or performance of the real agent"
+}

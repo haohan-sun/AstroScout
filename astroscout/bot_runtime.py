@@ -88,6 +88,12 @@ class Store:
           state TEXT NOT NULL DEFAULT 'pending', payload TEXT,
           PRIMARY KEY(survey,oid));
         CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS prospective_studies(
+          id TEXT PRIMARY KEY, spec TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS prospective_decisions(
+          study_id TEXT NOT NULL REFERENCES prospective_studies(id),
+          oid TEXT NOT NULL, digest TEXT NOT NULL UNIQUE, payload TEXT NOT NULL,
+          PRIMARY KEY(study_id,oid));
         CREATE TABLE IF NOT EXISTS outbox(
           event TEXT PRIMARY KEY, version TEXT NOT NULL, digest TEXT NOT NULL,
           payload TEXT NOT NULL, state TEXT NOT NULL, remote_id TEXT, response TEXT,
@@ -251,8 +257,11 @@ class Store:
                        "graph":graph,"revision":assessment.get("revision"),"decision":result["decision"]}
                 self.db.execute("INSERT INTO attempts(alias,time,task,version,state,sha,payload) VALUES (?,?,?,?,?,?,?)",
                     (alias,at,event["task"],event["version"],event["state"],policy.digest(event),dumps(event)))
+            from .prospective import record as record_study
+            enrolled=record_study(self,alias,result,at)
             self.db.execute("UPDATE targets SET latest_json=?,grade=?,last_review=?,next_due=?,failures=? WHERE alias=?",
                             (dumps(result),grade,at,at+interval,fail,alias))
+        return bool(enrolled)
 
     def enqueue(self,survey,oids,manifest,start,end):
         state="complete_window" if manifest and all(x["state"]=="ok" for x in manifest) else "incomplete_window"
@@ -313,6 +322,10 @@ class Store:
                 "allocation_blocked":self.getmeta("allocation_blocked"),
                 "checkpoint_generation":self.getmeta("checkpoint_generation"),
                 "observed_repair_trials":self.db.execute("SELECT count(*) FROM repair_observations").fetchone()[0],
+                "prospective_study":self.getmeta("prospective_study"),
+                "prospective_decisions":self.db.execute("SELECT count(*) FROM prospective_decisions WHERE study_id=?",
+                    (self.getmeta("prospective_study"),)).fetchone()[0],
+                "prospective_error":self.getmeta("prospective_error"),
                 "archive_sync":self.getmeta("archive_sync"),"archive_sync_error":self.getmeta("archive_sync_error"),
                 "shadow_model":self.getmeta("shadow_model"),"training_error":self.getmeta("training_error"),
                 "archive_audit":self.getmeta("archive_audit"),
@@ -460,6 +473,7 @@ def tick(store,archive,*,live=False,discover=False,limit=10,rounds=2,advisor=Fal
         row=json.loads(entry["row_json"])
         prior=json.loads(entry["latest_json"]) if entry["latest_json"] else {}
         alias=entry["alias"]
+        durable=store.allocation_checkpoint
         try:
             if row["survey"].lower() in ("ztf","rubin"):
                 def checkpoint(snap,results,item):
@@ -476,12 +490,20 @@ def tick(store,archive,*,live=False,discover=False,limit=10,rounds=2,advisor=Fal
                     result["report_payload"]=build_report(row,result,report_config)
                 except Exception as e:
                     result["report_preparation_error"]=type(e).__name__
-            store.finish(alias,result)
+            enrolled=store.finish(alias,result)
         except Exception as e:
             # Keep last good data, record failure without advancing a scientific grade.
+            if durable and store.allocation_checkpoint is None:
+                raise
             store.journal(alias,{"task":"runtime","state":"unavailable","error":type(e).__name__})
             with store.db:
+                from .prospective import record as record_study
+                enrolled=record_study(store,alias,None,now(),runtime_error=type(e).__name__)
                 store.db.execute("UPDATE targets SET next_due=?,failures=failures+1 WHERE alias=?",(now()+600,alias))
+        if enrolled:
+            if store.allocation_checkpoint is None:
+                raise ValueError("prospective enrollment requires durable checkpoint")
+            store.allocation_checkpoint()
     with store.db:
         store.setmeta("last_cycle",now())
     store.export()
@@ -503,6 +525,7 @@ def main(argv=None):
     p.add_argument("--xmo-root",type=Path,help="Explicit local Xingming FITS archive root")
     p.add_argument("--xmo-egress-policy",type=Path,help="Private per-record coordinate egress authorization; default deny")
     p.add_argument("--report-config",type=Path,help="Operator-verified TNS auxiliary ID mapping; no credentials")
+    p.add_argument("--study-config",type=Path,help="Preregister a prospective audit; requires verified durable storage")
     p.add_argument("--train-trace",type=Path,help="Optional frozen labeled replay trace for weekly shadow-candidate training")
     p.add_argument("--limit",type=int,default=10)
     p.add_argument("--rounds",type=int,default=2)
@@ -514,6 +537,8 @@ def main(argv=None):
         p.error("state must be outside private archive")
     if not 1<=a.limit<=100 or not 1<=a.rounds<=5 or a.interval<30:
         p.error("invalid runtime budget")
+    if a.study_config and (not a.live or not a.checkpoint_dir):
+        p.error("prospective study requires live mode and verified durable checkpoints")
     if a.archive_remote and (not a.live or not a.checkpoint_dir):
         p.error("archive publication requires live mode and a verified checkpoint directory")
     if a.initialize_checkpoint and (not a.checkpoint_dir or not a.canonical_archive_head or not a.live):
@@ -549,6 +574,12 @@ def main(argv=None):
                 from .checkpoints import bind
                 advance=bind(store,a.checkpoint_dir,a.archive,initialize=a.initialize_checkpoint,
                              expected_head=a.canonical_archive_head)
+            if a.study_config:
+                from .prospective import configure
+                configure(store,review.read(a.study_config))
+                advance()
+            if a.live and store.getmeta("prospective_study") and not advance:
+                p.error("active prospective study requires verified durable checkpoints")
             while not stop:
                 # Refresh private checkout before any number allocation.
                 if a.archive_remote:

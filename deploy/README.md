@@ -99,3 +99,7 @@ See [Evidence Revision Graph and reproducible experiments](../docs/evidence_revi
 ### Incremental ephemeris verification
 
 The private FITS cache directory also contains the exact-epoch SkyBoT cache. Keep this directory inside the durable checkpoint scope. Its original provider timestamps are preserved and expire after six hours. The cache never turns a failed request into a negative match. The status and generated archive distinguish last_completed_grade from current readiness. Unconfigured or rate-limited endpoints defer within a bounded review cycle. See docs/evidence_revision.md for request-count replay results.
+
+### Optional prospective scientific audit
+
+After validating durable storage, preregister a private study window using --study-config. The runtime checkpoints each first enrolled decision before continuing. Keep the code fingerprint fixed throughout the window; a change stops enrollment. Independent blind labels and evaluation are handled offline; see [prospective evaluation](../docs/prospective_evaluation.md). No automatic reporting or label generation is enabled. The existing Dot release remains pinned until its deployment acceptance is complete.

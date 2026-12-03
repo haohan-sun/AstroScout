@@ -68,7 +68,10 @@ def shift_and_stack(cube, times, config=StackConfig()):
             or not 1<=config.max_hypotheses<=64 or not 1<=config.max_templates<=1024
             or not 1<=config.max_pixel_evaluations<=2_000_000_000):
         raise ValueError("invalid stack configuration")
-    n=math.floor(config.max_speed/config.velocity_step)
+    extent=config.max_speed/config.velocity_step
+    if not math.isfinite(extent):
+        raise StackBudgetError("velocity search exceeds template budget")
+    n=math.floor(extent)
     if (2*n+1)**2>2*config.max_templates:
         raise StackBudgetError("velocity search exceeds template budget")
     axis=config.velocity_step*np.arange(-n,n+1)

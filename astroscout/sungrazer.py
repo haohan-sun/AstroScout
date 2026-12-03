@@ -314,12 +314,24 @@ def search(paths,camera,*,stack_config=None):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--camera",choices=INSTRUMENTS,required=True);p.add_argument("--date",required=True);p.add_argument("--input",type=Path,required=True);p.add_argument("--output",type=Path,required=True);p.add_argument("--download",action="store_true");p.add_argument("--limit",type=int,default=12)
     p.add_argument("--shift-and-stack",action="store_true",help="Experimental weak linear-motion screening")
+    p.add_argument("--stack-max-speed",type=float,help="Maximum motion in registered analysis pixels per hour")
+    p.add_argument("--stack-velocity-step",type=float,help="Coarse velocity spacing in registered analysis pixels per hour")
     a=p.parse_args()
+    if not a.shift_and_stack and (a.stack_max_speed is not None or a.stack_velocity_step is not None):
+        p.error("stack speed options require --shift-and-stack")
+    for value in (a.stack_max_speed,a.stack_velocity_step):
+        if value is not None and (not math.isfinite(value) or value<=0):
+            p.error("stack speed options must be finite and positive")
     if a.output.exists() or not 5<=a.limit<=MAX_FRAMES:raise ValueError("output exists or invalid limit")
     source=download(a.camera,a.date,a.input,a.limit) if a.download else []
     paths=[a.input/r["name"] for r in source] if source else sorted(p for p in a.input.iterdir() if p.suffix.lower() in (".fits",".fts"))[-a.limit:]
     from .sungrazer_stack import StackConfig
-    result=search(paths,a.camera,stack_config=StackConfig() if a.shift_and_stack else None);result["downloads"]=source
+    stack_config=None
+    if a.shift_and_stack:
+        defaults=StackConfig()
+        stack_config=StackConfig(max_speed=a.stack_max_speed or defaults.max_speed,
+                                 velocity_step=a.stack_velocity_step or defaults.velocity_step)
+    result=search(paths,a.camera,stack_config=stack_config);result["downloads"]=source
     with a.output.open("x",encoding="utf-8") as f:json.dump(result,f,indent=2,allow_nan=False)
     print(a.camera,"frames",sum(len(g["frames"]) for g in result["groups"]),"tracklets",sum(len(g["tracks"]) for g in result["groups"]),"rejected",len(result["rejected"]))
 if __name__=="__main__":main()

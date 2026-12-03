@@ -62,6 +62,11 @@ positive epoch, requires positive support in multiple epochs, and refines
 surviving positions and velocities by bilinear interpolation. Search scores
 depend on template count and background structure. The output retains an
 explicit state when the motion span or search budget is insufficient.
+The default covers up to 30 analysis pixels per hour. The labeled historical
+C2 sample includes faster motion (median 42–100 native pixels per hour across
+individual sequences). For a separately budgeted diagnostic adjust
+`--stack-max-speed` with `--stack-velocity-step`. Higher velocity coverage
+does not establish completeness, especially between widely separated templates.
 
 The offline GPU experiment in `scripts/train_sungrazer.py` compares a small
 learned reranker with an aligned physical score on grouped exposure sequences.

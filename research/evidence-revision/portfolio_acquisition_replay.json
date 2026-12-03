@@ -1,0 +1,4916 @@
+{
+  "train_seeds": [
+    10000,
+    10127
+  ],
+  "batch_seeds": [
+    30000,
+    30031
+  ],
+  "batches_per_regime": 8,
+  "targets_per_batch": 4,
+  "budgets": [
+    12,
+    24
+  ],
+  "price": 0.01,
+  "results": {
+    "in_distribution": {
+      "12": {
+        "methods": {
+          "apes_local": {
+            "batches": 8,
+            "targets": 32,
+            "cost": 95,
+            "terminals": 1,
+            "false_terminals": 0,
+            "supported_findings": 52,
+            "unsupported_findings": 0,
+            "utility": 7.5,
+            "net_utility": 6.549999999999999,
+            "missed": 6,
+            "compute_seconds": 0.12106350000067323,
+            "untouched": 22
+          },
+          "static_quota": {
+            "batches": 8,
+            "targets": 32,
+            "cost": 88,
+            "terminals": 6,
+            "false_terminals": 0,
+            "supported_findings": 64,
+            "unsupported_findings": 0,
+            "utility": 11.5,
+            "net_utility": 10.620000000000001,
+            "missed": 1,
+            "compute_seconds": 0.1602731999992102,
+            "untouched": 2
+          },
+          "reallocate": {
+            "batches": 8,
+            "targets": 32,
+            "cost": 92,
+            "terminals": 6,
+            "false_terminals": 0,
+            "supported_findings": 64,
+            "unsupported_findings": 0,
+            "utility": 11.5,
+            "net_utility": 10.579999999999998,
+            "missed": 1,
+            "compute_seconds": 0.16505230000075244,
+            "untouched": 2
+          },
+          "greedy": {
+            "batches": 8,
+            "targets": 32,
+            "cost": 92,
+            "terminals": 6,
+            "false_terminals": 0,
+            "supported_findings": 64,
+            "unsupported_findings": 0,
+            "utility": 11.5,
+            "net_utility": 10.579999999999998,
+            "missed": 1,
+            "compute_seconds": 0.16459029999896302,
+            "untouched": 2
+          },
+          "recourse": {
+            "batches": 8,
+            "targets": 32,
+            "cost": 92,
+            "terminals": 6,
+            "false_terminals": 0,
+            "supported_findings": 64,
+            "unsupported_findings": 0,
+            "utility": 11.5,
+            "net_utility": 10.579999999999998,
+            "missed": 1,
+            "compute_seconds": 0.16992950000076235,
+            "untouched": 2
+          }
+        },
+        "paired_batches": [
+          {
+            "apes_local": {
+              "net": 0.63,
+              "cost": 12,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 0.88,
+              "cost": 12,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 0.88,
+              "cost": 12,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 0.88,
+              "cost": 12,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 0.88,
+              "cost": 12,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 0.88,
+              "cost": 12,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 1.63,
+              "cost": 12,
+              "terminal": 1,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 1.63,
+              "cost": 12,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 1.63,
+              "cost": 12,
+              "terminal": 1,
+              "actions": [
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 1.63,
+              "cost": 12,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 1.505,
+              "cost": 12,
+              "terminal": 1,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 1.545,
+              "cost": 8,
+              "terminal": 1,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 1.505,
+              "cost": 12,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 1.505,
+              "cost": 12,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 1.505,
+              "cost": 12,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 0.88,
+              "cost": 12,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 1.63,
+              "cost": 12,
+              "terminal": 1,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 1.63,
+              "cost": 12,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 1.63,
+              "cost": 12,
+              "terminal": 1,
+              "actions": [
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 1.63,
+              "cost": 12,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 0.38,
+              "cost": 12,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 0.65,
+              "cost": 10,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 0.775,
+              "cost": 10,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 0.775,
+              "cost": 10,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 0.775,
+              "cost": 10,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 0.88,
+              "cost": 12,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 1.505,
+              "cost": 12,
+              "terminal": 1,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 1.505,
+              "cost": 12,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 1.505,
+              "cost": 12,
+              "terminal": 1,
+              "actions": [
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 1.505,
+              "cost": 12,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 0.505,
+              "cost": 12,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 0.775,
+              "cost": 10,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 0.65,
+              "cost": 10,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 0.65,
+              "cost": 10,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 0.65,
+              "cost": 10,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 0.89,
+              "cost": 11,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "history"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 2.005,
+              "cost": 12,
+              "terminal": 2,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 2.005,
+              "cost": 12,
+              "terminal": 2,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 2.005,
+              "cost": 12,
+              "terminal": 2,
+              "actions": [
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 2.005,
+              "cost": 12,
+              "terminal": 2,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "24": {
+        "methods": {
+          "apes_local": {
+            "batches": 8,
+            "targets": 32,
+            "cost": 183,
+            "terminals": 2,
+            "false_terminals": 0,
+            "supported_findings": 72,
+            "unsupported_findings": 0,
+            "utility": 10.5,
+            "net_utility": 8.669999999999998,
+            "missed": 5,
+            "compute_seconds": 0.34162689999902796,
+            "untouched": 8
+          },
+          "static_quota": {
+            "batches": 8,
+            "targets": 32,
+            "cost": 167,
+            "terminals": 6,
+            "false_terminals": 0,
+            "supported_findings": 75,
+            "unsupported_findings": 0,
+            "utility": 12.875,
+            "net_utility": 11.205,
+            "missed": 1,
+            "compute_seconds": 0.29910949999884906,
+            "untouched": 2
+          },
+          "reallocate": {
+            "batches": 8,
+            "targets": 32,
+            "cost": 180,
+            "terminals": 7,
+            "false_terminals": 0,
+            "supported_findings": 78,
+            "unsupported_findings": 0,
+            "utility": 13.75,
+            "net_utility": 11.95,
+            "missed": 0,
+            "compute_seconds": 0.3859441999993578,
+            "untouched": 4
+          },
+          "greedy": {
+            "batches": 8,
+            "targets": 32,
+            "cost": 171,
+            "terminals": 6,
+            "false_terminals": 0,
+            "supported_findings": 77,
+            "unsupported_findings": 0,
+            "utility": 13.125,
+            "net_utility": 11.415,
+            "missed": 1,
+            "compute_seconds": 0.37082900000041263,
+            "untouched": 2
+          },
+          "recourse": {
+            "batches": 8,
+            "targets": 32,
+            "cost": 180,
+            "terminals": 7,
+            "false_terminals": 0,
+            "supported_findings": 78,
+            "unsupported_findings": 0,
+            "utility": 13.75,
+            "net_utility": 11.95,
+            "missed": 0,
+            "compute_seconds": 0.43059590000120807,
+            "untouched": 4
+          }
+        },
+        "paired_batches": [
+          {
+            "apes_local": {
+              "net": 0.905,
+              "cost": 22,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 0.905,
+              "cost": 22,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 0.885,
+              "cost": 24,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  0,
+                  "catalogs"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 1.03,
+              "cost": 22,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "image"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 1.01,
+              "cost": 24,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "catalogs"
+                ],
+                [
+                  1,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 1.145,
+              "cost": 23,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "history"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 1.78,
+              "cost": 22,
+              "terminal": 1,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 1.78,
+              "cost": 22,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 1.78,
+              "cost": 22,
+              "terminal": 1,
+              "actions": [
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "image"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 1.78,
+              "cost": 22,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 1.665,
+              "cost": 21,
+              "terminal": 1,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 1.6099999999999999,
+              "cost": 14,
+              "terminal": 1,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 1.665,
+              "cost": 21,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 1.665,
+              "cost": 21,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 1.665,
+              "cost": 21,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 1.145,
+              "cost": 23,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "history"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 1.78,
+              "cost": 22,
+              "terminal": 1,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 1.78,
+              "cost": 22,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 1.78,
+              "cost": 22,
+              "terminal": 1,
+              "actions": [
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "image"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 1.78,
+              "cost": 22,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 0.635,
+              "cost": 24,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 0.675,
+              "cost": 20,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 1.26,
+              "cost": 24,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "catalogs"
+                ],
+                [
+                  0,
+                  "broker_crosscheck"
+                ],
+                [
+                  2,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 0.675,
+              "cost": 20,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "image"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 1.26,
+              "cost": 24,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "catalogs"
+                ],
+                [
+                  0,
+                  "broker_crosscheck"
+                ],
+                [
+                  2,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 0.895,
+              "cost": 23,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "history"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 1.635,
+              "cost": 24,
+              "terminal": 1,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 1.665,
+              "cost": 21,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 1.665,
+              "cost": 21,
+              "terminal": 1,
+              "actions": [
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 1.665,
+              "cost": 21,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 0.635,
+              "cost": 24,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 0.675,
+              "cost": 20,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 0.77,
+              "cost": 23,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 0.675,
+              "cost": 20,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "image"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 0.645,
+              "cost": 23,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 1.645,
+              "cost": 23,
+              "terminal": 1,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "history"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 2.145,
+              "cost": 23,
+              "terminal": 2,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "history"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 2.145,
+              "cost": 23,
+              "terminal": 2,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 2.145,
+              "cost": 23,
+              "terminal": 2,
+              "actions": [
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  2,
+                  "image"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 2.145,
+              "cost": 23,
+              "terminal": 2,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "shift": {
+      "12": {
+        "methods": {
+          "apes_local": {
+            "batches": 8,
+            "targets": 32,
+            "cost": 92,
+            "terminals": 1,
+            "false_terminals": 0,
+            "supported_findings": 47,
+            "unsupported_findings": 0,
+            "utility": 6.875,
+            "net_utility": 5.954999999999999,
+            "missed": 5,
+            "compute_seconds": 0.12354850000065198,
+            "untouched": 22
+          },
+          "static_quota": {
+            "batches": 8,
+            "targets": 32,
+            "cost": 82,
+            "terminals": 4,
+            "false_terminals": 0,
+            "supported_findings": 53,
+            "unsupported_findings": 0,
+            "utility": 9.625,
+            "net_utility": 8.805,
+            "missed": 2,
+            "compute_seconds": 0.14806879999923694,
+            "untouched": 9
+          },
+          "reallocate": {
+            "batches": 8,
+            "targets": 32,
+            "cost": 86,
+            "terminals": 4,
+            "false_terminals": 0,
+            "supported_findings": 54,
+            "unsupported_findings": 0,
+            "utility": 9.75,
+            "net_utility": 8.89,
+            "missed": 2,
+            "compute_seconds": 0.1492909000007785,
+            "untouched": 9
+          },
+          "greedy": {
+            "batches": 8,
+            "targets": 32,
+            "cost": 86,
+            "terminals": 4,
+            "false_terminals": 0,
+            "supported_findings": 53,
+            "unsupported_findings": 0,
+            "utility": 9.625,
+            "net_utility": 8.765,
+            "missed": 2,
+            "compute_seconds": 0.16041109999878245,
+            "untouched": 9
+          },
+          "recourse": {
+            "batches": 8,
+            "targets": 32,
+            "cost": 86,
+            "terminals": 4,
+            "false_terminals": 0,
+            "supported_findings": 53,
+            "unsupported_findings": 0,
+            "utility": 9.625,
+            "net_utility": 8.765,
+            "missed": 2,
+            "compute_seconds": 0.18160899999929825,
+            "untouched": 9
+          }
+        },
+        "paired_batches": [
+          {
+            "apes_local": {
+              "net": 0.38,
+              "cost": 12,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 0.38,
+              "cost": 12,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 0.38,
+              "cost": 12,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 0.38,
+              "cost": 12,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 0.38,
+              "cost": 12,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 0.39,
+              "cost": 11,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "history"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 0.505,
+              "cost": 12,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 0.505,
+              "cost": 12,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 0.505,
+              "cost": 12,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 0.505,
+              "cost": 12,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 1.65,
+              "cost": 10,
+              "terminal": 1,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 1.565,
+              "cost": 6,
+              "terminal": 1,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 1.65,
+              "cost": 10,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 1.65,
+              "cost": 10,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 1.65,
+              "cost": 10,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 0.88,
+              "cost": 12,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 1.525,
+              "cost": 10,
+              "terminal": 1,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 1.525,
+              "cost": 10,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 1.525,
+              "cost": 10,
+              "terminal": 1,
+              "actions": [
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 1.525,
+              "cost": 10,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 0.38,
+              "cost": 12,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 0.65,
+              "cost": 10,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 0.775,
+              "cost": 10,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 0.775,
+              "cost": 10,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 0.775,
+              "cost": 10,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 0.88,
+              "cost": 12,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 1.9,
+              "cost": 10,
+              "terminal": 1,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 1.9,
+              "cost": 10,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 1.9,
+              "cost": 10,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 1.9,
+              "cost": 10,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 0.63,
+              "cost": 12,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 0.9,
+              "cost": 10,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 0.775,
+              "cost": 10,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 0.775,
+              "cost": 10,
+              "terminal": 0,
+              "actions": [
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 0.775,
+              "cost": 10,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 0.765,
+              "cost": 11,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "history"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 1.38,
+              "cost": 12,
+              "terminal": 1,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 1.38,
+              "cost": 12,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 1.255,
+              "cost": 12,
+              "terminal": 1,
+              "actions": [
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 1.255,
+              "cost": 12,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "24": {
+        "methods": {
+          "apes_local": {
+            "batches": 8,
+            "targets": 32,
+            "cost": 175,
+            "terminals": 3,
+            "false_terminals": 0,
+            "supported_findings": 63,
+            "unsupported_findings": 0,
+            "utility": 10.375,
+            "net_utility": 8.625,
+            "missed": 3,
+            "compute_seconds": 0.2910771000015302,
+            "untouched": 12
+          },
+          "static_quota": {
+            "batches": 8,
+            "targets": 32,
+            "cost": 142,
+            "terminals": 4,
+            "false_terminals": 0,
+            "supported_findings": 60,
+            "unsupported_findings": 0,
+            "utility": 10.5,
+            "net_utility": 9.08,
+            "missed": 2,
+            "compute_seconds": 0.2608507000004465,
+            "untouched": 9
+          },
+          "reallocate": {
+            "batches": 8,
+            "targets": 32,
+            "cost": 175,
+            "terminals": 6,
+            "false_terminals": 0,
+            "supported_findings": 67,
+            "unsupported_findings": 0,
+            "utility": 12.375,
+            "net_utility": 10.625,
+            "missed": 0,
+            "compute_seconds": 0.26206319999892,
+            "untouched": 10
+          },
+          "greedy": {
+            "batches": 8,
+            "targets": 32,
+            "cost": 168,
+            "terminals": 4,
+            "false_terminals": 0,
+            "supported_findings": 66,
+            "unsupported_findings": 0,
+            "utility": 11.25,
+            "net_utility": 9.569999999999999,
+            "missed": 2,
+            "compute_seconds": 0.2661363999995956,
+            "untouched": 9
+          },
+          "recourse": {
+            "batches": 8,
+            "targets": 32,
+            "cost": 167,
+            "terminals": 6,
+            "false_terminals": 0,
+            "supported_findings": 66,
+            "unsupported_findings": 0,
+            "utility": 12.25,
+            "net_utility": 10.579999999999998,
+            "missed": 0,
+            "compute_seconds": 0.38190880000001926,
+            "untouched": 10
+          }
+        },
+        "paired_batches": [
+          {
+            "apes_local": {
+              "net": 0.52,
+              "cost": 23,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 0.36,
+              "cost": 14,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 0.52,
+              "cost": 23,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 0.54,
+              "cost": 21,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 0.51,
+              "cost": 24,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "history"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 0.645,
+              "cost": 23,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "history"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 0.495,
+              "cost": 13,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "history"
+                ],
+                [
+                  0,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 1.135,
+              "cost": 24,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "catalogs"
+                ],
+                [
+                  0,
+                  "broker_crosscheck"
+                ],
+                [
+                  2,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 0.645,
+              "cost": 23,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "history"
+                ],
+                [
+                  0,
+                  "image"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 1.135,
+              "cost": 24,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "broker_crosscheck"
+                ],
+                [
+                  0,
+                  "catalogs"
+                ],
+                [
+                  2,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 1.59,
+              "cost": 16,
+              "terminal": 1,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 1.65,
+              "cost": 10,
+              "terminal": 1,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 1.59,
+              "cost": 16,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 1.59,
+              "cost": 16,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "image"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 1.62,
+              "cost": 13,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 1.645,
+              "cost": 23,
+              "terminal": 1,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "history"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 1.645,
+              "cost": 23,
+              "terminal": 1,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "history"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 1.645,
+              "cost": 23,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 1.645,
+              "cost": 23,
+              "terminal": 1,
+              "actions": [
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 1.645,
+              "cost": 23,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "history"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 0.635,
+              "cost": 24,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 0.675,
+              "cost": 20,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 1.26,
+              "cost": 24,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "catalogs"
+                ],
+                [
+                  0,
+                  "broker_crosscheck"
+                ],
+                [
+                  2,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 0.675,
+              "cost": 20,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "image"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 1.26,
+              "cost": 24,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "catalogs"
+                ],
+                [
+                  0,
+                  "broker_crosscheck"
+                ],
+                [
+                  2,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 1.935,
+              "cost": 19,
+              "terminal": 1,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "history"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 1.935,
+              "cost": 19,
+              "terminal": 1,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "history"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 1.935,
+              "cost": 19,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "history"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 1.935,
+              "cost": 19,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "history"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 1.87,
+              "cost": 13,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "history"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 0.76,
+              "cost": 24,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 0.8,
+              "cost": 20,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 1.02,
+              "cost": 23,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 1.02,
+              "cost": 23,
+              "terminal": 0,
+              "actions": [
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 1.02,
+              "cost": 23,
+              "terminal": 0,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            }
+          },
+          {
+            "apes_local": {
+              "net": 0.895,
+              "cost": 23,
+              "terminal": 0,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "history"
+                ],
+                [
+                  2,
+                  "minor_planet"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "minor_planet"
+                ]
+              ]
+            },
+            "static_quota": {
+              "net": 1.52,
+              "cost": 23,
+              "terminal": 1,
+              "actions": [
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  2,
+                  "history"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "reallocate": {
+              "net": 1.52,
+              "cost": 23,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            },
+            "greedy": {
+              "net": 1.52,
+              "cost": 23,
+              "terminal": 1,
+              "actions": [
+                [
+                  3,
+                  "tns"
+                ],
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  2,
+                  "image"
+                ]
+              ]
+            },
+            "recourse": {
+              "net": 1.52,
+              "cost": 23,
+              "terminal": 1,
+              "actions": [
+                [
+                  0,
+                  "tns"
+                ],
+                [
+                  2,
+                  "tns"
+                ],
+                [
+                  0,
+                  "image"
+                ],
+                [
+                  1,
+                  "tns"
+                ],
+                [
+                  2,
+                  "image"
+                ],
+                [
+                  0,
+                  "history"
+                ],
+                [
+                  3,
+                  "tns"
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "scope": "Controlled shared-budget replay using actual evidence_state, fixed synchronized snapshots. All costs are tokens excluding initial synchronization. APES is target-order baseline, ATO not executed. Independence across target scenario models is a planning assumption."
+}

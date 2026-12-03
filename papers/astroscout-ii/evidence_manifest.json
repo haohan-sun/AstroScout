@@ -17,15 +17,18 @@
     "research/evidence-revision/longitudinal_revision_ablation.json": "6c0f33fb6db958f317a5c38e34fbd612e57e077780f38a570dc5e2ea1a51670c",
     "research/evidence-revision/scientific_acquisition_replay.json": "8c49e7fcc97e9dbd1f67671ad0a200fe7ca07bddaecbbaed93250610271d353c",
     "research/evidence-revision/scientific_value_replay.json": "7c84035b21a8d8a0faaa32a2b4176ebe103a68ef1f5706b101d0a6487ac695f1",
-    "research/evidence-revision/continuous_value_replay.json": "f25890e6ef695ff655b011f3ebdb380ce86b7bde8c96ad6c78975acdba813127"
+    "research/evidence-revision/continuous_value_replay.json": "f25890e6ef695ff655b011f3ebdb380ce86b7bde8c96ad6c78975acdba813127",
+    "research/evidence-revision/portfolio_acquisition_replay.json": "186b3eb330625a8b0f72eb20fb8508a95e6167cc781a100cc48c4f83942c3cc1",
+    "research/evidence-revision/portfolio_acquisition_expanded.json": "3c93d627db037055538c717430adfe052274ceb71f9bbe74cc2b3bc6df25521a"
   },
   "paper_assets": {
-    "main.tex": "0b0851b2fec9634adee89db8e7bc1fa983c9fd1b4ae5a627d43b986cf22a85ca",
+    "main.tex": "c80fa0bda902d0127a03ce4db6c7fb9f99969a668b241c64babcb60261b15e3d",
     "figures/meyer_native.png": "81a7108f0d57938c45b0fb448579f3e45fb3f1a196ce127a3acaa962f3183ece",
     "tables/motion_baselines.tex": "7b7a199130aa8dc2a458c2fd5e15b4a67895ca4a54dc89cb9903ae41b5247fbf",
     "tables/transient_baselines.tex": "180fa180ef61466e010b1e615a5eabbe4f1699c4d2890b849fc471bef84d990c",
     "README.md": "8fa2e2af19c743d640a74a462ae6bbb8c57a3aa7751706b5fec5cd491a409737",
-    "tables/scientific_acquisition.tex": "5817967e03b02fcdd4522b9167ca109583d8e345f277d625084998e097f087fe"
+    "tables/scientific_acquisition.tex": "5817967e03b02fcdd4522b9167ca109583d8e345f277d625084998e097f087fe",
+    "tables/portfolio_acquisition.tex": "70c9777540ae0d3c5a6ea61c07727bdb36232c8fadf22df009b0e34bdd479319"
   },
   "cleanup": {
     "removed": "one incomplete 3808-byte manuscript_motion_baselines.json after serialization failure; regenerated successfully",
@@ -67,5 +70,10 @@
     "astroscout/scientific_value.py": "88f1420101c4a10c904a368d4f7c7b97cd746504276e69da7e313624a0ab3a39",
     "scripts/benchmark_scientific_value.py": "5446afb34d8440a1b3d9e051baac3d69c8f2efe5cd2ca959b141c0e770cc35da",
     "scripts/benchmark_continuous_value.py": "4c1190a2759ff8aadaf98f22928dbd51b3861a0a0071f97ccf2f01cda61bb1a5"
+  },
+  "portfolio_code_sha256": {
+    "astroscout/portfolio_acquisition.py": "a64c97956cbcdd48f0b0228105f8f6a87a03ca3291b39245d509b1d3ef24ab05",
+    "scripts/benchmark_portfolio_acquisition.py": "427fd5b4597274c5efc68614c82a1a2e139702d95c0e03e5938ec34ba82fdd57",
+    "tests/test_portfolio_acquisition.py": "7bbf428cc06913fb33da64a3486f99c3bba88ca27b8e273e32e24be2f525de8c"
   }
 }

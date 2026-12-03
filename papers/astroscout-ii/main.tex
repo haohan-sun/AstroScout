@@ -118,6 +118,23 @@ Here $p(z\mid H,k)$ is the relative empirical weight of that subset. The stop op
 
 The planner selects queries; the scientific reviewer evaluates their real replies. In particular, early termination on a known event requires an authenticated, coordinate-bound registry receipt with an exact survey identifier. Report preparation still requires every applicable scientific check. The persistent implementation collects full nonbudgeted first-round traces by object and version, stores their digests, and trains only on earlier, same-survey records excluding the current target. Experimental use requires at least 64 eligible prior traces.
 
+\subsection{Allocating evidence budgets across candidates}
+A single candidate's optimal query may not be the best use of a shared observing or computing budget. Let $V_i(s_i,q)$ be the CASA value for target $i$ when it receives at most $q$ tokens. A separable allocation chooses quotas jointly:
+\begin{equation}
+ F(\mathbf{s},B)=\max_{\substack{q_i\geq0\\\sum_i q_i\leq B}}
+ \sum_i V_i(s_i,q_i).
+\end{equation}
+The integer problem is a multiple-choice knapsack. Each target supplies a value curve over affordable quotas, so the allocation accounts for combinations of evidence that a single-step priority score can miss. Under independent target outcome models, $F$ is the value of the best policy that assigns fixed local quotas before observing new replies. It is a feasible lower bound on the unrestricted joint decision tree.
+
+We implement two ways of revising the allocation. Rolling quotas recompute $F$ after each actual reply and execute the next local CASA action of an allocated target. One-step recourse instead evaluates every affordable target--task pair by
+\begin{equation}
+ Q_{ia}=-\lambda c_a+
+ \mathbb{E}_{z\mid s_i,a}F(\mathbf{s}^{ia,z},B-c_a).
+\end{equation}
+Here $\mathbf{s}^{ia,z}$ replaces only target $i$'s state with its updated evidence. The maximum of these values and the current stop utility selects the next action. In the finite independent model this one-step lookahead is at least as valuable as committing quotas and at most as valuable as the exact joint tree. The latter enumerates every target--task outcome and is used as a small-instance reference. For two identical toy candidates, registry cost 2 and image cost 4, recourse obtains modeled net value 1.02375 versus 1.0025 for fixed quotas and matches the exact joint optimum at budget 8. This isolates the value of reallocating unused resources.
+
+All model-selected actions remain subject to the scientific reviewer. Completed targets and unsupported evidence combinations are removed from the planning pool, with their actual current findings retained. The current experiment assumes synchronized observations and a common integer budget. APES supplies the target-order comparator. ATO's provider-level routing and correlated failures across targets are distinct extensions of this formulation.
+
 \section{Physics-guided inference}
 \subsection{Causal predictive innovation}
 Same-band historical difference flux follows
@@ -221,6 +238,13 @@ We fit the models on 128 complete controlled response traces and evaluate 64 hel
 \input{tables/scientific_acquisition.tex}
 
 At budget 22, CASA obtains all 30 available terminal decisions in the ordinary regime using 512 cost tokens, compared with 665 for retrieval DP. Under increased outages it obtains all 16 available terminal decisions using 585 tokens, compared with 823. This is a reduction of 23.0\% and 28.9\%, respectively. The open-loop comparator also obtains all terminal decisions, at costs of 546 and 599 tokens. Greedy claim acquisition uses fewer tokens but misses six and three terminal decisions at this budget. At budget 16, greedy and full-tree acquisition have similar realized utility; thus the benefit of lookahead depends on the opportunity to complete complementary evidence. No evaluated policy produces a terminal decision inconsistent with the full controlled trace. The results demonstrate the effect of valuing scientific conclusions instead of completed queries under the specified response model.
+
+\subsection{Shared-budget verification}
+We evaluate four-target batches with a single budget of 12 or 24 tokens. The empirical CASA model uses 128 controlled training traces. Each service regime contains 32 held-out constructed batches (128 targets), with the same seeds reused across budget conditions. Two targets per batch start with a predefined subset of cached evidence. Five policies receive the same synchronized snapshots, initial evidence and provider replies. The actual scientific assessment evaluates every selected response. APES with local CASA consumes the remaining budget in APES target order; optimized fixed quotas and global one-step greedy are stronger allocation baselines. Rolling quotas and one-step recourse implement the joint resource-allocation methods.
+
+\input{tables/portfolio_acquisition.tex}
+
+At budget 24, rolling quotas reach 32 of 42 available terminal outcomes in ordinary services, compared with 24 for APES-ordered local CASA, and reach 26 of 30 under increased outages, compared with 21. Total token use is 699 versus 713 and 674 versus 675. At budget 12, rolling allocation reaches 28 versus 5 terminal outcomes in ordinary services and 23 versus 7 under increased outages. The mean net-utility differences relative to APES-ordered local CASA at budget 24 are 0.1802 and 0.0902 per batch, with descriptive paired bootstrap intervals [0.0747,0.2805] and [0.0201,0.1703]. All methods preserve the full-trace reference for the terminal outcomes they reach. More expensive one-step recourse is competitive but does not consistently improve on rolling quotas, so we retain the latter as the practical candidate for further deployment evaluation. Fixed optimal quotas and greedy are close comparators; their performance establishes that much of the gain comes from explicit resource allocation rather than deeper lookahead. This test measures controlled query outcomes, not real discovery rates or network latency.
 
 \subsection{Evidence integrity and incremental reuse}
 The controlled revision experiment contains 32 fixtures, each with clean, exact-repeat and eleven fault conditions. The previous gate accepts all 352 intentionally constructed faults. The revised gate blocks all 352 and preserves all 64 clean/repeat controls. Faults include mismatched images, catalogue conflicts, expired queries and contradictory forced photometry. On 194 real Rubin records from 19 objects, 76 injected conflicts are blocked. In a simulated-transport exact-epoch replay, query reuse reduces requests from 366 to 138 (62.3\%). These experiments evaluate the targeted integrity invariants and query reuse.

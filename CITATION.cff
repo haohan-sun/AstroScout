@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, cite this version and the relevant experiment protocol."
+title: "AstroScout: Autonomous Astronomical Discovery Agent"
+type: software
+authors:
+  - name: AstroScout contributors
+version: 0.7.0rc1
+date-released: 2026-12-04
+repository-code: https://github.com/haohan-sun/AstroScout
+license: Apache-2.0

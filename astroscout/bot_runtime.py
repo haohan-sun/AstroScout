@@ -590,7 +590,7 @@ def xmo_review(row,folder,prior,image_archive=None,egress=None,milliquas=None):
             "decision":{"grade":"C","report_allowed":False,"decision":"xmo_followup","archive_disposition":target.get("current_report_disposition")}}
 
 def tick(store,archive,*,live=False,discover=False,limit=10,rounds=2,advisor=False,
-         observers=None,adapter=None,wall_seconds=900,report_config=None,xmo_root=None,xmo_egress=None,acquisition_budget=None,acquisition_robust=False,scientific_acquisition=False,unified_budget=None,unified_policy="rolling"):
+         observers=None,adapter=None,wall_seconds=900,report_config=None,xmo_root=None,xmo_egress=None,acquisition_budget=None,acquisition_robust=False,scientific_acquisition=False,unified_budget=None,unified_policy="rolling",http_budget=120,http_per_host=40):
     deadline=time.monotonic()+wall_seconds
     if unified_budget is not None:
         if not live or discover or advisor or report_config or xmo_root or xmo_egress or acquisition_budget is not None or acquisition_robust or scientific_acquisition or store.getmeta("prospective_study"):
@@ -600,7 +600,13 @@ def tick(store,archive,*,live=False,discover=False,limit=10,rounds=2,advisor=Fal
             from .production_live import ProductionLive
             adapter=ProductionLive(store.root/"fits",observers or {},archive=archive)
         from .unified_runtime import UnifiedRuntime
-        return UnifiedRuntime(store).run(int(now()//1800),unified_budget,limit,adapter,wall_seconds=wall_seconds,policy_name=unified_policy)
+        from .network_budget import NetworkBudget
+        cycle=int(now()//1800)
+        network=NetworkBudget(store,cycle,http_budget,http_per_host)
+        with network.guard(durable=store.allocation_checkpoint):
+            result=UnifiedRuntime(store).run(cycle,unified_budget,limit,adapter,wall_seconds=wall_seconds,policy_name=unified_policy)
+        result["http_attempts"]=network.summary()
+        return result
     store.import_archive(archive)
     if not live:
         store.export()
@@ -707,6 +713,8 @@ def main(argv=None):
     p.add_argument("--rounds",type=int,default=2)
     p.add_argument("--acquisition-robust",action="store_true",help="Experimental conditional ambiguity planner; requires acquisition budget")
     p.add_argument("--unified-budget",type=int,help="Opt-in shadow review; shared 3..64 logical tokens per UTC half-hour window")
+    p.add_argument("--http-budget",type=int,default=120,help="Maximum standard HTTP attempts per unified half-hour window")
+    p.add_argument("--http-per-host",type=int,default=40,help="Maximum standard HTTP attempts per host per unified window")
     p.add_argument("--unified-policy",choices=("rolling","oldest"),default="rolling")
     p.add_argument("--scientific-acquisition",action="store_true",help="Experimental claim-aware acquisition; requires budget and >=64 prior full same-survey traces, otherwise retrieval fallback")
     p.add_argument("--acquisition-budget",type=int,help="Experimental per-target evidence cost tokens (excludes mandatory sync)")
@@ -716,6 +724,7 @@ def main(argv=None):
     a=p.parse_args(argv)
     if a.state.resolve().is_relative_to(a.archive.resolve()):
         p.error("state must be outside private archive")
+    if not 1<=a.http_per_host<=a.http_budget<=10000:p.error("invalid HTTP budget")
     if a.unified_budget is not None and (not a.live or not 3<=a.unified_budget<=64 or not 1<=a.limit<=12 or a.discover or a.advisor or a.report_config or a.archive_remote or a.study_config or a.train_trace or a.xmo_root or a.xmo_egress_policy or a.acquisition_budget is not None or a.acquisition_robust or a.scientific_acquisition):
         p.error("unified shadow requires --live, limit <=12, shared budget 3..64, and no other experimental, reporting or discovery mode")
     if a.scientific_acquisition and (a.acquisition_budget is None or a.acquisition_robust):
@@ -788,7 +797,7 @@ def main(argv=None):
                         raise
                 summary=tick(store,a.archive,live=a.live,discover=a.discover,limit=a.limit,
                     rounds=a.rounds,advisor=a.advisor,observers={"rubin":a.rubin_observer,"ztf":a.ztf_observer},
-                    report_config=report_config,xmo_root=a.xmo_root,xmo_egress=xmo_egress,acquisition_budget=a.acquisition_budget,acquisition_robust=a.acquisition_robust,scientific_acquisition=a.scientific_acquisition,unified_budget=a.unified_budget,unified_policy=a.unified_policy)
+                    report_config=report_config,xmo_root=a.xmo_root,xmo_egress=xmo_egress,acquisition_budget=a.acquisition_budget,acquisition_robust=a.acquisition_robust,scientific_acquisition=a.scientific_acquisition,unified_budget=a.unified_budget,unified_policy=a.unified_policy,http_budget=a.http_budget,http_per_host=a.http_per_host)
                 if a.unified_budget is not None:
                     print(dumps(summary),flush=True)
                     if not a.daemon:break

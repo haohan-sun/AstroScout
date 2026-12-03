@@ -1,10 +1,6 @@
 name: Historical trace acquisition
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/historical-trace.yml'
 permissions:
   contents: read
 jobs:

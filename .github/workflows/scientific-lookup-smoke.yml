@@ -1,11 +1,6 @@
 name: Scientific lookup smoke
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'astroscout/data/scientific_lookup.py'
-      - '.github/workflows/scientific-lookup-smoke.yml'
 permissions:
   contents: read
 jobs:

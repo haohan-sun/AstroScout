@@ -1,11 +1,6 @@
 name: Live provider smoke
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/live-smoke.yml'
-      - 'astroscout/data/xingming.py'
 permissions:
   contents: read
 jobs:

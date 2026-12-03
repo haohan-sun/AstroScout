@@ -1,10 +1,6 @@
 name: Replay tool profiling
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/replay-tool-profile.yml'
 permissions:
   contents: read
 jobs:

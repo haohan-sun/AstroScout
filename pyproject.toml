@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "astroscout"
-version = "0.6.0"
+version = "0.7.0rc1"
 description = "Autonomous Astronomical Discovery Agent"
 readme = "README.md"
 license = "Apache-2.0"
@@ -30,6 +30,8 @@ astroscout-survey = "astroscout.survey_engine:main"
 astroscout-xingming = "astroscout.data.xingming:main"
 astroscout-sungrazer = "astroscout.sungrazer:main"
 astroscout-lookup = "astroscout.data.scientific_lookup:main"
+astroscout-coronagraph-batch = "astroscout.offline_batch:main"
+astroscout-storage = "astroscout.runtime_maintenance:main"
 [tool.setuptools.packages.find]
 include = ["astroscout*"]
 [tool.pytest.ini_options]

@@ -17,3 +17,16 @@ checkpoints/
 *.egg-info/
 build/
 dist/
+
+# Local runtime state and private scientific artifacts
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.fts
+*.pem
+*.key
+*.pfx
+runtime-state/
+shadow-state/
+private/

@@ -2,498 +2,232 @@
 
 <img src="assets/astroscout-banner.svg" width="100%" alt="AstroScout — Autonomous Astronomical Discovery Agent">
 
-<br>
+# AstroScout
 
-[![Version](https://img.shields.io/badge/version-0.6.0-8b75e8?style=flat-square)](pyproject.toml)
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue?style=flat-square)](LICENSE)
-[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-optional-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![Rubin](https://img.shields.io/badge/Survey-Rubin%20LSST-7055b8?style=flat-square)](https://rubinobservatory.org/)
-[![ZTF](https://img.shields.io/badge/Survey-ZTF-396a93?style=flat-square)](https://www.ztf.caltech.edu/)
-[![Status](https://img.shields.io/badge/status-active%20research-2d8c78?style=flat-square)](#project-status)
+**An autonomous research system for discovering, investigating and revising astronomical candidates.**
 
-**Discover the unexpected in time-domain astronomy.**
+[![Release](https://img.shields.io/badge/release-0.7.0rc1-8270c5?style=flat-square)](https://github.com/haohan-sun/AstroScout/releases)
+[![License](https://img.shields.io/badge/license-Apache%202.0-527da3?style=flat-square)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![Regression](https://github.com/haohan-sun/AstroScout/actions/workflows/candidate-review.yml/badge.svg?branch=main)](https://github.com/haohan-sun/AstroScout/actions/workflows/candidate-review.yml)
+[![Stage](https://img.shields.io/badge/stage-research%20preview-8b75e8?style=flat-square)](#release-status)
 
-[Overview](#overview) · [Architecture](#architecture) · [Autonomous Bot](#persistent-autonomous-bot) · [Quickstart](#quickstart) · [Methods](#methods) · [Training](#training--evaluation) · [AEA Research](#active-evidence-acquisition) · [References](#references)
+[Quickstart](#quickstart) · [Architecture](#architecture) · [Algorithms](#research-methods) · [Results](#research-evidence) · [Deployment](#deployment) · [中文说明](docs/quickstart_zh.md)
 
 </div>
 
 ---
 
-## Overview
+## Discovering a source is only the beginning
 
-AstroScout is an independent research system for **optical transient detection and evidence-driven astronomical discovery**. It unifies physical image subtraction, learnable source detection, public alert mining, and adaptive scientific review in a single Python workflow.
+A promising alert starts an investigation. Which observations are independent? Does an earlier light curve support a new event? Is a moving point consistent with a comet, a star or an instrument artifact? Which query is worth making next when the network, time and computing budget are limited?
 
-Modern sky surveys generate a vast stream of alerts. AstroScout focuses on scientifically interesting signals that may be overlooked by conventional filters: faint transients, events with long observation histories, nuclear activity, and unusual stellar brightening.
+**AstroScout treats discovery as a persistent scientific process.** It searches public surveys and local images, builds physical evidence for competing interpretations, revisits conclusions when new observations arrive, and allocates limited resources across candidates. Scientific support, operational reliability and permission to report are separate states.
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### 01 · Image intelligence
+**Optical transients**
 
-Calibrated FITS processing, astrometric registration, PSF-aware difference imaging, and dense source detection.
+Rubin and ZTF alert mining, calibrated image diagnostics, signed photometry, stochastic historical variability, counterpart searches and evidence-dependent scientific review.
 
 </td>
 <td width="50%" valign="top">
 
-### 02 · Survey intelligence
+**Solar-system candidates**
 
-Rubin alert ingestion, live ZTF recent-object search, exact-ID deduplication, and long-history candidate recovery.
+SOHO LASCO C2/C3 and NOAA CCOR-1/2 image screening, weak motion recovery, multi-hypothesis tracks, quadratic shift-and-stack, and observer-aware geometry.
 
 </td>
 </tr>
 <tr>
 <td valign="top">
 
-### 03 · Physical evidence
+**Autonomous investigation**
 
-Local source fitting, same-band evolution, uncertainty propagation, historical photometry, and counterpart-aware routing.
+Persistent queues, versioned evidence, selective repair, scientific-value acquisition and shared resource allocation.
 
 </td>
 <td valign="top">
 
-### 04 · Adaptive review
+**Reproducible research**
 
-Budgeted evidence selection, independent-visit counting, public-report crossmatching, and traceable candidate priorities.
+Machine-readable experiment records, chronological comparisons, controlled fault injection, finite-cohort audits and traceable original exposures.
 
 </td>
 </tr>
 </table>
 
+## Architecture
 
-## V4–V6 research archive
+```mermaid
+flowchart TD
+    A["Public alerts / calibrated FITS / local coronagraph sequences"] --> B["Detection and candidate identity"]
+    B --> C["Persistent target queue"]
+    C --> D["Scientific evidence graph"]
+    D --> E["Physical inference and competing explanations"]
+    E --> F["Scientific findings and candidate decision"]
+    F --> G["CASA: choose evidence with scientific value"]
+    G --> H["Shared budget and task availability"]
+    H --> I["Bounded task dispatch and provider adapters"]
+    I --> D
+    D --> J["Conflict or expired observation"]
+    J --> K["Selective repair"]
+    K --> I
+    F --> L["Independent audit / explicit report authorization"]
+```
 
-The 0.5.0 research freeze introduced experimental V4–V6 review modules and final AEA research code. These remain separately reproducible; the 0.6.0 survey engine uses the established V3 review core.
+The diagram describes the research architecture. The opt-in unified runtime currently dispatches Rubin and ZTF review tasks using the existing adapters. Coronagraph screening is a separate, resumable workflow; the experimental service-level planning and observer-geometry modules have their own interfaces.
 
-- [Early brightness prioritization](research/experiments/ztf-priority-v4/report.md): native NumPy inference and independent ZTF image diagnostics.
-- [Nuclear-source trajectory review](research/experiments/discovery-v5.1/report.md): 1,110 selected catalog objects and 198,196 retrieved records; 211 independent held-out objects.
-- [Archived candidate-queue replay](research/snapshot-v6/snapshot_results.json): eight public object snapshots, 2,724 eligible survey objects, three subsequent TNS reports. The actual archived case AT 2026akxw preceded official receipt by 7.91 hours. Retrospective replay is not an actual discovery claim.
-- [AEA final evaluation](docs/aea_final.md): chronological holdout and external-evidence experiments.
+## Quickstart
 
-Results include negative findings; none establishes overall superiority over a complete production broker. No specialized, validated classical-nova versus variable-star classifier is included. The original raw archives are not bundled; evaluation scripts require the corresponding local data layout, and published protocols and aggregate results document their scope. No unpublished candidate archives or BTSbot weights are distributed.
+Python 3.11 or newer is required. Use a dedicated virtual environment.
 
-## Autonomous Survey Engine (v0.6.0)
+```bash
+git clone https://github.com/haohan-sun/AstroScout.git
+cd AstroScout
+git checkout v0.7.0rc1
+python -m venv .venv
+```
 
-The new bounded multi-survey engine queries recent ZTF objects without a broker class requirement, queries Rubin Fink tags, and accepts externally supplied object seeds independently of classification. It records incomplete retrieval, preserves exact source IDs and separates recent-event coverage from historical observations.
+Activate the environment with `source .venv/bin/activate` on Linux/macOS or `.venv\Scripts\Activate.ps1` in Windows PowerShell.
+
+```bash
+python -m pip install -e ".[test,research]"
+python -m pytest -q
+astroscout --help
+astroscout-bot --help
+```
+
+For the optional neural image detector, install a PyTorch build appropriate to your hardware and `.[learning]`. A GPU is not required for the core scientific review. The repository contains source code and compact experiment records, not private candidate archives or raw survey archives.
+
+### 1. Local image investigation
+
+Provide aligned or astrometrically compatible calibrated images of the same field and filter.
+
+```bash
+astroscout detect science.fits reference.fits --method zogy --agent adaptive --budget 6 --output outputs/image-review
+```
+
+Use `--followup later.fits` for a later same-filter exposure. Catalog queries are opt-in via `--gaia`. See the historical [image and learning implementation](astroscout/learning.py) and [survey documentation](docs/survey_engine.md).
+
+### 2. Search public alerts
+
+These commands contact public data providers. Start small and obey provider usage policies.
 
 ```bash
 astroscout-survey --hours 48 --pages 2 --max-objects 200 --output outputs/survey
 ```
 
-For private follow-up, supply a user-maintained JSON or JSONL file of object identifiers:
+For a user-supplied object list:
 
 ```bash
 astroscout-survey --followup-only --seeds targets.json --output outputs/followup
 ```
 
-Optional official TNS cone searches use bot credentials from environment variables, never from source files. The engine does not send discovery reports. See [survey engine documentation](docs/survey_engine.md) for limits, configuration and output schema.
+Rubin Fink queries and ZTF searches preserve source identities and explicitly record saturated or incomplete retrieval. A completed query is not proof of full sky coverage. Details and input schema: [survey engine](docs/survey_engine.md).
 
-The release branch includes offline CI; provider behavior and full-stream discovery performance still require live validation.
+### 3. Search coronagraph images locally
 
-### Xingming Observatory public archive discovery
-
-```bash
-astroscout-xingming --projects PSP NEXT HMT CSP PAT EAST KATS \
-  --days 3 --max-pages 24 --output outputs/xingming
-```
-
-The bounded web discovery module reads official public archive links when no API is available, follows eligible HTML directory links and records FITS resources. Use `--download 3 --max-mib 100` to download a small sample and inspect FITS headers. Unavailable sources and unverified endpoints are recorded explicitly; a raw image is not a confirmed transient. See [Xingming archive integration](docs/xingming.md).
-
-
-## Persistent autonomous Bot
-
-The development branch extends the research engine with a persistent, evidence-gated candidate-review service. It is ready for controlled candidate-mode deployment tests; unattended scientific reporting is not yet validated. Recent ingestion changes preserve explicit Rubin withdrawals and distinguish official TNS lookup errors from empty results.
-
-| Capability | Implementation |
-| :--- | :--- |
-| Long-running survey | SQLite registry, scan inbox, bounded retries, restart recovery and immutable per-cycle checkpoints |
-| Scientific review | Evidence Revision Graph, exposure-level temporal witnesses, contradiction-aware retries, incremental exact-epoch verification and explicit unresolved states |
-| Pixel evidence | Rubin native PSF/WCS/mask diagnostics, original ZTF AVRO triplets, local Xingming difference photometry |
-| Repository maintenance | Verified durable checkpoint lease before numbering, private archive staging, fast-forward-only synchronization |
-| Experimental learning | Observed conflict-repair yield, frozen-data checksums, chronological training and independent shadow-model admission |
-| Reporting | Rubin candidate payload builder, durable TNS outbox, receipt polling, explicit approval and duplicate protection |
-
-```mermaid
-flowchart TD
-    A[Bounded survey ingestion] --> B[Persistent registry and task queue]
-    B --> C[Observation refresh and version check]
-    C --> D[Broker, catalogue, image and history evidence]
-    D --> J[Evidence revision and temporal witnesses]
-    J --> E{Scientific evidence gate}
-    J --> K[Observed repair outcomes]
-    K --> B
-    E -->|Unresolved| B
-    E -->|Report preparation eligible| F[Version-bound candidate payload]
-    F --> G[Explicitly approved TNS outbox]
-    B --> H[Private archive and audit records]
-    H --> I[Experimental training and independent validation]
-    I --> B
-```
-
-### Run the Bot
-
-Use a dedicated private archive checkout and a separate writable state directory. Install optional learning dependencies when training or testing the PyTorch detector.
+Supply a directory containing FITS exposures from one camera:
 
 ```bash
-python -m pip install -e ".[learning,test]"
-# Offline registry audit (no network polling or report submission).
-astroscout-bot --archive /srv/astroscout/archive --state /var/lib/astroscout
-# Bounded live candidate-mode cycle; discovery numbering disabled without durable checkpoints.
-astroscout-bot --archive /srv/astroscout/archive --state /var/lib/astroscout --live --discover
-# Continuous candidate mode on a persistent host; numbering still disabled by default.
-astroscout-bot --archive /srv/astroscout/archive --state /var/lib/astroscout --live --discover --daemon
+astroscout-sungrazer --camera c2 --date 2026-12-02 --input local-fits/c2 --output outputs/c2.json --limit 12 --beam-search
 ```
 
-See [autonomous review documentation](docs/autonomous_candidate_review.md) and the [deployment guide](deploy/README.md) for optional API credentials, private archive synchronization, local FITS roots and TNS controls. The default daemon does not send external reports, allocate discovery aliases or modify human-authored evidence. Private Xingming coordinates are not transmitted without an explicit per-record egress grant. See the deployment guide before enabling allocation or publication.
-
-### Validation and release boundaries
-
-The final local regression run on 2026-12-03 passed all 215 tests plus 11 subtests with PyTorch 2.12.0+cu130 (CUDA available), with no skipped tests. This is software verification, not a measurement of survey completeness or astrophysical accuracy.
-
-- The evidence revision fault-injection benchmark contains 416 constructed cases. Both methods retain 64 clean controls; the legacy gate admits 352 targeted fault cases, while the revision gate admits none. This is a targeted software stress experiment, not real-sky precision or recall. A separate public Rubin replay processed 20 objects and 197 alert rows. See [research notes and reproduction](docs/evidence_revision.md).
-- Incremental ephemeris replay on 19 eligible public Rubin objects reduces simulated provider requests from 366 to 138 (62.3%); original evidence timestamps and exact query identities are preserved. This is a request-count experiment, not real-provider latency or scientific accuracy.
-- Original ZTF packet parsing and Xingming fixed-position difference photometry have been exercised on real archived observations. Missing WCS, mask, passband or timing evidence is not cleared by a successful fit.
-- The experimental ZTF ranking baseline measures recorded-positive versus unlabeled-background discrimination (chronological holdout proxy AUC 0.689), not calibrated transient classification.
-- Rubin tag-selected retrieval is not a complete alert stream. Additional broker and catalogue adapters may require credentials or encounter incomplete responses.
-- Real TNS Sandbox acceptance, authenticated private archive publication, representative end-to-end scientific validation and long-running operational acceptance remain deployment gates.
-
-No private candidate identifiers, unpublished observations, credentials or trained weights are included in the public release.
-
-## Architecture
-
-```mermaid
-flowchart TD
-    subgraph INPUT["01 / Observation"]
-        A["Science + reference FITS"]
-        B["Rubin + ZTF alert records"]
-    end
-    subgraph DETECT["02 / Detection"]
-        C["Calibration · registration · PSF"]
-        D["Physical difference imaging"]
-        E["AstroScoutNet"]
-        F["Hybrid evidence"]
-        G["Alert QC · exact-ID deduplication"]
-    end
-    subgraph REVIEW["03 / Scientific review"]
-        H["Pixel and temporal evidence"]
-        I["Historical baseline · counterpart context"]
-        J["Physical routing"]
-    end
-    subgraph OUTPUT["04 / Candidate discovery"]
-        K["Extragalactic"]
-        L["Nuclear"]
-        M["Unresolved"]
-        N["Stellar activity"]
-        O["Ranked evidence · duplicate status"]
-    end
-    A --> C
-    C --> D & E
-    D & E --> F
-    B --> G
-    F & G --> H
-    H --> I --> J
-    J --> K & L & M & N
-    K & L & M & N --> O
-    classDef input fill:#252344,stroke:#8272c8,color:#f1edff
-    classDef process fill:#352d59,stroke:#a193e9,color:#f5f1ff
-    classDef output fill:#504184,stroke:#c0abff,color:#ffffff
-    class A,B input
-    class C,D,E,F,G,H,I,J process
-    class K,L,M,N,O output
-```
-
-## Quickstart
-
-### Installation
-
-Requires Python 3.11 or newer.
+Or arrange local files in camera subdirectories `c2/`, `c3/`, `ccor1/` and `ccor2/` under a common input directory:
 
 ```bash
-git clone https://github.com/haohan-sun/AstroScout.git
-cd AstroScout
-python -m venv .venv
+astroscout-coronagraph-batch --input local-fits --output outputs/coronagraph --limit 12 --beam-search
 ```
 
-Activate the environment, then install the core package:
+The batch tool hashes input files, method code and configuration; an identical completed batch reuses its verified result. It never downloads files or sends reports. Optional `--shift-and-stack` enables bounded weak-motion screening. For explicit public downloads, instrument metadata and limits, see [sungrazer search](docs/sungrazer.md) and [motion and geometry methods](docs/sungrazer_advanced.md).
+
+### 4. Persistent scientific review
+
+Prepare your own candidate archive using the documented `targets.csv` and per-object metadata structure. Keep it private and separate from runtime state.
 
 ```bash
-python -m pip install -e ".[test]"
+astroscout-bot --archive private/candidate-archive --state runtime-state
 ```
 
-<details>
-<summary>Environment activation and optional PyTorch support</summary>
+This command imports the local archive and summarizes state without performing live review.
 
-**Linux / macOS**
+**Research preview: shared-budget shadow mode.** Explicitly opt in to public-data queries while keeping scientific trial results separate from ordinary grades, numbering and report submission.
 
 ```bash
-source .venv/bin/activate
+astroscout-bot --archive private/candidate-archive --state shadow-state --live --unified-budget 24 --limit 6 --http-budget 120 --http-per-host 40
 ```
 
-**Windows PowerShell**
+The scheduler retains reservations, evidence versions and receipts across local restarts. It uses historical same-survey CASA traces when at least 64 eligible full reviews are available, otherwise a bounded fallback. Logical task tokens and HTTP attempt quotas are different resources. The HTTP guard covers standard Requests and urllib HTTP(S) sends in the isolated dispatcher; it is not an operating-system network firewall.
 
-```powershell
-.venv\Scripts\Activate.ps1
-```
+Read [unified runtime](docs/unified_runtime.md), [release operation guide](docs/release_operations.md) and [deployment instructions](deploy/README.md) before enabling a daemon.
 
-**Learnable detector**
+## Research methods
 
-```bash
-python -m pip install -e ".[learning,test]"
-```
+| Method | Research question | Implementation / protocol |
+|---|---|---|
+| Physical image evidence | Is the residual consistent with a real source? | [Image and transient review](docs/autonomous_candidate_review.md) |
+| APES / ATO | Which targets and service routes deserve limited resources? | [AEA research](docs/aea_final.md) |
+| Predictive innovation | Does a new flux measurement exceed historical stochastic variability? | [Causal prediction](docs/predictive_innovation.md) · [Early evidence](docs/early_evidence.md) |
+| Evidence Revision | Which scientific claim loses support when an observation changes? | [Evidence graph](docs/evidence_revision.md) |
+| Selective Repair | Can a disputed claim be repaired without repeating the whole investigation? | [Longitudinal verification](docs/evidence_revision.md#longitudinal-repair-evaluation) |
+| CASA | Which additional evidence can produce a valuable scientific conclusion? | [Claim-aware acquisition](docs/scientific_acquisition.md) |
+| Portfolio Acquisition | How should candidates share a finite scientific budget? | [Cross-target allocation](docs/portfolio_acquisition.md) |
+| Shared Service Planning | Can one failed query inform the planning of other targets? | [Shared operational states](docs/shared_service.md) |
+| ScientificValue / stopping | How should decision loss and information cost determine acquisition? | [Decision value](docs/scientific_decision_value.md) · [Stopping](docs/value_stopping.md) |
+| Risk Certification | What risk is supported by independent labels of a frozen cohort? | [Finite-cohort auditing](docs/cohort_audit.md) |
+| Motion and geometry | Can weak moving evidence be combined across exposures and observers? | [Coronagraph research](docs/sungrazer_advanced.md) |
 
-</details>
+## Research evidence
 
-### 1. Search a FITS image pair
+The research program evaluates different capabilities with matched baselines rather than treating every metric as a discovery-rate estimate.
 
-Use calibrated science and reference images of the same field and filter.
-
-```bash
-python -m astroscout detect science.fits reference.fits --method zogy --agent adaptive --budget 6 --output outputs/image-review
-```
-
-| Option | Purpose |
-| :--- | :--- |
-| `--method threshold\|psf\|zogy` | Select the difference detector |
-| `--followup followup.fits` | Verify a stationary source in a later same-filter exposure |
-| `--gaia` | Enable Gaia catalog queries |
-| `--checkpoint model.pt` | Add a locally trained image detector |
-
-### 2. Search public Rubin alerts
-
-```bash
-python -m scripts.live_transient_v2 --hours 24 --recovery-hours 168 --limit 100
-```
-
-This queries tag-selected Fink alerts, retrieves source histories, and evaluates candidates with the V3 review module. The request manifest records incomplete and saturated queries.
-
-```text
-outputs/live-survey/<run>/
-├── ranked.json
-├── review_queues.json
-├── manifest.json
-└── ...                 # provider response snapshots
-```
-
-### 3. Review a mixed-survey batch offline
-
-```bash
-python -m scripts.review_transient_v3 candidates.json --output outputs/review.json
-```
-
-<details>
-<summary>Input schema</summary>
-
-The input is a JSON array. Rubin objects contain `oid`, `survey: "rubin"`, `rows`, and optional `context`. ZTF objects contain `oid`, `survey: "ztf"`, `detections`, optional per-band `history`, and `context`.
-
-Source rows retain native broker field names. Synthetic examples are available in [the review tests](tests/test_transient_review.py).
-
-</details>
-
-## Methods
-
-| Module | Implementation |
-| :--- | :--- |
-| **AstroScoutNet** | Full-resolution epoch and residual encoders, a half-scale context path, and dense detection heads |
-| **Image subtraction** | Threshold, PSF-matched and ZOGY-style detection |
-| **Hybrid detector** | Physical evidence fused with learned logits |
-| **Adaptive agent** | Budgeted tool selection and follow-up verification |
-| **Pixel verification** | Local PSF fitting against impulse and dipole alternatives |
-| **Transient Review V3** | Same-band evolution, robust baseline anomalies, independent visits, and physical routing |
-| **Long-history recovery** | Multi-night candidates spanning at least six days without a known report |
-
-### Evidence-driven temporal review
-
-Rubin nightly fluxes are aggregated by inverse-variance weighting with a systematic error floor. Difference flux is converted to AB magnitude as
-
-```math
-m_{\mathrm{AB}}=31.4-2.5\log_{10}(F_{\mathrm{nJy}}).
-```
-
-The same-band magnitude evolution is
-
-```math
-\Delta m=2.5\log_{10}\left(\frac{F_{\mathrm{late}}}{F_{\mathrm{early}}}\right).
-```
-
-Significant brightening **and** fading contribute to review priority. Age and the presence of a catalog counterpart are not universal rejection criteria.
-
-For ZTF stellar activity, the historical baseline is characterized by a per-filter median and robust dispersion:
-
-```math
-\sigma_{\mathrm{robust}}=1.4826\,\mathrm{median}(|m_i-\widetilde{m}|).
-```
-
-A strong brightening anomaly requires a measured baseline, an amplitude of at least 0.5 mag, and a robust excess of at least five after accounting for measurement uncertainty and a 0.05 mag systematic floor.
-
-<details>
-<summary>Scientific review and reporting safeguards</summary>
-
-- Independent visits are distinguished from repeated broker records.
-- Different filters cannot establish a same-band decay rate.
-- Missing historical coverage is not treated as a non-detection.
-- A point-like counterpart alone does not establish stellar identity.
-- Known reports, mirror-only non-matches, and missing or expired official checks are kept separate.
-- Review scores are heuristic priorities, not calibrated astrophysical class probabilities.
-- No external discovery report is submitted automatically.
-
-</details>
-
-## Training & evaluation
-
-```bash
-python -m astroscout.learning train --manifest manifest.json --output checkpoints/run-001 --epochs 10 --device auto
-```
-
-```bash
-python -m astroscout.learning infer --science science.fits --reference reference.fits --checkpoint model.pt --output outputs/predictions
-```
-
-The learning module supports injected-source training, a baseline CNN, checkpointed training, and full-image inference. Training requires user-supplied data; pretrained weights are not included.
-
-Run the regression suite:
-
-```bash
-python -m pytest -q
-```
-
-## Repository map
-
-```text
-AstroScout/
-├── assets/              Project graphics
-├── astroscout/
-│   ├── imaging.py       Calibration and image preparation
-│   ├── subtraction.py   Physical difference imaging
-│   ├── pipeline.py      Source detection and measurement
-│   ├── learning.py      AstroScoutNet and training
-│   ├── hybrid.py        Physical–learned fusion
-│   ├── agent.py         Adaptive candidate review
-│   ├── transient_evidence.py
-│   ├── transient_search.py
-│   ├── survey_engine.py  Bounded live search and follow-up
-│   ├── transient_review.py
-│   ├── bot_runtime.py   Persistent survey and numbered registry
-│   ├── production_live.py
-│   ├── scientific_assessment.py
-│   ├── archive_sync.py
-│   ├── model_registry.py
-│   ├── tns_outbox.py
-│   └── data/           Survey and catalog interfaces
-├── scripts/            Live search and offline review
-├── deploy/             Candidate-mode service and configuration
-├── tests/              Regression tests
-└── pyproject.toml
-```
-
-## Active evidence acquisition
-
-**AstroScout-AEA** is an experimental budget-aware scientific evidence planner. A masked hypothesis classifier updates as evidence is acquired, while a learned policy estimates the next evidence group's utility. Cross-fitted conditional lookahead learns continuation from the observable next state instead of maximizing per-object hindsight gains.
-
-| Research stage | Data | Scope |
-| :--- | :--- | :--- |
-| Phase 1 | 6,560 PLAsTiCC simulated objects | Masked classifier and active acquisition |
-| Phase 2 | 340 real ZTF BTS objects | Chronological early/late evidence replay |
-| Phase 3 | 1,157 real ZTF BTS objects | Matched time-kernel and classifier ablations, conditional lookahead, static-subset controls |
-
-The phase-3 cohort includes 82,744 archived alert and upper-limit rows. The 2024 development test contains 207 distinct objects. The full results include unsuccessful ablations and stronger static baselines; the method is not yet established as uniformly superior.
-
-[**Research report and reproduction**](docs/aea_phase3.md) · [Aggregate results (CSV)](docs/phase3_aggregate.csv) · [Machine-readable results](docs/phase3_aggregate.json)
-
-For real-data research, use the optional `research` extra and the scripts described in the report. Independently measured Gaia, Pan-STARRS and FITS acquisition costs are supported by a separate live-provider budget module. No external LLM is required; no report is sent automatically.
-
-## Project status
-
-AstroScout is an active independent research project. This public source release includes the core algorithms, CLI, alert-review scripts, and regression tests. The desktop workbench, datasets, trained weights, unpublished candidate records, and credentials are not distributed.
-
-The next research priorities include a fresh confirmatory cohort, provider-specific evidence features with measured query costs, and independent survey validation. Survey-wide completeness and discovery precision remain to be validated.
-
-## References
-
-**Surveys and scientific services**
-
-[Rubin Observatory](https://rubinobservatory.org/) · [ZTF](https://www.ztf.caltech.edu/) · [Fink](https://fink-broker.org/) · [Lasair](https://lasair.lsst.ac.uk/) · [IRSA](https://irsa.ipac.caltech.edu/) · [Gaia Archive](https://gea.esac.esa.int/archive/) · [TNS](https://www.wis-tns.org/) · [AAVSO VSX](https://vsx.aavso.org/)
-
-**Methods**
-
-Zackay, B., Ofek, E. O., & Gal-Yam, A. (2016). [Proper Image Subtraction](https://doi.org/10.3847/0004-637X/830/1/27). *The Astrophysical Journal*, 830, 27.
-
-Survey products and broker data remain subject to their respective terms and attribution requirements.
-
----
+| Experiment | Representative measured result | Evidence type |
+|---|---|---|
+| [Selective repair](research/evidence-revision/longitudinal_revision_ablation.json) | 384 versus 1,344 task attempts, same 96 repaired and 96 unresolved-blocked cases | Controlled repeated review |
+| [CASA](research/evidence-revision/scientific_acquisition_replay.json) | 23.0% and 28.9% lower logical cost than retrieval planning at matched terminal outcomes in two selected conditions | Controlled provider responses |
+| [Shared allocation](research/evidence-revision/portfolio_acquisition_expanded.json) | 32 versus 24 terminal outcomes at 24 tokens, ordinary-service condition | Controlled four-target batches |
+| [Persistent runtime](research/evidence-revision/unified_runtime_replay.json) | 75 versus 35 terminal target-cycle outcomes, 3.0% more tokens; all 34 targets served | 144-cycle virtual-time replay |
+| [Historical stopping](research/evidence-revision/value_stopping_replay.json) | 55.99% versus 41.75% coverage at 11.10 versus 11.93 mean prior nights | Retrospective ZTF cohort |
+| [Meyer replay](research/sungrazer/meyer_integration_replay.json) | Six of six reported positions recovered after widening the image search | Real historical C2 exposures |
+| [Motion recovery](research/sungrazer/manuscript_motion_baselines.json) | 11/12 quadratic stack, 10/12 linear stack, 5/12 peak linkage | Injections on real C2 backgrounds |
 
 <div align="center">
-
-**AstroScout**
-
-*Observe · Detect · Verify · Discover*
-
-[Report an issue](https://github.com/haohan-sun/AstroScout/issues) · [Source code](https://github.com/haohan-sun/AstroScout)
-
+<img src="papers/astroscout-ii/figures/meyer_native.png" width="620" alt="Native C2 FITS and residual crops from the historical Meyer replay">
+<br>
+<sub>Historical Meyer candidate: original images and temporal residuals, with post-search position overlays.</sub>
 </div>
 
-## License
+The tables report development-cohort and controlled experiments; repeated target-cycle outcomes are not unique discoveries. Strong fixed-feature, fixed-budget and circuit-breaker baselines remain competitive in some conditions. Full results retain both positive and negative comparisons.
 
-AstroScout is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution. Survey data and third-party dependencies remain subject to their own terms.
+The evolving manuscript and evidence inventory are in [AstroScout II](papers/astroscout-ii). The original 0.6.0 research baseline is preserved at [v0.6.0](https://github.com/haohan-sun/AstroScout/tree/v0.6.0).
 
-For academic work using AstroScout, please cite the repository and the specific version or commit used. A formal paper citation will be added when available.
+## Deployment
 
-## Prospective scientific evaluation
+- [Persistent runtime and configuration](docs/unified_runtime.md)
+- [Release operation guide](docs/release_operations.md)
+- [Linux service and durable state](deploy/README.md)
+- [Prospective study protocol](docs/prospective_evaluation.md)
+- [Security and responsible use](SECURITY.md)
 
-Optional shadow studies freeze first-review evidence and paired assessment decisions before independent adjudication. Sharp finite-cohort bounds retain unlabeled cases, and disagreement-first audit allocation reduces uncertainty in paired error differences without assuming random follow-up. See [protocol and reproducible controlled simulation](docs/prospective_evaluation.md). This does not change report eligibility or establish real-sky accuracy.
+Inspect local disk usage without deleting data:
 
-## Resilient public evidence acquisition
+```bash
+astroscout-storage --state shadow-state --max-state-mib 10240 --min-free-mib 1024
+```
 
-Original ZTF AVRO retrieval includes a bounded ALeRCE fallback after IRSA. Gaia and VSX add typed IRSA/HEASARC routes; Milliquas v8 supports a pinned local spherical index. Duplicate observation conflicts are quarantined before deduplication. See [deployment and source acceptance](deploy/README.md) and [evidence-revision experiments](docs/evidence_revision.md). Private XMO external egress permissions are unchanged.
+The deployment guide describes the separate writer lease and verified checkpoint requirements. Long-term public-data traffic, cloud cross-executor durability, and independent event adjudication are acceptance tests for a real prospective campaign. No discovery or submission task is enabled by installing the package.
 
-Latest development regression for the Dot fallback release: 231 tests and 11 subtests passed locally. This does not replace independent Dot cloud acceptance.
+## Release status
 
-## Experimental budgeted evidence acquisition
+**0.7.0rc1 is a public research preview.** Local regression, controlled replay and source-package installation are the release gates. The sustained live survey, endpoint-specific quota calibration, cloud deployment, and prospective scientific evaluation are separate milestones. Coronagraph batch screening does not yet share the Bot's live target budget. Check [CHANGELOG](CHANGELOG.md) for changes and [release operations](docs/release_operations.md) for scope.
 
-The optional dependency-aware planner uses a finite conditional outcome model and exact budgeted dynamic programming. Default reviews collect full first-round retrieval cohorts; experimental budgeted reviews never treat unqueried tasks as negative evidence. See [method, limits and replay protocol](docs/acquisition.md). The production reporting gate remains unchanged.
+## Citation and license
 
-## Robust planning and ZTF evidence diagnostics
+If AstroScout is useful in your research, cite the software version and the exact experiment protocol. See [CITATION.cff](CITATION.cff). References for astronomical data sources and related work are included in the [manuscript](papers/astroscout-ii/main.tex), [AEA research archive](docs/aea_final.md), and instrument documentation.
 
-Experimental conditional-ambiguity planning and a same-band ZTF temporal witness are evaluated in [robust planning and historical replay](docs/robust_acquisition.md). The controlled shift benchmark does not establish an advantage over nominal global planning; neither the default acquisition policy nor the scientific admission gate is relaxed.
+Released under [Apache License 2.0](LICENSE). Third-party data, survey terms and model weights retain their respective licenses. AstroScout is an independent research project, not an official Rubin, ZTF, SOHO, NOAA or TNS service.
 
-## Early scientific evidence diagnostics
-
-Anchor-conditioned signed and censored photometry contrasts are recorded after the evidence audit. The diagnostic compares zero prior difference flux with several levels of persistent activity and reports model sensitivity; it never grants reporting permission. See [method and model-mismatch experiments](docs/early_evidence.md).
-
-## Causal predictive innovation
-
-The experimental signed-history diagnostic compares stationary variability with a positive innovation, using a prior-only OU/independent predictive mixture. A timestamp-separated external nuclear ZTF benchmark evaluates class discrimination, not reportability. See [method and benchmark](docs/predictive_innovation.md). Scientific admission remains unchanged.
-
-## Evidence-value stopping and stronger baseline audit
-
-An exploratory real-data study compares richer statistical light-curve baselines, physical predictive features and learned cost-sensitive stopping, with time-separated fitting/calibration and a spatial identity audit. See [results and limitations](docs/value_stopping.md). No learned policy is promoted. Prospective evaluation reports local inbox coverage and queue-to-decision delay separately from scientific adjudication.
-
-## Current-cohort scientific risk audit
-
-An offline randomized audit certifies frozen policy class-wise error bounds without assuming that historical calibration transfers across distribution shift. The direct uniform and shared stratified designs handle unresolved sampled labels conservatively. See [protocol and limitations](docs/cohort_audit.md). This is not reporting authorization or a future-population guarantee.
-
-The current-cohort audit also supports direct false-clearance and nonadmitted-positive proportion bounds, with shared randomized prefixes and conservative unresolved labels. See the targeted audit follow-up in [cohort audit](docs/cohort_audit.md).
-
-## Experimental sungrazer search (separate branch)
-
-Read-only FITS motion screening for LASCO C2/C3 and CCOR-1/2. See [algorithm, sources and limitations](docs/sungrazer.md). Tracklets are not comet identifications; no reporting or private archive mutation.
-
-The offline branch includes optional linear shift-and-stack, C3 saturation
-warnings and native CCOR blank masking. Research scripts reproduce the
-original FITS track diagnostics and paired injection comparison.
-
-## Integrated science development
-
-See [independent integration repairs](docs/integration_repairs.md) for bounded survey recovery, explicit follow-up tasks and per-exposure coronagraph stack evidence. This branch is research-only until deployment acceptance.
-
-The default C2 search now includes a separate bounded weak outer-field pass and an optional-in-budget single-interior-miss linkage pass. The previously observed Meyer replay is recovered on all six labeled exposures; see [method and limitations](docs/sungrazer.md).
-
-Experimental bounded multi-hypothesis motion, quadratic weak-signal stacking and observer-aware geometry are described in [advanced sungrazer research](docs/sungrazer_advanced.md). These are research diagnostics, not a validated automated reporting system.
-
-## Integrated research status
-
-[Full project research summary and evidence inventory](docs/project_research_summary.md), including reference-detector coverage repairs, early-evidence numerical revision and current limitations.
-
-### Claim-aware scientific acquisition (research)
-
-[CASA](docs/scientific_acquisition.md) plans queries using verified claim support, rather than task completion alone. The runtime records eligible full traces in its private SQLite state; the experimental flag requires prior same-survey experience. No production activation is implied.
+[Report a bug](https://github.com/haohan-sun/AstroScout/issues) · [Security](SECURITY.md) · [Releases](https://github.com/haohan-sun/AstroScout/releases)

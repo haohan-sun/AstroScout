@@ -1,9 +1,6 @@
 name: Public image provenance
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/public-image-provenance.yml']
 permissions:
   contents: read
 jobs:

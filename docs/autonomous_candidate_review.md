@@ -3,7 +3,7 @@
 Run after the private cloud survey refreshes its snapshots:
 
 ```sh
-python -m astroscout.candidate_review --archive /private/shunbianyuan --output /private/review-output/run.json
+python -m astroscout.candidate_review --archive /private/candidate-archive --output /private/review-output/run.json
 python -m unittest discover -s tests -p test_candidate_review.py -v
 ```
 
@@ -50,16 +50,16 @@ The default MPC codes X05 (Rubin) and I41 (ZTF) are listed in the MPC October
 
 ```sh
 # Offline audit and training-label export:
-python -m astroscout.review_agent --archive /private/shunbianyuan --output /private/review-001
+python -m astroscout.review_agent --archive /private/candidate-archive --output /private/review-001
 
 # Real retrieval, all indexed targets, three bounded rounds:
-python -m astroscout.review_agent --archive /private/shunbianyuan --output /private/review-002 --live --rounds 3 --workers 2
+python -m astroscout.review_agent --archive /private/candidate-archive --output /private/review-002 --live --rounds 3 --workers 2
 
 # Experimental ZTF-only priority training:
 python -m astroscout.review_priority --output /private/ztf-priority.json
 
 # Optional score for queue order, not scientific clearance:
-python -m astroscout.review_agent --archive /private/shunbianyuan --output /private/review-003 --live --priority-model /private/ztf-priority.json
+python -m astroscout.review_agent --archive /private/candidate-archive --output /private/review-003 --live --priority-model /private/ztf-priority.json
 ```
 
 Use a new private output directory each run. Output contains per-target

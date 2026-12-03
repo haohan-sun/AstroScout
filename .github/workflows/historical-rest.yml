@@ -1,10 +1,6 @@
 name: Historical REST cohort
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/historical-rest.yml'
 permissions:
   contents: read
 jobs:

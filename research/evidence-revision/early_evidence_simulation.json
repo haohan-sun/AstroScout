@@ -1,0 +1,54 @@
+{
+  "seed": 20261203,
+  "groups": {
+    "quiet_signed": {
+      "total": 500,
+      "available": 500,
+      "positive_contrast": 500,
+      "strong_contrast": 499,
+      "median": 45.94483137028285,
+      "strong_vs_faint_persistent": 115
+    },
+    "quiet_censored": {
+      "total": 500,
+      "available": 500,
+      "positive_contrast": 500,
+      "strong_contrast": 386,
+      "median": 10.445301091605103,
+      "strong_vs_faint_persistent": 0
+    },
+    "persistent_signed": {
+      "total": 500,
+      "available": 500,
+      "positive_contrast": 0,
+      "strong_contrast": 0,
+      "median": -74.36882574089236,
+      "strong_vs_faint_persistent": 0
+    },
+    "persistent_censored": {
+      "total": 500,
+      "available": 300,
+      "positive_contrast": 300,
+      "strong_contrast": 1,
+      "median": 0.5419469582054375,
+      "strong_vs_faint_persistent": 0
+    },
+    "faint_persistent_signed": {
+      "total": 500,
+      "available": 500,
+      "positive_contrast": 495,
+      "strong_contrast": 487,
+      "median": 23.071714412801676,
+      "strong_vs_faint_persistent": 0
+    },
+    "faint_persistent_censored": {
+      "total": 500,
+      "available": 500,
+      "positive_contrast": 500,
+      "strong_contrast": 385,
+      "median": 9.98415059676897,
+      "strong_vs_faint_persistent": 0
+    }
+  },
+  "scope": "synthetic anchor/prior model stress; censored-only selection omits detections, not a calibrated classifier"
+}

@@ -165,4 +165,6 @@ def assess(row,snapshot,results,version,now=None):
     result=_assess_base(row,validated_snapshot,clean,version,now)
     result["evidence_graph"]=annotate(graph,result["checks"],lambda task:
         _assess_base(row,validated_snapshot,{k:v for k,v in clean.items() if k!=task},version,now)["checks"])
+    from .early_evidence import diagnostic
+    result["early_evidence"]=diagnostic(row,snapshot,clean)
     return result

@@ -455,3 +455,7 @@ The optional dependency-aware planner uses a finite conditional outcome model an
 ## Robust planning and ZTF evidence diagnostics
 
 Experimental conditional-ambiguity planning and a same-band ZTF temporal witness are evaluated in [robust planning and historical replay](docs/robust_acquisition.md). The controlled shift benchmark does not establish an advantage over nominal global planning; neither the default acquisition policy nor the scientific admission gate is relaxed.
+
+## Early scientific evidence diagnostics
+
+Anchor-conditioned signed and censored photometry contrasts are recorded after the evidence audit. The diagnostic compares zero prior difference flux with several levels of persistent activity and reports model sensitivity; it never grants reporting permission. See [method and model-mismatch experiments](docs/early_evidence.md).

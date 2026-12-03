@@ -22,4 +22,4 @@ jobs:
         run: |
           python -m unittest discover -s tests -p test_candidate_review.py -v
           python -m unittest discover -s tests -p test_review_agent.py -v
-          python -m pytest -q tests/test_bot_runtime.py tests/test_extended_sources.py tests/test_evidence_revision.py tests/test_incremental_epoch.py tests/test_prospective.py tests/test_dot_fallbacks.py tests/test_acquisition.py tests/test_robust_acquisition.py
+          python -m pytest -q tests/test_bot_runtime.py tests/test_extended_sources.py tests/test_evidence_revision.py tests/test_incremental_epoch.py tests/test_prospective.py tests/test_dot_fallbacks.py tests/test_acquisition.py tests/test_robust_acquisition.py tests/test_early_evidence.py

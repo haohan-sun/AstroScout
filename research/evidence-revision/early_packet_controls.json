@@ -1,0 +1,273 @@
+{
+  "selection": "first 8 hash-ranked labeled objects, earliest quality measurement in frozen observation window, not actual first alert",
+  "records": [
+    {
+      "oid": "ZTF22absphlp",
+      "candid": "2140152213415015002",
+      "retrieval": "retrieved",
+      "packet_sha256": "9298027c76bd596cd6ed840945f80df433f6ea504480db19affce7230488ef3f",
+      "limits": 16,
+      "diagnostic": {
+        "state": "diagnostic",
+        "anchor_id": "2140152213415015002",
+        "band": "2",
+        "prior_nights": 7,
+        "used_nights": 7,
+        "earlier_alert_rows_not_modeled": 0,
+        "prior_ids": [
+          "2110267713415",
+          "2112342453415",
+          "2117291443415",
+          "2119171183415",
+          "2124236923415",
+          "2126171213415",
+          "2128235573415"
+        ],
+        "log_likelihood_ratio": 49.3092079564001,
+        "alternative_contrasts": {
+          "0.1": 0.012615313408794286,
+          "0.2": 0.289955050033603,
+          "0.5": 6.822121764734532,
+          "1.0": 49.3092079564001
+        },
+        "systematic_sensitivity": {
+          "0.05": 49.3092079564001,
+          "0.10": 24.19574462345989,
+          "0.20": 8.770947309378656
+        },
+        "scope": "zero versus persistent difference flux, no class or report permission"
+      }
+    },
+    {
+      "oid": "ZTF22abtcsar",
+      "candid": "2139441055015015004",
+      "retrieval": "retrieved",
+      "packet_sha256": "3454d18de2df55e037cf81e29df73c5a1b73f85f96a189b3025c78f827831747",
+      "limits": 14,
+      "diagnostic": {
+        "state": "unavailable",
+        "reason": "no_eligible_prior_coverage",
+        "anchor_id": "2139441055015015004"
+      }
+    },
+    {
+      "oid": "ZTF22abtlsxw",
+      "candid": "2142220110315015171",
+      "retrieval": "retrieved",
+      "packet_sha256": "b556c4fc98b3762a100154fd7296e9244d17ba4958f36ac703f2418d35d6a64a",
+      "limits": 16,
+      "diagnostic": {
+        "state": "diagnostic",
+        "anchor_id": "2142220110315015171",
+        "band": "1",
+        "prior_nights": 7,
+        "used_nights": 7,
+        "earlier_alert_rows_not_modeled": 0,
+        "prior_ids": [
+          "2112285760315",
+          "2117247140315",
+          "2119215350315",
+          "2124219370315",
+          "2126235390315",
+          "2128224050315",
+          "2140344070315"
+        ],
+        "log_likelihood_ratio": 4.019812596383485,
+        "alternative_contrasts": {
+          "0.1": 0.000127931449163662,
+          "0.2": 0.0023966741107766944,
+          "0.5": 0.47012393964826915,
+          "1.0": 4.019812596383485
+        },
+        "systematic_sensitivity": {
+          "0.05": 4.019812596383485,
+          "0.10": 3.7899259397258893,
+          "0.20": 3.2656752037481183
+        },
+        "scope": "zero versus persistent difference flux, no class or report permission"
+      }
+    },
+    {
+      "oid": "ZTF22abtspsw",
+      "candid": "2143392805415015003",
+      "retrieval": "retrieved",
+      "packet_sha256": "f736cce441e5e05988761e12dbdba12153d39c4e5a86b6ef22531358c7aed4cf",
+      "limits": 11,
+      "diagnostic": {
+        "state": "diagnostic",
+        "anchor_id": "2143392805415015003",
+        "band": "2",
+        "prior_nights": 6,
+        "used_nights": 6,
+        "earlier_alert_rows_not_modeled": 0,
+        "prior_ids": [
+          "2119482145415",
+          "2122497175415",
+          "2127497735415",
+          "2129448225415",
+          "2134403705415",
+          "2139475105415"
+        ],
+        "log_likelihood_ratio": 710.2976183411307,
+        "alternative_contrasts": {
+          "0.1": 8.688274452751235,
+          "0.2": 31.05831152476143,
+          "0.5": 175.70421813355154,
+          "1.0": 710.2976183411307
+        },
+        "systematic_sensitivity": {
+          "0.05": 710.2976183411307,
+          "0.10": 138.71726611100394,
+          "0.20": 19.054226311377846
+        },
+        "scope": "zero versus persistent difference flux, no class or report permission"
+      }
+    },
+    {
+      "oid": "ZTF22abucnqf",
+      "candid": "2145244625515015001",
+      "retrieval": "retrieved",
+      "packet_sha256": "e236c37e513b0c695874815cc89a5f6ca34ae4f510610680cd7e32251b7856d9",
+      "limits": 18,
+      "diagnostic": {
+        "state": "diagnostic",
+        "anchor_id": "2145244625515015001",
+        "band": "1",
+        "prior_nights": 8,
+        "used_nights": 8,
+        "earlier_alert_rows_not_modeled": 0,
+        "prior_ids": [
+          "2118308545515",
+          "2120209765515",
+          "2125330895515",
+          "2127351675515",
+          "2129250435515",
+          "2140341245515",
+          "2142234315515",
+          "2143150575515"
+        ],
+        "log_likelihood_ratio": 10.194523260010726,
+        "alternative_contrasts": {
+          "0.1": 0.002852455345940122,
+          "0.2": 0.07484502992865737,
+          "0.5": 2.7536850983754153,
+          "1.0": 10.194523260010726
+        },
+        "systematic_sensitivity": {
+          "0.05": 10.194523260010726,
+          "0.10": 7.932640076055629,
+          "0.20": 5.435490102440648
+        },
+        "scope": "zero versus persistent difference flux, no class or report permission"
+      }
+    },
+    {
+      "oid": "ZTF22absibqa",
+      "candid": "2133375305615015003",
+      "retrieval": "retrieved",
+      "packet_sha256": "c62d736a452d9c1064c20ad2a1f21fa2558e0e4f3e4cf68f47f4325526c02a73",
+      "limits": 17,
+      "diagnostic": {
+        "state": "diagnostic",
+        "anchor_id": "2133375305615015003",
+        "band": "1",
+        "prior_nights": 8,
+        "used_nights": 8,
+        "earlier_alert_rows_not_modeled": 0,
+        "prior_ids": [
+          "2103460755615",
+          "2105462235615",
+          "2107463925615",
+          "2109395355615",
+          "2118340715615",
+          "2120458565615",
+          "2124420175615",
+          "2128418655615"
+        ],
+        "log_likelihood_ratio": 25.206255954235562,
+        "alternative_contrasts": {
+          "0.1": 0.014960734752563057,
+          "0.2": 0.2985266502467034,
+          "0.5": 5.125281349164457,
+          "1.0": 25.206255954235562
+        },
+        "systematic_sensitivity": {
+          "0.05": 25.206255954235562,
+          "0.10": 13.987417222321813,
+          "0.20": 6.705452849207896
+        },
+        "scope": "zero versus persistent difference flux, no class or report permission"
+      }
+    },
+    {
+      "oid": "ZTF18aajkcdn",
+      "candid": "2150431370715015006",
+      "retrieval": "retrieved",
+      "packet_sha256": "8291ca5cd810c2d8ecc0f57206e0ea310c5e133154379198782a0eb982376d77",
+      "limits": 26,
+      "diagnostic": {
+        "state": "diagnostic",
+        "anchor_id": "2150431370715015006",
+        "band": "1",
+        "prior_nights": 4,
+        "used_nights": 4,
+        "earlier_alert_rows_not_modeled": 0,
+        "prior_ids": [
+          "2130521225315",
+          "2144454805315",
+          "2146490190715",
+          "2148472990715"
+        ],
+        "log_likelihood_ratio": 6.7534745377078576,
+        "alternative_contrasts": {
+          "0.1": 0.0004118194439822649,
+          "0.2": 0.0105789949404148,
+          "0.5": 1.1175857744963649,
+          "1.0": 6.7534745377078576
+        },
+        "systematic_sensitivity": {
+          "0.05": 6.7534745377078576,
+          "0.10": 5.469919952475288,
+          "0.20": 3.8090418948210116
+        },
+        "scope": "zero versus persistent difference flux, no class or report permission"
+      }
+    },
+    {
+      "oid": "ZTF22abvasxc",
+      "candid": "2147508124215015010",
+      "retrieval": "retrieved",
+      "packet_sha256": "1129244c532baef43a0bdef065519b96cf5275a82fa6c4ea28f5c7dccbea3ae0",
+      "limits": 10,
+      "diagnostic": {
+        "state": "diagnostic",
+        "anchor_id": "2147508124215015010",
+        "band": "1",
+        "prior_nights": 5,
+        "used_nights": 5,
+        "earlier_alert_rows_not_modeled": 0,
+        "prior_ids": [
+          "2119434844215",
+          "2122516774215",
+          "2125466844215",
+          "2128522284215",
+          "2134435744215"
+        ],
+        "log_likelihood_ratio": 141.48105845159623,
+        "alternative_contrasts": {
+          "0.1": 0.26216418630760957,
+          "0.2": 2.3877448320718844,
+          "0.5": 25.453533159826193,
+          "1.0": 141.48105845159623
+        },
+        "systematic_sensitivity": {
+          "0.05": 141.48105845159623,
+          "0.10": 42.9084197329558,
+          "0.20": 10.114614600861074
+        },
+        "scope": "zero versus persistent difference flux, no class or report permission"
+      }
+    }
+  ],
+  "scope": "public original packet controls; no negative labels, no precision estimate"
+}

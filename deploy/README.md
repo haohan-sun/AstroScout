@@ -129,3 +129,7 @@ Keep the default full review policy for deployment acceptance and prospective co
 ### Optional robust acquisition research baseline
 
 The --acquisition-robust flag requires --acquisition-budget. It uses the conditional ambiguity model and is not recommended as a production default: its prequential simulated utility did not outperform the nominal global policy. ZTF temporal witnesses are diagnostic only. Keep existing Dot acceptance versions pinned. See [method and negative results](../docs/robust_acquisition.md).
+
+### Early evidence diagnostic
+
+Early evidence is an assessment-only diagnostic using admissible prior forced measurements or exact anchor AVRO nondetection limits. Missing coverage stays unavailable. It does not change grades, the current acquisition policy or reporting authorization. Existing pinned deployments should not change versions during an active preregistered study.

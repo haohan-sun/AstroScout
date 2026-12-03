@@ -32,6 +32,17 @@ class EvidenceTests(unittest.TestCase):
         b=assess(row,s,r,v,now=NOW)
         self.assertTrue(policy.decide(row,s,b,now=NOW)["report_allowed"])
         self.assertEqual(g["roots"],b["evidence_graph"]["roots"])
+    def test_persisted_snapshot_conflict_before_dedup(self):
+        row,s,r,v=fixture()
+        # Last row restores the original value, so dictionary overwrite
+        # previously hid this contradictory measurement.
+        s["rows"]=[dict(s["rows"][0],**{"r:psfFlux":99999.}),*s["rows"]]
+        # Simulate a persisted snapshot inconsistent with its stored version.
+        a=assess(row,s,r,v,now=NOW)
+        self.assertIn("sync",a["evidence_graph"]["retry_tasks"])
+        self.assertIn("conflicting_snapshot_source",[x["code"] for x in a["evidence_graph"]["issues"]])
+        self.assertFalse(policy.decide(row,s,a,now=NOW)["report_allowed"])
+
     def test_raw_temporal_witness_and_counterfactual(self):
         from astroscout.temporal_witness import canonical_rows,witness
         row,s,r,v=fixture()
@@ -63,6 +74,10 @@ class EvidenceTests(unittest.TestCase):
         order=["sync","history","catalogs","image"]
         self.assertEqual(plan(order,graph,{("history","a"):(8,0),("catalogs","b"):(8,8)}),
                          ["sync","catalogs","history","image"])
+        claims=[{"claim":"image","necessary_tasks":["history"]},
+                {"claim":"identity","necessary_tasks":["history"]}]
+        self.assertEqual(plan(order,graph,{("history","a"):(8,4),("catalogs","b"):(8,7)},prior_claims=claims),
+                         ["sync","history","catalogs","image"])
     def test_tns_and_epoch_binding(self):
         row,s,r,v=fixture()
         r["tns"]["response"]["attempts"][0]["query_ra_deg"]+=1.

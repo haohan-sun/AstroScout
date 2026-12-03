@@ -12,44 +12,58 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Astronomical discovery requires an agent to distinguish competing physical explanations, acquire informative observations, and revise its claims as evidence changes. We present \AS, an evidence-centered architecture for discovery across stationary optical transients and moving coronagraph sources. Scientific claims are represented as revisable functions of versioned observational evidence. Physics-guided inference, bounded acquisition, counterfactual revision, and finite-cohort risk auditing implement complementary stages of this design. In controlled provenance-fault experiments, the revision gate retains all 64 clean and exact-repeat controls while blocking 352 injected faults. On a retrospective nuclear-transient cohort, cost-sensitive stopping attains 55.99\% decision coverage with 11.10 prior nights on average, compared with 41.75\% at 11.93 nights for a recalibrated fixed-budget comparator. A coronagraph implementation recovers all six reported positions of a previously observed Meyer candidate. Across 12 Gaussian injections into real C2 backgrounds, quadratic motion compensation recovers 11 signals, compared with 5 using single-frame peak linkage and 10 using linear compensation. These results establish measurable benefits of evidence integrity, sequential inference and multiframe motion reasoning within a common research architecture.
+A transient alert is the beginning of a scientific investigation. Its interpretation can change when a new image arrives, a catalogue returns a conflicting counterpart, or an earlier measurement proves unreliable. We introduce AstroScout II, a persistent astronomical discovery agent that maintains the evidence behind a candidate and decides which part of that evidence needs to be checked again. The agent binds observations to their physical identities, tracks the evidence required by a scientific claim, and revises claims when their support changes. It combines selective repair, physical models for sparse photometry and moving objects, and independent audits of frozen decisions. In 192 controlled repeated-review episodes, AstroScout resolves all 96 repairable cases and blocks all 96 unresolved cases with 384 task attempts. Full refresh achieves the same outcomes using 1,344 attempts; caching without targeted repair recovers none of the 96 repairable cases within the same review round. The agent also retains all 64 clean and repeat controls while blocking 352 constructed provenance faults. On retrospective ZTF nuclear-transient data, learned stopping increases decision coverage from 41.75\% to 55.99\% over a recalibrated fixed-12-night comparator while using fewer prior nights on average. In a complementary coronagraph task, motion-compensated stacking recovers 11 of 12 injected signals on real C2 backgrounds, compared with five for peak linkage. These results show how selective evidence repair can reduce repeated scientific work while preserving the support required by a decision.
 \end{abstract}
 \section{Introduction}
-Astronomical brokers transform streams of alerts into tractable candidate sets using image and light-curve classification \cite{alerce,stamp,fink}. The scientific work following detection involves a different problem. Multiple interfaces can return the same physical observation; missing responses can indicate service failure; and candidate interpretations change when new measurements or catalogue records arrive. An autonomous discovery system must represent the validity of its conclusions and select the evidence required to update them.
+Consider a newly brightening source near a galaxy. An image classifier identifies a point source, a second broker returns the same alert, and a catalogue search finds no counterpart. The source appears promising. A later catalogue reply, however, contains a variable object at the same position. Should the agent keep its original judgment, restart the investigation, or repeat only the disputed check? This is a problem of scientific reasoning over time. It requires an agent to remember which observations support its conclusion and what changes when that support is lost.
 
-We formulate discovery as a sequence of evidence-dependent decisions. Each candidate has an observational identity, competing physical hypotheses and versioned evidence. The agent separates detection, physical interpretation, verification and release. This separation lets a physical diagnostic guide a new query, a dependency conflict withdraw a derived claim, and an independently audited decision contribute to a measured scientific risk.
+Astronomical brokers already provide image classifiers, light-curve classifiers and science filters \cite{alerce,stamp,fink}. AstroScout addresses the investigation that follows candidate detection. Its central idea is that a scientific conclusion should be stored together with the observations and checks that justify it. A new observation can change the conclusion, but it need not invalidate every previous measurement. This distinction makes targeted repair possible.
 
-Our contributions are:
+We study a persistent agent with four interacting operations: maintaining candidate state, acquiring missing evidence, evaluating physical explanations, and revising scientific claims. A separate audit evaluates the risk of the resulting decisions. The agent treats a service failure, an actual negative measurement, and an unresolved contradiction as different events. It can retain a promising candidate for subsequent observations without converting incomplete evidence into a confident classification.
+
+Our earlier APES and ATO research investigated how to schedule targets and choose provider routes under resource constraints. This work develops the scientific reasoning that follows those choices. We separate the contributions of the two studies: APES and ATO are the scheduling and routing research foundations; the new contribution concerns the validity, repair and evaluation of scientific claims. The original scheduling and routing experiments remain separately reproducible.
+
+The main contributions of AstroScout II are:
 \begin{itemize}
-\item \textbf{Revisable scientific evidence.} An identity-bound evidence graph connects observations and query outcomes to derived claims. Counterfactual dependency removal identifies evidence required by a claim, and recorded repair outcomes guide subsequent verification.
-\item \textbf{Physics-guided sequential inference.} Causal predictive innovation for nuclear transients and bounded multiframe motion inference for coronagraph objects produce interpretable evidence from sparse observations. Budget-sensitive acquisition and stopping organize verification.
-\item \textbf{Auditable scientific decisions.} Frozen decision records and finite-population randomized audits quantify class-conditional errors and false clearance, preserving unresolved labels and enabling policy comparison on a current cohort.
+\item \textbf{Scientific claims with explicit dependencies.} We connect each admissible measurement or query to its physical identity and version. Removing a task and recomputing the claim identifies which evidence matters to that claim. This allows a contradiction to withdraw the affected conclusion and initiate a targeted retry.
+\item \textbf{Persistent scientific verification.} We preserve valid observations across review rounds and repair invalid ones. The agent records the outcome of retries and uses earlier repair experience to order subsequent tasks. Our main repeated-review experiment isolates the benefit of repair from that of caching.
+\item \textbf{Physical inference and independent assessment.} We derive temporal innovation and motion-compensation diagnostics for sparse astronomical observations, study cost-sensitive stopping, and audit the resulting fixed decisions using finite-population sampling.
 \end{itemize}
-We investigate integrity, discriminative information, observation budget and motion recovery using controlled evidence faults, real ZTF photometry, Rubin observations and public SOHO/CCOR imaging.
+The experiments follow these contributions: repeated verification with controlled faults, chronological transient inference, finite-cohort risk estimation, and motion recovery on real astronomical backgrounds.
 
 \begin{figure*}[t]
 \centering
-\begin{tikzpicture}[font=\small,node distance=7mm,box/.style={draw=astro,rounded corners=2pt,align=center,minimum height=9mm,inner sep=5pt},arr/.style={-{Latex[length=2mm]},thick,draw=astro}]
-\node[box] (t) {ZTF / Rubin\\Signed flux and histories};
-\node[box,right=15mm of t] (c) {SOHO / CCOR\\Registered sequences};
-\node[box,below=of t] (p) {Predictive innovation\\Temporal witnesses};
-\node[box,below=of c] (m) {Motion compensation\\Geometric witnesses};
-\node[box,below=12mm of p,xshift=30mm,minimum width=61mm] (g) {Versioned evidence representation\\Identity, validity, dependencies, conflicts};
-\node[box,left=8mm of g] (a) {Bounded acquisition\\and repair};
-\node[box,right=8mm of g] (r) {Counterfactual\\claim revision};
-\node[box,below=of g,minimum width=61mm] (d) {Frozen decision ledger\\Independent risk audit};
-\draw[arr](t)--(p);\draw[arr](c)--(m);\draw[arr](p)--(g);\draw[arr](m)--(g);
-\draw[arr](g)--(a);\draw[arr](a.north)|-(p.west);
-\draw[arr](g)--(r);\draw[arr](r.south)|-(d.east);\draw[arr](g)--(d);
-\end{tikzpicture}
-\caption{Research architecture. Task-specific physical diagnostics feed the evidence-centered design. The coronagraph implementation currently exposes separate diagnostic records; a single production decision policy shared across both domains is a subsequent integration experiment.}
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[font=\small,node distance=7mm,box/.style={draw=astro,rounded corners=2pt,align=center,minimum height=9mm,inner sep=5pt},arr/.style={-{Latex[length=2mm]},thick,draw=astro}]
+\node[box] (t) {New alert or image\\Candidate identity};
+\node[box,right=9mm of t] (q) {Persistent queue\\Task and retry state};
+\node[box,right=9mm of q] (p) {Observation refresh\\and provider queries};
+\node[box,below=of q,minimum width=60mm] (g) {Evidence graph\\Identity, physical exposure, version, validity};
+\node[box,left=7mm of g] (m) {Physical inference\\and competing explanations};
+\node[box,right=7mm of g] (r) {Identify conflict\\and repair task};
+\node[box,below=of g,minimum width=60mm] (c) {Recompute scientific claims\\Retain, defer or prepare report};
+\node[box,below=of c,minimum width=60mm] (d) {Frozen decision ledger\\Independent risk audit};
+\draw[arr](t)--(q);\draw[arr](q)--(p);\draw[arr](p.south)|-(g.east);
+\draw[arr](g)--(m);\draw[arr](m.south)|-(c.west);
+\draw[arr](g)--(r);\draw[arr](r.north)|-(p.east);
+\draw[arr](g)--(c);\draw[arr](c)--(d);
+\draw[arr](c.south west) -| (q.west);
+\end{tikzpicture}}
+\caption{Persistent scientific review. An observation enters a candidate queue. Physical checks and identity-bound evidence support a scientific claim. A conflict selects a repair task; the result is then evaluated again. The decision ledger supplies the input to independent auditing. The implemented transient reviewer follows this process; the coronagraph search supplies separate physical diagnostics for the broader architecture.}
 \label{fig:system}
 \end{figure*}
 
 \section{Related work}
-ALeRCE combines image stamps and variability features for real-time astronomical classification \cite{alerce,stamp}. Fink science modules use broker classifications and domain-specific selection \cite{fink}. Stochastic quasar variability models motivate causal prediction of historical flux \cite{kelly}. Digital tracking integrates signal along candidate moving-object trajectories \cite{heinze}. Risk-controlling calibration relates predictive decisions to explicit losses \cite{ltt}. \AS\ builds on these established techniques and organizes them around versioned scientific evidence, active verification, and claim revision. Its research focus is the evolution of a scientific decision as observations and their validity change.
+Astronomical alert brokers make large survey streams usable. ALeRCE classifies image stamps and light curves \cite{alerce,stamp}; Fink combines alert processing with science-specific selection \cite{fink}. Active learning for early SN Ia classification in Fink uses follow-up to improve a model \cite{finkactive}. ORACLE-2 studies multimodal transient and variable classification \cite{oracle}. These methods establish useful ways to recognize astronomical signals. Our experiments address a different decision: whether the evidence gathered for a specific candidate still supports a scientific claim, and how much further checking is needed when it does not.
 
-\section{Evidence-centered discovery}
+Stochastic quasar variability models motivate prediction from historical flux \cite{kelly}. Digital tracking integrates signals along moving-object trajectories \cite{heinze}. We use these physical models as sources of evidence. Learn then Test links decisions to finite-sample risk control \cite{ltt}. Our audit instead uses randomized review of a frozen current cohort, with separate error definitions for positive and negative decisions.
+
+\section{Persistent scientific review}
+\subsection{From an alert to a revisable claim}
+The transient reviewer maintains a snapshot and a task journal for each object. A review begins by synchronizing observations, then checks broker photometry, the transient registry, catalogues, historical measurements, minor-planet ephemerides and images. Each response carries its version, timestamp and content digest. Successful responses can remain valid between rounds; a new source version or expired response requires re-evaluation. The system first compares the physical identity of measurements, then determines which conclusions they support. In particular, two brokers returning the same exposure provide two views of one observation.
+
+The persistent runtime also records candidate progress, pending checks, repair outcomes and checkpoints. The report outbox is separate from the scientific decision, so a prepared report cannot silently become a submission. APES and ATO address complementary target-level scheduling and provider-level routing in the research archive. Their retrospective policies are not treated as components of the live reviewer evaluated here.
+
+\subsection{Evidence representation}
 Let $o$ denote a candidate and $\E_o(t)$ its available evidence at time $t$. A record is represented conceptually as
 \begin{equation}
  e=(o,k,u,\tau,s,h,v,I,\ell),
@@ -60,12 +74,14 @@ where $k$ denotes the task, $u$ the observation identity, $\tau$ the observation
 \end{equation}
 Here $\phi_k$ extracts the task-specific diagnostic. The transient implementation binds Rubin measurements to object, source and visit identities and ZTF measurements to candidate/packet identities. Conflicting observations are examined before deduplication.
 
-\subsection{Counterfactual evidence revision}
+\subsection{Finding and repairing the cause of a changed decision}
 For each admissible evidence task, the system recomputes a claim with that task removed:
 \begin{equation}
  \Delta_k(c)=\mathbb{1}\{f_c(\E_o)\ne f_c(\E_o\setminus\E_k)\}.
 \end{equation}
-This identifies dependencies of the current decision. Expiration, withdrawal or contradiction initiates targeted re-evaluation and records the previous and revised graph identities. Unavailable evidence remains a pending task rather than becoming a scientific negative. Independent temporal measurements are selected by physical exposure, preventing multiple responses from increasing the apparent sample size.
+The resulting dependency set tells the agent what a claim would lose if a task failed. Suppose an image check confirms a point source, historical photometry establishes significant evolution, and a catalogue query establishes the absence of a matched counterpart. A conflicting catalogue reply invalidates the counterpart claim, but does not change the image or light curve. The next review synchronizes observations, retains the unaffected evidence, and rechecks the catalogue. If the new reply resolves the conflict, the agent recomputes the claim; otherwise the unresolved state remains visible.
+
+When observation synchronization fails, the reviewer defers dependent queries until the source can be refreshed. This avoids spending the remaining budget on an outdated snapshot. The implementation checks duplicate identities before collapsing repeated records, including when restoring a persisted snapshot. It also recomputes the observation-version digest. These checks prevent a later copy of a contradictory source record from hiding the earlier copy. The reviewer stores both versions of the evidence graph and records which claims were withdrawn, added or revised.
 
 \subsection{Bounded acquisition and repair}
 A verification state $s$ contains task outcomes and remaining resources $b$. Under a finite modeled outcome distribution, the acquisition planner evaluates
@@ -143,11 +159,37 @@ Let $M$ be the size of a frozen decision subset, $K$ its unknown error count, an
 \end{equation}
 Unresolved sampled labels are counted adversely. A union bound over frozen policy subsets and predefined looks gives simultaneous coverage of at least $1-\alpha$ when the sampling design and resolved labels are valid. The design targets the current fixed cohort, so it does not require the historical calibration population to represent the present population. The decision ledger preserves the frozen cohort, randomized order, adjudications and policy identity. Risk estimation and release authorization remain separate.
 
-\section{Experimental results}
-\subsection{Evidence integrity}
+\section{Experiments}
+We evaluate the agent at the level where its contribution operates: repeated scientific decisions under changing evidence. Static classification and moving-object recovery provide complementary tests of the physical diagnostics. All retrospective comparisons retain the original chronological splits and all controlled comparisons use paired inputs.
+
+\subsection{Repeated review and targeted repair}
+\label{sec:repair_eval}
+We construct 192 paired review episodes from 16 fixtures, six fault types, and two repair outcomes per fault. Each episode begins with an admissible seven-task review. We then introduce a contradiction in the stored evidence. During the next review, the task provider either returns a corrected response or preserves the contradiction. We use the actual persistent review function, with controlled provider replies, and allow one review round for each method. The methods receive the same available replies:
+\begin{itemize}
+\item Full refresh discards prior task results and repeats all seven checks.
+\item Cache only retains valid-version task results and uses the same final scientific gate, but discards the previous graph's repair instructions.
+\item Persistent revision retains admissible task results and uses the previous graph to select the contradicted task for repair.
+\end{itemize}
+The endpoint is whether the decision correctly reflects the controlled repair outcome within the review round. A successful repair restores the admissible control; a persistent contradiction must block preparation. We count task attempts, including synchronization.
+
+\begin{table}[t]
+\centering\small
+\caption{Repeated-review experiment, 192 paired episodes. Recovery and blocking each have 96 opportunities.}
+\label{tab:repair}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrr}\toprule
+Method & Attempts & Recovered & Blocked\\\midrule
+Full refresh &1344&96&96\\
+Cache only &192&0&96\\
+Persistent revision &384&96&96\\
+\bottomrule
+\end{tabular}
+\end{table}
+Persistent revision achieves the same 192 correct endpoint decisions as full refresh while using 71.43\% fewer task attempts (Table~\ref{tab:repair}). Caching alone uses one task per episode, but leaves every repairable case unresolved within that round. Targeted repair therefore supplies the missing operation between simple caching and a complete re-investigation. The controlled faults establish the mechanism's behavior; naturally occurring conflicts and network costs are endpoints of the prospective study.
+\subsection{Evidence integrity and incremental reuse}
 The controlled revision experiment contains 32 fixtures, each with clean, exact-repeat and eleven fault conditions. The previous gate accepts all 352 intentionally constructed faults. The revised gate blocks all 352 and preserves all 64 clean/repeat controls. Faults include mismatched images, catalogue conflicts, expired queries and contradictory forced photometry. On 194 real Rubin records from 19 objects, 76 injected conflicts are blocked. In a simulated-transport exact-epoch replay, query reuse reduces requests from 366 to 138 (62.3\%). These experiments evaluate the targeted integrity invariants and query reuse.
 
-\subsection{Retrospective nuclear transients}
+\subsection{Physical evidence in sparse transient histories}
 The published nuclear ZTF forced-photometry archive \cite{anil,anildata} contains 5,113 AGN and 1,042 SN files. A positive anchor and sufficient same-band prior history give 6,137 eligible objects. An earliest eligible anchor, nightly selection and 1-arcsec duplicate audit define the cohort. Chronological partitions contain 2,837 (2018), 1,672 (2019), 919 (2020) and 709 (2021 onward) objects. The final partition contains 333 AGN and 376 SN. Catalogue membership defines binary labels, separately from reportability.
 
 For the new baseline comparison, logistic regression, random forest and histogram gradient boosting share the 2018 training objects and feature budgets. Compare six basic features, rich variability statistics and rich features augmented by physical diagnostics. Fixed hyperparameters and paired comparisons use the previously observed development cohort.
@@ -187,21 +229,25 @@ We compare peak linkage, linear stacking and quadratic stacking on 12 controlled
 \subsection{Observer geometry}
 Exact-epoch SOHO ephemerides exclude compatibility with Mercury, Venus, Mars and Halley under the queried tolerances. Nine real CCOR tracklet pairings are inconclusive. A controlled common 3-D trajectory on actual CCOR observation times and observer positions yields 12 usable pairs and estimated speed 45.539 km/s, against an injected 45.826 km/s. This verifies the geometric calculation on the controlled trajectory.
 
-\section{Discussion and prospective evaluation}
-Evidence integrity, predictive information at limited budget and scientific decision risk are complementary evaluation axes. The experiments support the evidence-centered architecture by testing each property with explicit observational or controlled inputs. The strong feature baselines identify a sparse-history benefit of physical inference. The motion experiments identify the benefit of integrating weak signals along nonlinear trajectories. The integrity and audit experiments establish mechanisms for preserving and qualifying the resulting claims.
+\section{Discussion}
+The repeated-review experiment captures the practical distinction between remembering previous data and remembering why a scientific decision was made. Full refresh restores all repairable controls by repeating every task. The persistent reviewer reaches the same decisions by repairing the disputed evidence. This is the central measured advantage of AstroScout II.
 
-A 30-day prospective protocol will freeze the policy and adjudication rubric after deployment acceptance. Record query completeness, raw exposure identities, discovery and verification times, failures, resource consumption, candidate decisions and independent adjudications. Event-level recovery and positive-set precision require a new independently assembled population. External published classifier comparisons require matched inputs, labels and training dates. The current draft reports development experiments; no prospective performance is attributed to the system yet.
+The photometric and coronagraph experiments address complementary physical questions. Historical flux provides a reference for a newly brightening source; motion compensation combines weak signals at positions consistent with a trajectory. These diagnostics help decide what a candidate warrants investigating. The risk audit then distinguishes a policy's coverage from the reliability of its positive claims.
+
+Our evaluation uses a controlled fault protocol and previously observed development data. The next empirical step is a frozen prospective deployment with independent adjudication of candidate outcomes. Its endpoints are event-level discovery and verification delay, task and network cost, candidate purity, missed events, and persistence across interruptions. We will compare target scheduling and routing policies under matched resource budgets, and measure the marginal benefit of each scientific repair operation. The current results motivate this protocol and define reproducible comparators.
 
 \section{Conclusion}
-\AS\ treats astronomical discovery as a sequence of revisable, evidence-dependent scientific decisions. Its mechanisms connect physical observations to claims, revise those claims after conflicts, extract physically interpretable temporal and motion evidence, organize bounded verification and audit frozen decisions. These components provide a foundation for evaluating scientific autonomy through measurable decisions rather than a single classification score.
+AstroScout II maintains the evidence behind a scientific decision so that the next observation can update that decision without restarting the entire investigation. In controlled repeated reviews, targeted repair restores admissible claims with 71.43\% fewer task attempts than full refresh and preserves the same decisions. The agent's physical models and finite-cohort audits extend this principle to sparse temporal observations and explicit risk evaluation. Together these components support a persistent approach to astronomical discovery in which the work of checking, revising and qualifying a candidate is itself a measurable scientific process.
 
 \section*{Code and data availability}
 Code and machine-readable results are in \url{https://github.com/haohan-sun/AstroScout}, branch \texttt{feature/science-integration}. ZTF data are identified by DOI \cite{anildata}. Coronagraph manifests retain public source identities, exposure times and file hashes. The experiment inventory accompanies this draft.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{alerce} P. S\'anchez-S\'aez et al., Alert Classification for the ALeRCE Broker System: The Light Curve Classifier, \emph{AJ}, 2021. \url{https://arxiv.org/abs/2008.03311}
-\bibitem{stamp} F. Carrasco-Davis et al., Alert Classification for the ALeRCE Broker System: The Real-time Stamp Classifier, 2021. \url{https://arxiv.org/abs/2008.03309}
-\bibitem{fink} Early identification of optical tidal disruption events: A science module for the Fink broker, \emph{A\&A}, 2026. \url{https://doi.org/10.1051/0004-6361/202556558}
+\bibitem{stamp} R. Carrasco-Davis et al., Alert Classification for the ALeRCE Broker System: The Real-time Stamp Classifier, 2021. \url{https://arxiv.org/abs/2008.03309}
+\bibitem{fink} A. M\"oller et al., Fink, a new generation of broker for the LSST community, \emph{MNRAS}, 501, 3272, 2021. \url{https://arxiv.org/abs/2009.10185}
+\bibitem{finkactive} Fink: early supernovae Ia classification using active learning. \url{https://arxiv.org/abs/2111.11438}
+\bibitem{oracle} Leveraging Multimodality for Real-Time Classification of Transients and Variables found by the Zwicky Transient Facility. \url{https://arxiv.org/abs/2607.00228}
 \bibitem{kelly} B. C. Kelly, J. Bechtold and A. Siemiginowska, Are the variations in quasar optical flux driven by thermal fluctuations?, \emph{ApJ}, 698, 895, 2009. \url{https://doi.org/10.1088/0004-637X/698/1/895}
 \bibitem{heinze} A. N. Heinze et al., Digital tracking observations can discover asteroids 10 times fainter than conventional searches, \emph{AJ}, 150, 125, 2015. \url{https://doi.org/10.1088/0004-6256/150/4/125}
 \bibitem{ltt} A. N. Angelopoulos et al., Learn then Test: Calibrating predictive algorithms to achieve risk control, \emph{Annals of Applied Statistics}, 2025. \url{https://arxiv.org/abs/2110.01052}

@@ -1,0 +1,532 @@
+{
+  "seeds": 16,
+  "faults": [
+    "catalog_conflict",
+    "forced_conflict",
+    "image_wrong_row",
+    "broker_conflict",
+    "missing_triplet",
+    "ephemeris_conflict"
+  ],
+  "methods": {
+    "full_refresh": {
+      "episodes": 192,
+      "task_attempts": 1344,
+      "correct_gate": 192,
+      "repaired_controls": 96,
+      "unresolved_blocked": 96,
+      "missed_recovery": 0
+    },
+    "cache_without_repair_plan": {
+      "episodes": 192,
+      "task_attempts": 192,
+      "correct_gate": 96,
+      "repaired_controls": 0,
+      "unresolved_blocked": 96,
+      "missed_recovery": 96
+    },
+    "persistent_revision": {
+      "episodes": 192,
+      "task_attempts": 384,
+      "correct_gate": 192,
+      "repaired_controls": 96,
+      "unresolved_blocked": 96,
+      "missed_recovery": 0
+    }
+  },
+  "examples": [
+    {
+      "fault": "catalog_conflict",
+      "repairable": true,
+      "method": "full_refresh",
+      "tasks": [
+        "sync",
+        "broker_crosscheck",
+        "tns",
+        "catalogs",
+        "history",
+        "minor_planet",
+        "image"
+      ],
+      "allowed": true,
+      "retry_tasks": []
+    },
+    {
+      "fault": "catalog_conflict",
+      "repairable": true,
+      "method": "cache_without_repair_plan",
+      "tasks": [
+        "sync"
+      ],
+      "allowed": false,
+      "retry_tasks": [
+        "catalogs"
+      ]
+    },
+    {
+      "fault": "catalog_conflict",
+      "repairable": true,
+      "method": "persistent_revision",
+      "tasks": [
+        "sync",
+        "catalogs"
+      ],
+      "allowed": true,
+      "retry_tasks": []
+    },
+    {
+      "fault": "catalog_conflict",
+      "repairable": false,
+      "method": "full_refresh",
+      "tasks": [
+        "sync",
+        "broker_crosscheck",
+        "tns",
+        "catalogs",
+        "history",
+        "minor_planet",
+        "image"
+      ],
+      "allowed": false,
+      "retry_tasks": [
+        "catalogs"
+      ]
+    },
+    {
+      "fault": "catalog_conflict",
+      "repairable": false,
+      "method": "cache_without_repair_plan",
+      "tasks": [
+        "sync"
+      ],
+      "allowed": false,
+      "retry_tasks": [
+        "catalogs"
+      ]
+    },
+    {
+      "fault": "catalog_conflict",
+      "repairable": false,
+      "method": "persistent_revision",
+      "tasks": [
+        "sync",
+        "catalogs"
+      ],
+      "allowed": false,
+      "retry_tasks": [
+        "catalogs"
+      ]
+    },
+    {
+      "fault": "forced_conflict",
+      "repairable": true,
+      "method": "full_refresh",
+      "tasks": [
+        "sync",
+        "broker_crosscheck",
+        "tns",
+        "catalogs",
+        "history",
+        "minor_planet",
+        "image"
+      ],
+      "allowed": true,
+      "retry_tasks": []
+    },
+    {
+      "fault": "forced_conflict",
+      "repairable": true,
+      "method": "cache_without_repair_plan",
+      "tasks": [
+        "sync"
+      ],
+      "allowed": false,
+      "retry_tasks": [
+        "history"
+      ]
+    },
+    {
+      "fault": "forced_conflict",
+      "repairable": true,
+      "method": "persistent_revision",
+      "tasks": [
+        "sync",
+        "history"
+      ],
+      "allowed": true,
+      "retry_tasks": []
+    },
+    {
+      "fault": "forced_conflict",
+      "repairable": false,
+      "method": "full_refresh",
+      "tasks": [
+        "sync",
+        "broker_crosscheck",
+        "tns",
+        "catalogs",
+        "history",
+        "minor_planet",
+        "image"
+      ],
+      "allowed": false,
+      "retry_tasks": [
+        "history"
+      ]
+    },
+    {
+      "fault": "forced_conflict",
+      "repairable": false,
+      "method": "cache_without_repair_plan",
+      "tasks": [
+        "sync"
+      ],
+      "allowed": false,
+      "retry_tasks": [
+        "history"
+      ]
+    },
+    {
+      "fault": "forced_conflict",
+      "repairable": false,
+      "method": "persistent_revision",
+      "tasks": [
+        "sync",
+        "history"
+      ],
+      "allowed": false,
+      "retry_tasks": [
+        "history"
+      ]
+    },
+    {
+      "fault": "image_wrong_row",
+      "repairable": true,
+      "method": "full_refresh",
+      "tasks": [
+        "sync",
+        "broker_crosscheck",
+        "tns",
+        "catalogs",
+        "history",
+        "minor_planet",
+        "image"
+      ],
+      "allowed": true,
+      "retry_tasks": []
+    },
+    {
+      "fault": "image_wrong_row",
+      "repairable": true,
+      "method": "cache_without_repair_plan",
+      "tasks": [
+        "sync"
+      ],
+      "allowed": false,
+      "retry_tasks": [
+        "image"
+      ]
+    },
+    {
+      "fault": "image_wrong_row",
+      "repairable": true,
+      "method": "persistent_revision",
+      "tasks": [
+        "sync",
+        "image"
+      ],
+      "allowed": true,
+      "retry_tasks": []
+    },
+    {
+      "fault": "image_wrong_row",
+      "repairable": false,
+      "method": "full_refresh",
+      "tasks": [
+        "sync",
+        "broker_crosscheck",
+        "tns",
+        "catalogs",
+        "history",
+        "minor_planet",
+        "image"
+      ],
+      "allowed": false,
+      "retry_tasks": [
+        "image"
+      ]
+    },
+    {
+      "fault": "image_wrong_row",
+      "repairable": false,
+      "method": "cache_without_repair_plan",
+      "tasks": [
+        "sync"
+      ],
+      "allowed": false,
+      "retry_tasks": [
+        "image"
+      ]
+    },
+    {
+      "fault": "image_wrong_row",
+      "repairable": false,
+      "method": "persistent_revision",
+      "tasks": [
+        "sync",
+        "image"
+      ],
+      "allowed": false,
+      "retry_tasks": [
+        "image"
+      ]
+    },
+    {
+      "fault": "broker_conflict",
+      "repairable": true,
+      "method": "full_refresh",
+      "tasks": [
+        "sync",
+        "broker_crosscheck",
+        "tns",
+        "catalogs",
+        "history",
+        "minor_planet",
+        "image"
+      ],
+      "allowed": true,
+      "retry_tasks": []
+    },
+    {
+      "fault": "broker_conflict",
+      "repairable": true,
+      "method": "cache_without_repair_plan",
+      "tasks": [
+        "sync"
+      ],
+      "allowed": false,
+      "retry_tasks": [
+        "broker_crosscheck"
+      ]
+    },
+    {
+      "fault": "broker_conflict",
+      "repairable": true,
+      "method": "persistent_revision",
+      "tasks": [
+        "sync",
+        "broker_crosscheck"
+      ],
+      "allowed": true,
+      "retry_tasks": []
+    },
+    {
+      "fault": "broker_conflict",
+      "repairable": false,
+      "method": "full_refresh",
+      "tasks": [
+        "sync",
+        "broker_crosscheck",
+        "tns",
+        "catalogs",
+        "history",
+        "minor_planet",
+        "image"
+      ],
+      "allowed": false,
+      "retry_tasks": [
+        "broker_crosscheck"
+      ]
+    },
+    {
+      "fault": "broker_conflict",
+      "repairable": false,
+      "method": "cache_without_repair_plan",
+      "tasks": [
+        "sync"
+      ],
+      "allowed": false,
+      "retry_tasks": [
+        "broker_crosscheck"
+      ]
+    },
+    {
+      "fault": "broker_conflict",
+      "repairable": false,
+      "method": "persistent_revision",
+      "tasks": [
+        "sync",
+        "broker_crosscheck"
+      ],
+      "allowed": false,
+      "retry_tasks": [
+        "broker_crosscheck"
+      ]
+    },
+    {
+      "fault": "missing_triplet",
+      "repairable": true,
+      "method": "full_refresh",
+      "tasks": [
+        "sync",
+        "broker_crosscheck",
+        "tns",
+        "catalogs",
+        "history",
+        "minor_planet",
+        "image"
+      ],
+      "allowed": true,
+      "retry_tasks": []
+    },
+    {
+      "fault": "missing_triplet",
+      "repairable": true,
+      "method": "cache_without_repair_plan",
+      "tasks": [
+        "sync"
+      ],
+      "allowed": false,
+      "retry_tasks": [
+        "image"
+      ]
+    },
+    {
+      "fault": "missing_triplet",
+      "repairable": true,
+      "method": "persistent_revision",
+      "tasks": [
+        "sync",
+        "image"
+      ],
+      "allowed": true,
+      "retry_tasks": []
+    },
+    {
+      "fault": "missing_triplet",
+      "repairable": false,
+      "method": "full_refresh",
+      "tasks": [
+        "sync",
+        "broker_crosscheck",
+        "tns",
+        "catalogs",
+        "history",
+        "minor_planet",
+        "image"
+      ],
+      "allowed": false,
+      "retry_tasks": [
+        "image"
+      ]
+    },
+    {
+      "fault": "missing_triplet",
+      "repairable": false,
+      "method": "cache_without_repair_plan",
+      "tasks": [
+        "sync"
+      ],
+      "allowed": false,
+      "retry_tasks": [
+        "image"
+      ]
+    },
+    {
+      "fault": "missing_triplet",
+      "repairable": false,
+      "method": "persistent_revision",
+      "tasks": [
+        "sync",
+        "image"
+      ],
+      "allowed": false,
+      "retry_tasks": [
+        "image"
+      ]
+    },
+    {
+      "fault": "ephemeris_conflict",
+      "repairable": true,
+      "method": "full_refresh",
+      "tasks": [
+        "sync",
+        "broker_crosscheck",
+        "tns",
+        "catalogs",
+        "history",
+        "minor_planet",
+        "image"
+      ],
+      "allowed": true,
+      "retry_tasks": []
+    },
+    {
+      "fault": "ephemeris_conflict",
+      "repairable": true,
+      "method": "cache_without_repair_plan",
+      "tasks": [
+        "sync"
+      ],
+      "allowed": false,
+      "retry_tasks": [
+        "minor_planet"
+      ]
+    },
+    {
+      "fault": "ephemeris_conflict",
+      "repairable": true,
+      "method": "persistent_revision",
+      "tasks": [
+        "sync",
+        "minor_planet"
+      ],
+      "allowed": true,
+      "retry_tasks": []
+    },
+    {
+      "fault": "ephemeris_conflict",
+      "repairable": false,
+      "method": "full_refresh",
+      "tasks": [
+        "sync",
+        "broker_crosscheck",
+        "tns",
+        "catalogs",
+        "history",
+        "minor_planet",
+        "image"
+      ],
+      "allowed": false,
+      "retry_tasks": [
+        "minor_planet"
+      ]
+    },
+    {
+      "fault": "ephemeris_conflict",
+      "repairable": false,
+      "method": "cache_without_repair_plan",
+      "tasks": [
+        "sync"
+      ],
+      "allowed": false,
+      "retry_tasks": [
+        "minor_planet"
+      ]
+    },
+    {
+      "fault": "ephemeris_conflict",
+      "repairable": false,
+      "method": "persistent_revision",
+      "tasks": [
+        "sync",
+        "minor_planet"
+      ],
+      "allowed": false,
+      "retry_tasks": [
+        "minor_planet"
+      ]
+    }
+  ],
+  "scope": "Controlled repeated verification using production review_one, simulated task replies and deterministic fault injection; costs are task attempts, not network or real sky error rates."
+}

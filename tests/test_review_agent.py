@@ -42,8 +42,19 @@ class AgentTests(unittest.TestCase):
             return {"state":"complete"}
         r=review_one(ROW,self.folder,adapter,rounds=2)
         self.assertNotEqual(r["version"],r["initial_version"])
-        self.assertEqual(calls.count("image"),2)
+        self.assertEqual(calls.count("image"),1)
+        self.assertEqual(calls[:2],["sync","sync"])
         self.assertTrue(all(x["version"]==r["version"] for x in r["results"].values()))
+    def test_sync_failure_defers_dependent_queries(self):
+        for reason,n in (("unavailable",3),("rate_limited",1)):
+            calls=[]
+            def adapter(task,row,snap):
+                calls.append(task)
+                return {"state":reason}
+            r=review_one(ROW,self.folder,adapter,rounds=3)
+            self.assertEqual(calls,["sync"]*n)
+            self.assertFalse(r["decision"]["report_allowed"])
+            self.assertEqual(set(r["pending"]),set(TASKS))
     def test_missing_not_negative(self):
         r=review_one(ROW,self.folder)
         self.assertIsNone(labels([ROW],[r],[])[0]["label"])

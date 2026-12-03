@@ -322,10 +322,15 @@ def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkp
                      and not results.get(k,{}).get("defer_retry")]
             if not pending:
                 break
+            # Never spend further review resources on an old snapshot when
+            # synchronization is unavailable or explicitly deferred.
+            if not complete(results.get("sync",{})) and "sync" not in pending:
+                break
             # The experimental planner owns its order. It never calls an advisor
             # unnecessarily, and uses a single bounded attempt per task per cycle.
             ordered=order_tasks(pending,None if planner else advisor,{k:v.get("state") for k,v in results.items()})
-            ordered=repair_plan(ordered,current_graph,repair_stats or {})
+            ordered=repair_plan(ordered,current_graph,repair_stats or {},
+                prior_claims=previous.get("claims",[]) if previous.get("version")==version(row,snap) else [])
             while ordered:
                 if planner and "sync" not in ordered:
                     if not complete(results.get("sync",{})):
@@ -375,6 +380,8 @@ def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkp
                     "elapsed_seconds":monotonic()-started})
                 if checkpoint:
                     checkpoint(snap,results,attempts[-1])
+                if task=="sync" and not complete(item):
+                    break
             graph,_=audit_graph(row,snap,results,version(row,snap))
             repairs.extend(repair_observations(current_graph,graph))
             current_graph=graph

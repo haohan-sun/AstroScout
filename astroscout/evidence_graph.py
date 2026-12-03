@@ -44,8 +44,23 @@ def audit(row,snapshot,results,version,now=None):
     if not version:
         return {"schema":SCHEMA,"version":None,"nodes":[],"roots":[],"issues":[],"retry_tasks":[]},{}
     sidkey="r:diaSourceId" if survey=="rubin" else "candid"
-    rows={exact(x.get(sidkey)):x for x in records(snapshot.get("rows",[]))}
-    rows.pop(None,None)
+    raw_rows=records(snapshot.get("rows",[]))
+    # Do not let dictionary construction erase contradictions at an exact
+    # observation identity. Recheck persisted snapshots, not only ingestion.
+    from .survey_engine import duplicate_conflicts
+    identifiable=[x for x in raw_rows if exact(x.get(sidkey)) is not None]
+    for conflict in duplicate_conflicts(identifiable,survey):
+        issues.append(issue("sync","conflicting_snapshot_source",conflict["source_id"]))
+    object_key="r:diaObjectId" if survey=="rubin" else "oid"
+    for x in identifiable:
+        if (survey=="rubin" or object_key in x) and str(x.get(object_key))!=str(oid):
+            issues.append(issue("sync","snapshot_object_mismatch",x.get(sidkey)))
+    try:
+        if len(raw_rows)!=len(snapshot.get("rows",[])) or policy.source_version(raw_rows,row["survey"])!=version:
+            issues.append(issue("sync","snapshot_version_mismatch"))
+    except (ValueError,TypeError,AttributeError):
+        issues.append(issue("sync","snapshot_version_mismatch"))
+    rows={exact(x.get(sidkey)):x for x in identifiable}
     def root(kind,identity,task):
         name=kind+":"+str(identity)
         roots[name].add(task)

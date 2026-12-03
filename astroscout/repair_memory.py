@@ -27,13 +27,15 @@ def observations(previous,current):
                         "success":int(task not in blocked and b.get("admissible") is True and complete(b))})
     return list({(x["task"],x["code"]):x for x in out}.values())
 
-def plan(order,graph,stats):
+def plan(order,graph,stats,prior_claims=None):
     """Conflict-aware ordering; retain all permitted tasks and sync first."""
     if not graph:return list(order)
     faults=defaultdict(set)
     for i in graph.get("issues",[]):faults[i["task"]].add(i["code"])
     necessary=defaultdict(int)
-    for c in graph.get("claims",[]):
+    claims={c["claim"]:c for c in (prior_claims or []) if "claim" in c}
+    claims.update({c["claim"]:c for c in graph.get("claims",[]) if "claim" in c})
+    for c in claims.values():
         for t in c.get("necessary_tasks",[]):necessary[t]+=1
     def key(task):
         if task=="sync":return (-2,0,0)

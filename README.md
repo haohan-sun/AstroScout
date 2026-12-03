@@ -103,7 +103,7 @@ The bounded web discovery module reads official public archive links when no API
 
 ## Persistent autonomous Bot
 
-The development branch extends the research engine with a persistent, evidence-gated candidate-review service. It is ready for controlled candidate-mode deployment tests; unattended scientific reporting is not yet validated.
+The development branch extends the research engine with a persistent, evidence-gated candidate-review service. It is ready for controlled candidate-mode deployment tests; unattended scientific reporting is not yet validated. Recent ingestion changes preserve explicit Rubin withdrawals and distinguish official TNS lookup errors from empty results.
 
 | Capability | Implementation |
 | :--- | :--- |

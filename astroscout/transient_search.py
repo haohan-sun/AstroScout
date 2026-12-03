@@ -25,10 +25,13 @@ def number(x):
 def present(x):
     return x is not None and str(x).strip().lower() not in ("","none","nan","fail","0","false","null")
 
+def withdrawn(r):
+    return present(r.get("r:timeWithdrawnMjdTai"))
+
 def valid(r):
     f,e,s,q=(number(r.get("r:"+k)) for k in ("psfFlux","psfFluxErr","snr","reliability"))
     return (f is not None and e is not None and s is not None and q is not None
-            and f>0 and e>0 and s>=6 and q>.68
+            and f>0 and e>0 and s>=6 and q>.68 and not withdrawn(r)
             and not any(present(r.get("r:"+k)) for k in ("psfFlux_flag","pixelFlags","isNegative","isDipole","ssObjectId"))
             and number(r.get("r:midpointMjdTai")) is not None
             and number(r.get("r:visit")) is not None and present(r.get("r:band")))
@@ -38,10 +41,11 @@ def deduplicate(rows):
     unique={}
     for r in rows:
         k=r.get("r:diaSourceId")
-        if not present(k):
+        if type(k) not in (int,str) or not str(k).isdigit():
             continue
         k=str(k)
-        if k not in unique or (valid(r) and not valid(unique[k])):
+        if (k not in unique or withdrawn(r)
+                or (not withdrawn(unique[k]) and valid(r) and not valid(unique[k]))):
             unique[k]=r
     return list(unique.values())
 

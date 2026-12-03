@@ -1,5 +1,11 @@
 # Candidate-mode deployment
 
+For a future rollout, replay TNS responses and a Rubin withdrawal against the
+new commit in a separate checkout, then compare its result with the pinned
+survey revision in read-only mode. Promote only after the replay and scheduled
+run checks pass. Roll back by restoring the prior pin and retaining both audit
+logs. No state migration is required for the TNS directory cache.
+
 Do not enable production TNS submissions until the real sandbox round trip,
 instrument mapping, science validation, and operational soak tests pass.
 Install the code in a dedicated checkout, use Python 3.11+ and pip install -e

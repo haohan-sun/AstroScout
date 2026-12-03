@@ -145,6 +145,12 @@ def _tns(endpoint: str, payload: JsonRow, config: TNSConfig | None, timeout: flo
     decoded = _json(response)
     if not isinstance(decoded, dict) or str(decoded.get("id_code")) != "200":
         raise ProviderError("TNS did not return a successful search/object response")
+    if endpoint == "search":
+        from .tns import search_reply
+        try:
+            return search_reply(decoded)
+        except ValueError as exc:
+            raise ProviderError("Invalid TNS search reply") from exc
     data = decoded.get("data")
     if not isinstance(data, dict) or "reply" not in data:
         raise ProviderError("TNS response is missing its reply")

@@ -104,3 +104,15 @@ See [deployment instructions](../deploy/README.md) for commands, limits and outs
 ## Evidence revision and durable cloud safety
 
 The latest development runtime adds a versioned evidence dependency graph, exact exposure-level photometric witnesses, conflict-driven claim withdrawal and bounded repair-outcome learning. See [methods and experiments](evidence_revision.md). Discovery numbering now requires a verified durable checkpoint lease; XMO external coordinates are default-deny. See [deployment acceptance and restore procedure](../deploy/README.md). These gates do not establish scientific correctness or imply a successful real submission.
+# Live evidence revision
+
+The Rubin tag replay retains withdrawal timestamps and gives a withdrawal
+precedence over stale copies of the same source ID. When a tagged target has
+a local latest history, its withdrawal survives a later stale replay. Tag
+selection is bounded and still may miss an object after the broker stops
+returning its tag. Silence is an unavailable observation in this path.
+
+The official TNS read-only lookup checks the success code and result type
+before interpreting an empty list. It accepts both documented result
+envelopes. The public directory cache checks contiguous hourly exports,
+including the published short time-range syntax.

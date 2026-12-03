@@ -20,7 +20,24 @@ from astropy.coordinates import SkyCoord
 from astropy import units as u
 BASE="https://www.wis-tns.org/sites/default/files/tns_public_objects/"
 UTC=timezone.utc
-DATE=re.compile(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}")
+DATE = r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}"
+HEADER = re.compile(rf"({DATE})(?:\s+-\s+({DATE}|\d{{2}}:\d{{2}}:\d{{2}}))?")
+
+
+def _epochs(header):
+    match = HEADER.fullmatch(header.strip())
+    if not match:
+        raise ValueError("invalid staged epoch")
+    start, end = match.groups()
+    first = datetime.strptime(start, "%Y-%m-%d %H:%M:%S").replace(tzinfo=UTC)
+    if end is None:
+        return [first]
+    last = datetime.strptime(end if len(end) > 8 else start[:11] + end,
+                             "%Y-%m-%d %H:%M:%S").replace(tzinfo=UTC)
+    if last <= first:
+        raise ValueError("invalid staged interval")
+    return [first, last]
+
 
 def parse_zip(raw):
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
@@ -28,9 +45,7 @@ def parse_zip(raw):
         if len(members)!=1 or members[0].file_size>200*1024*1024:
             raise ValueError("invalid archive")
         with z.open(members[0]) as f, io.TextIOWrapper(f,encoding="utf-8-sig",newline="") as stream:
-            first=next(csv.reader([stream.readline()]))
-            epochs=[datetime.strptime(t,"%Y-%m-%d %H:%M:%S").replace(tzinfo=UTC) for t in DATE.findall(" ".join(first))]
-            if not epochs:raise ValueError("missing staged epoch")
+            epochs=_epochs(stream.readline())
             reader=csv.DictReader(stream)
             fields={x.strip().lower().replace(" ","_"):x for x in reader.fieldnames or []}
             if len(epochs)==2 and not fields:
@@ -39,6 +54,7 @@ def parse_zip(raw):
                 return next((fields[k] for k in keys if k in fields),None)
             name,ra,dec=pick("name","objname"),pick("ra","ra_deg"),pick("declination","dec","decl","dec_deg")
             prefix=pick("name_prefix","prefix")
+            object_id=pick("objid","object_id")
             if not all((name,ra,dec)):raise ValueError("unexpected staged columns")
             rows={}
             skipped=0
@@ -46,18 +62,24 @@ def parse_zip(raw):
                 designation=(r.get(name) or "").strip()
                 if prefix and r.get(prefix) and not designation.startswith(r[prefix]):
                     designation=r[prefix]+" "+designation
-                key=re.sub(r"[^0-9a-z]","",designation.lower())
+                key=((r.get(object_id) or "").strip() if object_id else "")
+                if not key:
+                    key=re.sub(r"^(at|sn)\s*", "", designation.lower())
                 if not key:continue
                 try:
                     a,b=float(r[ra]),float(r[dec])
-                    if not (math.isfinite(a) and math.isfinite(b) and 0<=a<360 and -90<=b<=90):raise ValueError()
                 except (ValueError,TypeError):
                     try:
+                        if not re.search(r"[:\s]", (r[ra] or "").strip()):
+                            raise ValueError("not explicit sexagesimal RA")
                         c=SkyCoord(r[ra],r[dec],unit=(u.hourangle,u.deg))
                         a,b=float(c.ra.deg),float(c.dec.deg)
                     except Exception:
                         skipped+=1
                         continue
+                if not (math.isfinite(a) and math.isfinite(b) and 0<=a<360 and -90<=b<=90):
+                    skipped+=1
+                    continue
                 rows[key]=(designation,a,b)
             return epochs,rows,skipped
 
@@ -100,7 +122,7 @@ def load_snapshot(day_hour):
                 if result is None:break
                 times,delta,m=result
                 expected=midnight+timedelta(hours=h)
-                if len(times)!=2 or times[0]>through+timedelta(seconds=1) or abs((times[1]-expected).total_seconds())>1 or times[1]<=through:
+                if len(times)!=2 or abs((times[0]-through).total_seconds())>1 or abs((times[1]-expected).total_seconds())>1 or times[1]<=through:
                     break
                 rows.update(delta)
                 evidence.append(m)

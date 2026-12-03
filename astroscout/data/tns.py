@@ -9,6 +9,22 @@ import requests
 
 URL="https://www.wis-tns.org/api/get/search"
 
+def search_reply(payload):
+    """Read supported TNS search envelopes without classifying errors as empty."""
+    if not isinstance(payload, dict) or str(payload.get("id_code")) != "200":
+        raise ValueError("unsuccessful search response")
+    data = payload.get("data")
+    if isinstance(data, dict):
+        data = data.get("reply")
+    if not isinstance(data, list) or any(
+        not isinstance(row, dict) or not isinstance(row.get("objname"), str)
+        or not row["objname"].strip() or not row["objname"].isprintable()
+        for row in data
+    ):
+        raise ValueError("invalid search results")
+    return data
+
+
 def cone_search(ra,dec,radius=10,*,environ=None,post=requests.post):
     if not all(math.isfinite(x) for x in (ra,dec,radius)) or not (0<=ra<360 and -90<=dec<=90 and 0<radius<=60):
         raise ValueError("invalid cone search coordinates or radius")
@@ -28,11 +44,7 @@ def cone_search(ra,dec,radius=10,*,environ=None,post=requests.post):
         if resp.status_code!=200:
             return {"state":"unavailable","error_type":"unexpected_http_status"}
         payload=resp.json()
-        reply=payload.get("data",{}).get("reply")
-        if payload.get("id_code")!=200 or not isinstance(reply,list):
-            raise ValueError("unexpected reply")
-        if any(not isinstance(r,dict) or not r.get("objname") for r in reply):
-            raise ValueError("unexpected search result")
+        reply=search_reply(payload)
         return {"state":"match" if reply else "no_match","radius_arcsec":radius,
                 "checked_utc":datetime.now(timezone.utc).isoformat(),"results":reply,
                 "query_ra_deg":ra,"query_dec_deg":dec,

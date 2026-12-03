@@ -135,6 +135,24 @@ Here $\mathbf{s}^{ia,z}$ replaces only target $i$'s state with its updated evide
 
 All model-selected actions remain subject to the scientific reviewer. Completed targets and unsupported evidence combinations are removed from the planning pool, with their actual current findings retained. The current experiment assumes synchronized observations and a common integer budget. APES supplies the target-order comparator. ATO's provider-level routing and correlated failures across targets are distinct extensions of this formulation.
 
+\subsection{Sharing service health across candidates}
+An unsuccessful request tells the agent something about the service, not necessarily about the source. We maintain separate candidate evidence and shared transport states. For route $r$, let $h_r(t)$ be the probability that it is operational. With failure probability $f_r$ and recovery probability $g_r$, an elapsed interval of $\Delta$ request ticks gives
+\begin{equation}
+ h_r(t+\Delta)=\frac{g_r}{f_r+g_r}
+ +\left(h_r(t)-\frac{g_r}{f_r+g_r}\right)
+ (1-f_r-g_r)^\Delta.
+\end{equation}
+For a successful reply the likelihood is $p_{\rm up}$ or $p_{\rm down}$ according to the latent state; failure uses their complements. Bayes' rule updates the route belief from the observed transport outcome. Censored outcomes do not update the belief and duplicate receipts are ignored. A mixture over four fixed failure/recovery pairs also lets the agent adapt its estimate of persistence from observed replies.
+
+At each decision, the agent evaluates a candidate, evidence task and available route together. Let $p_r$ denote predicted transport success and $c_r$ the cost of that route. The planner estimates the action value
+\begin{align}
+ Q_{iar}={}&-\lambda c_r+
+ p_r\mathbb{E}_{z\mid s_i,a}
+ F(\mathbf{s}^{ia,z},B-c_r)\\
+ &+(1-p_r)F(\mathbf{s}^{\rm fail},B-c_r).
+\end{align}
+A failed transport leaves the astronomical evidence unchanged; the retry counter and remaining budget change. Exhausted tasks are removed from the available action set. The continuation uses the separable CASA allocation as an approximation, with its nominal task costs and independent evidence model. It does not solve the full joint problem with future service outages and retries. The next actual reply updates the shared belief before planning again. The model is evaluated with constructed redundant routes rather than the full live ATO service graph.
+
 \section{Physics-guided inference}
 \subsection{Causal predictive innovation}
 Same-band historical difference flux follows
@@ -245,6 +263,13 @@ We evaluate four-target batches with a single budget of 12 or 24 tokens. The emp
 \input{tables/portfolio_acquisition.tex}
 
 At budget 24, rolling quotas reach 32 of 42 available terminal outcomes in ordinary services, compared with 24 for APES-ordered local CASA, and reach 26 of 30 under increased outages, compared with 21. Total token use is 699 versus 713 and 674 versus 675. At budget 12, rolling allocation reaches 28 versus 5 terminal outcomes in ordinary services and 23 versus 7 under increased outages. The mean net-utility differences relative to APES-ordered local CASA at budget 24 are 0.1802 and 0.0902 per batch, with descriptive paired bootstrap intervals [0.0747,0.2805] and [0.0201,0.1703]. All methods preserve the full-trace reference for the terminal outcomes they reach. More expensive one-step recourse is competitive but does not consistently improve on rolling quotas, so we retain the latter as the practical candidate for further deployment evaluation. Fixed optimal quotas and greedy are close comparators; their performance establishes that much of the gain comes from explicit resource allocation rather than deeper lookahead. This test measures controlled query outcomes, not real discovery rates or network latency.
+
+\subsection{Shared service-state planning}
+A separate controlled experiment distinguishes transport failure from scientific responses. Each task has a primary and a simulated alternate route costing one additional token. Four targets share the route state, but not astronomical measurements. Each of three transport regimes has 32 batches, evaluated at budgets of 24 and 36 tokens. All methods use the same exogenous service trajectories, keyed random draws, initial cached evidence and underlying scientific responses; only the queried outcomes enter their beliefs. A second batch cohort with disjoint seeds adds the transition-mixture model. The alternative policies are static reliability, independent target-specific HMMs, a shared circuit breaker and shared discounted Beta reliability.
+
+\input{tables/shared_service.tex}
+
+At budget 36 under persistent outages, shared HMM planning reaches 19 rather than 14 terminal outcomes in the first cohort and 45 rather than 40 in the second, compared with static reliability. Repeated failed requests in the first cohort fall from 141 to 71. Mean net claim utility rises from 0.8467 to 1.0056 and from 1.5609 to 1.6503, respectively. The second cohort's independent HMM reaches 45 outcomes as well, with nearly identical utility. At budget 24 under persistent outages, the static strategy has higher net utility in both cohorts. The shared breaker is a strong comparator and the mixture does not consistently improve the fixed-transition HMM. These results identify persistent transport failure as a useful setting for shared operational beliefs, while showing that fewer failed requests need not imply more completed scientific judgments. The route and cost models are controlled; live integration with ATO's endpoint-specific contracts is a separate evaluation.
 
 \subsection{Evidence integrity and incremental reuse}
 The controlled revision experiment contains 32 fixtures, each with clean, exact-repeat and eleven fault conditions. The previous gate accepts all 352 intentionally constructed faults. The revised gate blocks all 352 and preserves all 64 clean/repeat controls. Faults include mismatched images, catalogue conflicts, expired queries and contradictory forced photometry. On 194 real Rubin records from 19 objects, 76 injected conflicts are blocked. In a simulated-transport exact-epoch replay, query reuse reduces requests from 366 to 138 (62.3\%). These experiments evaluate the targeted integrity invariants and query reuse.

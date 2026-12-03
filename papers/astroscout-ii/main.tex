@@ -1,0 +1,211 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[a4paper,margin=19mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\definecolor{astro}{HTML}{6653A5}
+\newcommand{\AS}{\textsc{AstroScout}}
+\newcommand{\E}{\mathcal E}
+\title{\textbf{AstroScout II: Evidence-Grounded Autonomous Scientific Discovery through Revisable Hypotheses and Physics-Guided Verification}}
+\author{Haohan Sun\\\small Author list and affiliations to be finalized}
+\date{Research manuscript, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Astronomical discovery requires an agent to distinguish competing physical explanations, acquire informative observations, and revise its claims as evidence changes. We present \AS, an evidence-centered architecture for discovery across stationary optical transients and moving coronagraph sources. Scientific claims are represented as revisable functions of versioned observational evidence. Physics-guided inference, bounded acquisition, counterfactual revision, and finite-cohort risk auditing implement complementary stages of this design. In controlled provenance-fault experiments, the revision gate retains all 64 clean and exact-repeat controls while blocking 352 injected faults. On a retrospective nuclear-transient cohort, cost-sensitive stopping attains 55.99\% decision coverage with 11.10 prior nights on average, compared with 41.75\% at 11.93 nights for a recalibrated fixed-budget comparator. A coronagraph implementation recovers all six reported positions of a previously observed Meyer candidate. Across 12 Gaussian injections into real C2 backgrounds, quadratic motion compensation recovers 11 signals, compared with 5 using single-frame peak linkage and 10 using linear compensation. These results establish measurable benefits of evidence integrity, sequential inference and multiframe motion reasoning within a common research architecture.
+\end{abstract}
+\section{Introduction}
+Astronomical brokers transform streams of alerts into tractable candidate sets using image and light-curve classification \cite{alerce,stamp,fink}. The scientific work following detection involves a different problem. Multiple interfaces can return the same physical observation; missing responses can indicate service failure; and candidate interpretations change when new measurements or catalogue records arrive. An autonomous discovery system must represent the validity of its conclusions and select the evidence required to update them.
+
+We formulate discovery as a sequence of evidence-dependent decisions. Each candidate has an observational identity, competing physical hypotheses and versioned evidence. The agent separates detection, physical interpretation, verification and release. This separation lets a physical diagnostic guide a new query, a dependency conflict withdraw a derived claim, and an independently audited decision contribute to a measured scientific risk.
+
+Our contributions are:
+\begin{itemize}
+\item \textbf{Revisable scientific evidence.} An identity-bound evidence graph connects observations and query outcomes to derived claims. Counterfactual dependency removal identifies evidence required by a claim, and recorded repair outcomes guide subsequent verification.
+\item \textbf{Physics-guided sequential inference.} Causal predictive innovation for nuclear transients and bounded multiframe motion inference for coronagraph objects produce interpretable evidence from sparse observations. Budget-sensitive acquisition and stopping organize verification.
+\item \textbf{Auditable scientific decisions.} Frozen decision records and finite-population randomized audits quantify class-conditional errors and false clearance, preserving unresolved labels and enabling policy comparison on a current cohort.
+\end{itemize}
+We investigate integrity, discriminative information, observation budget and motion recovery using controlled evidence faults, real ZTF photometry, Rubin observations and public SOHO/CCOR imaging.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\small,node distance=7mm,box/.style={draw=astro,rounded corners=2pt,align=center,minimum height=9mm,inner sep=5pt},arr/.style={-{Latex[length=2mm]},thick,draw=astro}]
+\node[box] (t) {ZTF / Rubin\\Signed flux and histories};
+\node[box,right=15mm of t] (c) {SOHO / CCOR\\Registered sequences};
+\node[box,below=of t] (p) {Predictive innovation\\Temporal witnesses};
+\node[box,below=of c] (m) {Motion compensation\\Geometric witnesses};
+\node[box,below=12mm of p,xshift=30mm,minimum width=61mm] (g) {Versioned evidence representation\\Identity, validity, dependencies, conflicts};
+\node[box,left=8mm of g] (a) {Bounded acquisition\\and repair};
+\node[box,right=8mm of g] (r) {Counterfactual\\claim revision};
+\node[box,below=of g,minimum width=61mm] (d) {Frozen decision ledger\\Independent risk audit};
+\draw[arr](t)--(p);\draw[arr](c)--(m);\draw[arr](p)--(g);\draw[arr](m)--(g);
+\draw[arr](g)--(a);\draw[arr](a.north)|-(p.west);
+\draw[arr](g)--(r);\draw[arr](r.south)|-(d.east);\draw[arr](g)--(d);
+\end{tikzpicture}
+\caption{Research architecture. Task-specific physical diagnostics feed the evidence-centered design. The coronagraph implementation currently exposes separate diagnostic records; a single production decision policy shared across both domains is a subsequent integration experiment.}
+\label{fig:system}
+\end{figure*}
+
+\section{Related work}
+ALeRCE combines image stamps and variability features for real-time astronomical classification \cite{alerce,stamp}. Fink science modules use broker classifications and domain-specific selection \cite{fink}. Stochastic quasar variability models motivate causal prediction of historical flux \cite{kelly}. Digital tracking integrates signal along candidate moving-object trajectories \cite{heinze}. Risk-controlling calibration relates predictive decisions to explicit losses \cite{ltt}. \AS\ builds on these established techniques and organizes them around versioned scientific evidence, active verification, and claim revision. Its research focus is the evolution of a scientific decision as observations and their validity change.
+
+\section{Evidence-centered discovery}
+Let $o$ denote a candidate and $\E_o(t)$ its available evidence at time $t$. A record is represented conceptually as
+\begin{equation}
+ e=(o,k,u,\tau,s,h,v,I,\ell),
+\end{equation}
+where $k$ denotes the task, $u$ the observation identity, $\tau$ the observation time, $s$ the provider, $h$ the content digest, $v$ the task version, $I$ a validity interval and $\ell$ the outcome. Outcomes distinguish measurements, verified negative queries, conflicts and unavailable evidence. The graph checks identity, consistency and freshness before evaluating a claim $c$ with dependencies $D_c$:
+\begin{equation}
+ c(t)=f_c(\{\phi_k(e):e\in D_c\cap\E_o(t)\}).
+\end{equation}
+Here $\phi_k$ extracts the task-specific diagnostic. The transient implementation binds Rubin measurements to object, source and visit identities and ZTF measurements to candidate/packet identities. Conflicting observations are examined before deduplication.
+
+\subsection{Counterfactual evidence revision}
+For each admissible evidence task, the system recomputes a claim with that task removed:
+\begin{equation}
+ \Delta_k(c)=\mathbb{1}\{f_c(\E_o)\ne f_c(\E_o\setminus\E_k)\}.
+\end{equation}
+This identifies dependencies of the current decision. Expiration, withdrawal or contradiction initiates targeted re-evaluation and records the previous and revised graph identities. Unavailable evidence remains a pending task rather than becoming a scientific negative. Independent temporal measurements are selected by physical exposure, preventing multiple responses from increasing the apparent sample size.
+
+\subsection{Bounded acquisition and repair}
+A verification state $s$ contains task outcomes and remaining resources $b$. Under a finite modeled outcome distribution, the acquisition planner evaluates
+\begin{equation}
+ V(s,b)=\max\{U(s),\max_{k:c_k\le b}
+ \sum_z p_k(z\mid s)V(s\oplus(k,z),b-c_k)\}.
+\end{equation}
+The implemented utility $U$ represents task completion and $c_k$ a logical query cost. Conditional outcome models use historical full verification cohorts. Repair memory estimates retry success for task and fault combinations with Beta$(1,1)$ smoothing: $(r+1)/(n+2)$ for $r$ repairs in $n$ attempts. Mandatory prerequisites remain enforced. Exact-epoch verification reuses admissible cached results and requests new or expired evidence. The planner optimizes its stated finite utility model; learning physical information value is an extension of this design.
+
+\section{Physics-guided inference}
+\subsection{Causal predictive innovation}
+Same-band historical difference flux follows
+\begin{equation}
+ y_i=b+x_i+\epsilon_i,\quad
+ \epsilon_i\sim\mathcal N(0,\sigma_i^2+j^2).
+\end{equation}
+The unknown reference offset $b$ and stationary Ornstein--Uhlenbeck component $x_i$ are modeled jointly. For $\rho_i=\exp(-\Delta t_i/\tau)$,
+\begin{equation}
+ x_i=\rho_i x_{i-1}+\eta_i,\quad
+ \eta_i\sim\mathcal N(0,A^2(1-\rho_i^2)).
+\end{equation}
+Conditioning on the first datum with a diffuse constant-offset prior gives initial mean $(y_0,0)$ and covariance
+\begin{equation}
+ P_0=\begin{pmatrix}A^2+\sigma_0^2+j^2&-A^2\\-A^2&A^2\end{pmatrix}.
+\end{equation}
+A fixed grid of amplitudes, timescales and jitter values, including independent-noise models, defines a mixture. Historical predictive likelihoods update component weights $w_q$. At an anchor $y_\star$, compare
+\begin{align}
+ p_0(y_\star)&=\sum_q w_q\mathcal N(y_\star;\mu_q,S_q),\\
+ p_1(y_\star)&=\sum_d\pi_d p_0(y_\star-d),\\
+ L_\star&=\log p_1(y_\star)-\log p_0(y_\star).
+\end{align}
+The positive-amplitude mixture describes an additional innovation. All conditioning precedes the anchor. The contrast measures compatibility with historical variability and supplements statistical features.
+
+An onset diagnostic compares quiet and persistent histories conditional on the uncertain positive anchor amplitude. Signed Gaussian observations admit an exact truncated-normal integral. For censored data with limit $L_i$, the historical amplitude fraction $f$ gives
+\begin{equation}
+ p_i(A)=\Phi((L_i-fA)/s_i)-\Phi((-L_i-fA)/s_i).
+\end{equation}
+The mixed-data likelihood is integrated in the log domain around its mode. Both diagnostics support specified hypotheses, not posterior class probabilities.
+
+\subsection{Evidence-value stopping}
+Stage classifiers operate at 6, 12, 24 and 64 prior nights. Logistic recalibration uses stage score histories and available counts. Backward regression estimates the realized cost of continuing, including the next observation price and selected future loss. The agent selects class 0, class 1, defer or continue. Margins and stopping policies are selected on a chronological calibration partition using class-conditional error bounds and a coverage-minus-cost objective. Cost is measured in prior nights in this experiment.
+
+\subsection{Coronagraph motion evidence}
+Compatible instrument frames are registered to a reference detector grid. Temporal median subtraction, a spatial bandpass and local median absolute deviation (MAD) normalization form residual maps $Z_i(\mathbf x)$. The reference-field search removes the fixed outer radial cutoff while preserving a conservative inner mask and valid-pixel support. Common peak lists permit association across the former boundary. Separate weak edge and gap-aware passes retain complementary hypotheses.
+
+A motion hypothesis has reference position $\mathbf r$, apparent velocity $\mathbf v$ and acceleration $\mathbf a$:
+\begin{equation}
+ \mathbf r_i=\mathbf r+\mathbf v(t_i-t_0)+\tfrac12\mathbf a(t_i-t_0)^2.
+\end{equation}
+Bounded beam association preserves competing paths and measured peak identities. A complementary motion-compensated search evaluates
+\begin{equation}
+ T=\frac{\sum_{i\in J}Z_i(\mathbf r_i)-\max_{i\in J}Z_i(\mathbf r_i)}
+ {\sqrt{|J|-1}},
+\end{equation}
+where $J$ contains finite samples and minimum positive-support requirements hold. Removing the strongest contribution limits sensitivity to isolated residuals. A bounded template grid and continuous interpolation refine hypotheses. Per-frame scores, native positions, local aperture contrast and fixed-path leave-one-out diagnostics remain attached to their original exposures. $T$ is a screening score rather than a calibrated significance.
+
+\subsection{Observer-aware verification}
+Heliocentric observer positions $\mathbf O_i$ and measured directions $\mathbf d_i$ define rays. Approximate common-emission-time geometry minimizes
+\begin{equation}
+ \|\mathbf O_1+\lambda_1\mathbf d_1-\mathbf O_2-\lambda_2\mathbf d_2\|^2.
+\end{equation}
+Ray separation, baseline length, conditioning and temporal consistency determine geometric compatibility. C2/C3 share a spacecraft and use angular comparisons over common observation times. JPL Horizons and bounded bright-star catalogues supply known-object evidence. The implementation evaluates explicit targets and queries; comprehensive catalogue coverage and calibrated orbit determination are distinct requirements.
+
+\section{Finite-cohort risk auditing}
+Freeze a set of $N$ objects and candidate policies. The false-clearance fraction of policy $\pi$ is
+\begin{equation}
+ R_\pi^+=\frac{\sum_{i:d_\pi(i)=1}\mathbb1\{Y_i=0\}}
+ {|\{i:d_\pi(i)=1\}|}.
+\end{equation}
+It differs from the fraction of true negatives assigned a positive decision. Empty positive sets have undefined false clearance.
+
+Let $M$ be the size of a frozen decision subset, $K$ its unknown error count, and $k$ observed errors in a uniform sample of size $m$ without replacement. Then $X\sim\operatorname{Hypergeom}(M,K,m)$ and
+\begin{equation}
+ U=\frac{1}{M}\max\{K:\Pr_K(X\le k)\ge\alpha'\}.
+\end{equation}
+Unresolved sampled labels are counted adversely. A union bound over frozen policy subsets and predefined looks gives simultaneous coverage of at least $1-\alpha$ when the sampling design and resolved labels are valid. The design targets the current fixed cohort, so it does not require the historical calibration population to represent the present population. The decision ledger preserves the frozen cohort, randomized order, adjudications and policy identity. Risk estimation and release authorization remain separate.
+
+\section{Experimental results}
+\subsection{Evidence integrity}
+The controlled revision experiment contains 32 fixtures, each with clean, exact-repeat and eleven fault conditions. The previous gate accepts all 352 intentionally constructed faults. The revised gate blocks all 352 and preserves all 64 clean/repeat controls. Faults include mismatched images, catalogue conflicts, expired queries and contradictory forced photometry. On 194 real Rubin records from 19 objects, 76 injected conflicts are blocked. In a simulated-transport exact-epoch replay, query reuse reduces requests from 366 to 138 (62.3\%). These experiments evaluate the targeted integrity invariants and query reuse.
+
+\subsection{Retrospective nuclear transients}
+The published nuclear ZTF forced-photometry archive \cite{anil,anildata} contains 5,113 AGN and 1,042 SN files. A positive anchor and sufficient same-band prior history give 6,137 eligible objects. An earliest eligible anchor, nightly selection and 1-arcsec duplicate audit define the cohort. Chronological partitions contain 2,837 (2018), 1,672 (2019), 919 (2020) and 709 (2021 onward) objects. The final partition contains 333 AGN and 376 SN. Catalogue membership defines binary labels, separately from reportability.
+
+For the new baseline comparison, logistic regression, random forest and histogram gradient boosting share the 2018 training objects and feature budgets. Compare six basic features, rich variability statistics and rich features augmented by physical diagnostics. Fixed hyperparameters and paired comparisons use the previously observed development cohort.
+
+\input{tables/transient_baselines.tex}
+
+The physical augmentation improves six-night AUC for all three classifiers. Rich statistics provide a strong comparator at longer budgets. This supports early physical evidence as a complementary source of information.
+
+\begin{table}[t]
+\centering\small
+\caption{Decision policies on the 709-object temporal development cohort. Coverage and selective error are percentages.}
+\label{tab:stop}
+\begin{tabular}{lrrr}\toprule
+Policy & Coverage & Error & Nights\\\midrule
+Recalibrated fixed 12&41.75&10.14&11.93\\
+Recalibrated fixed 64&69.53&7.91&51.14\\
+Learned rich stopping&55.99&8.56&11.10\\
+\bottomrule\end{tabular}
+\end{table}
+The learned rich policy increases coverage by 14.24 percentage points over recalibrated fixed 12 with slightly fewer prior nights (Table~\ref{tab:stop}). Fixed 64 offers higher coverage at higher cost. The physical learned policy reaches 11.71\% class-0 wrong admission, exceeding the 10\% target. Positive-set error fractions of the rich learned, physical learned and rich fixed-12 policies are 11.67\%, 11.57\% and 10.38\%. These results separate historical classification performance from current risk certification.
+
+\subsection{Audit efficiency}
+For the same fixed cohort, 20 randomized repetitions per design compare direct uniform class-risk inversion and two prediction-stratified allocation methods. At budget 320, direct inversion obtains at least one certificate in 20/20 repetitions, uncertainty-width allocation in 16/20, and proportional allocation in 9/20. The certified conservative policy has 20.87\% coverage and an empty positive set. Targeted positive-set auditing identifies that none of the nonempty positive sets meets the 10\% false-clearance target. This distinction is essential for rare-event discovery.
+
+\subsection{Coronagraph recovery}
+The observed Meyer development sequence contains 16 C2 exposures and six reported positions beyond the original 5,500-arcsec boundary. Image-only weak edge search followed by position matching recovers all six positions, with maximum difference 1.422 pixels. The continuous reference-detector pass independently recovers six of six. In existing public sequences, maximum sampled radii reach 8,560, 41,094, 21,978 and 27,211 arcsec for C2, C3, CCOR-1 and CCOR-2. Expanded search increases the number of unverified proposals and the value of subsequent verification.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/meyer_native.png}
+\caption{Three of the six reported Meyer epochs in the real C2 replay. Orange rings mark the published positions mapped to the native FITS; cyan ticks mark the automatic detections. The bottom row shows temporal median residuals in native image coordinates. Labels are used only for post-search comparison.}
+\label{fig:meyer}
+\end{figure}
+\input{tables/motion_baselines.tex}
+We compare peak linkage, linear stacking and quadratic stacking on 12 controlled Gaussian injections into nine registered C2 frames. Four 96-by-96 patches are selected with a fixed random seed. Amplitudes are 2, 4 and 8 times a robust raw temporal residual scale. Half the trajectories accelerate. Recovery requires RMS at most 2.5 pixels and seven of nine positions within three pixels; peak linkage additionally requires five matching measured peaks. The comparison isolates the effect of motion compensation on signal recovery in structured backgrounds.
+
+\subsection{Observer geometry}
+Exact-epoch SOHO ephemerides exclude compatibility with Mercury, Venus, Mars and Halley under the queried tolerances. Nine real CCOR tracklet pairings are inconclusive. A controlled common 3-D trajectory on actual CCOR observation times and observer positions yields 12 usable pairs and estimated speed 45.539 km/s, against an injected 45.826 km/s. This verifies the geometric calculation on the controlled trajectory.
+
+\section{Discussion and prospective evaluation}
+Evidence integrity, predictive information at limited budget and scientific decision risk are complementary evaluation axes. The experiments support the evidence-centered architecture by testing each property with explicit observational or controlled inputs. The strong feature baselines identify a sparse-history benefit of physical inference. The motion experiments identify the benefit of integrating weak signals along nonlinear trajectories. The integrity and audit experiments establish mechanisms for preserving and qualifying the resulting claims.
+
+A 30-day prospective protocol will freeze the policy and adjudication rubric after deployment acceptance. Record query completeness, raw exposure identities, discovery and verification times, failures, resource consumption, candidate decisions and independent adjudications. Event-level recovery and positive-set precision require a new independently assembled population. External published classifier comparisons require matched inputs, labels and training dates. The current draft reports development experiments; no prospective performance is attributed to the system yet.
+
+\section{Conclusion}
+\AS\ treats astronomical discovery as a sequence of revisable, evidence-dependent scientific decisions. Its mechanisms connect physical observations to claims, revise those claims after conflicts, extract physically interpretable temporal and motion evidence, organize bounded verification and audit frozen decisions. These components provide a foundation for evaluating scientific autonomy through measurable decisions rather than a single classification score.
+
+\section*{Code and data availability}
+Code and machine-readable results are in \url{https://github.com/haohan-sun/AstroScout}, branch \texttt{feature/science-integration}. ZTF data are identified by DOI \cite{anildata}. Coronagraph manifests retain public source identities, exposure times and file hashes. The experiment inventory accompanies this draft.
+
+\begin{thebibliography}{9}
+\bibitem{alerce} P. S\'anchez-S\'aez et al., Alert Classification for the ALeRCE Broker System: The Light Curve Classifier, \emph{AJ}, 2021. \url{https://arxiv.org/abs/2008.03311}
+\bibitem{stamp} F. Carrasco-Davis et al., Alert Classification for the ALeRCE Broker System: The Real-time Stamp Classifier, 2021. \url{https://arxiv.org/abs/2008.03309}
+\bibitem{fink} Early identification of optical tidal disruption events: A science module for the Fink broker, \emph{A\&A}, 2026. \url{https://doi.org/10.1051/0004-6361/202556558}
+\bibitem{kelly} B. C. Kelly, J. Bechtold and A. Siemiginowska, Are the variations in quasar optical flux driven by thermal fluctuations?, \emph{ApJ}, 698, 895, 2009. \url{https://doi.org/10.1088/0004-637X/698/1/895}
+\bibitem{heinze} A. N. Heinze et al., Digital tracking observations can discover asteroids 10 times fainter than conventional searches, \emph{AJ}, 150, 125, 2015. \url{https://doi.org/10.1088/0004-6256/150/4/125}
+\bibitem{ltt} A. N. Angelopoulos et al., Learn then Test: Calibrating predictive algorithms to achieve risk control, \emph{Annals of Applied Statistics}, 2025. \url{https://arxiv.org/abs/2110.01052}
+\bibitem{anil} V. Anilkumar et al., Uncertainty-aware tidal disruption event classification: A host-agnostic probabilistic random forest approach, 2026. \url{https://arxiv.org/abs/2607.28510}
+\bibitem{anildata} V. Anilkumar et al., ZTF forced-photometry light curves of nuclear transient candidates, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.21628415}
+\end{thebibliography}
+\end{document}

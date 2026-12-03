@@ -1,0 +1,11 @@
+\begin{table*}[t]\centering\small
+\caption{AUC on the common temporal development partition. B: basic features; R: rich statistics; P: rich statistics plus physical diagnostics. All classifiers train on 2018 objects.}
+\label{tab:transient}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrrrrr}\toprule
+&\multicolumn{3}{c}{6 nights}&\multicolumn{3}{c}{12 nights}&\multicolumn{3}{c}{24 nights}&\multicolumn{3}{c}{64 nights}\\
+Classifier & B & R & P & B & R & P & B & R & P & B & R & P\\\midrule
+Logistic regression & 0.8855 & 0.8959 & 0.9004 & 0.8899 & 0.9172 & 0.9120 & 0.8699 & 0.9061 & 0.9085 & 0.8640 & 0.9171 & 0.9224\\
+Random forest & 0.8658 & 0.8858 & 0.9010 & 0.8773 & 0.9048 & 0.9055 & 0.8674 & 0.9103 & 0.9129 & 0.8805 & 0.9169 & 0.9193\\
+Histogram boosting & 0.8558 & 0.8795 & 0.8953 & 0.8611 & 0.9128 & 0.9120 & 0.8568 & 0.9086 & 0.9108 & 0.8717 & 0.9149 & 0.9143\\
+\bottomrule\end{tabular}\end{table*}

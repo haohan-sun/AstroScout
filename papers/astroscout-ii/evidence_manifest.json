@@ -1,0 +1,29 @@
+{
+  "method_commit": "1da96f28b83729b94ba678382c46f0439786c13e",
+  "experiment_artifacts": {
+    "research/evidence-revision/controlled_faults.json": "28f917cbb5463228ffae2b84a7a1500d536b50644994f7ed41aa6a94887d6469",
+    "research/evidence-revision/ingestion_conflicts_replay.json": "d8b7e17a1acf7c4351caf5463b4b50a3c09a74fb203cea351ca638d03ad94b39",
+    "research/evidence-revision/incremental_epoch_replay.json": "b9961bf35983d8bf0bbc56866a2c9ec1705ce3512dade869eb65bbe3cfde30ec",
+    "research/evidence-revision/value_stopping_replay.json": "7b07cf3eb9142748dcefafb38dde062190c5837f4467bba814d339d8f5cd2874",
+    "research/evidence-revision/cohort_audit_replay.json": "2f4ac359c2c35196abfc681cf84214d3de443e209039fd328f7ac33e66c5202c",
+    "research/evidence-revision/targeted_audit_replay.json": "9fe38ececc1c191222a86b11fcc11806d41519a12375ae89b70d420706c95506",
+    "research/evidence-revision/manuscript_baselines.json": "6ecf6e2f7204bbb1651935a48ab566475d098f1c87732ccd2bc7c3a6e185325f",
+    "research/evidence-revision/early_evidence_v2_simulation.json": "d751264941abca52e599f7e5757b2d8c796ce64f6c74d24b72183b2b2d58cebe",
+    "research/sungrazer/meyer_integration_replay.json": "68e927640abedc9c02fcbd9890bd04f1075c7aa99f44a412ec14105a0b6a86f2",
+    "research/sungrazer/native_field_replay.json": "86815d021cd8cf15f88ef3bffd21f82f34c1d35ee2cbf13ef9b52470aa48a2e2",
+    "research/sungrazer/manuscript_motion_baselines.json": "8da2bdcb4b16781aa40a941fa5967f48d39e83cbd2226127539813342ff2f99f",
+    "research/sungrazer/observer_geometry_smoke.json": "a13e7af0a251f5ed5eebacad4346133cbac6d63e3cba6dfce6e76d8f3267e33c",
+    "research/sungrazer/known_object_smoke.json": "2e172eb02ddeab4c8dc62abbca3e6b42f8bb9a280ae14d958b846ef556acd23e"
+  },
+  "paper_assets": {
+    "main.tex": "42eebbcddd77078fb7dcca1900c8a562e8f924118c81d82026b80541c1dc09f6",
+    "figures/meyer_native.png": "81a7108f0d57938c45b0fb448579f3e45fb3f1a196ce127a3acaa962f3183ece",
+    "tables/motion_baselines.tex": "7b7a199130aa8dc2a458c2fd5e15b4a67895ca4a54dc89cb9903ae41b5247fbf",
+    "tables/transient_baselines.tex": "180fa180ef61466e010b1e615a5eabbe4f1699c4d2890b849fc471bef84d990c"
+  },
+  "cleanup": {
+    "removed": "one incomplete 3808-byte manuscript_motion_baselines.json after serialization failure; regenerated successfully",
+    "raw_inputs_removed": 0,
+    "retained": "all prior research artifacts, negative results, original FITS, cache and provenance"
+  }
+}

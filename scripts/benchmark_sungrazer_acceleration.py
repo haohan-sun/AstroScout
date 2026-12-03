@@ -7,7 +7,7 @@ import argparse,json,math,time
 from pathlib import Path
 import numpy as np
 from scipy.ndimage import map_coordinates
-from astroscout.sungrazer import load,register,score_maps
+from astroscout.sungrazer import load,register,score_maps,peaks,tracks
 from astroscout.sungrazer_stack import StackConfig,shift_and_stack
 
 def evaluate(cube,times,ref,vel,acc,amplitude):
@@ -20,6 +20,23 @@ def evaluate(cube,times,ref,vel,acc,amplitude):
     sm=score_maps(injected)
     peak=map_coordinates(sm,[np.arange(len(xy)),xy[:,1],xy[:,0]],order=1,prefilter=False,cval=np.nan)
     results={}
+    # Blind peak extraction and linear linking, with the same reference
+    # patch, physical speed cap, and post-hoc geometric match rule.
+    start=time.monotonic()
+    pts=peaks(injected,threshold=5.,cap=100)
+    proposals=tracks(pts,times,max_speed=24.,tolerance=2.5)
+    best=None
+    for h in proposals:
+        pairs=h["hits"];ti=np.array([times[i]-np.median(times) for i,j in pairs])
+        coords=np.array([pts[i][j,:2] for i,j in pairs])
+        fit=np.linalg.lstsq(np.column_stack((np.ones(len(ti)),ti)),coords,rcond=None)[0]
+        pred=fit[0]+dt[:,None]*fit[1]
+        dist=np.linalg.norm(pred-xy,axis=1)
+        v={"rms_px":float(np.sqrt(np.mean(dist**2))),"within_3px":int(np.sum(dist<=3)),
+           "observed_peaks":len(pairs),"matched_observed_peaks":int(sum(np.linalg.norm(pts[i][j,:2]-xy[i])<=3 for i,j in pairs))}
+        if best is None or v["rms_px"]<best["rms_px"]:best=v
+    results["peak_link"]={"best":best,"recovered":bool(best and best["rms_px"]<=2.5 and best["within_3px"]>=7 and best["matched_observed_peaks"]>=5),
+                         "proposals":len(proposals),"seconds":time.monotonic()-start}
     for name,a in (("linear",0.),("quadratic",12.)):
         cfg=StackConfig(max_speed=24,velocity_step=6,max_acceleration=a,acceleration_step=12,threshold=6.5,max_templates=256)
         start=time.monotonic()

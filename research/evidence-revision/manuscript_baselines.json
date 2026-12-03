@@ -1,0 +1,376 @@
+{
+  "cache_sha256": "116ae2a1280c3bd4a475bb61073e0244d2d06dd62551e9230d360b0fcfff4cf7",
+  "spatial_audit": {
+    "pairs": 0,
+    "cross_partition_groups": 0,
+    "conflicting_groups_removed": 0,
+    "excluded": 0
+  },
+  "fit_counts": [
+    2591,
+    246
+  ],
+  "test_counts": [
+    333,
+    376
+  ],
+  "results": {
+    "6": {
+      "logistic": {
+        "metadata": {
+          "auc": 0.5707582582582582,
+          "ap": 0.5794108821943311,
+          "fit_predict_seconds": 0.03200000000003911
+        },
+        "basic": {
+          "auc": 0.8855105105105106,
+          "ap": 0.8760910425387615,
+          "fit_predict_seconds": 0.014999999999986358
+        },
+        "rich": {
+          "auc": 0.8959411539198774,
+          "ap": 0.8743508008843329,
+          "fit_predict_seconds": 0.047000000000025466
+        },
+        "rich_physical": {
+          "auc": 0.9004376717142675,
+          "ap": 0.8821903988404143,
+          "fit_predict_seconds": 0.047000000000025466
+        },
+        "physical_minus_rich_auc": {
+          "point": 0.004496517794390087,
+          "descriptive_bootstrap_95": [
+            -0.0022528512555108015,
+            0.011567351926394437
+          ]
+        }
+      },
+      "random_forest": {
+        "metadata": {
+          "auc": 0.5557552233084148,
+          "ap": 0.5698482870349881,
+          "fit_predict_seconds": 0.9690000000000509
+        },
+        "basic": {
+          "auc": 0.8657913232381318,
+          "ap": 0.8609239922862268,
+          "fit_predict_seconds": 0.5620000000000118
+        },
+        "rich": {
+          "auc": 0.8858219922049709,
+          "ap": 0.8737659124304069,
+          "fit_predict_seconds": 0.8599999999999
+        },
+        "rich_physical": {
+          "auc": 0.9009647945818158,
+          "ap": 0.892049526204842,
+          "fit_predict_seconds": 1.6090000000000373
+        },
+        "physical_minus_rich_auc": {
+          "point": 0.015142802376844844,
+          "descriptive_bootstrap_95": [
+            0.0073539630055588145,
+            0.023637267586735705
+          ]
+        }
+      },
+      "hist_gradient_boosting": {
+        "metadata": {
+          "auc": 0.566649095904415,
+          "ap": 0.5812474329858004,
+          "fit_predict_seconds": 0.29700000000002547
+        },
+        "basic": {
+          "auc": 0.8558159223052839,
+          "ap": 0.8560231266210957,
+          "fit_predict_seconds": 0.29700000000002547
+        },
+        "rich": {
+          "auc": 0.8795045045045045,
+          "ap": 0.8674693369193254,
+          "fit_predict_seconds": 0.3589999999999236
+        },
+        "rich_physical": {
+          "auc": 0.8952622835601559,
+          "ap": 0.8957167317035359,
+          "fit_predict_seconds": 0.2820000000000391
+        },
+        "physical_minus_rich_auc": {
+          "point": 0.015757779055651455,
+          "descriptive_bootstrap_95": [
+            0.005226103763337817,
+            0.02611714107724752
+          ]
+        }
+      }
+    },
+    "12": {
+      "logistic": {
+        "metadata": {
+          "auc": 0.584040157178455,
+          "ap": 0.5979203520669445,
+          "fit_predict_seconds": 0.0
+        },
+        "basic": {
+          "auc": 0.8898872276531851,
+          "ap": 0.8843567147283315,
+          "fit_predict_seconds": 0.016000000000076398
+        },
+        "rich": {
+          "auc": 0.9172257363746726,
+          "ap": 0.9014775904299008,
+          "fit_predict_seconds": 0.04699999999991178
+        },
+        "rich_physical": {
+          "auc": 0.911986454539646,
+          "ap": 0.8987350169188133,
+          "fit_predict_seconds": 0.031000000000062755
+        },
+        "physical_minus_rich_auc": {
+          "point": -0.0052392818350266435,
+          "descriptive_bootstrap_95": [
+            -0.012788919238387564,
+            0.0024039997444254
+          ]
+        }
+      },
+      "random_forest": {
+        "metadata": {
+          "auc": 0.5147834004216983,
+          "ap": 0.5534068276054671,
+          "fit_predict_seconds": 0.875
+        },
+        "basic": {
+          "auc": 0.8772841990927097,
+          "ap": 0.874455185695099,
+          "fit_predict_seconds": 0.9059999999999491
+        },
+        "rich": {
+          "auc": 0.9047664685962558,
+          "ap": 0.8964134787702795,
+          "fit_predict_seconds": 1.5470000000000255
+        },
+        "rich_physical": {
+          "auc": 0.9054892658616063,
+          "ap": 0.8950138086772015,
+          "fit_predict_seconds": 1.625
+        },
+        "physical_minus_rich_auc": {
+          "point": 0.0007227972653505166,
+          "descriptive_bootstrap_95": [
+            -0.005592294422081645,
+            0.007959455466104388
+          ]
+        }
+      },
+      "hist_gradient_boosting": {
+        "metadata": {
+          "auc": 0.5469458820522649,
+          "ap": 0.5740152843429758,
+          "fit_predict_seconds": 0.2660000000000764
+        },
+        "basic": {
+          "auc": 0.8610552041403106,
+          "ap": 0.8715149797385726,
+          "fit_predict_seconds": 0.2659999999999627
+        },
+        "rich": {
+          "auc": 0.9127931122611974,
+          "ap": 0.9101173117188208,
+          "fit_predict_seconds": 0.38999999999998636
+        },
+        "rich_physical": {
+          "auc": 0.9119944412497605,
+          "ap": 0.9041202343263071,
+          "fit_predict_seconds": 0.42200000000002547
+        },
+        "physical_minus_rich_auc": {
+          "point": -0.0007986710114369355,
+          "descriptive_bootstrap_95": [
+            -0.008427975848188492,
+            0.006365607628905673
+          ]
+        }
+      }
+    },
+    "24": {
+      "logistic": {
+        "metadata": {
+          "auc": 0.5376253913487956,
+          "ap": 0.5762090864545867,
+          "fit_predict_seconds": 0.01599999999996271
+        },
+        "basic": {
+          "auc": 0.8699364257874896,
+          "ap": 0.866171808370161,
+          "fit_predict_seconds": 0.014999999999986358
+        },
+        "rich": {
+          "auc": 0.9060922624752412,
+          "ap": 0.887053447126343,
+          "fit_predict_seconds": 0.03200000000003911
+        },
+        "rich_physical": {
+          "auc": 0.9085122356398951,
+          "ap": 0.8916296452568335,
+          "fit_predict_seconds": 0.04600000000004911
+        },
+        "physical_minus_rich_auc": {
+          "point": 0.0024199731646539213,
+          "descriptive_bootstrap_95": [
+            -0.005081743978020769,
+            0.010255534790109239
+          ]
+        }
+      },
+      "random_forest": {
+        "metadata": {
+          "auc": 0.5493458884416331,
+          "ap": 0.5827865860873607,
+          "fit_predict_seconds": 0.8279999999999745
+        },
+        "basic": {
+          "auc": 0.867420612101463,
+          "ap": 0.867213357526795,
+          "fit_predict_seconds": 0.9840000000000373
+        },
+        "rich": {
+          "auc": 0.9102932719953998,
+          "ap": 0.8931175989435196,
+          "fit_predict_seconds": 1.4379999999999882
+        },
+        "rich_physical": {
+          "auc": 0.9128969394926841,
+          "ap": 0.8962855692698061,
+          "fit_predict_seconds": 1.5930000000000746
+        },
+        "physical_minus_rich_auc": {
+          "point": 0.0026036674972843565,
+          "descriptive_bootstrap_95": [
+            -0.004753090856814385,
+            0.009512770749472798
+          ]
+        }
+      },
+      "hist_gradient_boosting": {
+        "metadata": {
+          "auc": 0.5698038463995911,
+          "ap": 0.5828005594356631,
+          "fit_predict_seconds": 0.25
+        },
+        "basic": {
+          "auc": 0.8567903009392371,
+          "ap": 0.8609506320982516,
+          "fit_predict_seconds": 0.26499999999998636
+        },
+        "rich": {
+          "auc": 0.9086400230017251,
+          "ap": 0.895170841225919,
+          "fit_predict_seconds": 0.4070000000000391
+        },
+        "rich_physical": {
+          "auc": 0.9107884480224906,
+          "ap": 0.8908439578123304,
+          "fit_predict_seconds": 0.4210000000000491
+        },
+        "physical_minus_rich_auc": {
+          "point": 0.00214842502076551,
+          "descriptive_bootstrap_95": [
+            -0.005855256852597218,
+            0.010075634144783015
+          ]
+        }
+      }
+    },
+    "64": {
+      "logistic": {
+        "metadata": {
+          "auc": 0.5023880263241965,
+          "ap": 0.5333036627878576,
+          "fit_predict_seconds": 0.0
+        },
+        "basic": {
+          "auc": 0.8640262603028561,
+          "ap": 0.8608471908505959,
+          "fit_predict_seconds": 0.01599999999996271
+        },
+        "rich": {
+          "auc": 0.917105935722957,
+          "ap": 0.8981494966452028,
+          "fit_predict_seconds": 0.047000000000025466
+        },
+        "rich_physical": {
+          "auc": 0.922441058079356,
+          "ap": 0.9035560290368443,
+          "fit_predict_seconds": 0.03099999999994907
+        },
+        "physical_minus_rich_auc": {
+          "point": 0.005335122356398991,
+          "descriptive_bootstrap_95": [
+            -0.0028432688007156174,
+            0.01321101686793177
+          ]
+        }
+      },
+      "random_forest": {
+        "metadata": {
+          "auc": 0.4962382595361318,
+          "ap": 0.5322360854767474,
+          "fit_predict_seconds": 0.8429999999999609
+        },
+        "basic": {
+          "auc": 0.8805427768193725,
+          "ap": 0.877403411124188,
+          "fit_predict_seconds": 1.0
+        },
+        "rich": {
+          "auc": 0.9169302281004409,
+          "ap": 0.9003957036280665,
+          "fit_predict_seconds": 1.4530000000000882
+        },
+        "rich_physical": {
+          "auc": 0.9193022810044086,
+          "ap": 0.8998734634158403,
+          "fit_predict_seconds": 1.6569999999999254
+        },
+        "physical_minus_rich_auc": {
+          "point": 0.002372052903967692,
+          "descriptive_bootstrap_95": [
+            -0.00436254073222172,
+            0.010216000575043202
+          ]
+        }
+      },
+      "hist_gradient_boosting": {
+        "metadata": {
+          "auc": 0.5145078589227525,
+          "ap": 0.5442701429019251,
+          "fit_predict_seconds": 0.26499999999998636
+        },
+        "basic": {
+          "auc": 0.8716655485272508,
+          "ap": 0.8673944248321905,
+          "fit_predict_seconds": 0.2660000000000764
+        },
+        "rich": {
+          "auc": 0.9149495239920772,
+          "ap": 0.9077927114156026,
+          "fit_predict_seconds": 0.3909999999999627
+        },
+        "rich_physical": {
+          "auc": 0.9142946137626988,
+          "ap": 0.903571345208031,
+          "fit_predict_seconds": 0.4679999999999609
+        },
+        "physical_minus_rich_auc": {
+          "point": -0.0006549102293783582,
+          "descriptive_bootstrap_95": [
+            -0.008331735991310426,
+            0.008005878218644392
+          ]
+        }
+      }
+    }
+  },
+  "scope": "Observed development cohort; fixed feature sets and training split, no test tuning; descriptive stratified paired bootstrap; no published checkpoint comparison"
+}

@@ -21,10 +21,11 @@
     "research/evidence-revision/portfolio_acquisition_replay.json": "186b3eb330625a8b0f72eb20fb8508a95e6167cc781a100cc48c4f83942c3cc1",
     "research/evidence-revision/portfolio_acquisition_expanded.json": "3c93d627db037055538c717430adfe052274ceb71f9bbe74cc2b3bc6df25521a",
     "research/evidence-revision/shared_service_replay.json": "63df1b02cdaa320bc4367eabb05aa8d3746d67ef7ead2cb7b827486b63f432f4",
-    "research/evidence-revision/shared_service_mixture_replay.json": "4c23ddd872eb89371aab4ef340e11d5901636eb4205a54ab93221408b0732bf0"
+    "research/evidence-revision/shared_service_mixture_replay.json": "4c23ddd872eb89371aab4ef340e11d5901636eb4205a54ab93221408b0732bf0",
+    "research/evidence-revision/unified_runtime_replay.json": "8cd1ecba12c2f9bfc52364f96617b6436e8dc53b86e39af96e3e7ad78d1701b7"
   },
   "paper_assets": {
-    "main.tex": "17983d69d6e9fb4b13480d7b4073c7b87487791838be6863f54c637158e4ddec",
+    "main.tex": "f1a00ea05f3235ef99c9f50c542dfdb250bd2d270f2b69e6e58d444a8f3ac3f8",
     "figures/meyer_native.png": "81a7108f0d57938c45b0fb448579f3e45fb3f1a196ce127a3acaa962f3183ece",
     "tables/motion_baselines.tex": "7b7a199130aa8dc2a458c2fd5e15b4a67895ca4a54dc89cb9903ae41b5247fbf",
     "tables/transient_baselines.tex": "180fa180ef61466e010b1e615a5eabbe4f1699c4d2890b849fc471bef84d990c",
@@ -83,5 +84,11 @@
     "astroscout/shared_service.py": "3ce8c0f8bfeb25857738635951e57dec88aeec61df364faa0b2b5e74c3cef5f8",
     "tests/test_shared_service.py": "854ef1ccca4031fc3d83270ef0a248cb04a5572f440e41f76b73ecefb37788b9",
     "scripts/benchmark_shared_service.py": "78c8f4ca1fdc6a983e7d566020dbab35049a0ffec911bd6a3b642d95c3b7f5a6"
+  },
+  "unified_runtime_code_sha256": {
+    "astroscout/unified_runtime.py": "f7535b59e09d94ee9150cd5c6ff9a8d530600070e417fc43e368c155db7abf8f",
+    "astroscout/bot_runtime.py": "61f67e7df5bbc1816f6fa9e89df737016e481f4d9562f8aba97d9bf48edbbfd4",
+    "tests/test_unified_runtime.py": "928add160da10d91e01e9cee8a9434401bcb225ba4236a9fa3d58a4ed8fe6fec",
+    "scripts/benchmark_unified_runtime.py": "db1281e0c1ad7f335ce7ce714c023dd522d18c9bfba3f5b80dfb36c7dfdee94f"
   }
 }

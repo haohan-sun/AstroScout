@@ -271,6 +271,31 @@ A separate controlled experiment distinguishes transport failure from scientific
 
 At budget 36 under persistent outages, shared HMM planning reaches 19 rather than 14 terminal outcomes in the first cohort and 45 rather than 40 in the second, compared with static reliability. Repeated failed requests in the first cohort fall from 141 to 71. Mean net claim utility rises from 0.8467 to 1.0056 and from 1.5609 to 1.6503, respectively. The second cohort's independent HMM reaches 45 outcomes as well, with nearly identical utility. At budget 24 under persistent outages, the static strategy has higher net utility in both cohorts. The shared breaker is a strong comparator and the mixture does not consistently improve the fixed-transition HMM. These results identify persistent transport failure as a useful setting for shared operational beliefs, while showing that fewer failed requests need not imply more completed scientific judgments. The route and cost models are controlled; live integration with ATO's endpoint-specific contracts is a separate evaluation.
 
+\subsection{Persistent multi-cycle execution}
+The preceding experiments isolate individual planning mechanisms. We also test their execution inside a persistent scheduler. A bounded shadow mode of the Bot uses the existing task adapter and scientific assessment, with a separate SQLite reservation and evidence journal. Before a query, the scheduler atomically reserves its task cost and binds the request to the observation version and target identity. An interrupted request remains charged and is not dispatched again within the same cycle. A fresh synchronization is required before dependent requests; a changed source version invalidates older evidence. The scheduler reconstructs task-level availability estimates from completed receipts and uses them to order fallback tasks or break ties. This aggregate signal is distinct from individual provider health, which the current composite task adapters cannot always identify. With sufficient same-survey historical traces, rolling allocation uses local CASA value curves. Otherwise the scheduler uses an availability-cost fallback. First-attempt allocation reserves affordable tasks for other eligible candidates before spending additional resources on one target.
+
+\begin{table}[t]
+\centering\small
+\caption{Controlled 30-day time-advanced execution. Terminal outcomes and findings are target-cycle counts, not unique discoveries. Each policy runs 144 cycles, 24 logical tokens per cycle.}
+\label{tab:unified_runtime}
+\begin{tabular}{lrr}
+\toprule
+Metric & Oldest & Rolling\\
+\midrule
+Targets served &34/34&34/34\\
+Reserved requests&1906&1911\\
+Logical tokens spent&3145&3240\\
+Recovered interruptions&9/9&9/9\\
+Max service gap (h)&30&30\\
+Terminal outcomes&35&75\\
+Supported findings&482&739\\
+Budget violations&0&0\\
+Incorrect terminal outcomes&0&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+We advance virtual time in five-hour steps for 144 cycles, starting with 12 constructed targets and adding two every 12 cycles. Prespecified outage windows, observation-version changes and nine interrupted reservations exercise the real SQLite state transitions. Both strategies share identical initial states, response fixtures, budget and first-attempt fairness rule. The oldest policy uses availability-cost task ordering, whereas rolling allocation also uses a fixed CASA model trained on 128 separate constructed traces. Both serve all 34 targets with a maximum observed inter-service gap of 30 hours. Rolling allocation reaches 75 rather than 35 reference-consistent terminal target-cycle outcomes and 739 rather than 482 supported findings, using 3.0\% more logical tokens. Neither mode produces inconsistent terminal claims, budget overruns, extra same-cycle restart requests or report authorization. The integration test advances virtual time rather than measuring thirty days of actual service availability. It evaluates task-level accounting and scheduling, not endpoint quotas, cross-executor filesystem durability, or new astronomical discoveries. The shadow mode is isolated from production grading and the reporting outbox.
+
 \subsection{Evidence integrity and incremental reuse}
 The controlled revision experiment contains 32 fixtures, each with clean, exact-repeat and eleven fault conditions. The previous gate accepts all 352 intentionally constructed faults. The revised gate blocks all 352 and preserves all 64 clean/repeat controls. Faults include mismatched images, catalogue conflicts, expired queries and contradictory forced photometry. On 194 real Rubin records from 19 objects, 76 injected conflicts are blocked. In a simulated-transport exact-epoch replay, query reuse reduces requests from 366 to 138 (62.3\%). These experiments evaluate the targeted integrity invariants and query reuse.
 

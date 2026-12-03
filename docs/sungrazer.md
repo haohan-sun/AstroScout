@@ -91,3 +91,44 @@ track is a bright-source saturation warning. The CCOR-2 track traces the
 differential response of a dark feature. Neither passes positive-source
 morphology review. The updated smoke run contains other unverified proposals
 and is a system rehearsal, with no completeness or sky-absence inference.
+
+## Meyer edge omission repair
+
+The observed 2026-12-02 Meyer candidate has six published positions
+5699–6319 arcsec from the solar center, beyond the former 5500 arcsec
+core radius. A separate image-only outer annulus pass (5350–6900 arcsec)
+is now part of the default C2 search. Preserve the original core pass.
+Use a 3.5 local MAD residual threshold, 3x3 nonmaximum suppression,
+120 native pixels/hour maximum speed and 3 analysis-pixel linkage
+tolerance. The parameters are inherited from the prior Meyer development
+experiment, not optimized or validated on an untouched cohort. The
+outer limit is not a proof of complete coverage of the detector.
+Per-frame valid score-pixel counts, peak caps and seed-pair caps are
+recorded; a saturated budget produces an explicit incomplete result.
+Core and edge hypotheses may overlap, so proposal counts are not unique
+objects. No photometric or catalogue clearance is inferred.
+
+The secondary edge pass permits one missed interior peak after a valid
+two-frame seed, with no more than one hour between linked observations
+and at least five actual peaks. The missing frame is recorded separately
+and never counted as a detection. The strict pass remains unchanged;
+the secondary pass consumes the same explicit seed-pair budget.
+Greedy nearest-neighbor continuation is not exhaustive, and gaps before
+the initial two-frame seed are not handled. This is not orbital fitting.
+
+On the same 16 real C2 FITS, the integrated image-only search produces
+3 core, 4 strict edge and 2 gap proposals, with 0/6 core and 6/6 strict
+edge matches to the published native-pixel labels (maximum error
+1.422 pixels). The gap pass adds two other unverified proposals, not
+additional known comets. The labels are loaded only after the blind
+output is written; the case itself was previously observed. See
+research/sungrazer/meyer_integration_replay.json. Actual recovery rates,
+false positives and the general applicability of the edge settings
+remain unknown. No new test population is introduced.
+
+    python -m scripts.replay_sungrazer_edge --fits <fits/c2> --labels <native-labels.json> --blind-output <new-blind.json> --output <new-evaluation.json>
+
+Next work: instrument-native valid field and masking coverage, gap-aware
+multi-hypothesis association across core/edge boundaries, motion-compensated
+weak search with bounded velocity/acceleration templates, and known-object
+checks. The report gate remains closed for all hypotheses.

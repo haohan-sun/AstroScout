@@ -167,10 +167,10 @@ def lasco_c3_bleed_mask(frame):
     return binary_dilation(plateau,structure=np.ones((9,5),dtype=bool))
 
 
-def register(frames):
+def register(frames, *, radii=None):
     ref=frames[0];step=max(1,math.ceil(max(ref.data.shape)/1024))
     yy,xx=np.mgrid[0:ref.data.shape[0]:step,0:ref.data.shape[1]:step].astype(float)
-    a,b=ref.world(xx,yy);r=np.hypot(a,b);lo,hi=RADII[ref.camera]
+    a,b=ref.world(xx,yy);r=np.hypot(a,b);lo,hi=RADII[ref.camera] if radii is None else radii
     geom=(r>=lo)&(r<=hi)&np.isfinite(r)
     cube=[]
     for f in frames:
@@ -215,8 +215,9 @@ def peaks(cube,threshold=5.,cap=100):
         result.append(np.column_stack((xs[idx],ys[idx],score[ys[idx],xs[idx]])))
     return result
 
-def tracks(points,times,min_hits=5,tolerance=2.5,min_speed=.7,max_speed=100.):
-    """Link five or more consecutive images; speed in analysis pixels/hour."""
+def tracks(points,times,min_hits=5,tolerance=2.5,min_speed=.7,max_speed=100.,*,max_missed=0):
+    """Link at least five observed peaks; optionally bridge one interior miss."""
+    if max_missed not in (0,1):raise ValueError("max_missed must be 0 or 1")
     if len(points)!=len(times) or len(times)<min_hits or np.any(np.diff(times)<=0):return []
     trees=[cKDTree(p[:,:2]) if len(p) else None for p in points]
     candidates={}
@@ -229,14 +230,22 @@ def tracks(points,times,min_hits=5,tolerance=2.5,min_speed=.7,max_speed=100.):
                 b=points[i+1][k];v=(b[:2]-a[:2])/dt
                 if not min_speed<=np.linalg.norm(v)<=max_speed:continue
                 hit=[(i,j),(i+1,k)]
+                missed=0
                 for q in range(i+2,len(points)):
-                    if trees[q] is None or times[q]-times[q-1]>1.:break
+                    if times[q]-times[hit[-1][0]]>1.:break
+                    if trees[q] is None:
+                        if missed<max_missed:
+                            missed+=1;continue
+                        break
                     # Refit after each match rather than extrapolating two noisy centroids.
                     ti=np.array([times[f]-times[i] for f,_ in hit]);xy=np.array([points[f][m,:2] for f,m in hit])
                     design=np.column_stack((np.ones(len(ti)),ti));beta=np.linalg.lstsq(design,xy,rcond=None)[0]
                     pred=beta[0]+(times[q]-times[i])*beta[1]
                     dist,m=trees[q].query(pred,distance_upper_bound=tolerance)
-                    if not np.isfinite(dist):break
+                    if not np.isfinite(dist):
+                        if missed<max_missed:
+                            missed+=1;continue
+                        break
                     hit.append((q,int(m)))
                 if len(hit)<min_hits:continue
                 ti=np.array([times[f]-times[i] for f,_ in hit]);xy=np.array([points[f][m,:2] for f,m in hit])
@@ -244,7 +253,8 @@ def tracks(points,times,min_hits=5,tolerance=2.5,min_speed=.7,max_speed=100.):
                 resid=np.linalg.norm(xy-d@beta,axis=1);speed=np.linalg.norm(beta[1])
                 if np.max(resid)>tolerance or not min_speed<=speed<=max_speed or np.linalg.norm(xy[-1]-xy[0])<3:continue
                 key=tuple(hit)
-                candidates[key]={"hits":hit,"velocity_px_hour":beta[1].tolist(),"rms_px":float(np.sqrt(np.mean(resid**2))),"median_peak":float(np.median([points[f][m,2] for f,m in hit]))}
+                candidates[key]={"hits":hit,"velocity_px_hour":beta[1].tolist(),"rms_px":float(np.sqrt(np.mean(resid**2))),"median_peak":float(np.median([points[f][m,2] for f,m in hit])),
+                    "missing_frame_indices":sorted(set(range(hit[0][0],hit[-1][0]+1))-{f for f,_ in hit})}
     # suppress overlapping hypotheses, longest/least residual first
     out=[];used=set()
     for k,v in sorted(candidates.items(),key=lambda x:(-len(x[0]),x[1]["rms_px"],-x[1]["median_peak"],x[0])):
@@ -282,6 +292,78 @@ def stack_observations(hypothesis,frames,ref,step,reference_hours,times):
         out.append(obs)
     return out
 
+def format_tracks(found,pts,frames,ref,step):
+    candidates=[]
+    for track in found:
+        obs=[]
+        for i,j in track["hits"]:
+            x,y,z=pts[i][j];a,b=ref.world(x*step,y*step);px,py=frames[i].pixel(a,b)
+            obs.append({"frame":frames[i].name,"sha256":frames[i].digest,"utc":datetime.fromtimestamp(frames[i].t,timezone.utc).isoformat(),"x_fits_1based":float(px+1),"y_fits_1based":float(py+1),"solar_x_arcsec":float(a),"solar_y_arcsec":float(b),"peak_mad_score":float(z)})
+        if not all(math.isfinite(o[k]) for o in obs for k in ("x_fits_1based","y_fits_1based","solar_x_arcsec","solar_y_arcsec")):continue
+        inward=math.hypot(obs[-1]["solar_x_arcsec"],obs[-1]["solar_y_arcsec"])<math.hypot(obs[0]["solar_x_arcsec"],obs[0]["solar_y_arcsec"])
+        tt=np.array([(datetime.fromisoformat(o["utc"]).timestamp()-datetime.fromisoformat(obs[0]["utc"]).timestamp())/3600 for o in obs])
+        xy=np.array([[o["solar_x_arcsec"],o["solar_y_arcsec"]] for o in obs])
+        velocity=np.linalg.lstsq(np.column_stack((np.ones(len(tt)),tt)),xy,rcond=None)[0][1]
+        # The apparent sidereal drift due to solar motion is near 150
+        # arcsec/hour. Broad diagnostic band, not a catalogue clearance.
+        drift=100<=velocity[0]<=200 and abs(velocity[1])<=60
+        candidates.append(dict({k:v for k,v in track.items() if k!="hits"},observations=obs,inward=inward,velocity_solar_arcsec_hour=velocity.tolist(),
+            state="background_drift_like" if drift else "unverified_tracklet",known_object_check="not_run",report_allowed=False))
+    for item in candidates:
+        v=np.array(item["velocity_solar_arcsec_hour"])
+        support=sum(np.linalg.norm(v-np.array(other["velocity_solar_arcsec_hour"]))<=40 for other in candidates)
+        item["similar_motion_tracklets"]=int(support)
+        if support>=3 and item["state"]=="unverified_tracklet":item["state"]="shared_motion_unresolved"
+    return candidates
+
+def c2_edge_search(frames, *, peak_cap=3000, pair_cap=150000):
+    """Separate weak edge pass. All limits explicit; no truth coordinates."""
+    radii=(5350.,6900.)
+    cube,ref,step=register(frames,radii=radii)
+    scores=score_maps(cube)
+    times=np.array([(f.t-ref.t)/3600 for f in frames])
+    pts=[];counts=[]
+    for score in scores:
+        finite=np.isfinite(score)
+        clean=np.where(finite,score,-np.inf)
+        y,x=np.where(finite&(score>=3.5)&(clean==maximum_filter(clean,3)))
+        counts.append(len(x))
+        pts.append(np.column_stack((x,y,score[y,x])))
+    receipt={"radii_arcsec":list(radii),"threshold":3.5,"peak_counts":counts,
+             "peak_cap_per_frame":peak_cap,"pair_cap":pair_cap,
+             "max_speed_analysis_px_hour":120./step,"tolerance_analysis_px":3.,
+             "valid_score_pixels_per_frame":[int(np.count_nonzero(np.isfinite(v))) for v in scores],
+             "report_allowed":False,"scope":"bounded C2 outer field; not full detector or calibrated sensitivity"}
+    if max(counts,default=0)>peak_cap:
+        return dict(receipt,state="budget_exceeded",reason="peak_cap",tracks=[])
+    # Count seeds before entering expensive linking; do not silently discard peaks.
+    pairs=0
+    for i in range(len(pts)-1):
+        dt=times[i+1]-times[i]
+        if 0<dt<=1 and len(pts[i]) and len(pts[i+1]):
+            pairs+=int(cKDTree(pts[i][:,:2]).count_neighbors(cKDTree(pts[i+1][:,:2]),120./step*dt))
+    receipt["seed_pairs"]=pairs
+    if pairs>pair_cap:
+        return dict(receipt,state="budget_exceeded",reason="seed_pair_cap",tracks=[])
+    found=tracks(pts,times,tolerance=3.,max_speed=120./step)
+    candidates=format_tracks(found,pts,frames,ref,step)
+    for t in candidates:t["search_pass"]="c2_edge_weak"
+    # Secondary, more permissive search. Strict tracks are never replaced.
+    # Count both runs against the explicit seed budget.
+    receipt["gap_pass_state"]="budget_exceeded"
+    if 2*pairs<=pair_cap:
+        bridged=tracks(pts,times,tolerance=3.,max_speed=120./step,max_missed=1)
+        gapped=[v for v in bridged if v["missing_frame_indices"] and
+                not any(set(v["hits"])<=set(h["hits"]) for h in found)]
+        extra=format_tracks(gapped,pts,frames,ref,step)
+        for t in extra:
+            t["search_pass"]="c2_edge_gap"
+            t["missing_exposures"]=[{"frame":frames[i].name,"sha256":frames[i].digest} for i in t["missing_frame_indices"]]
+        candidates.extend(extra)
+        receipt["gap_pass_state"]="screened"
+        receipt["gap_proposals"]=len(extra)
+    return dict(receipt,state="screened",tracks=candidates)
+
 def search(paths,camera,*,stack_config=None):
     paths=list(paths)
     if camera not in INSTRUMENTS or len(paths)>MAX_FRAMES:raise ValueError("invalid camera or frame budget")
@@ -306,28 +388,15 @@ def search(paths,camera,*,stack_config=None):
         cube,ref,step=register(frames);pts=peaks(cube)
         t=np.array([(f.t-ref.t)/3600 for f in frames])
         found=tracks(pts,t,max_speed=100/step,min_speed=.7/step)
-        candidates=[]
-        for track in found:
-            obs=[]
-            for i,j in track.pop("hits"):
-                x,y,z=pts[i][j];a,b=ref.world(x*step,y*step);px,py=frames[i].pixel(a,b)
-                obs.append({"frame":frames[i].name,"sha256":frames[i].digest,"utc":datetime.fromtimestamp(frames[i].t,timezone.utc).isoformat(),"x_fits_1based":float(px+1),"y_fits_1based":float(py+1),"solar_x_arcsec":float(a),"solar_y_arcsec":float(b),"peak_mad_score":float(z)})
-            if not all(math.isfinite(o[k]) for o in obs for k in ("x_fits_1based","y_fits_1based","solar_x_arcsec","solar_y_arcsec")):continue
-            inward=math.hypot(obs[-1]["solar_x_arcsec"],obs[-1]["solar_y_arcsec"])<math.hypot(obs[0]["solar_x_arcsec"],obs[0]["solar_y_arcsec"])
-            tt=np.array([(datetime.fromisoformat(o["utc"]).timestamp()-datetime.fromisoformat(obs[0]["utc"]).timestamp())/3600 for o in obs])
-            xy=np.array([[o["solar_x_arcsec"],o["solar_y_arcsec"]] for o in obs])
-            velocity=np.linalg.lstsq(np.column_stack((np.ones(len(tt)),tt)),xy,rcond=None)[0][1]
-            # The apparent sidereal drift due to solar motion is near 150
-            # arcsec/hour. Broad diagnostic band, not a catalogue clearance.
-            drift=100<=velocity[0]<=200 and abs(velocity[1])<=60
-            candidates.append(dict(track,observations=obs,inward=inward,velocity_solar_arcsec_hour=velocity.tolist(),
-                state="background_drift_like" if drift else "unverified_tracklet",known_object_check="not_run",report_allowed=False))
-        for item in candidates:
-            v=np.array(item["velocity_solar_arcsec_hour"])
-            support=sum(np.linalg.norm(v-np.array(other["velocity_solar_arcsec_hour"]))<=40 for other in candidates)
-            item["similar_motion_tracklets"]=int(support)
-            if support>=3 and item["state"]=="unverified_tracklet":item["state"]="shared_motion_unresolved"
+        candidates=format_tracks(found,pts,frames,ref,step)
+        for candidate in candidates:candidate["search_pass"]="core"
         group={"group":str(key),"frames":[{"name":f.name,"sha256":f.digest,"utc":datetime.fromtimestamp(f.t,timezone.utc).isoformat()} for f in frames],"analysis_step":step,"compatible_input_only":True,"peak_counts":[len(x) for x in pts],"tracks":candidates}
+        if camera=="c2":
+            edge=c2_edge_search(frames)
+            group["edge_search"]={k:v for k,v in edge.items() if k!="tracks"}
+            # Retain proposals from both passes: overlap is possible, and
+            # proposal counts must not be interpreted as unique objects.
+            group["tracks"].extend(edge["tracks"])
         if camera=="c3":
             group["saturation_warnings"]=[{"frame":f.name,"state":"bright_source_row_bleed",
                                             "masked_native_pixels":int(np.count_nonzero(mask))}
@@ -344,7 +413,7 @@ def search(paths,camera,*,stack_config=None):
                 group["stack"]={"state":"budget_exceeded","reason":str(error),"report_allowed":False}
             group["stack_reference_frame"]=ref.name
         out.append(group)
-    return {"camera":camera,"groups":out,"rejected":reject,"report_allowed":False,"scope":"uncalibrated short-sequence tracklets; consecutive compatible retained frames, not proof of uninterrupted original exposures; drift tags are heuristic; stars, planets, CME, spacecraft dust, registration errors and known comets not cleared"}
+    return {"camera":camera,"groups":out,"rejected":reject,"report_allowed":False,"scope":"uncalibrated short-sequence tracklets; compatible retained frames, optional edge gap pass, not proof of uninterrupted original exposures; drift tags are heuristic; stars, planets, CME, spacecraft dust, registration errors and known comets not cleared"}
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--camera",choices=INSTRUMENTS,required=True);p.add_argument("--date",required=True);p.add_argument("--input",type=Path,required=True);p.add_argument("--output",type=Path,required=True);p.add_argument("--download",action="store_true");p.add_argument("--limit",type=int,default=12)
     p.add_argument("--shift-and-stack",action="store_true",help="Experimental weak linear-motion screening")

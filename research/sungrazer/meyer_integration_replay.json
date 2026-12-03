@@ -1,0 +1,272 @@
+{
+  "input_files": 16,
+  "labels": 6,
+  "blind_sha256": "868ed02aa5fbe3d9d846915caa8102b9a688ab9ae64c330e80ffc09b7be4417f",
+  "groups": [
+    {
+      "group": "('c2', (1024, 1024), 'Orange', 'Clear', 'TRUE')",
+      "frames": [
+        {
+          "name": "23908366.fts",
+          "sha256": "c0c8f74f9ce049e27017dfaf576c1fa500c026153eca535442cd7096d7188ee0",
+          "utc": "2026-12-02T13:36:50.600000+00:00"
+        },
+        {
+          "name": "23908367.fts",
+          "sha256": "248a86182456dc0c69f7355f4ecdb4c8cb17b272ff2b8919b7c353e6269c17ef",
+          "utc": "2026-12-02T13:48:35.700000+00:00"
+        },
+        {
+          "name": "23908383.fts",
+          "sha256": "154bd293fbfdc40575ffd2c4e6e8d6ffa9aff847bc686201454be30e25757699",
+          "utc": "2026-12-02T14:00:46.100000+00:00"
+        },
+        {
+          "name": "23908384.fts",
+          "sha256": "472176e09e404f1d3bdbf86646cf2f82cacd87eca6ea7cb9e66899c89092aa9c",
+          "utc": "2026-12-02T14:12:36+00:00"
+        },
+        {
+          "name": "23908385.fts",
+          "sha256": "5d3f91608cff37db3210ce089747839ccd8fe922b637a1e6bf836296bba002e4",
+          "utc": "2026-12-02T14:24:46+00:00"
+        },
+        {
+          "name": "23908386.fts",
+          "sha256": "ca5207e6cddd1da9cc1dc71057ece6a13b05833cc610a6eac2e835c281e032fd",
+          "utc": "2026-12-02T14:36:35.800000+00:00"
+        },
+        {
+          "name": "23908387.fts",
+          "sha256": "6aff5af10a1b001cc4c1fda8a2128ebcb21e9fbe8a716e3a890b7886682edd98",
+          "utc": "2026-12-02T14:48:46+00:00"
+        },
+        {
+          "name": "23908388.fts",
+          "sha256": "105ed8150bdcb6c252cbf1d9391508a144bf99c3a36f374e9d8225ebf2d64228",
+          "utc": "2026-12-02T15:00:35.200000+00:00"
+        },
+        {
+          "name": "23908389.fts",
+          "sha256": "44e2ccc21d18b549ae8f5117902165bcd9b8d47202d9174fbb1f79fce400b0e5",
+          "utc": "2026-12-02T15:12:46.400000+00:00"
+        },
+        {
+          "name": "23908390.fts",
+          "sha256": "d49a3c7048028c027996076b6424e4d9f3b5cbe46fb923e89deee0791586c1e4",
+          "utc": "2026-12-02T15:24:35.700000+00:00"
+        },
+        {
+          "name": "23908391.fts",
+          "sha256": "9a10d41c96efa10e2b633b7b1f293399da968ca64a2f53d767c5a727247b959c",
+          "utc": "2026-12-02T15:36:46.100000+00:00"
+        },
+        {
+          "name": "23908392.fts",
+          "sha256": "6d569306b78585f7725c26c39317ba3eeb73f46371697853af317520ff9d4565",
+          "utc": "2026-12-02T15:48:35.200000+00:00"
+        },
+        {
+          "name": "23908393.fts",
+          "sha256": "cf788e0e6b266aafe53951e09ce4b1205497fca57d7bf09ad84af0a515f5c554",
+          "utc": "2026-12-02T16:00:46+00:00"
+        },
+        {
+          "name": "23908394.fts",
+          "sha256": "5d6e6d5a10be6313657e5e0ce03f8663f84e3c009df90cc0e14b30967b8738c0",
+          "utc": "2026-12-02T16:12:36.400000+00:00"
+        },
+        {
+          "name": "23908395.fts",
+          "sha256": "a38d95f2fd45e20c4750fd4269f1e2f94674f5e1a70932b7919454f73ec615fb",
+          "utc": "2026-12-02T16:24:46+00:00"
+        },
+        {
+          "name": "23908396.fts",
+          "sha256": "7710e69fe6cfa22618130de912e073ed6686408e30a03ec883a4519c492aa12a",
+          "utc": "2026-12-02T16:36:35.400000+00:00"
+        }
+      ],
+      "analysis_step": 1,
+      "compatible_input_only": true,
+      "peak_counts": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "edge_search": {
+        "radii_arcsec": [
+          5350.0,
+          6900.0
+        ],
+        "threshold": 3.5,
+        "peak_counts": [
+          144,
+          171,
+          192,
+          177,
+          179,
+          146,
+          184,
+          193,
+          137,
+          154,
+          190,
+          151,
+          169,
+          178,
+          169,
+          181
+        ],
+        "peak_cap_per_frame": 3000,
+        "pair_cap": 150000,
+        "max_speed_analysis_px_hour": 120.0,
+        "tolerance_analysis_px": 3.0,
+        "valid_score_pixels_per_frame": [
+          286126,
+          286126,
+          286126,
+          286126,
+          286126,
+          285440,
+          285440,
+          285440,
+          285440,
+          285440,
+          285440,
+          285440,
+          285440,
+          285440,
+          285440,
+          285440
+        ],
+        "report_allowed": false,
+        "scope": "bounded C2 outer field; not full detector or calibrated sensitivity",
+        "seed_pairs": 2519,
+        "gap_pass_state": "screened",
+        "gap_proposals": 2,
+        "state": "screened"
+      }
+    }
+  ],
+  "proposal_counts": {
+    "core": 3,
+    "c2_edge_weak": 4,
+    "c2_edge_gap": 2
+  },
+  "best_matches": {
+    "core": 0,
+    "c2_edge_weak": 6,
+    "c2_edge_gap": 0
+  },
+  "matched": [
+    {
+      "pass": "c2_edge_weak",
+      "matches": 6,
+      "distances_px": {
+        "23908387.fts": 1.4219023423597157,
+        "23908388.fts": 1.0031765156332368,
+        "23908389.fts": 1.0081470038074134,
+        "23908390.fts": 1.003249294763799,
+        "23908391.fts": 0.9915142704043012,
+        "23908392.fts": 0.009267213337321419
+      },
+      "track": {
+        "velocity_px_hour": [
+          -10.726545433652708,
+          -51.20856182166389
+        ],
+        "rms_px": 0.37264763363238324,
+        "median_peak": 5.048072099685669,
+        "missing_frame_indices": [],
+        "observations": [
+          {
+            "frame": "23908387.fts",
+            "sha256": "6aff5af10a1b001cc4c1fda8a2128ebcb21e9fbe8a716e3a890b7886682edd98",
+            "utc": "2026-12-02T14:48:46+00:00",
+            "x_fits_1based": 334.00777546880636,
+            "y_fits_1based": 61.996907344419185,
+            "solar_x_arcsec": 2714.117014055937,
+            "solar_y_arcsec": 5018.5127469959325,
+            "peak_mad_score": 3.905334949493408
+          },
+          {
+            "frame": "23908388.fts",
+            "sha256": "105ed8150bdcb6c252cbf1d9391508a144bf99c3a36f374e9d8225ebf2d64228",
+            "utc": "2026-12-02T15:00:35.200000+00:00",
+            "x_fits_1based": 331.0079500021885,
+            "y_fits_1based": 51.996854986064704,
+            "solar_x_arcsec": 2763.486871617548,
+            "solar_y_arcsec": 5132.5219842298475,
+            "peak_mad_score": 4.616168975830078
+          },
+          {
+            "frame": "23908389.fts",
+            "sha256": "44e2ccc21d18b549ae8f5117902165bcd9b8d47202d9174fbb1f79fce400b0e5",
+            "utc": "2026-12-02T15:12:46.400000+00:00",
+            "x_fits_1based": 329.0081419887109,
+            "y_fits_1based": 40.99682008115502,
+            "solar_x_arcsec": 2802.429838526776,
+            "solar_y_arcsec": 5259.7410637476,
+            "peak_mad_score": 3.925372362136841
+          },
+          {
+            "frame": "23908390.fts",
+            "sha256": "d49a3c7048028c027996076b6424e4d9f3b5cbe46fb923e89deee0791586c1e4",
+            "utc": "2026-12-02T15:24:35.700000+00:00",
+            "x_fits_1based": 327.00831652194074,
+            "y_fits_1based": 30.996785176092942,
+            "solar_x_arcsec": 2839.981329620277,
+            "solar_y_arcsec": 5375.141776797243,
+            "peak_mad_score": 5.685389995574951
+          },
+          {
+            "frame": "23908391.fts",
+            "sha256": "9a10d41c96efa10e2b633b7b1f293399da968ca64a2f53d767c5a727247b959c",
+            "utc": "2026-12-02T15:36:46.100000+00:00",
+            "x_fits_1based": 325.00849105517045,
+            "y_fits_1based": 20.996750271031146,
+            "solar_x_arcsec": 2877.5328207137777,
+            "solar_y_arcsec": 5490.542489846885,
+            "peak_mad_score": 5.47997522354126
+          },
+          {
+            "frame": "23908392.fts",
+            "sha256": "6d569306b78585f7725c26c39317ba3eeb73f46371697853af317520ff9d4565",
+            "utc": "2026-12-02T15:48:35.200000+00:00",
+            "x_fits_1based": 323.0086655884003,
+            "y_fits_1based": 10.99671536596918,
+            "solar_x_arcsec": 2915.084311807279,
+            "solar_y_arcsec": 5605.9432028965275,
+            "peak_mad_score": 6.606640815734863
+          }
+        ],
+        "inward": false,
+        "velocity_solar_arcsec_hour": [
+          198.02572020479724,
+          590.2758213560445
+        ],
+        "state": "unverified_tracklet",
+        "known_object_check": "not_run",
+        "report_allowed": false,
+        "similar_motion_tracklets": 1,
+        "search_pass": "c2_edge_weak"
+      }
+    }
+  ],
+  "seconds": 11.126464899993152,
+  "scope": "Previously observed Meyer development case; labels used after detection; no independent sensitivity or false positive estimate"
+}

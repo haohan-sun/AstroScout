@@ -485,3 +485,5 @@ original FITS track diagnostics and paired injection comparison.
 ## Integrated science development
 
 See [independent integration repairs](docs/integration_repairs.md) for bounded survey recovery, explicit follow-up tasks and per-exposure coronagraph stack evidence. This branch is research-only until deployment acceptance.
+
+The default C2 search now includes a separate bounded weak outer-field pass and an optional-in-budget single-interior-miss linkage pass. The previously observed Meyer replay is recovered on all six labeled exposures; see [method and limitations](docs/sungrazer.md).

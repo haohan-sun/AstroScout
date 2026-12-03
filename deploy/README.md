@@ -121,3 +121,7 @@ The loader validates the archive digest, bounded member sizes, ZIP member CRC, a
 Public live controls: the IRSA Gaia cone returned 15 verified rows, HEASARC VSX returned one RR Lyr row, and ALeRCE returned a 64,971-byte packet from a public replay object with exact identity and three cutouts. Its WCS/mask evidence was not verified; its packet has zero prior limits. The Milliquas author download returned HTTP 406 in the development environment, although Dot independently reported a successful full download. Full-release indexing of that file and the 3C 273 control remain Dot acceptance items. Synthetic local index tests verify release checksum, incomplete file rejection, wraparound, pole geometry and private-only querying. Do not mark #6 fully accepted until the staged file is actually validated in the target environment.
 
 Latest development regression for the Dot fallback release: 231 tests and 11 subtests passed locally. This does not replace independent Dot cloud acceptance.
+
+### Experimental acquisition policy
+
+Keep the default full review policy for deployment acceptance and prospective cohort collection. Only opt into --acquisition-budget after baseline validation; it counts heuristic cost tokens, not seconds or individual API requests. The new policy does not enable automatic reporting or relax scientific evidence requirements. See [acquisition protocol](../docs/acquisition.md). Do not switch the code version during a registered prospective study.

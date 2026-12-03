@@ -447,3 +447,7 @@ Optional shadow studies freeze first-review evidence and paired assessment decis
 Original ZTF AVRO retrieval includes a bounded ALeRCE fallback after IRSA. Gaia and VSX add typed IRSA/HEASARC routes; Milliquas v8 supports a pinned local spherical index. Duplicate observation conflicts are quarantined before deduplication. See [deployment and source acceptance](deploy/README.md) and [evidence-revision experiments](docs/evidence_revision.md). Private XMO external egress permissions are unchanged.
 
 Latest development regression for the Dot fallback release: 231 tests and 11 subtests passed locally. This does not replace independent Dot cloud acceptance.
+
+## Experimental budgeted evidence acquisition
+
+The optional dependency-aware planner uses a finite conditional outcome model and exact budgeted dynamic programming. Default reviews collect full first-round retrieval cohorts; experimental budgeted reviews never treat unqueried tasks as negative evidence. See [method, limits and replay protocol](docs/acquisition.md). The production reporting gate remains unchanged.

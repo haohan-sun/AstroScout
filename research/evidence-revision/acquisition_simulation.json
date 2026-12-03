@@ -1,0 +1,974 @@
+{
+  "protocol": "independent training seeds; held-out exact expectation over 64 simulated outcome masks",
+  "training_cohorts_per_seed": 128,
+  "seeds": 12,
+  "budgets": [
+    4,
+    8,
+    12,
+    16,
+    22
+  ],
+  "methods": [
+    "fixed",
+    "cheap",
+    "greedy",
+    "success_cost",
+    "independent_exact",
+    "joint_greedy",
+    "joint_exact",
+    "selected_exact",
+    "oracle_joint"
+  ],
+  "settings": {
+    "independent": {
+      "4": {
+        "fixed": {
+          "mean_utility": 2.0999999999999996,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "cheap": {
+          "mean_utility": 2.0999999999999996,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "greedy": {
+          "mean_utility": 2.0999999999999996,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "success_cost": {
+          "mean_utility": 2.0999999999999996,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "independent_exact": {
+          "mean_utility": 2.0999999999999996,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "joint_greedy": {
+          "mean_utility": 2.0999999999999996,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "joint_exact": {
+          "mean_utility": 2.0999999999999996,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "selected_exact": {
+          "mean_utility": 2.0999999999999996,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "oracle_joint": {
+          "mean_utility": 2.0999999999999996,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        }
+      },
+      "8": {
+        "fixed": {
+          "mean_utility": 2.8,
+          "mean_cost": 7.0,
+          "full_resolution_probability": 0.0
+        },
+        "cheap": {
+          "mean_utility": 2.8,
+          "mean_cost": 7.0,
+          "full_resolution_probability": 0.0
+        },
+        "greedy": {
+          "mean_utility": 2.8,
+          "mean_cost": 7.0,
+          "full_resolution_probability": 0.0
+        },
+        "success_cost": {
+          "mean_utility": 2.8,
+          "mean_cost": 7.0,
+          "full_resolution_probability": 0.0
+        },
+        "independent_exact": {
+          "mean_utility": 2.9,
+          "mean_cost": 8.0,
+          "full_resolution_probability": 0.0
+        },
+        "joint_greedy": {
+          "mean_utility": 2.80875,
+          "mean_cost": 7.0874999999999995,
+          "full_resolution_probability": 0.0
+        },
+        "joint_exact": {
+          "mean_utility": 2.875833333333333,
+          "mean_cost": 7.758333333333333,
+          "full_resolution_probability": 0.0
+        },
+        "selected_exact": {
+          "mean_utility": 2.9,
+          "mean_cost": 8.0,
+          "full_resolution_probability": 0.0
+        },
+        "oracle_joint": {
+          "mean_utility": 2.9,
+          "mean_cost": 8.0,
+          "full_resolution_probability": 0.0
+        }
+      },
+      "12": {
+        "fixed": {
+          "mean_utility": 3.6,
+          "mean_cost": 11.0,
+          "full_resolution_probability": 0.0
+        },
+        "cheap": {
+          "mean_utility": 3.6,
+          "mean_cost": 11.0,
+          "full_resolution_probability": 0.0
+        },
+        "greedy": {
+          "mean_utility": 3.6,
+          "mean_cost": 11.0,
+          "full_resolution_probability": 0.0
+        },
+        "success_cost": {
+          "mean_utility": 3.6,
+          "mean_cost": 11.0,
+          "full_resolution_probability": 0.0
+        },
+        "independent_exact": {
+          "mean_utility": 4.895,
+          "mean_cost": 11.0,
+          "full_resolution_probability": 0.0
+        },
+        "joint_greedy": {
+          "mean_utility": 3.592604166666667,
+          "mean_cost": 11.029583333333333,
+          "full_resolution_probability": 0.0
+        },
+        "joint_exact": {
+          "mean_utility": 4.886875,
+          "mean_cost": 11.0325,
+          "full_resolution_probability": 0.0
+        },
+        "selected_exact": {
+          "mean_utility": 4.895,
+          "mean_cost": 11.0,
+          "full_resolution_probability": 0.0
+        },
+        "oracle_joint": {
+          "mean_utility": 4.895,
+          "mean_cost": 11.0,
+          "full_resolution_probability": 0.0
+        }
+      },
+      "16": {
+        "fixed": {
+          "mean_utility": 5.27,
+          "mean_cost": 13.0,
+          "full_resolution_probability": 0.0
+        },
+        "cheap": {
+          "mean_utility": 4.1499999999999995,
+          "mean_cost": 16.0,
+          "full_resolution_probability": 0.0
+        },
+        "greedy": {
+          "mean_utility": 5.4799999999999995,
+          "mean_cost": 13.9,
+          "full_resolution_probability": 0.0
+        },
+        "success_cost": {
+          "mean_utility": 4.1499999999999995,
+          "mean_cost": 16.0,
+          "full_resolution_probability": 0.0
+        },
+        "independent_exact": {
+          "mean_utility": 5.62,
+          "mean_cost": 15.299999999999999,
+          "full_resolution_probability": 0.0
+        },
+        "joint_greedy": {
+          "mean_utility": 5.357187499999999,
+          "mean_cost": 14.0675,
+          "full_resolution_probability": 0.0
+        },
+        "joint_exact": {
+          "mean_utility": 5.591666666666667,
+          "mean_cost": 15.095833333333333,
+          "full_resolution_probability": 0.0
+        },
+        "selected_exact": {
+          "mean_utility": 5.62,
+          "mean_cost": 15.299999999999999,
+          "full_resolution_probability": 0.0
+        },
+        "oracle_joint": {
+          "mean_utility": 5.62,
+          "mean_cost": 15.299999999999999,
+          "full_resolution_probability": 0.0
+        }
+      },
+      "22": {
+        "fixed": {
+          "mean_utility": 7.941319999999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.09008999999999999
+        },
+        "cheap": {
+          "mean_utility": 7.941319999999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.09008999999999999
+        },
+        "greedy": {
+          "mean_utility": 7.941319999999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.09008999999999999
+        },
+        "success_cost": {
+          "mean_utility": 7.941319999999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.09008999999999999
+        },
+        "independent_exact": {
+          "mean_utility": 7.941319999999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.09008999999999999
+        },
+        "joint_greedy": {
+          "mean_utility": 7.941319999999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.09008999999999999
+        },
+        "joint_exact": {
+          "mean_utility": 7.941319999999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.09008999999999999
+        },
+        "selected_exact": {
+          "mean_utility": 7.941319999999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.09008999999999999
+        },
+        "oracle_joint": {
+          "mean_utility": 7.941319999999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.09008999999999999
+        }
+      }
+    },
+    "common_outage": {
+      "4": {
+        "fixed": {
+          "mean_utility": 1.9599999999999997,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "cheap": {
+          "mean_utility": 1.9599999999999997,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "greedy": {
+          "mean_utility": 1.9599999999999997,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "success_cost": {
+          "mean_utility": 1.9599999999999997,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "independent_exact": {
+          "mean_utility": 1.9599999999999997,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "joint_greedy": {
+          "mean_utility": 1.9599999999999997,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "joint_exact": {
+          "mean_utility": 1.9599999999999997,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "selected_exact": {
+          "mean_utility": 1.9599999999999997,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "oracle_joint": {
+          "mean_utility": 1.9599999999999997,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        }
+      },
+      "8": {
+        "fixed": {
+          "mean_utility": 2.586,
+          "mean_cost": 7.0,
+          "full_resolution_probability": 0.0
+        },
+        "cheap": {
+          "mean_utility": 2.586,
+          "mean_cost": 7.0,
+          "full_resolution_probability": 0.0
+        },
+        "greedy": {
+          "mean_utility": 2.586,
+          "mean_cost": 7.0,
+          "full_resolution_probability": 0.0
+        },
+        "success_cost": {
+          "mean_utility": 2.586,
+          "mean_cost": 7.0,
+          "full_resolution_probability": 0.0
+        },
+        "independent_exact": {
+          "mean_utility": 2.6101666666666663,
+          "mean_cost": 7.833333333333333,
+          "full_resolution_probability": 0.0
+        },
+        "joint_greedy": {
+          "mean_utility": 2.6140854166666663,
+          "mean_cost": 7.254583333333333,
+          "full_resolution_probability": 0.0
+        },
+        "joint_exact": {
+          "mean_utility": 2.6156079166666664,
+          "mean_cost": 7.519416666666666,
+          "full_resolution_probability": 0.0
+        },
+        "selected_exact": {
+          "mean_utility": 2.6156079166666664,
+          "mean_cost": 7.519416666666666,
+          "full_resolution_probability": 0.0
+        },
+        "oracle_joint": {
+          "mean_utility": 2.625485,
+          "mean_cost": 7.439,
+          "full_resolution_probability": 0.0
+        }
+      },
+      "12": {
+        "fixed": {
+          "mean_utility": 3.2409999999999997,
+          "mean_cost": 11.0,
+          "full_resolution_probability": 0.0
+        },
+        "cheap": {
+          "mean_utility": 3.2409999999999997,
+          "mean_cost": 11.0,
+          "full_resolution_probability": 0.0
+        },
+        "greedy": {
+          "mean_utility": 3.2409999999999997,
+          "mean_cost": 11.0,
+          "full_resolution_probability": 0.0
+        },
+        "success_cost": {
+          "mean_utility": 3.2409999999999997,
+          "mean_cost": 11.0,
+          "full_resolution_probability": 0.0
+        },
+        "independent_exact": {
+          "mean_utility": 4.8553999999999995,
+          "mean_cost": 11.062333333333333,
+          "full_resolution_probability": 0.0
+        },
+        "joint_greedy": {
+          "mean_utility": 3.2345160416666663,
+          "mean_cost": 11.072775,
+          "full_resolution_probability": 0.0
+        },
+        "joint_exact": {
+          "mean_utility": 4.8475065,
+          "mean_cost": 11.075573333333333,
+          "full_resolution_probability": 0.0
+        },
+        "selected_exact": {
+          "mean_utility": 4.8475065,
+          "mean_cost": 11.075573333333333,
+          "full_resolution_probability": 0.0
+        },
+        "oracle_joint": {
+          "mean_utility": 4.861199999999999,
+          "mean_cost": 11.0,
+          "full_resolution_probability": 0.0
+        }
+      },
+      "16": {
+        "fixed": {
+          "mean_utility": 5.37,
+          "mean_cost": 13.0,
+          "full_resolution_probability": 0.0
+        },
+        "cheap": {
+          "mean_utility": 3.8284999999999996,
+          "mean_cost": 16.0,
+          "full_resolution_probability": 0.0
+        },
+        "greedy": {
+          "mean_utility": 5.4786,
+          "mean_cost": 14.122,
+          "full_resolution_probability": 0.0
+        },
+        "success_cost": {
+          "mean_utility": 3.8284999999999996,
+          "mean_cost": 16.0,
+          "full_resolution_probability": 0.0
+        },
+        "independent_exact": {
+          "mean_utility": 5.47595,
+          "mean_cost": 15.478333333333333,
+          "full_resolution_probability": 0.0
+        },
+        "joint_greedy": {
+          "mean_utility": 5.421507208333333,
+          "mean_cost": 14.1294325,
+          "full_resolution_probability": 0.0
+        },
+        "joint_exact": {
+          "mean_utility": 5.447813729166667,
+          "mean_cost": 14.734685625,
+          "full_resolution_probability": 0.0
+        },
+        "selected_exact": {
+          "mean_utility": 5.447813729166667,
+          "mean_cost": 14.734685625,
+          "full_resolution_probability": 0.0
+        },
+        "oracle_joint": {
+          "mean_utility": 5.4814,
+          "mean_cost": 15.374,
+          "full_resolution_probability": 0.0
+        }
+      },
+      "22": {
+        "fixed": {
+          "mean_utility": 11.281473539999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.352024005
+        },
+        "cheap": {
+          "mean_utility": 11.281473539999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.352024005
+        },
+        "greedy": {
+          "mean_utility": 11.281473539999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.352024005
+        },
+        "success_cost": {
+          "mean_utility": 11.281473539999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.352024005
+        },
+        "independent_exact": {
+          "mean_utility": 11.281473539999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.352024005
+        },
+        "joint_greedy": {
+          "mean_utility": 11.281473539999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.352024005
+        },
+        "joint_exact": {
+          "mean_utility": 11.281473539999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.352024005
+        },
+        "selected_exact": {
+          "mean_utility": 11.281473539999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.352024005
+        },
+        "oracle_joint": {
+          "mean_utility": 11.281473539999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.352024005
+        }
+      }
+    },
+    "complementary_regimes": {
+      "4": {
+        "fixed": {
+          "mean_utility": 1.5950000000000002,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "cheap": {
+          "mean_utility": 1.5950000000000002,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "greedy": {
+          "mean_utility": 1.5950000000000002,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "success_cost": {
+          "mean_utility": 1.5950000000000002,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "independent_exact": {
+          "mean_utility": 1.5950000000000002,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "joint_greedy": {
+          "mean_utility": 1.5950000000000002,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "joint_exact": {
+          "mean_utility": 1.5950000000000002,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "selected_exact": {
+          "mean_utility": 1.5950000000000002,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "oracle_joint": {
+          "mean_utility": 1.5950000000000002,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        }
+      },
+      "8": {
+        "fixed": {
+          "mean_utility": 2.1350000000000002,
+          "mean_cost": 7.000000000000001,
+          "full_resolution_probability": 0.0
+        },
+        "cheap": {
+          "mean_utility": 2.1350000000000002,
+          "mean_cost": 7.000000000000001,
+          "full_resolution_probability": 0.0
+        },
+        "greedy": {
+          "mean_utility": 2.1350000000000002,
+          "mean_cost": 7.000000000000001,
+          "full_resolution_probability": 0.0
+        },
+        "success_cost": {
+          "mean_utility": 2.1350000000000002,
+          "mean_cost": 7.000000000000001,
+          "full_resolution_probability": 0.0
+        },
+        "independent_exact": {
+          "mean_utility": 2.12875,
+          "mean_cost": 7.416666666666667,
+          "full_resolution_probability": 0.0
+        },
+        "joint_greedy": {
+          "mean_utility": 2.4210800000000003,
+          "mean_cost": 7.486500000000001,
+          "full_resolution_probability": 0.0
+        },
+        "joint_exact": {
+          "mean_utility": 2.413405,
+          "mean_cost": 7.488166666666667,
+          "full_resolution_probability": 0.0
+        },
+        "selected_exact": {
+          "mean_utility": 2.3894425000000004,
+          "mean_cost": 7.449416666666668,
+          "full_resolution_probability": 0.0
+        },
+        "oracle_joint": {
+          "mean_utility": 2.42255,
+          "mean_cost": 7.465000000000001,
+          "full_resolution_probability": 0.0
+        }
+      },
+      "12": {
+        "fixed": {
+          "mean_utility": 2.66,
+          "mean_cost": 11.000000000000002,
+          "full_resolution_probability": 0.0
+        },
+        "cheap": {
+          "mean_utility": 2.66,
+          "mean_cost": 11.000000000000002,
+          "full_resolution_probability": 0.0
+        },
+        "greedy": {
+          "mean_utility": 2.66,
+          "mean_cost": 11.000000000000002,
+          "full_resolution_probability": 0.0
+        },
+        "success_cost": {
+          "mean_utility": 2.66,
+          "mean_cost": 11.000000000000002,
+          "full_resolution_probability": 0.0
+        },
+        "independent_exact": {
+          "mean_utility": 4.238925000000001,
+          "mean_cost": 11.191666666666668,
+          "full_resolution_probability": 0.0
+        },
+        "joint_greedy": {
+          "mean_utility": 2.8637363333333337,
+          "mean_cost": 11.252566666666668,
+          "full_resolution_probability": 0.0
+        },
+        "joint_exact": {
+          "mean_utility": 4.360495416666668,
+          "mean_cost": 11.296533333333334,
+          "full_resolution_probability": 0.0
+        },
+        "selected_exact": {
+          "mean_utility": 4.352157916666667,
+          "mean_cost": 11.296533333333334,
+          "full_resolution_probability": 0.0
+        },
+        "oracle_joint": {
+          "mean_utility": 4.375754000000001,
+          "mean_cost": 11.387300000000002,
+          "full_resolution_probability": 0.0
+        }
+      },
+      "16": {
+        "fixed": {
+          "mean_utility": 4.3542000000000005,
+          "mean_cost": 13.000000000000002,
+          "full_resolution_probability": 0.0
+        },
+        "cheap": {
+          "mean_utility": 3.2,
+          "mean_cost": 16.0,
+          "full_resolution_probability": 0.0
+        },
+        "greedy": {
+          "mean_utility": 5.017100000000001,
+          "mean_cost": 14.38,
+          "full_resolution_probability": 0.0
+        },
+        "success_cost": {
+          "mean_utility": 3.2,
+          "mean_cost": 16.0,
+          "full_resolution_probability": 0.0
+        },
+        "independent_exact": {
+          "mean_utility": 4.915475000000001,
+          "mean_cost": 14.965,
+          "full_resolution_probability": 0.0
+        },
+        "joint_greedy": {
+          "mean_utility": 4.9514253,
+          "mean_cost": 14.591887500000002,
+          "full_resolution_probability": 0.0
+        },
+        "joint_exact": {
+          "mean_utility": 5.061790950000001,
+          "mean_cost": 14.543354166666669,
+          "full_resolution_probability": 0.0
+        },
+        "selected_exact": {
+          "mean_utility": 5.05753665,
+          "mean_cost": 14.531165416666667,
+          "full_resolution_probability": 0.0
+        },
+        "oracle_joint": {
+          "mean_utility": 5.0707130000000005,
+          "mean_cost": 14.425600000000001,
+          "full_resolution_probability": 0.0
+        }
+      },
+      "22": {
+        "fixed": {
+          "mean_utility": 5.534547628800001,
+          "mean_cost": 22.000000000000004,
+          "full_resolution_probability": 0.008035113600000001
+        },
+        "cheap": {
+          "mean_utility": 5.534547628800001,
+          "mean_cost": 22.000000000000004,
+          "full_resolution_probability": 0.008035113600000001
+        },
+        "greedy": {
+          "mean_utility": 5.534547628800001,
+          "mean_cost": 22.000000000000004,
+          "full_resolution_probability": 0.008035113600000001
+        },
+        "success_cost": {
+          "mean_utility": 5.534547628800001,
+          "mean_cost": 22.000000000000004,
+          "full_resolution_probability": 0.008035113600000001
+        },
+        "independent_exact": {
+          "mean_utility": 5.534547628800001,
+          "mean_cost": 22.000000000000004,
+          "full_resolution_probability": 0.008035113600000001
+        },
+        "joint_greedy": {
+          "mean_utility": 5.534547628800001,
+          "mean_cost": 22.000000000000004,
+          "full_resolution_probability": 0.008035113600000001
+        },
+        "joint_exact": {
+          "mean_utility": 5.534547628800001,
+          "mean_cost": 22.000000000000004,
+          "full_resolution_probability": 0.008035113600000001
+        },
+        "selected_exact": {
+          "mean_utility": 5.534547628800001,
+          "mean_cost": 22.000000000000004,
+          "full_resolution_probability": 0.008035113600000001
+        },
+        "oracle_joint": {
+          "mean_utility": 5.534547628800001,
+          "mean_cost": 22.000000000000004,
+          "full_resolution_probability": 0.008035113600000001
+        }
+      }
+    },
+    "distribution_shift": {
+      "4": {
+        "fixed": {
+          "mean_utility": 1.9599999999999997,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "cheap": {
+          "mean_utility": 1.9599999999999997,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "greedy": {
+          "mean_utility": 1.9599999999999997,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "success_cost": {
+          "mean_utility": 1.9599999999999997,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "independent_exact": {
+          "mean_utility": 1.9599999999999997,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "joint_greedy": {
+          "mean_utility": 1.9599999999999997,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "joint_exact": {
+          "mean_utility": 1.9599999999999997,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "selected_exact": {
+          "mean_utility": 1.9599999999999997,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        },
+        "oracle_joint": {
+          "mean_utility": 1.9599999999999997,
+          "mean_cost": 4.0,
+          "full_resolution_probability": 0.0
+        }
+      },
+      "8": {
+        "fixed": {
+          "mean_utility": 2.586,
+          "mean_cost": 7.0,
+          "full_resolution_probability": 0.0
+        },
+        "cheap": {
+          "mean_utility": 2.586,
+          "mean_cost": 7.0,
+          "full_resolution_probability": 0.0
+        },
+        "greedy": {
+          "mean_utility": 2.586,
+          "mean_cost": 7.0,
+          "full_resolution_probability": 0.0
+        },
+        "success_cost": {
+          "mean_utility": 2.586,
+          "mean_cost": 7.0,
+          "full_resolution_probability": 0.0
+        },
+        "independent_exact": {
+          "mean_utility": 2.5980833333333333,
+          "mean_cost": 7.416666666666667,
+          "full_resolution_probability": 0.0
+        },
+        "joint_greedy": {
+          "mean_utility": 2.6217891666666664,
+          "mean_cost": 7.348166666666667,
+          "full_resolution_probability": 0.0
+        },
+        "joint_exact": {
+          "mean_utility": 2.622030833333333,
+          "mean_cost": 7.3565000000000005,
+          "full_resolution_probability": 0.0
+        },
+        "selected_exact": {
+          "mean_utility": 2.61911,
+          "mean_cost": 7.329,
+          "full_resolution_probability": 0.0
+        },
+        "oracle_joint": {
+          "mean_utility": 2.625485,
+          "mean_cost": 7.439,
+          "full_resolution_probability": 0.0
+        }
+      },
+      "12": {
+        "fixed": {
+          "mean_utility": 3.2409999999999997,
+          "mean_cost": 11.0,
+          "full_resolution_probability": 0.0
+        },
+        "cheap": {
+          "mean_utility": 3.2409999999999997,
+          "mean_cost": 11.0,
+          "full_resolution_probability": 0.0
+        },
+        "greedy": {
+          "mean_utility": 3.2409999999999997,
+          "mean_cost": 11.0,
+          "full_resolution_probability": 0.0
+        },
+        "success_cost": {
+          "mean_utility": 3.2409999999999997,
+          "mean_cost": 11.0,
+          "full_resolution_probability": 0.0
+        },
+        "independent_exact": {
+          "mean_utility": 4.846699999999999,
+          "mean_cost": 11.155833333333334,
+          "full_resolution_probability": 0.0
+        },
+        "joint_greedy": {
+          "mean_utility": 3.1846360833333334,
+          "mean_cost": 11.339231666666667,
+          "full_resolution_probability": 0.0
+        },
+        "joint_exact": {
+          "mean_utility": 4.741523458333333,
+          "mean_cost": 11.17480125,
+          "full_resolution_probability": 0.0
+        },
+        "selected_exact": {
+          "mean_utility": 4.751408666666666,
+          "mean_cost": 11.17480125,
+          "full_resolution_probability": 0.0
+        },
+        "oracle_joint": {
+          "mean_utility": 4.861199999999999,
+          "mean_cost": 11.0,
+          "full_resolution_probability": 0.0
+        }
+      },
+      "16": {
+        "fixed": {
+          "mean_utility": 5.37,
+          "mean_cost": 13.0,
+          "full_resolution_probability": 0.0
+        },
+        "cheap": {
+          "mean_utility": 3.8284999999999996,
+          "mean_cost": 16.0,
+          "full_resolution_probability": 0.0
+        },
+        "greedy": {
+          "mean_utility": 5.4786,
+          "mean_cost": 14.122,
+          "full_resolution_probability": 0.0
+        },
+        "success_cost": {
+          "mean_utility": 3.8284999999999996,
+          "mean_cost": 16.0,
+          "full_resolution_probability": 0.0
+        },
+        "independent_exact": {
+          "mean_utility": 5.471591666666667,
+          "mean_cost": 14.800166666666666,
+          "full_resolution_probability": 0.0
+        },
+        "joint_greedy": {
+          "mean_utility": 5.3478984999999994,
+          "mean_cost": 14.163306666666667,
+          "full_resolution_probability": 0.0
+        },
+        "joint_exact": {
+          "mean_utility": 5.430284729166666,
+          "mean_cost": 14.157740833333333,
+          "full_resolution_probability": 0.0
+        },
+        "selected_exact": {
+          "mean_utility": 5.439602020833333,
+          "mean_cost": 14.158474166666666,
+          "full_resolution_probability": 0.0
+        },
+        "oracle_joint": {
+          "mean_utility": 5.4814,
+          "mean_cost": 15.374,
+          "full_resolution_probability": 0.0
+        }
+      },
+      "22": {
+        "fixed": {
+          "mean_utility": 11.281473539999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.352024005
+        },
+        "cheap": {
+          "mean_utility": 11.281473539999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.352024005
+        },
+        "greedy": {
+          "mean_utility": 11.281473539999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.352024005
+        },
+        "success_cost": {
+          "mean_utility": 11.281473539999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.352024005
+        },
+        "independent_exact": {
+          "mean_utility": 11.281473539999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.352024005
+        },
+        "joint_greedy": {
+          "mean_utility": 11.281473539999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.352024005
+        },
+        "joint_exact": {
+          "mean_utility": 11.281473539999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.352024005
+        },
+        "selected_exact": {
+          "mean_utility": 11.281473539999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.352024005
+        },
+        "oracle_joint": {
+          "mean_utility": 11.281473539999999,
+          "mean_cost": 22.0,
+          "full_resolution_probability": 0.352024005
+        }
+      }
+    }
+  },
+  "scope": "constructed retrieval outcome distributions and fixed utility/cost tokens; no scientific labels, measured latency, or real-world effectiveness claim"
+}

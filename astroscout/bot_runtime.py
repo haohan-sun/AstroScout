@@ -88,6 +88,10 @@ class Store:
           state TEXT NOT NULL DEFAULT 'pending', payload TEXT,
           PRIMARY KEY(survey,oid));
         CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS acquisition_cohorts(
+          alias TEXT NOT NULL REFERENCES targets(alias), version TEXT NOT NULL,
+          mask INTEGER NOT NULL CHECK(mask BETWEEN 0 AND 63), time REAL NOT NULL,
+          PRIMARY KEY(alias,version));
         CREATE TABLE IF NOT EXISTS prospective_studies(
           id TEXT PRIMARY KEY, spec TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS prospective_decisions(
@@ -224,6 +228,15 @@ class Store:
                            pending=["review_in_progress"])
             self.db.execute("UPDATE targets SET latest_json=? WHERE alias=?",(dumps(current),alias))
 
+    def acquisition_cohorts(self,exclude_alias,survey):
+        # Full nonbudgeted first rounds only. Never fill unqueried outcomes with
+        # negatives. Restrict to same survey and the most recent 1000 cohorts.
+        rows=self.db.execute(
+            "SELECT c.mask FROM acquisition_cohorts c JOIN targets t ON t.alias=c.alias "
+            "WHERE c.alias!=? AND lower(t.survey)=lower(?) ORDER BY c.time DESC,c.alias,c.version LIMIT 1000",
+            (exclude_alias,survey)).fetchall()
+        return [m for m, in reversed(rows)]
+
     def repair_stats(self,exclude_alias):
         # One observed repair outcome per object/version/fault, exclude current object.
         # No scientific class labels, and no inference from merely missing data.
@@ -245,6 +258,10 @@ class Store:
             if grade in ("R","P","D"): interval=86400
             if failed and grade not in ("R","P","D"):
                 interval=min(interval, min(3600,300*2**min(fail,4)))
+            observation=result.get("acquisition_observation")
+            if observation and observation.get("version")==result.get("version"):
+                self.db.execute("INSERT OR IGNORE INTO acquisition_cohorts(alias,version,mask,time) VALUES (?,?,?,?)",
+                    (alias,observation["version"],observation["mask"],at))
             for trial in result.get("repair_observations",[]):
                 if trial.get("version") and trial.get("task") in review.TASKS and type(trial.get("success")) is int and trial["success"] in (0,1):
                     self.db.execute("INSERT OR IGNORE INTO repair_observations(alias,version,task,code,success,time) VALUES (?,?,?,?,?,?)",
@@ -448,7 +465,7 @@ def xmo_review(row,folder,prior,image_archive=None,egress=None,milliquas=None):
             "decision":{"grade":"C","report_allowed":False,"decision":"xmo_followup","archive_disposition":target.get("current_report_disposition")}}
 
 def tick(store,archive,*,live=False,discover=False,limit=10,rounds=2,advisor=False,
-         observers=None,adapter=None,wall_seconds=900,report_config=None,xmo_root=None,xmo_egress=None):
+         observers=None,adapter=None,wall_seconds=900,report_config=None,xmo_root=None,xmo_egress=None,acquisition_budget=None):
     deadline=time.monotonic()+wall_seconds
     store.import_archive(archive)
     if not live:
@@ -493,7 +510,8 @@ def tick(store,archive,*,live=False,discover=False,limit=10,rounds=2,advisor=Fal
                     store.checkpoint(alias,snap,results)
                 result=review.review_one(row,archive/row["folder"],adapter,rounds=rounds,
                     advisor=review.api_advisor if advisor else None,prior=prior,checkpoint=checkpoint,
-                    repair_stats=store.repair_stats(alias))
+                    repair_stats=store.repair_stats(alias),acquisition_budget=acquisition_budget,
+                    acquisition_cohorts=store.acquisition_cohorts(alias,row['survey']) if acquisition_budget is not None else None)
             else:
                 result=xmo_review(row,archive/row["folder"],prior,image_archive,xmo_egress,local_milliquas)
             if report_config and result.get("decision",{}).get("report_allowed") and not result.get("pending"):
@@ -541,12 +559,15 @@ def main(argv=None):
     p.add_argument("--train-trace",type=Path,help="Optional frozen labeled replay trace for weekly shadow-candidate training")
     p.add_argument("--limit",type=int,default=10)
     p.add_argument("--rounds",type=int,default=2)
+    p.add_argument("--acquisition-budget",type=int,help="Experimental per-target evidence cost tokens (excludes mandatory sync)")
     p.add_argument("--interval",type=int,default=60)
     p.add_argument("--rubin-observer",default="X05")
     p.add_argument("--ztf-observer",default="I41")
     a=p.parse_args(argv)
     if a.state.resolve().is_relative_to(a.archive.resolve()):
         p.error("state must be outside private archive")
+    if a.acquisition_budget is not None and (not a.live or not 0<=a.acquisition_budget<=100):
+        p.error("experimental acquisition budget requires live mode and 0..100 tokens")
     if not 1<=a.limit<=100 or not 1<=a.rounds<=5 or a.interval<30:
         p.error("invalid runtime budget")
     if a.study_config and (not a.live or not a.checkpoint_dir):
@@ -604,7 +625,7 @@ def main(argv=None):
                         raise
                 summary=tick(store,a.archive,live=a.live,discover=a.discover,limit=a.limit,
                     rounds=a.rounds,advisor=a.advisor,observers={"rubin":a.rubin_observer,"ztf":a.ztf_observer},
-                    report_config=report_config,xmo_root=a.xmo_root,xmo_egress=xmo_egress)
+                    report_config=report_config,xmo_root=a.xmo_root,xmo_egress=xmo_egress,acquisition_budget=a.acquisition_budget)
                 # Preserve cycle state before any remote publication.
                 if advance:
                     advance()

@@ -261,7 +261,7 @@ class Live:
             return {"state":state,"response":items,"summary":summary,"available_nights":len(nights),"sampled_nights":len(keys)}
         raise ValueError("unknown task")
 
-def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkpoint=None,repair_stats=None):
+def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkpoint=None,repair_stats=None,acquisition_budget=None,acquisition_stats=None,acquisition_cohorts=None):
     try:
         snap=read(folder/"cloud-followup"/"latest.json")
     except (OSError,ValueError):
@@ -296,15 +296,52 @@ def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkp
                     results[task]=item
             except (ValueError,TypeError,KeyError,AttributeError):
                 pass
+    planner=None
+    acquisition_trace=[]
+    acquisition_observation=None
+    attempted=set()
+    if acquisition_budget is not None:
+        from .acquisition import Planner,estimates,model_selection
+        if type(acquisition_budget) is not int or not 0<=acquisition_budget<=100:
+            raise ValueError("invalid acquisition budget")
+        cohorts=acquisition_cohorts or []
+        p,weights,selection=model_selection(cohorts)
+        if not cohorts:p=estimates(acquisition_stats or {})
+        planner=Planner(p,scenarios=weights)
+        remaining_budget=acquisition_budget
     if adapter:
         for turn in range(rounds):
             pending=[k for k in TASKS if (not complete(results.get(k,{})) or k in retry_tasks)
                      and not results.get(k,{}).get("defer_retry")]
             if not pending:
                 break
-            ordered=order_tasks(pending,advisor,{k:v.get("state") for k,v in results.items()})
+            # The experimental planner owns its order. It never calls an advisor
+            # unnecessarily, and uses a single bounded attempt per task per cycle.
+            ordered=order_tasks(pending,None if planner else advisor,{k:v.get("state") for k,v in results.items()})
             ordered=repair_plan(ordered,current_graph,repair_stats or {})
-            for task in ordered:
+            while ordered:
+                if planner and "sync" not in ordered:
+                    if not complete(results.get("sync",{})):
+                        break
+                    current_graph,_=audit_graph(row,snap,results,version(row,snap))
+                    blocked=set(current_graph["retry_tasks"])
+                    resolved={t for t in planner.costs if complete(results.get(t,{})) and t not in blocked}
+                    for t in planner.costs:
+                        if t in blocked and t not in attempted and t not in ordered and not results.get(t,{}).get("defer_retry"):
+                            ordered.append(t)
+                    observed={t:t in resolved for t in attempted if t in planner.costs}
+                    task,value=planner.choose(resolved,ordered,remaining_budget,observed=observed)
+                    if task is None:
+                        break
+                    remaining_budget-=planner.costs[task]
+                    acquisition_trace.append({"task":task,"remaining_budget":remaining_budget,
+                                              "expected_terminal_utility":value,"resolved_before":sorted(resolved)})
+                    ordered.remove(task)
+                else:
+                    task=ordered.pop(0)
+                attempted.add(task)
+                from time import monotonic
+                started=monotonic()
                 try:
                     item=adapter(task,row,snap)
                     if not isinstance(item,dict) or not isinstance(item.get("state"),str):
@@ -320,20 +357,30 @@ def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkp
                     else:
                         if version(row,new)!=version(row,snap):
                             results.clear()
-                            ordered.extend(k for k in TASKS if k not in ordered)
+                            ordered.extend(k for k in TASKS if k!=task and k not in ordered)
                         snap=new
                 if item.get("state") in ("not_configured","permission_required","rate_limited","privacy_blocked"):
                     item=dict(item,defer_retry=True)
                 item=dict(item,checked_utc=datetime.now(UTC).isoformat(),version=version(row,snap))
                 results[task]=item
                 attempts.append({"round":turn+1,"task":task,"state":item["state"],
-                    "version":item["version"],"response_sha256":policy.digest(item),"result":item})
+                    "version":item["version"],"response_sha256":policy.digest(item),"result":item,
+                    "elapsed_seconds":monotonic()-started})
                 if checkpoint:
                     checkpoint(snap,results,attempts[-1])
             graph,_=audit_graph(row,snap,results,version(row,snap))
             repairs.extend(repair_observations(current_graph,graph))
             current_graph=graph
             retry_tasks=set(graph["retry_tasks"])
+            if not planner and turn==0 and complete(results.get("sync",{})):
+                from .acquisition import TASKS as ACQ_TASKS,mask
+                version_now=version(row,snap)
+                first={a["task"] for a in attempts if a["round"]==1 and a["version"]==version_now}
+                if version_now and set(ACQ_TASKS)<=first and "sync" in first:
+                    resolved=[t for t in ACQ_TASKS if complete(results.get(t,{})) and t not in retry_tasks]
+                    acquisition_observation={"version":version_now,"mask":mask(resolved)}
+            if planner:
+                break
     v=version(row,snap)
     from .scientific_assessment import assess
     from .evidence_graph import revision
@@ -350,7 +397,12 @@ def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkp
     return {"alias":row["AS_alias"],"oid":row["object_id"],"survey":row["survey"],
             "initial_version":initial,"version":v,"snapshot":snap,"decision":decision,
             "results":results,"attempts":attempts,"pending":pending,
-            "checks":checks,"assessment":assessment,"repair_observations":repairs,"submitted":0}
+            "checks":checks,"assessment":assessment,"repair_observations":repairs,"submitted":0,
+            **({"acquisition_observation":acquisition_observation} if acquisition_observation else {}),
+            **({"acquisition":{"budget":acquisition_budget,"remaining":remaining_budget,"probabilities":planner.p,
+                               "joint_model":planner.scenarios is not None,"training_cohorts":len(cohorts),
+                               "model_selection":selection,"cost_tokens":planner.costs,"utility_bundles":[[m,w] for m,w in planner.bundles],
+                               "trace":acquisition_trace,"scope":"task-resolution utility, not scientific confidence"}} if planner else {})}
 
 def labels(rows,results,historical):
     out=[]

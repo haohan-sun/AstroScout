@@ -97,3 +97,26 @@ def test_scan_output_keeps_deferred_verification_in_followup_file(tmp_path):
     assert pending==[{"survey":"rubin","oid":ids[1]}]
     item=json.loads((out/"targets"/"rubin"/ids[1]/"inspection.json").read_text())
     assert item["verification_tasks"]=={"tns":"pending_budget","catalogs":"pending_budget"}
+
+
+def test_followup_seeds_rotate_rate_limited_checks_across_runs(tmp_path):
+    ids=["171145617831100564","171145617831100565"]
+    seeds=tmp_path/"seeds.json"
+    seeds.write_text(json.dumps([{"survey":"rubin","oid":oid} for oid in ids]))
+    def inspect(survey,oid,*args,**kwargs):
+        return {"survey":survey,"oid":oid,"state":"candidate_review",
+                "position":{"ra_deg":10+ids.index(oid),"dec_deg":2},
+                "mirror_state":"no_match","review":{"review_priority":3-ids.index(oid)}}
+
+    with patch.object(se,"inspect",side_effect=inspect), \
+            patch.object(se,"tns_lookup",return_value={"state":"rate_limited"}) as tns, \
+            patch.object(se,"catalogs",return_value={}) as catalogs:
+        for cycle in range(3):
+            out=tmp_path/f"cycle-{cycle}"
+            assert se.main(["--followup-only","--seeds",str(seeds),"--output",str(out),
+                            "--tns-limit","1","--catalog-limit",str(int(cycle>0))])==2
+            seeds=out/"followup-seeds.json"
+    assert [call.args[0] for call in tns.call_args_list]==[10,11,10]
+    assert [call.args[0] for call in catalogs.call_args_list]==[10,11]
+    queue={row["oid"]:row["verification_attempts"] for row in json.loads(seeds.read_text())}
+    assert queue=={ids[0]:{"tns":2,"catalogs":1},ids[1]:{"tns":1,"catalogs":1}}

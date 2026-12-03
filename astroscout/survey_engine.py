@@ -147,8 +147,8 @@ def discover_rubin(start, end, limit, tags=TAGS, query=request_json):
                              "error_type":type(exc).__name__})
     return ids,manifest
 
-def read_seed_file(path):
-    """JSON array or JSONL with survey/oid or native broker object identifiers."""
+def read_seed_file(path, *, attempts=None):
+    """Read public object IDs and optionally restore follow-up scheduling counts."""
     raw=Path(path).read_text(encoding="utf-8-sig")
     rows=json.loads(raw) if raw.lstrip().startswith("[") else [json.loads(line) for line in raw.splitlines() if line.strip()]
     pairs=set()
@@ -162,7 +162,16 @@ def read_seed_file(path):
             survey,oid="ztf",row["oid"]
         else:
             raise ValueError("unsupported seed schema")
-        pairs.add((survey,identifier(oid,survey)))
+        pair=(survey,identifier(oid,survey))
+        pairs.add(pair)
+        if attempts is not None and "verification_attempts" in row:
+            saved=row["verification_attempts"]
+            if not isinstance(saved,dict) or any(k not in ("tns","catalogs") or type(v) is not int or v<0
+                                                  for k,v in saved.items()):
+                raise ValueError("invalid verification attempt counts")
+            counts=attempts.setdefault(pair,{})
+            for task,count in saved.items():
+                counts[task]=max(count,counts.get(task,0))
     return pairs
 
 def ztf_quality(row):
@@ -412,7 +421,8 @@ def main(argv=None):
         p.error("invalid survey budget")
     now=datetime.now(UTC)
     start=now-timedelta(hours=a.hours)
-    seeds=set().union(*(read_seed_file(x) for x in a.seeds))
+    attempts={}
+    seeds=set().union(*(read_seed_file(x,attempts=attempts) for x in a.seeds))
     if a.followup_only and not seeds:
         p.error("--followup-only requires seeds")
     if len(seeds)>a.max_objects:
@@ -435,7 +445,11 @@ def main(argv=None):
 
     def save_followup(manifest):
         scope=manifest["coverage"]
-        dump(followup,scope["pending_inspections"]+scope["retry_targets"]+scope["deferred_targets"])
+        rows=[]
+        for target in scope["pending_inspections"]+scope["retry_targets"]+scope["deferred_targets"]:
+            counts=attempts.get((target["survey"],target["oid"]))
+            rows.append({**target,"verification_attempts":counts} if counts else target)
+        dump(followup,rows)
 
     # Claim the run before outbound requests. Two schedulers cannot share a receipt.
     with path.open("x",encoding="utf-8") as stream:
@@ -480,24 +494,31 @@ def main(argv=None):
             active=receipt("in_progress",phase="verification")
             save_followup(active)
             dump(path,active)
-        for item in ranked:
-            if checked>=a.tns_limit and catalog_checked>=a.catalog_limit:
-                break
-            if item["state"]!="candidate_review" or not item.get("position"):
-                continue
+        def verification_order(task):
+            candidates=[item for item in ranked if item["state"]=="candidate_review" and item.get("position")]
+            return sorted(candidates,key=lambda item:attempts.get((item["survey"],item["oid"]),{}).get(task,0))
+
+        def reserve_verification(item,task):
+            counts=attempts.setdefault((item["survey"],item["oid"]),{})
+            counts[task]=counts.get(task,0)+1
+            save_followup(receipt("in_progress",phase="verification"))
+
+        for item in verification_order("tns")[:a.tns_limit]:
             pos=item["position"]
-            if checked<a.tns_limit:
-                check=tns_lookup(pos["ra_deg"],pos["dec_deg"],mirror_state=item.get("mirror_state","unavailable"))
-                item["official_tns"]=check
-                checked+=1
-                if check["state"] in {"match","mirror_match"}:
-                    item["state"]="tns_nearby_review"
-                persist_verification(item)
-                if checked<a.tns_limit:
-                    time.sleep(7)
-            if catalog_checked<a.catalog_limit and item["state"]=="candidate_review":
-                item["catalog_evidence"]=catalogs(pos["ra_deg"],pos["dec_deg"],extended=True)
-                catalog_checked+=1
+            if checked:
+                time.sleep(7)
+            reserve_verification(item,"tns")
+            check=tns_lookup(pos["ra_deg"],pos["dec_deg"],mirror_state=item.get("mirror_state","unavailable"))
+            item["official_tns"]=check
+            checked+=1
+            if check["state"] in {"match","mirror_match"}:
+                item["state"]="tns_nearby_review"
+            persist_verification(item)
+        for item in verification_order("catalogs")[:a.catalog_limit]:
+            pos=item["position"]
+            reserve_verification(item,"catalogs")
+            item["catalog_evidence"]=catalogs(pos["ra_deg"],pos["dec_deg"],extended=True)
+            catalog_checked+=1
             persist_verification(item)
         for item in ranked:
             item["verification_tasks"]=verification_tasks(item,a.tns_limit,a.catalog_limit)

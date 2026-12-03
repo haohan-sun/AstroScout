@@ -100,6 +100,10 @@ a saved receipt. Check their per-object files before resuming.
 
 Resume in a new output directory. Set the object budget to accommodate the
 chosen public seeds, or divide a large seed file into smaller batches.
+Use the latest `followup-seeds.json` for each round. It carries independent
+TNS and catalog attempt counts so a repeatedly limited target cannot take
+every round's budget. Equal counts use the existing scientific priority.
+The counts control scheduling only and confer no scientific clearance.
 
 ```bash
 astroscout-survey --followup-only --seeds /private/prior-run/followup-seeds.json \

@@ -1,0 +1,488 @@
+{
+  "cache_sha256": "116ae2a1280c3bd4a475bb61073e0244d2d06dd62551e9230d360b0fcfff4cf7",
+  "splits": {
+    "fit": [
+      2591,
+      246
+    ],
+    "calibrate": [
+      1447,
+      225
+    ],
+    "learn": [
+      414,
+      100
+    ],
+    "select": [
+      313,
+      92
+    ],
+    "test": [
+      333,
+      376
+    ]
+  },
+  "costs": [
+    1,
+    2,
+    3
+  ],
+  "loss": [
+    [
+      0.0,
+      1.0
+    ],
+    [
+      2.0,
+      0.0
+    ],
+    [
+      0.25,
+      0.25
+    ]
+  ],
+  "results": {
+    "0.01": {
+      "methods": {
+        "learned": {
+          "balanced_total_loss": 0.2326278272953805,
+          "balanced_science_loss": 0.19090932688007156,
+          "mean_tokens": 4.172073342736248,
+          "coverage": 0.6346967559943583,
+          "correct_count": 406,
+          "wrong_positive": 25,
+          "wrong_negative": 19
+        },
+        "best_fixed": {
+          "balanced_total_loss": 0.22963516708197562,
+          "balanced_science_loss": 0.2096351670819756,
+          "mean_tokens": 2.0,
+          "coverage": 0.6600846262341326,
+          "correct_count": 414,
+          "wrong_positive": 32,
+          "wrong_negative": 22
+        },
+        "validation_selected": {
+          "balanced_total_loss": 0.22963516708197562,
+          "balanced_science_loss": 0.2096351670819756,
+          "mean_tokens": 2.0,
+          "coverage": 0.6600846262341326,
+          "correct_count": 414,
+          "wrong_positive": 32,
+          "wrong_negative": 22
+        },
+        "all": {
+          "balanced_total_loss": 0.25586508050603796,
+          "balanced_science_loss": 0.19586508050603796,
+          "mean_tokens": 6.0,
+          "coverage": 0.7108603667136812,
+          "correct_count": 451,
+          "wrong_positive": 32,
+          "wrong_negative": 21
+        },
+        "defer": {
+          "balanced_total_loss": 0.25,
+          "balanced_science_loss": 0.25,
+          "mean_tokens": 0.0,
+          "coverage": 0.0,
+          "correct_count": 0,
+          "wrong_positive": 0,
+          "wrong_negative": 0
+        }
+      },
+      "selected_fixed": "fixed_2",
+      "selected_policy": "fixed_2",
+      "selection": {
+        "fixed_0": {
+          "balanced_total_loss": 0.264472496180025,
+          "balanced_science_loss": 0.264472496180025,
+          "mean_tokens": 0.0,
+          "coverage": 0.07654320987654321,
+          "correct_count": 25,
+          "wrong_positive": 0,
+          "wrong_negative": 6
+        },
+        "fixed_1": {
+          "balanced_total_loss": 0.21543217808028892,
+          "balanced_science_loss": 0.20543217808028894,
+          "mean_tokens": 1.0,
+          "coverage": 0.45925925925925926,
+          "correct_count": 175,
+          "wrong_positive": 7,
+          "wrong_negative": 4
+        },
+        "fixed_2": {
+          "balanced_total_loss": 0.18722374635366024,
+          "balanced_science_loss": 0.16722374635366022,
+          "mean_tokens": 2.0,
+          "coverage": 0.7209876543209877,
+          "correct_count": 269,
+          "wrong_positive": 18,
+          "wrong_negative": 5
+        },
+        "fixed_3": {
+          "balanced_total_loss": 0.2036178635921656,
+          "balanced_science_loss": 0.17361786359216558,
+          "mean_tokens": 3.0,
+          "coverage": 0.7308641975308642,
+          "correct_count": 271,
+          "wrong_positive": 18,
+          "wrong_negative": 7
+        },
+        "fixed_4": {
+          "balanced_total_loss": 0.24838536602305883,
+          "balanced_science_loss": 0.21838536602305875,
+          "mean_tokens": 3.0,
+          "coverage": 0.5037037037037037,
+          "correct_count": 188,
+          "wrong_positive": 5,
+          "wrong_negative": 11
+        },
+        "fixed_5": {
+          "balanced_total_loss": 0.21867498958188636,
+          "balanced_science_loss": 0.17867498958188638,
+          "mean_tokens": 4.0,
+          "coverage": 0.5654320987654321,
+          "correct_count": 219,
+          "wrong_positive": 2,
+          "wrong_negative": 8
+        },
+        "fixed_6": {
+          "balanced_total_loss": 0.2270515002083623,
+          "balanced_science_loss": 0.17705150020836227,
+          "mean_tokens": 5.0,
+          "coverage": 0.7234567901234568,
+          "correct_count": 267,
+          "wrong_positive": 19,
+          "wrong_negative": 7
+        },
+        "fixed_7": {
+          "balanced_total_loss": 0.21700097235727184,
+          "balanced_science_loss": 0.15700097235727184,
+          "mean_tokens": 6.0,
+          "coverage": 0.7407407407407407,
+          "correct_count": 279,
+          "wrong_positive": 15,
+          "wrong_negative": 6
+        },
+        "defer": {
+          "balanced_total_loss": 0.25,
+          "balanced_science_loss": 0.25,
+          "mean_tokens": 0.0,
+          "coverage": 0.0,
+          "correct_count": 0,
+          "wrong_positive": 0,
+          "wrong_negative": 0
+        },
+        "learned": {
+          "balanced_total_loss": 0.2139218988748437,
+          "balanced_science_loss": 0.17195096541186278,
+          "mean_tokens": 4.3580246913580245,
+          "coverage": 0.6839506172839506,
+          "correct_count": 258,
+          "wrong_positive": 11,
+          "wrong_negative": 8
+        }
+      },
+      "learned_minus_fixed_descriptive_ci": [
+        -0.022939635446616844,
+        0.026265836647818015
+      ]
+    },
+    "0.03": {
+      "methods": {
+        "learned": {
+          "balanced_total_loss": 0.27112396971439523,
+          "balanced_science_loss": 0.18636189380870233,
+          "mean_tokens": 2.8279266572637516,
+          "coverage": 0.6064880112834978,
+          "correct_count": 391,
+          "wrong_positive": 22,
+          "wrong_negative": 17
+        },
+        "best_fixed": {
+          "balanced_total_loss": 0.2696351670819756,
+          "balanced_science_loss": 0.2096351670819756,
+          "mean_tokens": 2.0,
+          "coverage": 0.6600846262341326,
+          "correct_count": 414,
+          "wrong_positive": 32,
+          "wrong_negative": 22
+        },
+        "validation_selected": {
+          "balanced_total_loss": 0.2696351670819756,
+          "balanced_science_loss": 0.2096351670819756,
+          "mean_tokens": 2.0,
+          "coverage": 0.6600846262341326,
+          "correct_count": 414,
+          "wrong_positive": 32,
+          "wrong_negative": 22
+        },
+        "all": {
+          "balanced_total_loss": 0.37586508050603795,
+          "balanced_science_loss": 0.19586508050603796,
+          "mean_tokens": 6.0,
+          "coverage": 0.7108603667136812,
+          "correct_count": 451,
+          "wrong_positive": 32,
+          "wrong_negative": 21
+        },
+        "defer": {
+          "balanced_total_loss": 0.25,
+          "balanced_science_loss": 0.25,
+          "mean_tokens": 0.0,
+          "coverage": 0.0,
+          "correct_count": 0,
+          "wrong_positive": 0,
+          "wrong_negative": 0
+        }
+      },
+      "selected_fixed": "fixed_2",
+      "selected_policy": "fixed_2",
+      "selection": {
+        "fixed_0": {
+          "balanced_total_loss": 0.264472496180025,
+          "balanced_science_loss": 0.264472496180025,
+          "mean_tokens": 0.0,
+          "coverage": 0.07654320987654321,
+          "correct_count": 25,
+          "wrong_positive": 0,
+          "wrong_negative": 6
+        },
+        "fixed_1": {
+          "balanced_total_loss": 0.235432178080289,
+          "balanced_science_loss": 0.20543217808028894,
+          "mean_tokens": 1.0,
+          "coverage": 0.45925925925925926,
+          "correct_count": 175,
+          "wrong_positive": 7,
+          "wrong_negative": 4
+        },
+        "fixed_2": {
+          "balanced_total_loss": 0.22722374635366022,
+          "balanced_science_loss": 0.16722374635366022,
+          "mean_tokens": 2.0,
+          "coverage": 0.7209876543209877,
+          "correct_count": 269,
+          "wrong_positive": 18,
+          "wrong_negative": 5
+        },
+        "fixed_3": {
+          "balanced_total_loss": 0.26361786359216555,
+          "balanced_science_loss": 0.17361786359216558,
+          "mean_tokens": 3.0,
+          "coverage": 0.7308641975308642,
+          "correct_count": 271,
+          "wrong_positive": 18,
+          "wrong_negative": 7
+        },
+        "fixed_4": {
+          "balanced_total_loss": 0.30838536602305877,
+          "balanced_science_loss": 0.21838536602305875,
+          "mean_tokens": 3.0,
+          "coverage": 0.5037037037037037,
+          "correct_count": 188,
+          "wrong_positive": 5,
+          "wrong_negative": 11
+        },
+        "fixed_5": {
+          "balanced_total_loss": 0.2986749895818863,
+          "balanced_science_loss": 0.17867498958188638,
+          "mean_tokens": 4.0,
+          "coverage": 0.5654320987654321,
+          "correct_count": 219,
+          "wrong_positive": 2,
+          "wrong_negative": 8
+        },
+        "fixed_6": {
+          "balanced_total_loss": 0.32705150020836227,
+          "balanced_science_loss": 0.17705150020836227,
+          "mean_tokens": 5.0,
+          "coverage": 0.7234567901234568,
+          "correct_count": 267,
+          "wrong_positive": 19,
+          "wrong_negative": 7
+        },
+        "fixed_7": {
+          "balanced_total_loss": 0.3370009723572719,
+          "balanced_science_loss": 0.15700097235727184,
+          "mean_tokens": 6.0,
+          "coverage": 0.7407407407407407,
+          "correct_count": 279,
+          "wrong_positive": 15,
+          "wrong_negative": 6
+        },
+        "defer": {
+          "balanced_total_loss": 0.25,
+          "balanced_science_loss": 0.25,
+          "mean_tokens": 0.0,
+          "coverage": 0.0,
+          "correct_count": 0,
+          "wrong_positive": 0,
+          "wrong_negative": 0
+        },
+        "learned": {
+          "balanced_total_loss": 0.2649385331296013,
+          "balanced_science_loss": 0.17810199333240728,
+          "mean_tokens": 2.8666666666666667,
+          "coverage": 0.6320987654320988,
+          "correct_count": 239,
+          "wrong_positive": 11,
+          "wrong_negative": 6
+        }
+      },
+      "learned_minus_fixed_descriptive_ci": [
+        -0.02478698146284582,
+        0.0244247631940451
+      ]
+    },
+    "0.06": {
+      "methods": {
+        "learned": {
+          "balanced_total_loss": 0.28022806050731586,
+          "balanced_science_loss": 0.20334862788320235,
+          "mean_tokens": 1.2849083215796897,
+          "coverage": 0.44851904090267986,
+          "correct_count": 286,
+          "wrong_positive": 14,
+          "wrong_negative": 18
+        },
+        "best_fixed": {
+          "balanced_total_loss": 0.25,
+          "balanced_science_loss": 0.25,
+          "mean_tokens": 0.0,
+          "coverage": 0.0,
+          "correct_count": 0,
+          "wrong_positive": 0,
+          "wrong_negative": 0
+        },
+        "validation_selected": {
+          "balanced_total_loss": 0.25,
+          "balanced_science_loss": 0.25,
+          "mean_tokens": 0.0,
+          "coverage": 0.0,
+          "correct_count": 0,
+          "wrong_positive": 0,
+          "wrong_negative": 0
+        },
+        "all": {
+          "balanced_total_loss": 0.555865080506038,
+          "balanced_science_loss": 0.19586508050603796,
+          "mean_tokens": 6.0,
+          "coverage": 0.7108603667136812,
+          "correct_count": 451,
+          "wrong_positive": 32,
+          "wrong_negative": 21
+        },
+        "defer": {
+          "balanced_total_loss": 0.25,
+          "balanced_science_loss": 0.25,
+          "mean_tokens": 0.0,
+          "coverage": 0.0,
+          "correct_count": 0,
+          "wrong_positive": 0,
+          "wrong_negative": 0
+        }
+      },
+      "selected_fixed": "defer",
+      "selected_policy": "defer",
+      "selection": {
+        "fixed_0": {
+          "balanced_total_loss": 0.264472496180025,
+          "balanced_science_loss": 0.264472496180025,
+          "mean_tokens": 0.0,
+          "coverage": 0.07654320987654321,
+          "correct_count": 25,
+          "wrong_positive": 0,
+          "wrong_negative": 6
+        },
+        "fixed_1": {
+          "balanced_total_loss": 0.2654321780802889,
+          "balanced_science_loss": 0.20543217808028894,
+          "mean_tokens": 1.0,
+          "coverage": 0.45925925925925926,
+          "correct_count": 175,
+          "wrong_positive": 7,
+          "wrong_negative": 4
+        },
+        "fixed_2": {
+          "balanced_total_loss": 0.28722374635366027,
+          "balanced_science_loss": 0.16722374635366022,
+          "mean_tokens": 2.0,
+          "coverage": 0.7209876543209877,
+          "correct_count": 269,
+          "wrong_positive": 18,
+          "wrong_negative": 5
+        },
+        "fixed_3": {
+          "balanced_total_loss": 0.3536178635921656,
+          "balanced_science_loss": 0.17361786359216558,
+          "mean_tokens": 3.0,
+          "coverage": 0.7308641975308642,
+          "correct_count": 271,
+          "wrong_positive": 18,
+          "wrong_negative": 7
+        },
+        "fixed_4": {
+          "balanced_total_loss": 0.39838536602305874,
+          "balanced_science_loss": 0.21838536602305875,
+          "mean_tokens": 3.0,
+          "coverage": 0.5037037037037037,
+          "correct_count": 188,
+          "wrong_positive": 5,
+          "wrong_negative": 11
+        },
+        "fixed_5": {
+          "balanced_total_loss": 0.4186749895818864,
+          "balanced_science_loss": 0.17867498958188638,
+          "mean_tokens": 4.0,
+          "coverage": 0.5654320987654321,
+          "correct_count": 219,
+          "wrong_positive": 2,
+          "wrong_negative": 8
+        },
+        "fixed_6": {
+          "balanced_total_loss": 0.4770515002083622,
+          "balanced_science_loss": 0.17705150020836227,
+          "mean_tokens": 5.0,
+          "coverage": 0.7234567901234568,
+          "correct_count": 267,
+          "wrong_positive": 19,
+          "wrong_negative": 7
+        },
+        "fixed_7": {
+          "balanced_total_loss": 0.5170009723572719,
+          "balanced_science_loss": 0.15700097235727184,
+          "mean_tokens": 6.0,
+          "coverage": 0.7407407407407407,
+          "correct_count": 279,
+          "wrong_positive": 15,
+          "wrong_negative": 6
+        },
+        "defer": {
+          "balanced_total_loss": 0.25,
+          "balanced_science_loss": 0.25,
+          "mean_tokens": 0.0,
+          "coverage": 0.0,
+          "correct_count": 0,
+          "wrong_positive": 0,
+          "wrong_negative": 0
+        },
+        "learned": {
+          "balanced_total_loss": 0.29269950687595503,
+          "balanced_science_loss": 0.21756928045561885,
+          "mean_tokens": 1.2296296296296296,
+          "coverage": 0.45925925925925926,
+          "correct_count": 169,
+          "wrong_positive": 11,
+          "wrong_negative": 6
+        }
+      },
+      "learned_minus_fixed_descriptive_ci": [
+        0.006550710617532433,
+        0.05567232624912147
+      ]
+    }
+  },
+  "scope": "Exploratory continuous diagnostic selection on previously observed ZTF development cohort. Same six-night data, logical costs. No new test set or production authorization."
+}

@@ -145,3 +145,5 @@ The new cost-sensitive stopping study is an offline benchmark, not a production 
 ### Offline current-cohort risk audit
 
 After a preregistered study closes and durable storage is validated, use the private cohort audit session CLI to freeze the paired cohort and request blind random adjudication. The certificate is finite-cohort only and never permits automatic reporting. See [audit protocol](../docs/cohort_audit.md). Keep the existing deployment acceptance version pinned.
+
+New closed-study audit sessions default to targeted false-clearance auditing. Use --design uniform for class-conditional risks; both are research certificates, never reporting authorization.

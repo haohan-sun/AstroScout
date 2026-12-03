@@ -10,6 +10,7 @@ from pathlib import Path
 from . import candidate_review as policy
 from .prospective import read_decisions,label_map
 from .cohort_audit import Audit,UniformAudit
+from .targeted_audit import TargetedAudit
 
 POLICIES=("current","baseline")
 
@@ -17,7 +18,8 @@ def write_new(path,payload):
     with Path(path).open("x",encoding="utf-8") as f:
         json.dump(payload,f,indent=2,sort_keys=True,allow_nan=False)
 
-def frozen(db,study_id,now=None):
+def frozen(db,study_id,now=None,design='targeted'):
+    if design not in ('targeted','uniform','stratified'):raise ValueError('invalid design')
     spec,rows=read_decisions(db,study_id)
     now=now or datetime.now(timezone.utc)
     if now<policy.instant(spec["end_utc"]):raise ValueError("study window not closed")
@@ -30,7 +32,7 @@ def frozen(db,study_id,now=None):
         for r in eligible]
     if not data:raise ValueError("empty paired cohort")
     base={"schema":"astroscout-cohort-audit-v1","study":spec,"rows":data,"excluded_comparator_unavailable":len(rows)-len(data),
-          "policies":list(POLICIES),"alpha":.05,"risk_target":.1,"design":"uniform"}
+          "policies":list(POLICIES),"alpha":.05,"risk_target":.1,"design":design}
     seed=secrets.randbits(128)
     base["seed"]=seed
     return {"frozen":base,"digest":policy.digest(base),"seed":seed,"journal":[],"pending":None}
@@ -41,8 +43,8 @@ def replay(session):
         raise ValueError("frozen cohort digest mismatch")
     if "seed" in base and session["seed"]!=base["seed"]:raise ValueError("seed mismatch")
     design=base.get("design","stratified")
-    if design not in ("stratified","uniform"):raise ValueError("unknown design")
-    cls=UniformAudit if design=="uniform" else Audit
+    if design not in ("stratified","uniform","targeted"):raise ValueError("unknown design")
+    cls={"uniform":UniformAudit,"stratified":Audit,"targeted":TargetedAudit}[design]
     a=cls(base["rows"],base["policies"],session["seed"],base["alpha"])
     def check(batch):
         ids=a.next_batch(batch["budget"],batch["mode"])
@@ -57,7 +59,7 @@ def replay(session):
 
 def request(session,budget,mode=None):
     a=replay(session)
-    mode=mode or ("uniform" if isinstance(a,UniformAudit) else "width")
+    mode=mode or ("targeted" if isinstance(a,TargetedAudit) else "uniform" if isinstance(a,UniformAudit) else "width")
     ids=a.next_batch(budget,mode)
     if not ids:return []
     session["pending"]={"budget":budget,"mode":mode,"ids":ids}
@@ -91,6 +93,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest="cmd",required=True)
     f=sub.add_parser("freeze");f.add_argument("--state",type=Path,required=True);f.add_argument("--study-id",required=True)
     f.add_argument("--output",type=Path,required=True)
+    f.add_argument("--design",choices=("targeted","uniform","stratified"),default="targeted")
     r=sub.add_parser("request");r.add_argument("--session",type=Path,required=True);r.add_argument("--budget",type=int,required=True)
     r.add_argument("--output",type=Path,required=True);r.add_argument("--blind-output",type=Path,required=True)
     a=sub.add_parser("resolve");a.add_argument("--session",type=Path,required=True);a.add_argument("--labels",type=Path,required=True)
@@ -98,16 +101,16 @@ def main():
     args=p.parse_args()
     if args.cmd=="freeze":
         with sqlite3.connect((args.state/"state.sqlite3").resolve().as_uri()+"?mode=ro",uri=True) as db:
-            write_new(args.output,frozen(db,args.study_id))
+            write_new(args.output,frozen(db,args.study_id,design=args.design))
         return
     session=json.loads(args.session.read_text(encoding="utf-8"))
     if args.cmd=="request":
-        if args.output.exists() or args.blind_output.exists():raise ValueError("output exists")
+        if args.output.resolve()==args.blind_output.resolve() or args.output.exists() or args.blind_output.exists():raise ValueError("output exists")
         ids=request(session,args.budget)
         if not ids:raise ValueError("no affordable remaining scheduled look")
         write_new(args.output,session);write_new(args.blind_output,ids)
     else:
-        if args.output.exists() or args.certificate.exists():raise ValueError("output exists")
+        if args.output.resolve()==args.certificate.resolve() or args.output.exists() or args.certificate.exists():raise ValueError("output exists")
         result=resolve(session,json.loads(args.labels.read_text(encoding="utf-8")))
         # No authorization; the certificate only describes this frozen cohort.
         write_new(args.output,session)

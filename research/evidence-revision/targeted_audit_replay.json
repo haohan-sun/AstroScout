@@ -1,0 +1,160 @@
+{
+  "cohort": 709,
+  "actual_false_clearance": {
+    "rich_learned": 0.11673151750972763,
+    "physical_learned": 0.11572700296735905,
+    "rich_fixed12": 0.10380622837370242,
+    "physical_conservative": null
+  },
+  "positive_counts": {
+    "rich_learned": 257,
+    "physical_learned": 337,
+    "rich_fixed12": 289,
+    "physical_conservative": 0
+  },
+  "methods": {
+    "targeted": {
+      "violations": 0,
+      "budgets": {
+        "40": {
+          "mean_used": 38.35,
+          "certified_fraction": 0,
+          "mean_positive_coverage": 0.0,
+          "mean_upper": {
+            "rich_learned": 0.5161478599221789,
+            "physical_learned": 0.644807121661721,
+            "rich_fixed12": 0.5240484429065744,
+            "physical_conservative": null
+          }
+        },
+        "80": {
+          "mean_used": 77.2,
+          "certified_fraction": 0,
+          "mean_positive_coverage": 0.0,
+          "mean_upper": {
+            "rich_learned": 0.34844357976653695,
+            "physical_learned": 0.45148367952522256,
+            "rich_fixed12": 0.3759515570934256,
+            "physical_conservative": null
+          }
+        },
+        "160": {
+          "mean_used": 158.1,
+          "certified_fraction": 0,
+          "mean_positive_coverage": 0.0,
+          "mean_upper": {
+            "rich_learned": 0.24571984435797664,
+            "physical_learned": 0.3160237388724036,
+            "rich_fixed12": 0.26591695501730106,
+            "physical_conservative": null
+          }
+        },
+        "320": {
+          "mean_used": 317.85,
+          "certified_fraction": 0,
+          "mean_positive_coverage": 0.0,
+          "mean_upper": {
+            "rich_learned": 0.13813229571984437,
+            "physical_learned": 0.20697329376854598,
+            "rich_fixed12": 0.16366782006920416,
+            "physical_conservative": null
+          }
+        },
+        "480": {
+          "mean_used": 474.95,
+          "certified_fraction": 0,
+          "mean_positive_coverage": 0.0,
+          "mean_upper": {
+            "rich_learned": 0.11673151750972763,
+            "physical_learned": 0.11572700296735905,
+            "rich_fixed12": 0.10380622837370242,
+            "physical_conservative": null
+          }
+        },
+        "709": {
+          "mean_used": 709,
+          "certified_fraction": 0,
+          "mean_positive_coverage": 0.0,
+          "mean_upper": {
+            "rich_learned": 0.11673151750972763,
+            "physical_learned": 0.11572700296735905,
+            "rich_fixed12": 0.10380622837370242,
+            "physical_conservative": null
+          }
+        }
+      }
+    },
+    "uniform": {
+      "violations": 0,
+      "budgets": {
+        "40": {
+          "mean_used": 40,
+          "certified_fraction": 0,
+          "mean_positive_coverage": 0.0,
+          "mean_upper": {
+            "rich_learned": 0.5293774319066148,
+            "physical_learned": 0.44094955489614246,
+            "rich_fixed12": 0.48062283737024225,
+            "physical_conservative": null
+          }
+        },
+        "80": {
+          "mean_used": 80,
+          "certified_fraction": 0,
+          "mean_positive_coverage": 0.0,
+          "mean_upper": {
+            "rich_learned": 0.36673151750972766,
+            "physical_learned": 0.3238872403560831,
+            "rich_fixed12": 0.34411764705882353,
+            "physical_conservative": null
+          }
+        },
+        "160": {
+          "mean_used": 160,
+          "certified_fraction": 0,
+          "mean_positive_coverage": 0.0,
+          "mean_upper": {
+            "rich_learned": 0.2581712062256809,
+            "physical_learned": 0.2433234421364985,
+            "rich_fixed12": 0.24636678200692042,
+            "physical_conservative": null
+          }
+        },
+        "320": {
+          "mean_used": 320,
+          "certified_fraction": 0,
+          "mean_positive_coverage": 0.0,
+          "mean_upper": {
+            "rich_learned": 0.19494163424124514,
+            "physical_learned": 0.18590504451038575,
+            "rich_fixed12": 0.17923875432525951,
+            "physical_conservative": null
+          }
+        },
+        "480": {
+          "mean_used": 480,
+          "certified_fraction": 0,
+          "mean_positive_coverage": 0.0,
+          "mean_upper": {
+            "rich_learned": 0.16459143968871595,
+            "physical_learned": 0.1612759643916914,
+            "rich_fixed12": 0.15017301038062283,
+            "physical_conservative": null
+          }
+        },
+        "709": {
+          "mean_used": 709,
+          "certified_fraction": 0,
+          "mean_positive_coverage": 0.0,
+          "mean_upper": {
+            "rich_learned": 0.11673151750972763,
+            "physical_learned": 0.11572700296735905,
+            "rich_fixed12": 0.10380622837370242,
+            "physical_conservative": null
+          }
+        }
+      }
+    }
+  },
+  "scope": "existing observed catalogue class labels, not actual reportability; randomized retrospective audit only"
+}

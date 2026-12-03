@@ -15,10 +15,12 @@
     "research/sungrazer/observer_geometry_smoke.json": "a13e7af0a251f5ed5eebacad4346133cbac6d63e3cba6dfce6e76d8f3267e33c",
     "research/sungrazer/known_object_smoke.json": "2e172eb02ddeab4c8dc62abbca3e6b42f8bb9a280ae14d958b846ef556acd23e",
     "research/evidence-revision/longitudinal_revision_ablation.json": "6c0f33fb6db958f317a5c38e34fbd612e57e077780f38a570dc5e2ea1a51670c",
-    "research/evidence-revision/scientific_acquisition_replay.json": "8c49e7fcc97e9dbd1f67671ad0a200fe7ca07bddaecbbaed93250610271d353c"
+    "research/evidence-revision/scientific_acquisition_replay.json": "8c49e7fcc97e9dbd1f67671ad0a200fe7ca07bddaecbbaed93250610271d353c",
+    "research/evidence-revision/scientific_value_replay.json": "7c84035b21a8d8a0faaa32a2b4176ebe103a68ef1f5706b101d0a6487ac695f1",
+    "research/evidence-revision/continuous_value_replay.json": "f25890e6ef695ff655b011f3ebdb380ce86b7bde8c96ad6c78975acdba813127"
   },
   "paper_assets": {
-    "main.tex": "26928ccf41a6ac4312db20614cfb924a0e3b4a9a7bd2dd0b215c33aef099549f",
+    "main.tex": "0b0851b2fec9634adee89db8e7bc1fa983c9fd1b4ae5a627d43b986cf22a85ca",
     "figures/meyer_native.png": "81a7108f0d57938c45b0fb448579f3e45fb3f1a196ce127a3acaa962f3183ece",
     "tables/motion_baselines.tex": "7b7a199130aa8dc2a458c2fd5e15b4a67895ca4a54dc89cb9903ae41b5247fbf",
     "tables/transient_baselines.tex": "180fa180ef61466e010b1e615a5eabbe4f1699c4d2890b849fc471bef84d990c",
@@ -60,5 +62,10 @@
     "astroscout/bot_runtime.py": "939b15145bc1c5eec4075d408278304da8e982e6513c139d0c35beb9cc68c5cd",
     "astroscout/scientific_assessment.py": "2767b52b6de4fcec7bfdef210fcfb2eaf7374b63380aae2c01ed7d0777c892f3",
     "scripts/benchmark_scientific_acquisition.py": "834bc84022df50a2f38f06e14b625c22163b061ff6d0ef4e94d21e129bcab2cd"
+  },
+  "diagnostic_value_code_sha256": {
+    "astroscout/scientific_value.py": "88f1420101c4a10c904a368d4f7c7b97cd746504276e69da7e313624a0ab3a39",
+    "scripts/benchmark_scientific_value.py": "5446afb34d8440a1b3d9e051baac3d69c8f2efe5cd2ca959b141c0e770cc35da",
+    "scripts/benchmark_continuous_value.py": "4c1190a2759ff8aadaf98f22928dbd51b3861a0a0071f97ccf2f01cda61bb1a5"
   }
 }

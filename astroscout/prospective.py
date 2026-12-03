@@ -34,8 +34,14 @@ def configure(store,spec,now=None):
                 "reference_endpoint":"independent adjudication of reportability at decision cutoff",
                 "comparator":"preceding scientific assessment without evidence revision; same retrieved evidence"}
     with store.db:
+        active=store.getmeta("prospective_study")
+        if active and active!=spec["study_id"]:
+            other=store.db.execute("SELECT spec FROM prospective_studies WHERE id=?",(active,)).fetchone()
+            if other is None or policy.instant(json.loads(other[0])["end_utc"])>now:
+                raise ValueError("another prospective study is active")
         old=store.db.execute("SELECT spec FROM prospective_studies WHERE id=?",(spec["study_id"],)).fetchone()
         if old:
+            if now>=end:raise ValueError("closed study cannot be reactivated")
             original=json.loads(old[0])
             if any(original[k]!=v for k,v in normalized.items()):
                 raise ValueError("preregistered study cannot be changed")
@@ -113,9 +119,10 @@ def read_decisions(db,study_id):
     if not spec:raise ValueError("unknown study")
     spec=json.loads(spec[0])
     rows=[]
-    for h,raw in db.execute("SELECT digest,payload FROM prospective_decisions WHERE study_id=? ORDER BY oid",(study_id,)):
+    for oid,h,raw in db.execute("SELECT oid,digest,payload FROM prospective_decisions WHERE study_id=? ORDER BY oid",(study_id,)):
         d=json.loads(raw)
-        if policy.digest(d)!=h or d["study_id"]!=study_id or d["code_fingerprint"]!=spec["code_fingerprint"]:
+        if (policy.digest(d)!=h or d["study_id"]!=study_id or d["code_fingerprint"]!=spec["code_fingerprint"]
+            or d["oid"]!=oid or not policy.instant(spec["start_utc"])<=policy.instant(d["decision_utc"])<policy.instant(spec["end_utc"])):
             raise ValueError("invalid decision integrity")
         rows.append(dict(d,decision_id=h))
     return spec,rows

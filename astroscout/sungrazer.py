@@ -167,11 +167,12 @@ def lasco_c3_bleed_mask(frame):
     return binary_dilation(plateau,structure=np.ones((9,5),dtype=bool))
 
 
-def register(frames, *, radii=None):
+def register(frames, *, radii=None, native_field=False):
     ref=frames[0];step=max(1,math.ceil(max(ref.data.shape)/1024))
     yy,xx=np.mgrid[0:ref.data.shape[0]:step,0:ref.data.shape[1]:step].astype(float)
     a,b=ref.world(xx,yy);r=np.hypot(a,b);lo,hi=RADII[ref.camera] if radii is None else radii
-    geom=(r>=lo)&(r<=hi)&np.isfinite(r)
+    geom=(r>=lo)&np.isfinite(r)
+    if not native_field:geom&=r<=hi
     cube=[]
     for f in frames:
         px,py=f.pixel(a,b)
@@ -190,12 +191,13 @@ def score_maps(cube):
         warnings.simplefilter("ignore",RuntimeWarning)
         bg=np.nanmedian(cube,axis=0)
     result=[]
+    count=np.isfinite(cube).sum(axis=0)
     for frame in cube:
-        valid=np.isfinite(frame)&np.isfinite(bg)
+        valid=np.isfinite(frame)&np.isfinite(bg)&(count>=3)
         r=np.where(valid,frame-bg,0.)
         sm=gaussian_filter(r,1)-gaussian_filter(r,4)
         good=binary_erosion(valid,iterations=6,border_value=0)
-        score=np.zeros_like(sm)
+        score=np.full_like(sm,np.nan)
         for y in range(0,sm.shape[0],64):
             for x in range(0,sm.shape[1],64):
                 sl=(slice(y,y+64),slice(x,x+64));v=sm[sl][good[sl]]
@@ -365,6 +367,54 @@ def c2_edge_search(frames, *, peak_cap=3000, pair_cap=150000):
         receipt["gap_proposals"]=len(extra)
     return dict(receipt,state="screened",tracks=candidates)
 
+def native_field_search(frames, *, pair_cap=150000, peak_cap=3000):
+    """Contiguous reference-detector footprint outside conservative inner mask.
+
+    No outer radial limit. Finite-pixel support and known masks are enforced
+    by register/score_maps; unknown instrument masks remain a limitation.
+    Regional thresholds do not impose independent trajectory boundaries.
+    """
+    cube,ref,step=register(frames,native_field=True)
+    maps=score_maps(cube)
+    yy,xx=np.mgrid[:cube.shape[1],:cube.shape[2]]
+    a,b=ref.world(xx*step,yy*step)
+    r=np.hypot(a,b)
+    outer=RADII[ref.camera][1]
+    # Same score map on both sides; use the permissive outer threshold
+    # near the old boundary to avoid masking a crossing trajectory.
+    threshold=np.where(r>=outer*.95,3.5,5.)
+    pts=[];counts=[]
+    for score in maps:
+        valid=np.isfinite(score);clean=np.where(valid,score,-np.inf)
+        y,x=np.where(valid&(score>=threshold)&(clean==maximum_filter(clean,3)))
+        counts.append(len(x));pts.append(np.column_stack((x,y,score[y,x])))
+    t=np.array([(f.t-ref.t)/3600 for f in frames])
+    receipt={"field":"reference_detector_no_outer_radius","inner_mask_arcsec":RADII[ref.camera][0],
+        "reference_frame":ref.name,"analysis_shape":list(cube.shape[1:]),"analysis_step":step,
+        "finite_registered_pixels_per_frame":[int(np.isfinite(z).sum()) for z in cube],
+        "eligible_score_pixels_per_frame":[int(np.isfinite(z).sum()) for z in maps],
+        "peak_counts":counts,"peak_cap":peak_cap,"pair_cap":pair_cap,
+        "max_sampled_radius_arcsec":float(np.max(r[np.any(np.isfinite(maps),axis=0)])) if np.any(np.isfinite(maps)) else None,
+        "calibrated_instrument_mask":False,"search_complete":False,"report_allowed":False}
+    if max(counts,default=0)>peak_cap:
+        return dict(receipt,state="budget_exceeded",reason="peak_cap",tracks=[]),cube
+    pairs=0
+    for i in range(len(pts)-1):
+        dt=t[i+1]-t[i]
+        if 0<dt<=1 and len(pts[i]) and len(pts[i+1]):
+            pairs+=int(cKDTree(pts[i][:,:2]).count_neighbors(cKDTree(pts[i+1][:,:2]),120./step*dt))
+    receipt["seed_pairs"]=pairs
+    if pairs>pair_cap:
+        return dict(receipt,state="budget_exceeded",reason="seed_pair_cap",tracks=[]),cube
+    found=tracks(pts,t,tolerance=3.,max_speed=120./step,min_speed=.7/step)
+    candidates=format_tracks(found,pts,frames,ref,step)
+    for h in candidates:
+        h["search_pass"]="native_field"
+        rr=[math.hypot(o["solar_x_arcsec"],o["solar_y_arcsec"]) for o in h["observations"]]
+        h["crosses_former_outer_boundary"]=min(rr)<outer<max(rr)
+    receipt["proposal_count"]=len(candidates)
+    return dict(receipt,state="bounded_screening",tracks=candidates),cube
+
 def search(paths,camera,*,stack_config=None,beam_search=False):
     paths=list(paths)
     if camera not in INSTRUMENTS or len(paths)>MAX_FRAMES:raise ValueError("invalid camera or frame budget")
@@ -398,13 +448,11 @@ def search(paths,camera,*,stack_config=None,beam_search=False):
             # Retain proposals from both passes: overlap is possible, and
             # proposal counts must not be interpreted as unique objects.
             group["tracks"].extend(edge["tracks"])
+        field,wide=native_field_search(frames)
+        group["native_field_search"]={k:v for k,v in field.items() if k!="tracks"}
+        group["tracks"].extend(field["tracks"])
         if beam_search:
             from .sungrazer_beam import beam_tracks
-            # Single annulus for cross-boundary association; conservative inner
-            # mask still applies. Not a full native instrument mask.
-            if camera=="c2":
-                wide,_,_=register(frames,radii=(2400.,6900.))
-            else:wide=cube
             maps=score_maps(wide)
             bpts=[];counts=[]
             for score in maps:
@@ -426,9 +474,9 @@ def search(paths,camera,*,stack_config=None,beam_search=False):
         if stack_config is not None:
             from .sungrazer_stack import StackBudgetError, shift_and_stack
             try:
-                stack_cube=wide if beam_search and camera=="c2" else cube
+                stack_cube=wide
                 group["stack"]=shift_and_stack(stack_cube,t,stack_config)
-                group["stack"]["field_scope"]="core_plus_edge" if beam_search and camera=="c2" else "core"
+                group["stack"]["field_scope"]="reference_detector_no_outer_radius"
                 for h in group["stack"]["hypotheses"]:
                     h["observations"]=stack_observations(h,frames,ref,step,group["stack"]["reference_hours"],t)
                     h["known_object_check"]="not_run"

@@ -489,3 +489,7 @@ See [independent integration repairs](docs/integration_repairs.md) for bounded s
 The default C2 search now includes a separate bounded weak outer-field pass and an optional-in-budget single-interior-miss linkage pass. The previously observed Meyer replay is recovered on all six labeled exposures; see [method and limitations](docs/sungrazer.md).
 
 Experimental bounded multi-hypothesis motion, quadratic weak-signal stacking and observer-aware geometry are described in [advanced sungrazer research](docs/sungrazer_advanced.md). These are research diagnostics, not a validated automated reporting system.
+
+## Integrated research status
+
+[Full project research summary and evidence inventory](docs/project_research_summary.md), including reference-detector coverage repairs, early-evidence numerical revision and current limitations.

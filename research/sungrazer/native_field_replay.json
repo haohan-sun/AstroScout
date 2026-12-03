@@ -1,0 +1,560 @@
+{
+  "meyer": {
+    "field": {
+      "field": "reference_detector_no_outer_radius",
+      "inner_mask_arcsec": 2400,
+      "reference_frame": "23908366.fts",
+      "analysis_shape": [
+        1024,
+        1024
+      ],
+      "analysis_step": 1,
+      "finite_registered_pixels_per_frame": [
+        920034,
+        920034,
+        920034,
+        920034,
+        920034,
+        918752,
+        918752,
+        918752,
+        918752,
+        918752,
+        918752,
+        918752,
+        918752,
+        918752,
+        918752,
+        918752
+      ],
+      "eligible_score_pixels_per_frame": [
+        888700,
+        888700,
+        888700,
+        888700,
+        888700,
+        887432,
+        887432,
+        887432,
+        887432,
+        887432,
+        887432,
+        887432,
+        887432,
+        887432,
+        887432,
+        887432
+      ],
+      "peak_counts": [
+        350,
+        412,
+        490,
+        423,
+        413,
+        378,
+        479,
+        431,
+        356,
+        382,
+        437,
+        464,
+        422,
+        417,
+        405,
+        447
+      ],
+      "peak_cap": 3000,
+      "pair_cap": 150000,
+      "max_sampled_radius_arcsec": 8560.199112786477,
+      "calibrated_instrument_mask": false,
+      "search_complete": false,
+      "report_allowed": false,
+      "seed_pairs": 10216,
+      "proposal_count": 17,
+      "state": "bounded_screening"
+    },
+    "best_matches": {
+      "core": 0,
+      "c2_edge_weak": 6,
+      "c2_edge_gap": 0,
+      "native_field": 6
+    },
+    "proposal_counts": {
+      "core": 3,
+      "c2_edge_weak": 4,
+      "c2_edge_gap": 2,
+      "native_field": 17
+    },
+    "elapsed_seconds": 17.48132700000133,
+    "frames": [
+      {
+        "name": "23908366.fts",
+        "sha256": "c0c8f74f9ce049e27017dfaf576c1fa500c026153eca535442cd7096d7188ee0",
+        "utc": "2026-12-02T13:36:50.600000+00:00"
+      },
+      {
+        "name": "23908367.fts",
+        "sha256": "248a86182456dc0c69f7355f4ecdb4c8cb17b272ff2b8919b7c353e6269c17ef",
+        "utc": "2026-12-02T13:48:35.700000+00:00"
+      },
+      {
+        "name": "23908383.fts",
+        "sha256": "154bd293fbfdc40575ffd2c4e6e8d6ffa9aff847bc686201454be30e25757699",
+        "utc": "2026-12-02T14:00:46.100000+00:00"
+      },
+      {
+        "name": "23908384.fts",
+        "sha256": "472176e09e404f1d3bdbf86646cf2f82cacd87eca6ea7cb9e66899c89092aa9c",
+        "utc": "2026-12-02T14:12:36+00:00"
+      },
+      {
+        "name": "23908385.fts",
+        "sha256": "5d3f91608cff37db3210ce089747839ccd8fe922b637a1e6bf836296bba002e4",
+        "utc": "2026-12-02T14:24:46+00:00"
+      },
+      {
+        "name": "23908386.fts",
+        "sha256": "ca5207e6cddd1da9cc1dc71057ece6a13b05833cc610a6eac2e835c281e032fd",
+        "utc": "2026-12-02T14:36:35.800000+00:00"
+      },
+      {
+        "name": "23908387.fts",
+        "sha256": "6aff5af10a1b001cc4c1fda8a2128ebcb21e9fbe8a716e3a890b7886682edd98",
+        "utc": "2026-12-02T14:48:46+00:00"
+      },
+      {
+        "name": "23908388.fts",
+        "sha256": "105ed8150bdcb6c252cbf1d9391508a144bf99c3a36f374e9d8225ebf2d64228",
+        "utc": "2026-12-02T15:00:35.200000+00:00"
+      },
+      {
+        "name": "23908389.fts",
+        "sha256": "44e2ccc21d18b549ae8f5117902165bcd9b8d47202d9174fbb1f79fce400b0e5",
+        "utc": "2026-12-02T15:12:46.400000+00:00"
+      },
+      {
+        "name": "23908390.fts",
+        "sha256": "d49a3c7048028c027996076b6424e4d9f3b5cbe46fb923e89deee0791586c1e4",
+        "utc": "2026-12-02T15:24:35.700000+00:00"
+      },
+      {
+        "name": "23908391.fts",
+        "sha256": "9a10d41c96efa10e2b633b7b1f293399da968ca64a2f53d767c5a727247b959c",
+        "utc": "2026-12-02T15:36:46.100000+00:00"
+      },
+      {
+        "name": "23908392.fts",
+        "sha256": "6d569306b78585f7725c26c39317ba3eeb73f46371697853af317520ff9d4565",
+        "utc": "2026-12-02T15:48:35.200000+00:00"
+      },
+      {
+        "name": "23908393.fts",
+        "sha256": "cf788e0e6b266aafe53951e09ce4b1205497fca57d7bf09ad84af0a515f5c554",
+        "utc": "2026-12-02T16:00:46+00:00"
+      },
+      {
+        "name": "23908394.fts",
+        "sha256": "5d6e6d5a10be6313657e5e0ce03f8663f84e3c009df90cc0e14b30967b8738c0",
+        "utc": "2026-12-02T16:12:36.400000+00:00"
+      },
+      {
+        "name": "23908395.fts",
+        "sha256": "a38d95f2fd45e20c4750fd4269f1e2f94674f5e1a70932b7919454f73ec615fb",
+        "utc": "2026-12-02T16:24:46+00:00"
+      },
+      {
+        "name": "23908396.fts",
+        "sha256": "7710e69fe6cfa22618130de912e073ed6686408e30a03ec883a4519c492aa12a",
+        "utc": "2026-12-02T16:36:35.400000+00:00"
+      }
+    ]
+  },
+  "c3": {
+    "groups": [
+      {
+        "field": {
+          "field": "reference_detector_no_outer_radius",
+          "inner_mask_arcsec": 4200,
+          "reference_frame": "33896922.fts",
+          "analysis_shape": [
+            1024,
+            1024
+          ],
+          "analysis_step": 1,
+          "finite_registered_pixels_per_frame": [
+            1029974,
+            1028581,
+            1028592,
+            1028592,
+            1028591,
+            1028592,
+            1028592,
+            1028591
+          ],
+          "eligible_score_pixels_per_frame": [
+            1000709,
+            1001057,
+            1001080,
+            1001080,
+            1001079,
+            1001080,
+            1001080,
+            1001079
+          ],
+          "peak_counts": [
+            1289,
+            1168,
+            1245,
+            1279,
+            1223,
+            1204,
+            1290,
+            1215
+          ],
+          "peak_cap": 3000,
+          "pair_cap": 150000,
+          "max_sampled_radius_arcsec": 41094.19844990288,
+          "calibrated_instrument_mask": false,
+          "search_complete": false,
+          "report_allowed": false,
+          "seed_pairs": 75196,
+          "proposal_count": 500,
+          "state": "bounded_screening"
+        },
+        "frames": [
+          {
+            "name": "33896922.fts",
+            "sha256": "680390889369dc17c95f491631326fd1d0d5d4cf36e50c420fc2d3785831d8e7",
+            "utc": "2026-12-02T22:06:34.400000+00:00"
+          },
+          {
+            "name": "33896923.fts",
+            "sha256": "30a892ffd42bce435f1175b4fd259ba3133858a65bea4092cc5bfd7cb3e46d58",
+            "utc": "2026-12-02T22:18:20.300000+00:00"
+          },
+          {
+            "name": "33896924.fts",
+            "sha256": "ba73547a08231ac00a8f3aa1c085e839d913518d1be736b436588e3ab44b56b8",
+            "utc": "2026-12-02T22:30:34.200000+00:00"
+          },
+          {
+            "name": "33896927.fts",
+            "sha256": "13ae64abdbd7259cb6245478d8dac8962ac0cf1b3ad6d93f04133f0a2081c71a",
+            "utc": "2026-12-02T22:54:37.400000+00:00"
+          },
+          {
+            "name": "33896935.fts",
+            "sha256": "2f204f69718a7736dda3199dfc82b895a46ae6bc8a19dfc828622fd78bbf30f0",
+            "utc": "2026-12-02T23:18:34.400000+00:00"
+          },
+          {
+            "name": "33896936.fts",
+            "sha256": "13bfa0696f1b4858d453c4d4c92dcef154b1193974b73ed027235cf0afba36fa",
+            "utc": "2026-12-02T23:30:19.300000+00:00"
+          },
+          {
+            "name": "33896937.fts",
+            "sha256": "e0aac35586ebff943eb1586a9ca4106337e037829118cfd0f81e286ccd678412",
+            "utc": "2026-12-02T23:42:34.500000+00:00"
+          },
+          {
+            "name": "33896938.fts",
+            "sha256": "777b00af6ebbb27c5d1d0960252e304c9987996deab68f96ff5fec392e76e850",
+            "utc": "2026-12-02T23:54:20.900000+00:00"
+          }
+        ]
+      }
+    ],
+    "rejected": [
+      {
+        "group": "('c3', (1024, 1024), 'Clear', 'Clear', 'TRUE')",
+        "reason": "duplicate exposure",
+        "excluded": [
+          {
+            "name": "33896928.fts",
+            "sha256": "44c94096c7ba1f27d80d683244ac966ec3cd496e3427adb14bde642a134b6eef",
+            "utc": "2026-12-02T23:06:19+00:00"
+          },
+          {
+            "name": "33896934.fts",
+            "sha256": "e701eaf3083c4418d8b0b4508a090b6905e83e97d2dfcfca128afe5a2c935fed",
+            "utc": "2026-12-02T23:06:19+00:00"
+          }
+        ]
+      },
+      {
+        "group": "('c3', (512, 512), 'Blue', 'Clear', 'TRUE')",
+        "reason": "insufficient compatible frames",
+        "frames": 1
+      },
+      {
+        "group": "('c3', (512, 512), 'Orange', 'Clear', 'TRUE')",
+        "reason": "insufficient compatible frames",
+        "frames": 1
+      }
+    ],
+    "seconds": 13.728112800003146
+  },
+  "ccor1": {
+    "groups": [
+      {
+        "field": {
+          "field": "reference_detector_no_outer_radius",
+          "inner_mask_arcsec": 4600,
+          "reference_frame": "CCOR1_1B_20261203T004525_V00_NC.fits",
+          "analysis_shape": [
+            960,
+            1024
+          ],
+          "analysis_step": 2,
+          "finite_registered_pixels_per_frame": [
+            832795,
+            832731,
+            832371,
+            832756,
+            832582,
+            832392,
+            832538,
+            832502,
+            832775,
+            832372,
+            832384,
+            832537
+          ],
+          "eligible_score_pixels_per_frame": [
+            803880,
+            804313,
+            804315,
+            804241,
+            804295,
+            804301,
+            804349,
+            804347,
+            804294,
+            804325,
+            804285,
+            804299
+          ],
+          "peak_counts": [
+            983,
+            1060,
+            1169,
+            1166,
+            1202,
+            1176,
+            1138,
+            1155,
+            1172,
+            1201,
+            1196,
+            1244
+          ],
+          "peak_cap": 3000,
+          "pair_cap": 150000,
+          "max_sampled_radius_arcsec": 21977.75122239065,
+          "calibrated_instrument_mask": false,
+          "search_complete": false,
+          "report_allowed": false,
+          "seed_pairs": 40922,
+          "proposal_count": 769,
+          "state": "bounded_screening"
+        },
+        "frames": [
+          {
+            "name": "CCOR1_1B_20261203T004525_V00_NC.fits",
+            "sha256": "8358a5cf3dd4a782dcd7989d8c3de42a662806f16898ae8b17789d4b02793b61",
+            "utc": "2026-12-03T00:45:39.743000+00:00"
+          },
+          {
+            "name": "CCOR1_1B_20261203T010025_V00_NC.fits",
+            "sha256": "1045eb4dcacb33c21787a03c78254f07bee749ff5d15bc53ef52596b9e94f673",
+            "utc": "2026-12-03T01:00:39.716000+00:00"
+          },
+          {
+            "name": "CCOR1_1B_20261203T011525_V00_NC.fits",
+            "sha256": "9f78d41c236c3e82c078c31610d621dcaceed7253b794c805dd50a17fcb3c6bb",
+            "utc": "2026-12-03T01:15:39.746000+00:00"
+          },
+          {
+            "name": "CCOR1_1B_20261203T013025_V00_NC.fits",
+            "sha256": "1d21dd0f2d0932ef1d76b84d782b03d82c6ad0eb1bd8d433f3f5b324841b1cf1",
+            "utc": "2026-12-03T01:30:39.728000+00:00"
+          },
+          {
+            "name": "CCOR1_1B_20261203T014525_V00_NC.fits",
+            "sha256": "5202cc59e77fc8e32789f9be94b79416f23fd0d9983c8d7313a231a86b873324",
+            "utc": "2026-12-03T01:45:39.721000+00:00"
+          },
+          {
+            "name": "CCOR1_1B_20261203T020025_V00_NC.fits",
+            "sha256": "9e044da3d35d8f0fa33ab3fd8f018edc02c7b3da47eb085e45d8b43fe9678873",
+            "utc": "2026-12-03T02:00:39.665000+00:00"
+          },
+          {
+            "name": "CCOR1_1B_20261203T021525_V00_NC.fits",
+            "sha256": "e28cff0dd84ca74810f7197c3ee23c5d36b7f80a14e87fb2bd6d0b5650861eda",
+            "utc": "2026-12-03T02:15:39.667000+00:00"
+          },
+          {
+            "name": "CCOR1_1B_20261203T023025_V00_NC.fits",
+            "sha256": "15c0562bc45a50a5fc6f3c505645ea7267fc9dd8cda9de83ec7e9bcd500e9cf1",
+            "utc": "2026-12-03T02:30:39.708000+00:00"
+          },
+          {
+            "name": "CCOR1_1B_20261203T024525_V00_NC.fits",
+            "sha256": "242189128770c55ff56d438c9f3bfc945a24d198cd150448f41c2138a0df5350",
+            "utc": "2026-12-03T02:45:39.738000+00:00"
+          },
+          {
+            "name": "CCOR1_1B_20261203T030025_V00_NC.fits",
+            "sha256": "685b1fc46545634bd783035b3b2a43953033a6192c1fab4a6585b9b3833e3bde",
+            "utc": "2026-12-03T03:00:39.710000+00:00"
+          },
+          {
+            "name": "CCOR1_1B_20261203T031525_V00_NC.fits",
+            "sha256": "dcb3a7adc3f5a212ebaa8740f5353a6cb3f9dcce94d9edeca835a1eb031018af",
+            "utc": "2026-12-03T03:15:39.722000+00:00"
+          },
+          {
+            "name": "CCOR1_1B_20261203T033025_V00_NC.fits",
+            "sha256": "95158a0d24d6bf75b500e3427f4278b2212cc0bc4b152d8995ee80bd67c92f24",
+            "utc": "2026-12-03T03:30:39.666000+00:00"
+          }
+        ]
+      }
+    ],
+    "rejected": [],
+    "seconds": 21.845994000002975
+  },
+  "ccor2": {
+    "groups": [
+      {
+        "field": {
+          "field": "reference_detector_no_outer_radius",
+          "inner_mask_arcsec": 3800,
+          "reference_frame": "CCOR2_1A_20261203T004514_V00_NC.fits",
+          "analysis_shape": [
+            960,
+            1024
+          ],
+          "analysis_step": 2,
+          "finite_registered_pixels_per_frame": [
+            859567,
+            859904,
+            859534,
+            859634,
+            860213,
+            859657,
+            859736,
+            859348,
+            859560,
+            859580,
+            859641,
+            859566
+          ],
+          "eligible_score_pixels_per_frame": [
+            835514,
+            836186,
+            835857,
+            835908,
+            836344,
+            835856,
+            835960,
+            835645,
+            835894,
+            835928,
+            836048,
+            836033
+          ],
+          "peak_counts": [
+            1634,
+            1795,
+            1491,
+            1691,
+            1987,
+            1764,
+            1799,
+            1791,
+            1580,
+            1497,
+            1460,
+            1498
+          ],
+          "peak_cap": 3000,
+          "pair_cap": 150000,
+          "max_sampled_radius_arcsec": 27211.43925911802,
+          "calibrated_instrument_mask": false,
+          "search_complete": false,
+          "report_allowed": false,
+          "seed_pairs": 79283,
+          "proposal_count": 755,
+          "state": "bounded_screening"
+        },
+        "frames": [
+          {
+            "name": "CCOR2_1A_20261203T004514_V00_NC.fits",
+            "sha256": "82c128c04d81d68cf0372866a701c3a5d509fae2d1949fe160f626e7904a9429",
+            "utc": "2026-12-03T00:45:28.910000+00:00"
+          },
+          {
+            "name": "CCOR2_1A_20261203T010014_V00_NC.fits",
+            "sha256": "7fcc0d5dd8720c92269bbc9c6a5011b719b6eee75813c84571a2a4ed1bad1e2f",
+            "utc": "2026-12-03T01:00:28.869000+00:00"
+          },
+          {
+            "name": "CCOR2_1A_20261203T011514_V00_NC.fits",
+            "sha256": "b6f3369eb4821b7d77acec87b3810b7a89d0a938e19ecc00b7e609bf65bd6763",
+            "utc": "2026-12-03T01:15:28.868000+00:00"
+          },
+          {
+            "name": "CCOR2_1A_20261203T013014_V00_NC.fits",
+            "sha256": "d9d0f48c6efad7c92758caddc8ea0e5071424f81e65a614a0193dfcdccbd205e",
+            "utc": "2026-12-03T01:30:28.855000+00:00"
+          },
+          {
+            "name": "CCOR2_1A_20261203T014514_V00_NC.fits",
+            "sha256": "d0952d86840419e37d20a84390280279eef40746ebcb80b30df8218945c098cc",
+            "utc": "2026-12-03T01:45:28.848000+00:00"
+          },
+          {
+            "name": "CCOR2_1A_20261203T020014_V00_NC.fits",
+            "sha256": "74fb5f89a2b5170ecb6a9da6deb8a00765f5d5ae4d508c6c372b2ce0411b84b1",
+            "utc": "2026-12-03T02:00:28.858000+00:00"
+          },
+          {
+            "name": "CCOR2_1A_20261203T021514_V00_NC.fits",
+            "sha256": "e9dde23f265e9ffa684470a6a3b0a1be4f08429162ea8e019a52d1b63eab851c",
+            "utc": "2026-12-03T02:15:28.864000+00:00"
+          },
+          {
+            "name": "CCOR2_1A_20261203T023014_V00_NC.fits",
+            "sha256": "5b321e2b3cae6416240450d7a797eea79edf6f72185807be86724c44884ad384",
+            "utc": "2026-12-03T02:30:28.848000+00:00"
+          },
+          {
+            "name": "CCOR2_1A_20261203T024514_V00_NC.fits",
+            "sha256": "5c47b7b23fbf267728ce05355bfa333387f8e88b83f7a8885a53ac52ae5a9705",
+            "utc": "2026-12-03T02:45:28.845000+00:00"
+          },
+          {
+            "name": "CCOR2_1A_20261203T030014_V00_NC.fits",
+            "sha256": "38a6931e1d2b692666239255c4f01507fb2477aeb885746cfc34580072e06bf2",
+            "utc": "2026-12-03T03:00:28.927000+00:00"
+          },
+          {
+            "name": "CCOR2_1A_20261203T031514_V00_NC.fits",
+            "sha256": "3dbbedd62159b322142d8bc0cc6442bc6c3702f9309ea5ca21caa621175f6096",
+            "utc": "2026-12-03T03:15:28.885000+00:00"
+          },
+          {
+            "name": "CCOR2_1A_20261203T033014_V00_NC.fits",
+            "sha256": "daaac3ea0067f96d16a1673de167b38711aca9905d8a6eaad2f5b9d10cdb3f4f",
+            "utc": "2026-12-03T03:30:28.882000+00:00"
+          }
+        ]
+      }
+    ],
+    "rejected": [],
+    "seconds": 25.34364929998992
+  }
+}

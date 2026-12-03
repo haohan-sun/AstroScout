@@ -134,3 +134,7 @@ weak search with bounded velocity/acceleration templates, and known-object
 checks. The report gate remains closed for all hypotheses.
 
 See [advanced motion and observer geometry](sungrazer_advanced.md) for optional beam, acceleration, catalogue and cross-camera checks and their limitations.
+
+## Reference-detector coverage revision
+
+All four cameras now run a default additional continuous reference-detector search without a fixed outer radius. It records eligible pixel counts, inner mask, footprint, budget limits and cross-former-boundary track flags. Reference footprint, unknown instrument masks and edge erosion remain limitations. See the [project research summary](project_research_summary.md) and research/sungrazer/native_field_replay.json. The optional beam/stack now share the expanded grid; their earlier measured replay results describe their original field. No claim of full physical instrument coverage.

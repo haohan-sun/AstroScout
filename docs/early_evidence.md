@@ -108,3 +108,7 @@ photometry, actual survey completeness and temporally isolated validation.
 Final public controls: 8/8 retrieved, 7/8 with eligible history, 6 strong full-persistence contrasts, 1 strong 20%-persistence contrasts. These are model contrasts, not classification success counts. A FITS standard-format warning was recorded during packet parsing; native astrometric/mask clearance is not implied.
 
 Local regression: 251 tests and 11 subtests passed with PyTorch 2.12.0+cu130, CUDA available.
+
+## Numerical revision (2026-12-03)
+
+The original 128 equal-mass quadrature nodes may miss rare anchor-amplitude tails that dominate persistent-model marginal likelihood. Signed observations now use the exact truncated Gaussian integral, censored observations use mode-centered log-domain numerical integration. See tests/test_final_repairs.py. Old simulation and packet replay results are v1 provenance and must be recomputed before using as v2 quantitative results. This change does not establish astrophysical calibration or novelty.

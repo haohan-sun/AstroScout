@@ -239,7 +239,10 @@ class Store:
         # negatives. Restrict to same survey and the most recent 1000 cohorts.
         rows=self.db.execute(
             "SELECT c.mask FROM acquisition_cohorts c JOIN targets t ON t.alias=c.alias "
-            "WHERE c.alias!=? AND lower(t.survey)=lower(?) ORDER BY c.time DESC,c.alias,c.version LIMIT 1000",
+            "WHERE c.alias!=? AND lower(t.survey)=lower(?) AND NOT EXISTS ("
+            "SELECT 1 FROM acquisition_cohorts e WHERE e.alias=c.alias AND "
+            "(e.time<c.time OR (e.time=c.time AND e.version<c.version))) "
+            "ORDER BY c.time DESC,c.alias,c.version LIMIT 1000",
             (exclude_alias,survey)).fetchall()
         return [m for m, in reversed(rows)]
 
@@ -663,6 +666,8 @@ def main(argv=None):
         p.error("experimental acquisition budget requires live mode and 0..100 tokens")
     if not 1<=a.limit<=100 or not 1<=a.rounds<=5 or a.interval<30:
         p.error("invalid runtime budget")
+    if a.study_config and a.acquisition_budget is not None:
+        p.error("experimental acquisition treatment is not bound to the prospective study; use default review")
     if a.study_config and (not a.live or not a.checkpoint_dir):
         p.error("prospective study requires live mode and verified durable checkpoints")
     if a.archive_remote and (not a.live or not a.checkpoint_dir):
@@ -704,6 +709,11 @@ def main(argv=None):
                 from .prospective import configure
                 configure(store,review.read(a.study_config))
                 advance()
+            if a.live and store.getmeta("prospective_study") and a.acquisition_budget is not None:
+                from .prospective import active_spec
+                spec=active_spec(store)
+                if datetime.fromisoformat(spec["end_utc"].replace("Z","+00:00")).timestamp()>now():
+                    p.error("registered prospective study requires the default review treatment")
             if a.live and store.getmeta("prospective_study") and not advance:
                 p.error("active prospective study requires verified durable checkpoints")
             while not stop:

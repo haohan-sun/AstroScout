@@ -1,0 +1,41 @@
+{
+  "trace_sha256": {
+    "labels.json": "23dd5d70a89ee04bf6ad89e34f76885391c8e1116fdff633b3c5ab46854cd563",
+    "observations.csv": "e2859f154e635f74ba247df9e2b79ce4398c3b50792ef78dee9480fc8d192075"
+  },
+  "groups": {
+    "known_sn_before_report": {
+      "objects": 80,
+      "rows": 190,
+      "two_quality_nights": 23,
+      "same_band_pair": 20,
+      "trend_supported": 1,
+      "conflicted": 0,
+      "no_rows_at_cutoff": 5,
+      "leave_one_night_out_robust": 0
+    },
+    "unlabeled_background_full_window": {
+      "objects": 108,
+      "rows": 114,
+      "two_quality_nights": 0,
+      "same_band_pair": 0,
+      "trend_supported": 0,
+      "conflicted": 0,
+      "no_rows_at_cutoff": 0,
+      "leave_one_night_out_robust": 0
+    },
+    "known_sn_full_window": {
+      "objects": 80,
+      "rows": 745,
+      "two_quality_nights": 76,
+      "same_band_pair": 74,
+      "trend_supported": 15,
+      "conflicted": 0,
+      "no_rows_at_cutoff": 0,
+      "leave_one_night_out_robust": 5
+    }
+  },
+  "objects": 188,
+  "rows": 859,
+  "scope": "retrospective positive-enriched public trace; observation time, not alert availability; unlabeled background not negatives; witness support, not discovery recall"
+}

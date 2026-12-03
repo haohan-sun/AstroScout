@@ -11,6 +11,7 @@ from pathlib import Path
 from collections import Counter
 from astroscout.acquisition import TASKS,BITS,Planner,fit_cohorts,model_selection
 from scripts.benchmark_acquisition import BUDGETS,evaluation
+from astroscout.robust_acquisition import build,recent
 
 def read_cohorts(db,survey):
     rows=db.execute(
@@ -40,7 +41,8 @@ def evaluate(cohorts,min_train=30,min_test=10):
     models={"fixed":(independent,"fixed"),"cheap":(independent,"cheap"),
             "greedy":(independent,"greedy"),"success_cost":(independent,"success_cost"),
             "independent_exact":(independent,"exact"),"joint_greedy":(joint,"greedy"),
-            "joint_exact":(joint,"exact"),"selected_exact":(selected,"exact")}
+            "joint_exact":(joint,"exact"),"selected_exact":(selected,"exact"),
+            "robust":(build(train)[0],"exact"),"recent_selected":(recent(train),"exact")}
     histogram=Counter(test)
     truth=[histogram[m]/len(test) for m in range(64)]
     metrics={}

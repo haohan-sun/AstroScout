@@ -465,7 +465,7 @@ def xmo_review(row,folder,prior,image_archive=None,egress=None,milliquas=None):
             "decision":{"grade":"C","report_allowed":False,"decision":"xmo_followup","archive_disposition":target.get("current_report_disposition")}}
 
 def tick(store,archive,*,live=False,discover=False,limit=10,rounds=2,advisor=False,
-         observers=None,adapter=None,wall_seconds=900,report_config=None,xmo_root=None,xmo_egress=None,acquisition_budget=None):
+         observers=None,adapter=None,wall_seconds=900,report_config=None,xmo_root=None,xmo_egress=None,acquisition_budget=None,acquisition_robust=False):
     deadline=time.monotonic()+wall_seconds
     store.import_archive(archive)
     if not live:
@@ -511,7 +511,8 @@ def tick(store,archive,*,live=False,discover=False,limit=10,rounds=2,advisor=Fal
                 result=review.review_one(row,archive/row["folder"],adapter,rounds=rounds,
                     advisor=review.api_advisor if advisor else None,prior=prior,checkpoint=checkpoint,
                     repair_stats=store.repair_stats(alias),acquisition_budget=acquisition_budget,
-                    acquisition_cohorts=store.acquisition_cohorts(alias,row['survey']) if acquisition_budget is not None else None)
+                    acquisition_cohorts=store.acquisition_cohorts(alias,row['survey']) if acquisition_budget is not None else None,
+                    acquisition_robust=acquisition_robust)
             else:
                 result=xmo_review(row,archive/row["folder"],prior,image_archive,xmo_egress,local_milliquas)
             if report_config and result.get("decision",{}).get("report_allowed") and not result.get("pending"):
@@ -559,6 +560,7 @@ def main(argv=None):
     p.add_argument("--train-trace",type=Path,help="Optional frozen labeled replay trace for weekly shadow-candidate training")
     p.add_argument("--limit",type=int,default=10)
     p.add_argument("--rounds",type=int,default=2)
+    p.add_argument("--acquisition-robust",action="store_true",help="Experimental conditional ambiguity planner; requires acquisition budget")
     p.add_argument("--acquisition-budget",type=int,help="Experimental per-target evidence cost tokens (excludes mandatory sync)")
     p.add_argument("--interval",type=int,default=60)
     p.add_argument("--rubin-observer",default="X05")
@@ -566,6 +568,8 @@ def main(argv=None):
     a=p.parse_args(argv)
     if a.state.resolve().is_relative_to(a.archive.resolve()):
         p.error("state must be outside private archive")
+    if a.acquisition_robust and a.acquisition_budget is None:
+        p.error('robust acquisition requires --acquisition-budget')
     if a.acquisition_budget is not None and (not a.live or not 0<=a.acquisition_budget<=100):
         p.error("experimental acquisition budget requires live mode and 0..100 tokens")
     if not 1<=a.limit<=100 or not 1<=a.rounds<=5 or a.interval<30:
@@ -625,7 +629,7 @@ def main(argv=None):
                         raise
                 summary=tick(store,a.archive,live=a.live,discover=a.discover,limit=a.limit,
                     rounds=a.rounds,advisor=a.advisor,observers={"rubin":a.rubin_observer,"ztf":a.ztf_observer},
-                    report_config=report_config,xmo_root=a.xmo_root,xmo_egress=xmo_egress,acquisition_budget=a.acquisition_budget)
+                    report_config=report_config,xmo_root=a.xmo_root,xmo_egress=xmo_egress,acquisition_budget=a.acquisition_budget,acquisition_robust=a.acquisition_robust)
                 # Preserve cycle state before any remote publication.
                 if advance:
                     advance()

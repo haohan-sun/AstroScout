@@ -1,0 +1,185 @@
+{
+  "protocol": "12 seeded prequential streams, 128 warmup cohorts, 6 blocks of 32 new full observations, scoring before block update",
+  "seeds": 12,
+  "warmup": 128,
+  "block_size": 32,
+  "blocks": {
+    "stable": {
+      "8": {
+        "global_selected": 2.9,
+        "global_independent": 2.9,
+        "recent_selected": 2.8916666666666666,
+        "robust": 2.8916666666666666
+      },
+      "12": {
+        "global_selected": 4.895,
+        "global_independent": 4.895,
+        "recent_selected": 4.88875,
+        "robust": 4.88875
+      },
+      "16": {
+        "global_selected": 5.62,
+        "global_independent": 5.62,
+        "recent_selected": 5.605416666666667,
+        "robust": 5.605416666666667
+      }
+    },
+    "complementary": {
+      "8": {
+        "global_selected": 2.12,
+        "global_independent": 2.12,
+        "recent_selected": 2.10414,
+        "robust": 2.1225
+      },
+      "12": {
+        "global_selected": 4.245800000000001,
+        "global_independent": 4.245800000000001,
+        "recent_selected": 4.245532250000001,
+        "robust": 4.245800000000001
+      },
+      "16": {
+        "global_selected": 4.754300000000001,
+        "global_independent": 4.754300000000001,
+        "recent_selected": 4.7505512,
+        "robust": 4.754300000000001
+      }
+    },
+    "common": {
+      "8": {
+        "global_selected": 2.6158737499999996,
+        "global_independent": 2.6149999999999998,
+        "recent_selected": 2.6206391666666664,
+        "robust": 2.621002083333333
+      },
+      "12": {
+        "global_selected": 4.861199999999999,
+        "global_independent": 4.861199999999999,
+        "recent_selected": 4.777551249999999,
+        "robust": 4.816649791666666
+      },
+      "16": {
+        "global_selected": 5.4813965,
+        "global_independent": 5.4814,
+        "recent_selected": 5.4498725,
+        "robust": 5.470854666666667
+      }
+    },
+    "common_repeated": {
+      "8": {
+        "global_selected": 2.6149999999999998,
+        "global_independent": 2.6149999999999998,
+        "recent_selected": 2.598473333333333,
+        "robust": 2.6009974999999996
+      },
+      "12": {
+        "global_selected": 4.861199999999999,
+        "global_independent": 4.861199999999999,
+        "recent_selected": 4.846990916666666,
+        "robust": 4.858380499999999
+      },
+      "16": {
+        "global_selected": 5.481268041666667,
+        "global_independent": 5.4814,
+        "recent_selected": 5.437843541666666,
+        "robust": 5.4516335
+      }
+    },
+    "reverse": {
+      "8": {
+        "global_selected": 2.0141000000000004,
+        "global_independent": 2.075,
+        "recent_selected": 1.8598500000000002,
+        "robust": 1.9490166666666668
+      },
+      "12": {
+        "global_selected": 3.4882900000000006,
+        "global_independent": 3.4885000000000006,
+        "recent_selected": 3.4096750000000005,
+        "robust": 3.4429650000000005
+      },
+      "16": {
+        "global_selected": 4.119420833333334,
+        "global_independent": 4.120500000000001,
+        "recent_selected": 4.008940416666667,
+        "robust": 4.078297500000001
+      }
+    },
+    "return": {
+      "8": {
+        "global_selected": 2.272745,
+        "global_independent": 2.12,
+        "recent_selected": 2.1493633333333335,
+        "robust": 2.1784525
+      },
+      "12": {
+        "global_selected": 4.245373250000001,
+        "global_independent": 4.245800000000001,
+        "recent_selected": 3.9032716666666674,
+        "robust": 4.085952250000001
+      },
+      "16": {
+        "global_selected": 4.891576550000001,
+        "global_independent": 4.754300000000001,
+        "recent_selected": 4.576807883333334,
+        "robust": 4.780683300000001
+      }
+    }
+  },
+  "summary": {
+    "8": {
+      "global_selected": {
+        "mean_across_blocks": 2.422953125,
+        "worst_block_mean": 2.0141000000000004
+      },
+      "global_independent": {
+        "mean_across_blocks": 2.4074999999999998,
+        "worst_block_mean": 2.075
+      },
+      "recent_selected": {
+        "mean_across_blocks": 2.3706887500000002,
+        "worst_block_mean": 1.8598500000000002
+      },
+      "robust": {
+        "mean_across_blocks": 2.393939236111111,
+        "worst_block_mean": 1.9490166666666668
+      }
+    },
+    "12": {
+      "global_selected": {
+        "mean_across_blocks": 4.432810541666667,
+        "worst_block_mean": 3.4882900000000006
+      },
+      "global_independent": {
+        "mean_across_blocks": 4.432916666666666,
+        "worst_block_mean": 3.4885000000000006
+      },
+      "recent_selected": {
+        "mean_across_blocks": 4.3452951805555555,
+        "worst_block_mean": 3.4096750000000005
+      },
+      "robust": {
+        "mean_across_blocks": 4.389749590277778,
+        "worst_block_mean": 3.4429650000000005
+      }
+    },
+    "16": {
+      "global_selected": {
+        "mean_across_blocks": 5.057993654166667,
+        "worst_block_mean": 4.119420833333334
+      },
+      "global_independent": {
+        "mean_across_blocks": 5.035316666666667,
+        "worst_block_mean": 4.120500000000001
+      },
+      "recent_selected": {
+        "mean_across_blocks": 4.9715720347222225,
+        "worst_block_mean": 4.008940416666667
+      },
+      "robust": {
+        "mean_across_blocks": 5.023530938888889,
+        "worst_block_mean": 4.078297500000001
+      }
+    }
+  },
+  "scope": "synthetic outcome distributions, heuristic utility, fixed cost tokens; not a real-sky benchmark"
+}

@@ -79,6 +79,7 @@ def audit(row,snapshot,results,version,now=None):
     def reject(task,code,identity=None):
         issues.append(issue(task,code,identity))
     temporal=None
+    ztf_temporal=None
     if survey=="rubin":
         from .temporal_witness import witness,trend_pass
         temporal=witness(list(rows.values()))
@@ -88,6 +89,9 @@ def audit(row,snapshot,results,version,now=None):
         if isinstance(reported,dict) and all(finite(reported.get(k)) for k in ("significance","delta_mag","n_nights")):
             if trend_pass(reported) and not temporal["trend_threshold_pass"]:
                 reject("sync","derived_evolution_not_supported_by_distinct_visits")
+    elif survey=="ztf":
+        from .ztf_witness import witness as ztf_witness
+        ztf_temporal=ztf_witness(list(rows.values()))
     # Images: exact source row, visit, physical observing night and original hashes.
     # A native point-source claim needs provenance; a Gaussian proxy never passes this route.
     img=current("image");frames=records(img.get("response"))
@@ -259,7 +263,7 @@ def audit(row,snapshot,results,version,now=None):
                     for k,v in sorted(roots.items())],
            "issues":sorted(issues,key=lambda x:(x["task"],x["code"],x.get("identity",""))),
            "retry_tasks":sorted(blocked),
-           "temporal_witness":temporal,
+           "temporal_witness":temporal,"ztf_temporal_witness":ztf_temporal,
            "scope":"root identity groups, not statistically independent votes or probabilities"}
     return graph,clean
 

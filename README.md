@@ -451,3 +451,7 @@ Latest development regression for the Dot fallback release: 231 tests and 11 sub
 ## Experimental budgeted evidence acquisition
 
 The optional dependency-aware planner uses a finite conditional outcome model and exact budgeted dynamic programming. Default reviews collect full first-round retrieval cohorts; experimental budgeted reviews never treat unqueried tasks as negative evidence. See [method, limits and replay protocol](docs/acquisition.md). The production reporting gate remains unchanged.
+
+## Robust planning and ZTF evidence diagnostics
+
+Experimental conditional-ambiguity planning and a same-band ZTF temporal witness are evaluated in [robust planning and historical replay](docs/robust_acquisition.md). The controlled shift benchmark does not establish an advantage over nominal global planning; neither the default acquisition policy nor the scientific admission gate is relaxed.

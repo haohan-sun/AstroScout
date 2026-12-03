@@ -261,7 +261,7 @@ class Live:
             return {"state":state,"response":items,"summary":summary,"available_nights":len(nights),"sampled_nights":len(keys)}
         raise ValueError("unknown task")
 
-def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkpoint=None,repair_stats=None,acquisition_budget=None,acquisition_stats=None,acquisition_cohorts=None):
+def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkpoint=None,repair_stats=None,acquisition_budget=None,acquisition_stats=None,acquisition_cohorts=None,acquisition_robust=False):
     try:
         snap=read(folder/"cloud-followup"/"latest.json")
     except (OSError,ValueError):
@@ -297,6 +297,9 @@ def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkp
             except (ValueError,TypeError,KeyError,AttributeError):
                 pass
     planner=None
+    if acquisition_robust and acquisition_budget is None:
+        raise ValueError('robust acquisition requires a budget')
+    robust_meta=None
     acquisition_trace=[]
     acquisition_observation=None
     attempted=set()
@@ -307,7 +310,11 @@ def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkp
         cohorts=acquisition_cohorts or []
         p,weights,selection=model_selection(cohorts)
         if not cohorts:p=estimates(acquisition_stats or {})
-        planner=Planner(p,scenarios=weights)
+        if acquisition_robust:
+            from .robust_acquisition import build
+            planner,robust_meta=build(cohorts)
+        else:
+            planner=Planner(p,scenarios=weights)
         remaining_budget=acquisition_budget
     if adapter:
         for turn in range(rounds):
@@ -335,7 +342,7 @@ def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkp
                         break
                     remaining_budget-=planner.costs[task]
                     acquisition_trace.append({"task":task,"remaining_budget":remaining_budget,
-                                              "expected_terminal_utility":value,"resolved_before":sorted(resolved)})
+                                              "planned_terminal_utility":value,"resolved_before":sorted(resolved)})
                     ordered.remove(task)
                 else:
                     task=ordered.pop(0)
@@ -401,7 +408,7 @@ def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkp
             **({"acquisition_observation":acquisition_observation} if acquisition_observation else {}),
             **({"acquisition":{"budget":acquisition_budget,"remaining":remaining_budget,"probabilities":planner.p,
                                "joint_model":planner.scenarios is not None,"training_cohorts":len(cohorts),
-                               "model_selection":selection,"cost_tokens":planner.costs,"utility_bundles":[[m,w] for m,w in planner.bundles],
+                               "model_selection":selection,"robust":robust_meta,"cost_tokens":planner.costs,"utility_bundles":[[m,w] for m,w in planner.bundles],
                                "trace":acquisition_trace,"scope":"task-resolution utility, not scientific confidence"}} if planner else {})}
 
 def labels(rows,results,historical):

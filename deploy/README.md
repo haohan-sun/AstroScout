@@ -125,3 +125,7 @@ Latest development regression for the Dot fallback release: 231 tests and 11 sub
 ### Experimental acquisition policy
 
 Keep the default full review policy for deployment acceptance and prospective cohort collection. Only opt into --acquisition-budget after baseline validation; it counts heuristic cost tokens, not seconds or individual API requests. The new policy does not enable automatic reporting or relax scientific evidence requirements. See [acquisition protocol](../docs/acquisition.md). Do not switch the code version during a registered prospective study.
+
+### Optional robust acquisition research baseline
+
+The --acquisition-robust flag requires --acquisition-budget. It uses the conditional ambiguity model and is not recommended as a production default: its prequential simulated utility did not outperform the nominal global policy. ZTF temporal witnesses are diagnostic only. Keep existing Dot acceptance versions pinned. See [method and negative results](../docs/robust_acquisition.md).

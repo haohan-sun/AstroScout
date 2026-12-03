@@ -264,7 +264,8 @@ def tracks(points,times,min_hits=5,tolerance=2.5,min_speed=.7,max_speed=100.,*,m
 
 def stack_observations(hypothesis,frames,ref,step,reference_hours,times):
     """Native-aperture local contrast on predicted positions, not independent detections."""
-    xy=np.asarray(hypothesis["reference_xy"])+ (np.asarray(times)-reference_hours)[:,None]*np.asarray(hypothesis["velocity_px_hour"])
+    dt=(np.asarray(times)-reference_hours)[:,None]
+    xy=np.asarray(hypothesis["reference_xy"])+dt*np.asarray(hypothesis["velocity_px_hour"])+.5*dt**2*np.asarray(hypothesis.get("acceleration_px_hour2",[0.,0.]))
     out=[]
     for i,(f,(x,y)) in enumerate(zip(frames,xy)):
         a,b=ref.world(x*step,y*step);px,py=f.pixel(a,b)
@@ -364,7 +365,7 @@ def c2_edge_search(frames, *, peak_cap=3000, pair_cap=150000):
         receipt["gap_proposals"]=len(extra)
     return dict(receipt,state="screened",tracks=candidates)
 
-def search(paths,camera,*,stack_config=None):
+def search(paths,camera,*,stack_config=None,beam_search=False):
     paths=list(paths)
     if camera not in INSTRUMENTS or len(paths)>MAX_FRAMES:raise ValueError("invalid camera or frame budget")
     groups={};reject=[]
@@ -397,6 +398,27 @@ def search(paths,camera,*,stack_config=None):
             # Retain proposals from both passes: overlap is possible, and
             # proposal counts must not be interpreted as unique objects.
             group["tracks"].extend(edge["tracks"])
+        if beam_search:
+            from .sungrazer_beam import beam_tracks
+            # Single annulus for cross-boundary association; conservative inner
+            # mask still applies. Not a full native instrument mask.
+            if camera=="c2":
+                wide,_,_=register(frames,radii=(2400.,6900.))
+            else:wide=cube
+            maps=score_maps(wide)
+            bpts=[];counts=[]
+            for score in maps:
+                valid=np.isfinite(score);clean=np.where(valid,score,-np.inf)
+                y,x=np.where(valid&(score>=3.5)&(clean==maximum_filter(clean,3)))
+                counts.append(len(x));bpts.append(np.column_stack((x,y,score[y,x])))
+            if max(counts)>3000:
+                result={"state":"budget_exceeded","reason":"peak_cap","tracks":[]}
+            else:
+                result=beam_tracks(bpts,t,max_speed=120./step,max_acceleration=40./step,ranked_budget=True)
+            extra=format_tracks(result.pop("tracks"),bpts,frames,ref,step)
+            for h in extra:h["search_pass"]="multi_hypothesis"
+            group["beam_search"]=dict(result,peak_counts=counts,proposal_count=len(extra))
+            group["tracks"].extend(extra)
         if camera=="c3":
             group["saturation_warnings"]=[{"frame":f.name,"state":"bright_source_row_bleed",
                                             "masked_native_pixels":int(np.count_nonzero(mask))}
@@ -404,7 +426,9 @@ def search(paths,camera,*,stack_config=None):
         if stack_config is not None:
             from .sungrazer_stack import StackBudgetError, shift_and_stack
             try:
-                group["stack"]=shift_and_stack(cube,t,stack_config)
+                stack_cube=wide if beam_search and camera=="c2" else cube
+                group["stack"]=shift_and_stack(stack_cube,t,stack_config)
+                group["stack"]["field_scope"]="core_plus_edge" if beam_search and camera=="c2" else "core"
                 for h in group["stack"]["hypotheses"]:
                     h["observations"]=stack_observations(h,frames,ref,step,group["stack"]["reference_hours"],t)
                     h["known_object_check"]="not_run"
@@ -416,12 +440,15 @@ def search(paths,camera,*,stack_config=None):
     return {"camera":camera,"groups":out,"rejected":reject,"report_allowed":False,"scope":"uncalibrated short-sequence tracklets; compatible retained frames, optional edge gap pass, not proof of uninterrupted original exposures; drift tags are heuristic; stars, planets, CME, spacecraft dust, registration errors and known comets not cleared"}
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--camera",choices=INSTRUMENTS,required=True);p.add_argument("--date",required=True);p.add_argument("--input",type=Path,required=True);p.add_argument("--output",type=Path,required=True);p.add_argument("--download",action="store_true");p.add_argument("--limit",type=int,default=12)
-    p.add_argument("--shift-and-stack",action="store_true",help="Experimental weak linear-motion screening")
+    p.add_argument("--shift-and-stack",action="store_true",help="Experimental weak linear/quadratic-motion screening")
     p.add_argument("--stack-max-speed",type=float,help="Maximum motion in registered analysis pixels per hour")
     p.add_argument("--stack-velocity-step",type=float,help="Coarse velocity spacing in registered analysis pixels per hour")
     p.add_argument("--stack-grid-drift",type=float,help="Maximum interior velocity-grid displacement in analysis pixels")
+    p.add_argument("--beam-search",action="store_true")
+    p.add_argument("--stack-max-acceleration",type=float,default=0.)
+    p.add_argument("--stack-acceleration-step",type=float,default=12.)
     a=p.parse_args()
-    if not a.shift_and_stack and (a.stack_max_speed is not None or a.stack_velocity_step is not None or a.stack_grid_drift is not None):
+    if not a.shift_and_stack and (a.stack_max_speed is not None or a.stack_velocity_step is not None or a.stack_grid_drift is not None or a.stack_max_acceleration!=0 or a.stack_acceleration_step!=12.):
         p.error("stack speed options require --shift-and-stack")
     for value in (a.stack_max_speed,a.stack_velocity_step,a.stack_grid_drift):
         if value is not None and (not math.isfinite(value) or value<=0):
@@ -435,8 +462,8 @@ def main():
         defaults=StackConfig()
         stack_config=StackConfig(max_speed=a.stack_max_speed or defaults.max_speed,
                                  velocity_step=a.stack_velocity_step or defaults.velocity_step,
-                                 max_grid_drift_px=a.stack_grid_drift)
-    result=search(paths,a.camera,stack_config=stack_config);result["downloads"]=source
+                                 max_grid_drift_px=a.stack_grid_drift,max_acceleration=a.stack_max_acceleration,acceleration_step=a.stack_acceleration_step)
+    result=search(paths,a.camera,stack_config=stack_config,beam_search=a.beam_search);result["downloads"]=source
     with a.output.open("x",encoding="utf-8") as f:json.dump(result,f,indent=2,allow_nan=False)
     print(a.camera,"frames",sum(len(g["frames"]) for g in result["groups"]),"tracklets",sum(len(g["tracks"]) for g in result["groups"]),"rejected",len(result["rejected"]))
 if __name__=="__main__":main()

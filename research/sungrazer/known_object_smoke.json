@@ -1,0 +1,161 @@
+{
+  "explicit_known_comet": {
+    "state": "diagnostic",
+    "observer_evidence": {
+      "provider": "JPL Horizons",
+      "target": "10",
+      "center": "-21",
+      "correction": "LT+S",
+      "sha256": "6675de5f06aed64d3317c7e69305878a27cc03d42207f89b01f433f4b4d02a51",
+      "source_url": "https://ssd.jpl.nasa.gov/api/horizons.api",
+      "epochs": [
+        1796222926.0,
+        1796223635.2,
+        1796224366.4,
+        1796225075.7,
+        1796225806.1,
+        1796226515.2
+      ],
+      "comet_resolution": null
+    },
+    "matches": [
+      {
+        "target": "1000036",
+        "state": "not_compatible_with_this_target",
+        "predicted_arcsec": [
+          [
+            449499.51282018144,
+            -81295.89379582237
+          ],
+          [
+            449530.89862337755,
+            -81294.22758725267
+          ],
+          [
+            449563.25806794985,
+            -81292.50859316533
+          ],
+          [
+            449594.6482752304,
+            -81290.84005273126
+          ],
+          [
+            449626.9722385461,
+            -81289.12082138589
+          ],
+          [
+            449658.3535796803,
+            -81287.45065860903
+          ]
+        ],
+        "residual_arcsec": [
+          455046.5544122657,
+          455050.2205744531,
+          455067.6098789197,
+          455083.2065064137,
+          455099.73806250247,
+          455115.38156045444
+        ],
+        "receipts": [
+          {
+            "provider": "JPL Horizons",
+            "target": "1000036",
+            "center": "-21",
+            "correction": "LT+S",
+            "sha256": "b1e82900c670ec41869f4430763614dabc162e39a8eedf4338bd2bc3edf42413",
+            "source_url": "https://ssd.jpl.nasa.gov/api/horizons.api",
+            "epochs": [
+              1796222926.0,
+              1796223635.2,
+              1796224366.4,
+              1796225075.7,
+              1796225806.1,
+              1796226515.2
+            ],
+            "comet_resolution": {
+              "primary_designation": "1P",
+              "name": "Halley",
+              "lookup_sha256": "8e3f8973b477e230dd3efa8bff4de0d66b84877f42a1414fc3167cc138eb14a4"
+            }
+          }
+        ]
+      }
+    ],
+    "tolerance_arcsec": 60.0,
+    "scope": "explicit IDs only; no exhaustive known-object clearance; CCOR geometric approximation lacks stellar aberration",
+    "report_allowed": false
+  },
+  "star_catalog": {
+    "state": "diagnostic",
+    "matches": [],
+    "query_center_icrs_deg": [
+      247.92223045045313,
+      -20.423903397869157
+    ],
+    "receipts": [
+      {
+        "provider": "gaia_dr3",
+        "state": "rate_limited",
+        "checked_utc": "2026-12-03T10:48:00.706987+00:00",
+        "error": "rate_limited",
+        "source_url": "https://gea.esac.esa.int/tap-server/tap/sync"
+      },
+      {
+        "provider": "irsa_gaia_dr3",
+        "state": "no_match",
+        "checked_utc": "2026-12-03T10:48:07.994318+00:00",
+        "results": [],
+        "source_url": "https://irsa.ipac.caltech.edu/TAP/sync",
+        "query": "SELECT TOP 50 source_id,ra,dec,pmra,pmdec,phot_g_mean_mag FROM gaia_dr3_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',247.922230450,-20.423903398,0.016666666667)) AND phot_g_mean_mag<12 ORDER BY phot_g_mean_mag",
+        "sha256": "bb3e910db91a0abc34f1827066f8451abc52b949950396744839a9de9e5145b8",
+        "truncated": false
+      },
+      {
+        "provider": "simbad",
+        "state": "unavailable",
+        "checked_utc": "2026-12-03T10:48:09.794031+00:00",
+        "error": "http_404",
+        "source_url": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync"
+      },
+      {
+        "provider": "simbad_mirror",
+        "state": "no_match",
+        "checked_utc": "2026-12-03T10:48:11.454105+00:00",
+        "results": [],
+        "source_url": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync",
+        "query": "SELECT TOP 50 main_id,ra,dec,pmra,pmdec FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',247.922230450,-20.423903398,0.016666666667))",
+        "sha256": "10a4a93ab12776e8c69b29e8793224d6a13081f9aac7d2277b66600885c9a951",
+        "truncated": false
+      }
+    ],
+    "scope": "bounded bright Gaia/SIMBAD cone; approximate direction/PM, no completeness, no catalogue clearance",
+    "report_allowed": false
+  },
+  "scope": "limited explicit Halley control and initial bright-star cone; not comprehensive known-object clearance",
+  "star_catalog_initial": {
+    "state": "diagnostic",
+    "matches": [],
+    "query_center_icrs_deg": [
+      247.92223045045313,
+      -20.423903397869157
+    ],
+    "receipts": [
+      {
+        "provider": "gaia_dr3",
+        "state": "rate_limited",
+        "checked_utc": "2026-12-03T10:45:45.934100+00:00",
+        "error": "rate_limited",
+        "source_url": "https://gea.esac.esa.int/tap-server/tap/sync"
+      },
+      {
+        "provider": "simbad",
+        "state": "unavailable",
+        "checked_utc": "2026-12-03T10:45:48.872793+00:00",
+        "error": "http_404",
+        "source_url": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync"
+      }
+    ],
+    "scope": "bounded bright Gaia/SIMBAD cone; approximate direction/PM, no completeness, no catalogue clearance",
+    "report_allowed": false
+  }
+}

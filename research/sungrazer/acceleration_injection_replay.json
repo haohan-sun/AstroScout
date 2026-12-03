@@ -1,0 +1,812 @@
+{
+  "frames": [
+    {
+      "name": "23908366.fts",
+      "sha256": "c0c8f74f9ce049e27017dfaf576c1fa500c026153eca535442cd7096d7188ee0"
+    },
+    {
+      "name": "23908367.fts",
+      "sha256": "248a86182456dc0c69f7355f4ecdb4c8cb17b272ff2b8919b7c353e6269c17ef"
+    },
+    {
+      "name": "23908383.fts",
+      "sha256": "154bd293fbfdc40575ffd2c4e6e8d6ffa9aff847bc686201454be30e25757699"
+    },
+    {
+      "name": "23908384.fts",
+      "sha256": "472176e09e404f1d3bdbf86646cf2f82cacd87eca6ea7cb9e66899c89092aa9c"
+    },
+    {
+      "name": "23908385.fts",
+      "sha256": "5d3f91608cff37db3210ce089747839ccd8fe922b637a1e6bf836296bba002e4"
+    },
+    {
+      "name": "23908386.fts",
+      "sha256": "ca5207e6cddd1da9cc1dc71057ece6a13b05833cc610a6eac2e835c281e032fd"
+    },
+    {
+      "name": "23908387.fts",
+      "sha256": "6aff5af10a1b001cc4c1fda8a2128ebcb21e9fbe8a716e3a890b7886682edd98"
+    },
+    {
+      "name": "23908388.fts",
+      "sha256": "105ed8150bdcb6c252cbf1d9391508a144bf99c3a36f374e9d8225ebf2d64228"
+    },
+    {
+      "name": "23908389.fts",
+      "sha256": "44e2ccc21d18b549ae8f5117902165bcd9b8d47202d9174fbb1f79fce400b0e5"
+    }
+  ],
+  "analysis_step": 1,
+  "trials": [
+    {
+      "amplitude_raw_mad": 2.0,
+      "background_mad": 0.7195199728012085,
+      "true_velocity": [
+        6.0,
+        0.0
+      ],
+      "true_acceleration": [
+        0.0,
+        0.0
+      ],
+      "single_frame_score_at_injected_center": [
+        4.530393600463867,
+        2.9015731811523438,
+        2.933516025543213,
+        2.1988563537597656,
+        1.9228899478912354,
+        1.7394976615905762,
+        2.6220602989196777,
+        3.2145321369171143,
+        2.74499773979187
+      ],
+      "results": {
+        "linear": {
+          "best": {
+            "rms_px": 0.17211192921284688,
+            "within_3px": 9,
+            "score": 7.172647953033447,
+            "velocity": [
+              6.019196149432381,
+              -0.009078775107530291
+            ],
+            "acceleration": [
+              0.0,
+              0.0
+            ]
+          },
+          "recovered": true,
+          "proposals": 1,
+          "templates": 48,
+          "seconds": 0.07970020000357181
+        },
+        "quadratic": {
+          "best": {
+            "rms_px": 0.41606744605611357,
+            "within_3px": 9,
+            "score": 7.274733543395996,
+            "velocity": [
+              6.019196149432381,
+              -0.009078775107530291
+            ],
+            "acceleration": [
+              -2.986252989353284,
+              0.06328597594803156
+            ]
+          },
+          "recovered": true,
+          "proposals": 1,
+          "templates": 152,
+          "seconds": 0.2172176999883959
+        }
+      },
+      "patch_xy": [
+        768,
+        672
+      ]
+    },
+    {
+      "amplitude_raw_mad": 2.0,
+      "background_mad": 0.7220990061759949,
+      "true_velocity": [
+        0.0,
+        6.0
+      ],
+      "true_acceleration": [
+        0.0,
+        0.0
+      ],
+      "single_frame_score_at_injected_center": [
+        4.083710193634033,
+        4.0552897453308105,
+        2.849820852279663,
+        1.4733103513717651,
+        2.5050048828125,
+        3.5744078159332275,
+        3.625478982925415,
+        4.212717056274414,
+        3.045968532562256
+      ],
+      "results": {
+        "linear": {
+          "best": {
+            "rms_px": 0.302065328623583,
+            "within_3px": 9,
+            "score": 9.02932071685791,
+            "velocity": [
+              0.01388454842318812,
+              6.46819994818473
+            ],
+            "acceleration": [
+              0.0,
+              0.0
+            ]
+          },
+          "recovered": true,
+          "proposals": 2,
+          "templates": 48,
+          "seconds": 0.09683789999689907
+        },
+        "quadratic": {
+          "best": {
+            "rms_px": 0.29995732872176734,
+            "within_3px": 9,
+            "score": 9.03848934173584,
+            "velocity": [
+              0.01388454842318812,
+              6.46819994818473
+            ],
+            "acceleration": [
+              -0.03989787946143861,
+              0.02747628252939349
+            ]
+          },
+          "recovered": true,
+          "proposals": 21,
+          "templates": 152,
+          "seconds": 0.3617045999999391
+        }
+      },
+      "patch_xy": [
+        96,
+        576
+      ]
+    },
+    {
+      "amplitude_raw_mad": 2.0,
+      "background_mad": 0.716703474521637,
+      "true_velocity": [
+        6.0,
+        0.0
+      ],
+      "true_acceleration": [
+        12.0,
+        0.0
+      ],
+      "single_frame_score_at_injected_center": [
+        2.3025524616241455,
+        2.393786668777466,
+        3.4673640727996826,
+        2.276670455932617,
+        2.7698917388916016,
+        2.26131010055542,
+        1.7301708459854126,
+        2.438467264175415,
+        0.9553768038749695
+      ],
+      "results": {
+        "linear": {
+          "best": null,
+          "recovered": false,
+          "proposals": 0,
+          "templates": 48,
+          "seconds": 0.056276699993759394
+        },
+        "quadratic": {
+          "best": null,
+          "recovered": false,
+          "proposals": 0,
+          "templates": 152,
+          "seconds": 0.2087273999932222
+        }
+      },
+      "patch_xy": [
+        480,
+        768
+      ]
+    },
+    {
+      "amplitude_raw_mad": 2.0,
+      "background_mad": 0.7747645974159241,
+      "true_velocity": [
+        0.0,
+        6.0
+      ],
+      "true_acceleration": [
+        0.0,
+        12.0
+      ],
+      "single_frame_score_at_injected_center": [
+        2.174711227416992,
+        1.3815345764160156,
+        1.7088115215301514,
+        3.0504097938537598,
+        1.7566641569137573,
+        2.225828170776367,
+        4.5462470054626465,
+        5.089773654937744,
+        3.1938557624816895
+      ],
+      "results": {
+        "linear": {
+          "best": null,
+          "recovered": false,
+          "proposals": 0,
+          "templates": 48,
+          "seconds": 0.06189150000864174
+        },
+        "quadratic": {
+          "best": {
+            "rms_px": 0.27003167871815864,
+            "within_3px": 9,
+            "score": 7.209772109985352,
+            "velocity": [
+              0.02231862857836846,
+              6.513749487451432
+            ],
+            "acceleration": [
+              0.08044881188904948,
+              11.966366682174499
+            ]
+          },
+          "recovered": true,
+          "proposals": 1,
+          "templates": 152,
+          "seconds": 0.18899290000263136
+        }
+      },
+      "patch_xy": [
+        672,
+        672
+      ]
+    },
+    {
+      "amplitude_raw_mad": 4.0,
+      "background_mad": 0.7195199728012085,
+      "true_velocity": [
+        6.0,
+        0.0
+      ],
+      "true_acceleration": [
+        0.0,
+        0.0
+      ],
+      "single_frame_score_at_injected_center": [
+        7.553470611572266,
+        5.474152565002441,
+        6.319847106933594,
+        5.97587251663208,
+        5.601068496704102,
+        4.799673557281494,
+        5.6476149559021,
+        6.186924457550049,
+        6.134098529815674
+      ],
+      "results": {
+        "linear": {
+          "best": {
+            "rms_px": 0.19076743113419065,
+            "within_3px": 9,
+            "score": 16.357524871826172,
+            "velocity": [
+              5.992844033029493,
+              -0.02701603373271487
+            ],
+            "acceleration": [
+              0.0,
+              0.0
+            ]
+          },
+          "recovered": true,
+          "proposals": 1,
+          "templates": 48,
+          "seconds": 0.0753553000104148
+        },
+        "quadratic": {
+          "best": {
+            "rms_px": 0.1746039273028312,
+            "within_3px": 9,
+            "score": 16.22919273376465,
+            "velocity": [
+              5.942412639586712,
+              -0.029728742797661023
+            ],
+            "acceleration": [
+              0.7299735215338037,
+              -0.8610292799909591
+            ]
+          },
+          "recovered": true,
+          "proposals": 12,
+          "templates": 152,
+          "seconds": 0.3315121000050567
+        }
+      },
+      "patch_xy": [
+        768,
+        672
+      ]
+    },
+    {
+      "amplitude_raw_mad": 4.0,
+      "background_mad": 0.7220990061759949,
+      "true_velocity": [
+        0.0,
+        6.0
+      ],
+      "true_acceleration": [
+        0.0,
+        0.0
+      ],
+      "single_frame_score_at_injected_center": [
+        7.370319366455078,
+        7.604327201843262,
+        5.990983009338379,
+        4.675903797149658,
+        5.983895778656006,
+        7.0806803703308105,
+        7.076061725616455,
+        7.5348219871521,
+        6.345137596130371
+      ],
+      "results": {
+        "linear": {
+          "best": {
+            "rms_px": 0.14953377400861506,
+            "within_3px": 9,
+            "score": 18.54836082458496,
+            "velocity": [
+              -0.011249624278935964,
+              6.281923827931454
+            ],
+            "acceleration": [
+              0.0,
+              0.0
+            ]
+          },
+          "recovered": true,
+          "proposals": 3,
+          "templates": 48,
+          "seconds": 0.09748080000281334
+        },
+        "quadratic": {
+          "best": {
+            "rms_px": 0.14180293660210191,
+            "within_3px": 9,
+            "score": 18.52178192138672,
+            "velocity": [
+              0.005170119986448271,
+              6.126613182498348
+            ],
+            "acceleration": [
+              0.04465759208416231,
+              0.31898246145733716
+            ]
+          },
+          "recovered": true,
+          "proposals": 24,
+          "templates": 152,
+          "seconds": 0.4561381999956211
+        }
+      },
+      "patch_xy": [
+        96,
+        576
+      ]
+    },
+    {
+      "amplitude_raw_mad": 4.0,
+      "background_mad": 0.716703474521637,
+      "true_velocity": [
+        6.0,
+        0.0
+      ],
+      "true_acceleration": [
+        12.0,
+        0.0
+      ],
+      "single_frame_score_at_injected_center": [
+        2.8037350177764893,
+        3.161740303039551,
+        4.251631259918213,
+        2.7990291118621826,
+        4.0111565589904785,
+        5.106009006500244,
+        4.847869873046875,
+        5.960785865783691,
+        3.533686876296997
+      ],
+      "results": {
+        "linear": {
+          "best": {
+            "rms_px": 1.5669119237672602,
+            "within_3px": 9,
+            "score": 8.933126449584961,
+            "velocity": [
+              6.0287397561869405,
+              -0.0223280610096536
+            ],
+            "acceleration": [
+              0.0,
+              0.0
+            ]
+          },
+          "recovered": true,
+          "proposals": 1,
+          "templates": 48,
+          "seconds": 0.08761709999816958
+        },
+        "quadratic": {
+          "best": {
+            "rms_px": 0.4058527263863141,
+            "within_3px": 9,
+            "score": 11.161494255065918,
+            "velocity": [
+              6.358924998351731,
+              0.004166638936007563
+            ],
+            "acceleration": [
+              11.950623361139593,
+              0.10052874166936616
+            ]
+          },
+          "recovered": true,
+          "proposals": 6,
+          "templates": 152,
+          "seconds": 0.2967443999950774
+        }
+      },
+      "patch_xy": [
+        480,
+        768
+      ]
+    },
+    {
+      "amplitude_raw_mad": 4.0,
+      "background_mad": 0.7747645974159241,
+      "true_velocity": [
+        0.0,
+        6.0
+      ],
+      "true_acceleration": [
+        0.0,
+        12.0
+      ],
+      "single_frame_score_at_injected_center": [
+        3.255157947540283,
+        2.7915689945220947,
+        3.1658403873443604,
+        4.346874237060547,
+        3.346815586090088,
+        5.3115692138671875,
+        8.646952629089355,
+        9.306571960449219,
+        6.827234268188477
+      ],
+      "results": {
+        "linear": {
+          "best": {
+            "rms_px": 1.5573680508698404,
+            "within_3px": 8,
+            "score": 9.817911148071289,
+            "velocity": [
+              0.02009006510110317,
+              6.658228515066027
+            ],
+            "acceleration": [
+              0.0,
+              0.0
+            ]
+          },
+          "recovered": true,
+          "proposals": 1,
+          "templates": 48,
+          "seconds": 0.0756868000025861
+        },
+        "quadratic": {
+          "best": {
+            "rms_px": 0.3760529257209134,
+            "within_3px": 9,
+            "score": 13.71122932434082,
+            "velocity": [
+              0.028825053003977343,
+              6.634859369134233
+            ],
+            "acceleration": [
+              0.014253843595790266,
+              10.817913692521259
+            ]
+          },
+          "recovered": true,
+          "proposals": 8,
+          "templates": 152,
+          "seconds": 0.2833383999968646
+        }
+      },
+      "patch_xy": [
+        672,
+        672
+      ]
+    },
+    {
+      "amplitude_raw_mad": 8.0,
+      "background_mad": 0.7195199728012085,
+      "true_velocity": [
+        6.0,
+        0.0
+      ],
+      "true_acceleration": [
+        0.0,
+        0.0
+      ],
+      "single_frame_score_at_injected_center": [
+        15.389542579650879,
+        12.686677932739258,
+        14.160597801208496,
+        13.631808280944824,
+        12.990167617797852,
+        11.521761894226074,
+        12.92626667022705,
+        13.447123527526855,
+        13.5689058303833
+      ],
+      "results": {
+        "linear": {
+          "best": {
+            "rms_px": 0.12402707172798594,
+            "within_3px": 9,
+            "score": 37.17487335205078,
+            "velocity": [
+              6.239843653403045,
+              0.00835313792427319
+            ],
+            "acceleration": [
+              0.0,
+              0.0
+            ]
+          },
+          "recovered": true,
+          "proposals": 3,
+          "templates": 48,
+          "seconds": 0.10565860000497196
+        },
+        "quadratic": {
+          "best": {
+            "rms_px": 0.15484463276567412,
+            "within_3px": 9,
+            "score": 36.846473693847656,
+            "velocity": [
+              6.264929058155394,
+              0.07599019438393162
+            ],
+            "acceleration": [
+              -0.2791348610788079,
+              0.04519378155262509
+            ]
+          },
+          "recovered": true,
+          "proposals": 24,
+          "templates": 152,
+          "seconds": 0.450832000002265
+        }
+      },
+      "patch_xy": [
+        768,
+        672
+      ]
+    },
+    {
+      "amplitude_raw_mad": 8.0,
+      "background_mad": 0.7220990061759949,
+      "true_velocity": [
+        0.0,
+        6.0
+      ],
+      "true_acceleration": [
+        0.0,
+        0.0
+      ],
+      "single_frame_score_at_injected_center": [
+        14.838671684265137,
+        15.399567604064941,
+        12.736507415771484,
+        11.17419719696045,
+        13.026021957397461,
+        14.617792129516602,
+        14.147692680358887,
+        14.281818389892578,
+        12.992576599121094
+      ],
+      "results": {
+        "linear": {
+          "best": {
+            "rms_px": 0.13102072829889835,
+            "within_3px": 9,
+            "score": 38.444393157958984,
+            "velocity": [
+              -0.0033134865091272604,
+              6.253288750504758
+            ],
+            "acceleration": [
+              0.0,
+              0.0
+            ]
+          },
+          "recovered": true,
+          "proposals": 6,
+          "templates": 48,
+          "seconds": 0.11377029999857768
+        },
+        "quadratic": {
+          "best": {
+            "rms_px": 0.13257693841969334,
+            "within_3px": 9,
+            "score": 38.41800308227539,
+            "velocity": [
+              0.0004338260217212689,
+              6.25500073457924
+            ],
+            "acceleration": [
+              0.033609875254648175,
+              0.01350353872755148
+            ]
+          },
+          "recovered": true,
+          "proposals": 24,
+          "templates": 152,
+          "seconds": 0.3585839000006672
+        }
+      },
+      "patch_xy": [
+        96,
+        576
+      ]
+    },
+    {
+      "amplitude_raw_mad": 8.0,
+      "background_mad": 0.716703474521637,
+      "true_velocity": [
+        6.0,
+        0.0
+      ],
+      "true_acceleration": [
+        12.0,
+        0.0
+      ],
+      "single_frame_score_at_injected_center": [
+        3.9642508029937744,
+        4.927850723266602,
+        6.021366596221924,
+        3.9580554962158203,
+        6.643798351287842,
+        10.591623306274414,
+        11.99967098236084,
+        13.433426856994629,
+        10.174491882324219
+      ],
+      "results": {
+        "linear": {
+          "best": {
+            "rms_px": 1.564356201513104,
+            "within_3px": 8,
+            "score": 17.940418243408203,
+            "velocity": [
+              6.640734379165255,
+              0.012192961687057299
+            ],
+            "acceleration": [
+              0.0,
+              0.0
+            ]
+          },
+          "recovered": true,
+          "proposals": 3,
+          "templates": 48,
+          "seconds": 0.0868138999940129
+        },
+        "quadratic": {
+          "best": {
+            "rms_px": 0.4942323612021308,
+            "within_3px": 9,
+            "score": 21.859649658203125,
+            "velocity": [
+              6.731016914371427,
+              -0.0009562064280515606
+            ],
+            "acceleration": [
+              11.253783436855432,
+              0.040863138524560055
+            ]
+          },
+          "recovered": true,
+          "proposals": 17,
+          "templates": 152,
+          "seconds": 0.29611470000236295
+        }
+      },
+      "patch_xy": [
+        480,
+        768
+      ]
+    },
+    {
+      "amplitude_raw_mad": 8.0,
+      "background_mad": 0.7747645974159241,
+      "true_velocity": [
+        0.0,
+        6.0
+      ],
+      "true_acceleration": [
+        0.0,
+        12.0
+      ],
+      "single_frame_score_at_injected_center": [
+        5.51023530960083,
+        5.908164024353027,
+        6.389187812805176,
+        6.993313312530518,
+        6.555704593658447,
+        11.504960060119629,
+        16.794509887695312,
+        17.574121475219727,
+        13.958626747131348
+      ],
+      "results": {
+        "linear": {
+          "best": {
+            "rms_px": 1.7086054903440075,
+            "within_3px": 8,
+            "score": 20.722299575805664,
+            "velocity": [
+              0.018207959337059838,
+              7.468269084364669
+            ],
+            "acceleration": [
+              0.0,
+              0.0
+            ]
+          },
+          "recovered": true,
+          "proposals": 8,
+          "templates": 48,
+          "seconds": 0.13929219999408815
+        },
+        "quadratic": {
+          "best": {
+            "rms_px": 0.4313130686697322,
+            "within_3px": 9,
+            "score": 27.211254119873047,
+            "velocity": [
+              -0.005019570036619632,
+              6.7824405841997955
+            ],
+            "acceleration": [
+              -0.03892120393182553,
+              11.154797955275692
+            ]
+          },
+          "recovered": true,
+          "proposals": 24,
+          "templates": 152,
+          "seconds": 0.4930076000018744
+        }
+      },
+      "patch_xy": [
+        672,
+        672
+      ]
+    }
+  ],
+  "scope": "Gaussian injection into real registered C2 background, not native instrument photometric calibration or independent recovery"
+}

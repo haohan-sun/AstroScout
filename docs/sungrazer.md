@@ -132,3 +132,5 @@ Next work: instrument-native valid field and masking coverage, gap-aware
 multi-hypothesis association across core/edge boundaries, motion-compensated
 weak search with bounded velocity/acceleration templates, and known-object
 checks. The report gate remains closed for all hypotheses.
+
+See [advanced motion and observer geometry](sungrazer_advanced.md) for optional beam, acceleration, catalogue and cross-camera checks and their limitations.

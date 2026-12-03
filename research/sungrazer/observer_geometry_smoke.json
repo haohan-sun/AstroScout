@@ -1,0 +1,3566 @@
+{
+  "soho_observer": {
+    "state": "ok",
+    "vectors_hci_km": {
+      "6aff5af10a1b001cc4c1fda8a2128ebcb21e9fbe8a716e3a890b7886682edd98": [
+        145496990.252199,
+        -14697609.220997712,
+        1945966.7423915647
+      ],
+      "105ed8150bdcb6c252cbf1d9391508a144bf99c3a36f374e9d8225ebf2d64228": [
+        145498922.34147838,
+        -14676808.09356759,
+        1943301.3684050434
+      ],
+      "44e2ccc21d18b549ae8f5117902165bcd9b8d47202d9174fbb1f79fce400b0e5": [
+        145500911.31210452,
+        -14655361.336260973,
+        1940553.2266345874
+      ],
+      "d49a3c7048028c027996076b6424e4d9f3b5cbe46fb923e89deee0791586c1e4": [
+        145502837.6407943,
+        -14634556.604137925,
+        1937887.3518412807
+      ],
+      "9a10d41c96efa10e2b633b7b1f293399da968ca64a2f53d767c5a727247b959c": [
+        145504818.14623147,
+        -14613132.636526199,
+        1935142.1365204367
+      ],
+      "6d569306b78585f7725c26c39317ba3eeb73f46371697853af317520ff9d4565": [
+        145506737.9172753,
+        -14592333.096991092,
+        1932476.8904275207
+      ]
+    },
+    "receipt": {
+      "provider": "JPL Horizons",
+      "target": "-21",
+      "center": "10",
+      "correction": "NONE",
+      "sha256": "6e4ac87a2b1f059dee958f470b0d0712ca5325c10419b9e37b3716825d2aa587",
+      "source_url": "https://ssd.jpl.nasa.gov/api/horizons.api",
+      "epochs": [
+        1796222926.0,
+        1796223635.2,
+        1796224366.4,
+        1796225075.7,
+        1796225806.1,
+        1796226515.2
+      ]
+    }
+  },
+  "known_planet_check": {
+    "state": "diagnostic",
+    "observer_evidence": {
+      "provider": "JPL Horizons",
+      "target": "10",
+      "center": "-21",
+      "correction": "LT+S",
+      "sha256": "995a48024e1c3c2849e96a1581976116371071bc634c53f39fda650531e77473",
+      "source_url": "https://ssd.jpl.nasa.gov/api/horizons.api",
+      "epochs": [
+        1796222926.0,
+        1796223635.2,
+        1796224366.4,
+        1796225075.7,
+        1796225806.1,
+        1796226515.2
+      ]
+    },
+    "matches": [
+      {
+        "target": "199",
+        "state": "not_compatible_with_this_target",
+        "predicted_arcsec": [
+          [
+            58116.551756201305,
+            -2270.0337088748092
+          ],
+          [
+            58102.40160320636,
+            -2271.8968039888327
+          ],
+          [
+            58087.809207381695,
+            -2273.8176203611943
+          ],
+          [
+            58073.650692570925,
+            -2275.6808257555335
+          ],
+          [
+            58059.06773087802,
+            -2277.5993716492
+          ],
+          [
+            58044.90686382963,
+            -2279.461897248618
+          ]
+        ],
+        "residual_arcsec": [
+          55879.80569756003,
+          55832.07770862,
+          55796.30523972998,
+          55761.03763194768,
+          55725.62985756198,
+          55690.9054353659
+        ],
+        "receipts": [
+          {
+            "provider": "JPL Horizons",
+            "target": "199",
+            "center": "-21",
+            "correction": "LT+S",
+            "sha256": "43dbe3c67967ec89efc56d47f5b4fcfb22ade4b576adb82f99b81ecbc20691bd",
+            "source_url": "https://ssd.jpl.nasa.gov/api/horizons.api",
+            "epochs": [
+              1796222926.0,
+              1796223635.2,
+              1796224366.4,
+              1796225075.7,
+              1796225806.1,
+              1796226515.2
+            ]
+          }
+        ]
+      },
+      {
+        "target": "299",
+        "state": "not_compatible_with_this_target",
+        "predicted_arcsec": [
+          [
+            152037.45437620388,
+            -11622.155066102456
+          ],
+          [
+            152049.96091249448,
+            -11619.792646440012
+          ],
+          [
+            152062.84917427297,
+            -11617.357315356801
+          ],
+          [
+            152075.3456338338,
+            -11614.99538529689
+          ],
+          [
+            152088.2077934577,
+            -11612.56367785811
+          ],
+          [
+            152100.6888750048,
+            -11610.203237798292
+          ]
+        ],
+        "residual_arcsec": [
+          150247.69850562018,
+          150223.4714584987,
+          150211.54825771804,
+          150199.396536065,
+          150187.6884648193,
+          150175.6981244109
+        ],
+        "receipts": [
+          {
+            "provider": "JPL Horizons",
+            "target": "299",
+            "center": "-21",
+            "correction": "LT+S",
+            "sha256": "4920a958d64e43ffcfed2e97f6ecf9503d6483d0348412906a63a2c42b64f64d",
+            "source_url": "https://ssd.jpl.nasa.gov/api/horizons.api",
+            "epochs": [
+              1796222926.0,
+              1796223635.2,
+              1796224366.4,
+              1796225075.7,
+              1796225806.1,
+              1796226515.2
+            ]
+          }
+        ]
+      },
+      {
+        "target": "499",
+        "state": "not_compatible_with_this_target",
+        "predicted_arcsec": [
+          [
+            353532.5848443188,
+            -17360.79863857816
+          ],
+          [
+            353551.66499042657,
+            -17360.0266019283
+          ],
+          [
+            353571.33859863493,
+            -17359.229674564467
+          ],
+          [
+            353590.4245545159,
+            -17358.455754881805
+          ],
+          [
+            353610.07989428495,
+            -17357.657937157663
+          ],
+          [
+            353629.16357907164,
+            -17356.88246581268
+          ]
+        ],
+        "residual_arcsec": [
+          351531.55043163005,
+          351508.5498957514,
+          351497.4326933523,
+          351486.4007030615,
+          351475.97334592784,
+          351465.0149858112
+        ],
+        "receipts": [
+          {
+            "provider": "JPL Horizons",
+            "target": "499",
+            "center": "-21",
+            "correction": "LT+S",
+            "sha256": "9cd1efaed6f8f8b94eb00c1836d12618799bcefa8b5601eb9d62b65d2fc08c4a",
+            "source_url": "https://ssd.jpl.nasa.gov/api/horizons.api",
+            "epochs": [
+              1796222926.0,
+              1796223635.2,
+              1796224366.4,
+              1796225075.7,
+              1796225806.1,
+              1796226515.2
+            ]
+          }
+        ]
+      }
+    ],
+    "tolerance_arcsec": 60.0,
+    "scope": "explicit IDs only; no exhaustive known-object clearance; CCOR geometric approximation lacks stellar aberration",
+    "report_allowed": false
+  },
+  "ccor1_observer": [
+    {
+      "name": "CCOR1_1B_20261203T004525_V00_NC.fits",
+      "position_hci_km": [
+        146872935.65897092,
+        -13522317.322470011,
+        1709537.6339805373
+      ],
+      "receipt": {
+        "source": "FITS HCI checked against DSUN_OBS",
+        "unit_factor_to_km": 0.001,
+        "sha256": "8358a5cf3dd4a782dcd7989d8c3de42a662806f16898ae8b17789d4b02793b61"
+      }
+    },
+    {
+      "name": "CCOR1_1B_20261203T010025_V00_NC.fits",
+      "position_hci_km": [
+        146877518.2164367,
+        -13494519.569048515,
+        1704908.9471563187
+      ],
+      "receipt": {
+        "source": "FITS HCI checked against DSUN_OBS",
+        "unit_factor_to_km": 0.001,
+        "sha256": "1045eb4dcacb33c21787a03c78254f07bee749ff5d15bc53ef52596b9e94f673"
+      }
+    },
+    {
+      "name": "CCOR1_1B_20261203T011525_V00_NC.fits",
+      "position_hci_km": [
+        146882022.22178942,
+        -13466554.03980426,
+        1700272.9345841294
+      ],
+      "receipt": {
+        "source": "FITS HCI checked against DSUN_OBS",
+        "unit_factor_to_km": 0.001,
+        "sha256": "9f78d41c236c3e82c078c31610d621dcaceed7253b794c805dd50a17fcb3c6bb"
+      }
+    },
+    {
+      "name": "CCOR1_1B_20261203T013025_V00_NC.fits",
+      "position_hci_km": [
+        146886437.5667886,
+        -13438428.113111766,
+        1695635.2234809648
+      ],
+      "receipt": {
+        "source": "FITS HCI checked against DSUN_OBS",
+        "unit_factor_to_km": 0.001,
+        "sha256": "1d21dd0f2d0932ef1d76b84d782b03d82c6ad0eb1bd8d433f3f5b324841b1cf1"
+      }
+    },
+    {
+      "name": "CCOR1_1B_20261203T014525_V00_NC.fits",
+      "position_hci_km": [
+        146890751.30894986,
+        -13410147.610483611,
+        1691002.9940197754
+      ],
+      "receipt": {
+        "source": "FITS HCI checked against DSUN_OBS",
+        "unit_factor_to_km": 0.001,
+        "sha256": "5202cc59e77fc8e32789f9be94b79416f23fd0d9983c8d7313a231a86b873324"
+      }
+    },
+    {
+      "name": "CCOR1_1B_20261203T020025_V00_NC.fits",
+      "position_hci_km": [
+        146894953.0246034,
+        -13381722.200921968,
+        1686382.73757386
+      ],
+      "receipt": {
+        "source": "FITS HCI checked against DSUN_OBS",
+        "unit_factor_to_km": 0.001,
+        "sha256": "9e044da3d35d8f0fa33ab3fd8f018edc02c7b3da47eb085e45d8b43fe9678873"
+      }
+    },
+    {
+      "name": "CCOR1_1B_20261203T021525_V00_NC.fits",
+      "position_hci_km": [
+        146899043.11683336,
+        -13353148.283500955,
+        1681773.895819214
+      ],
+      "receipt": {
+        "source": "FITS HCI checked against DSUN_OBS",
+        "unit_factor_to_km": 0.001,
+        "sha256": "e28cff0dd84ca74810f7197c3ee23c5d36b7f80a14e87fb2bd6d0b5650861eda"
+      }
+    },
+    {
+      "name": "CCOR1_1B_20261203T023025_V00_NC.fits",
+      "position_hci_km": [
+        146903006.76670617,
+        -13324439.337321727,
+        1677185.9163096847
+      ],
+      "receipt": {
+        "source": "FITS HCI checked against DSUN_OBS",
+        "unit_factor_to_km": 0.001,
+        "sha256": "15c0562bc45a50a5fc6f3c505645ea7267fc9dd8cda9de83ec7e9bcd500e9cf1"
+      }
+    },
+    {
+      "name": "CCOR1_1B_20261203T024525_V00_NC.fits",
+      "position_hci_km": [
+        146906839.48872375,
+        -13295601.491477376,
+        1672621.9499007873
+      ],
+      "receipt": {
+        "source": "FITS HCI checked against DSUN_OBS",
+        "unit_factor_to_km": 0.001,
+        "sha256": "242189128770c55ff56d438c9f3bfc945a24d198cd150448f41c2138a0df5350"
+      }
+    },
+    {
+      "name": "CCOR1_1B_20261203T030025_V00_NC.fits",
+      "position_hci_km": [
+        146910531.47588378,
+        -13266648.039669082,
+        1668089.1282311326
+      ],
+      "receipt": {
+        "source": "FITS HCI checked against DSUN_OBS",
+        "unit_factor_to_km": 0.001,
+        "sha256": "685b1fc46545634bd783035b3b2a43953033a6192c1fab4a6585b9b3833e3bde"
+      }
+    },
+    {
+      "name": "CCOR1_1B_20261203T031525_V00_NC.fits",
+      "position_hci_km": [
+        146914077.05665675,
+        -13237585.276194228,
+        1663591.782093933
+      ],
+      "receipt": {
+        "source": "FITS HCI checked against DSUN_OBS",
+        "unit_factor_to_km": 0.001,
+        "sha256": "dcb3a7adc3f5a212ebaa8740f5353a6cb3f9dcce94d9edeca835a1eb031018af"
+      }
+    },
+    {
+      "name": "CCOR1_1B_20261203T033025_V00_NC.fits",
+      "position_hci_km": [
+        146917474.58636597,
+        -13208417.796317318,
+        1659131.234411049
+      ],
+      "receipt": {
+        "source": "FITS HCI checked against DSUN_OBS",
+        "unit_factor_to_km": 0.001,
+        "sha256": "95158a0d24d6bf75b500e3427f4278b2212cc0bc4b152d8995ee80bd67c92f24"
+      }
+    }
+  ],
+  "ccor2_observer": [
+    {
+      "name": "CCOR2_1A_20261203T004514_V00_NC.fits",
+      "position_hci_km": [
+        145486674.6673327,
+        -13129586.586288562,
+        1507042.0878047196
+      ],
+      "receipt": {
+        "source": "FITS HCI checked against DSUN_OBS",
+        "unit_factor_to_km": 1.0,
+        "sha256": "82c128c04d81d68cf0372866a701c3a5d509fae2d1949fe160f626e7904a9429"
+      }
+    },
+    {
+      "name": "CCOR2_1A_20261203T010014_V00_NC.fits",
+      "position_hci_km": [
+        145488888.6649619,
+        -13103036.555520356,
+        1503644.8757019863
+      ],
+      "receipt": {
+        "source": "FITS HCI checked against DSUN_OBS",
+        "unit_factor_to_km": 1.0,
+        "sha256": "7fcc0d5dd8720c92269bbc9c6a5011b719b6eee75813c84571a2a4ed1bad1e2f"
+      }
+    },
+    {
+      "name": "CCOR2_1A_20261203T011514_V00_NC.fits",
+      "position_hci_km": [
+        145491098.01351354,
+        -13076485.09236219,
+        1500247.164476797
+      ],
+      "receipt": {
+        "source": "FITS HCI checked against DSUN_OBS",
+        "unit_factor_to_km": 1.0,
+        "sha256": "b6f3369eb4821b7d77acec87b3810b7a89d0a938e19ecc00b7e609bf65bd6763"
+      }
+    },
+    {
+      "name": "CCOR2_1A_20261203T013014_V00_NC.fits",
+      "position_hci_km": [
+        145493302.55343974,
+        -13049933.690762814,
+        1496849.6800954712
+      ],
+      "receipt": {
+        "source": "FITS HCI checked against DSUN_OBS",
+        "unit_factor_to_km": 1.0,
+        "sha256": "d9d0f48c6efad7c92758caddc8ea0e5071424f81e65a614a0193dfcdccbd205e"
+      }
+    },
+    {
+      "name": "CCOR2_1A_20261203T014514_V00_NC.fits",
+      "position_hci_km": [
+        145495502.17954338,
+        -13023381.635767972,
+        1493452.1113763005
+      ],
+      "receipt": {
+        "source": "FITS HCI checked against DSUN_OBS",
+        "unit_factor_to_km": 1.0,
+        "sha256": "d0952d86840419e37d20a84390280279eef40746ebcb80b30df8218945c098cc"
+      }
+    },
+    {
+      "name": "CCOR2_1A_20261203T020014_V00_NC.fits",
+      "position_hci_km": [
+        145497696.91907272,
+        -12996828.599753844,
+        1490054.4166307151
+      ],
+      "receipt": {
+        "source": "FITS HCI checked against DSUN_OBS",
+        "unit_factor_to_km": 1.0,
+        "sha256": "74fb5f89a2b5170ecb6a9da6deb8a00765f5d5ae4d508c6c372b2ce0411b84b1"
+      }
+    },
+    {
+      "name": "CCOR2_1A_20261203T021514_V00_NC.fits",
+      "position_hci_km": [
+        145499886.7191976,
+        -12970275.210861612,
+        1486656.6757752225
+      ],
+      "receipt": {
+        "source": "FITS HCI checked against DSUN_OBS",
+        "unit_factor_to_km": 1.0,
+        "sha256": "e9dde23f265e9ffa684470a6a3b0a1be4f08429162ea8e019a52d1b63eab851c"
+      }
+    },
+    {
+      "name": "CCOR2_1A_20261203T023014_V00_NC.fits",
+      "position_hci_km": [
+        145502071.68536234,
+        -12943722.185933404,
+        1483259.2002240047
+      ],
+      "receipt": {
+        "source": "FITS HCI checked against DSUN_OBS",
+        "unit_factor_to_km": 1.0,
+        "sha256": "5b321e2b3cae6416240450d7a797eea79edf6f72185807be86724c44884ad384"
+      }
+    },
+    {
+      "name": "CCOR2_1A_20261203T024514_V00_NC.fits",
+      "position_hci_km": [
+        145504251.87430847,
+        -12917168.311556209,
+        1479861.2996929437
+      ],
+      "receipt": {
+        "source": "FITS HCI checked against DSUN_OBS",
+        "unit_factor_to_km": 1.0,
+        "sha256": "5c47b7b23fbf267728ce05355bfa333387f8e88b83f7a8885a53ac52ae5a9705"
+      }
+    },
+    {
+      "name": "CCOR2_1A_20261203T030014_V00_NC.fits",
+      "position_hci_km": [
+        145506427.22424206,
+        -12890611.41926153,
+        1476463.3296404404
+      ],
+      "receipt": {
+        "source": "FITS HCI checked against DSUN_OBS",
+        "unit_factor_to_km": 1.0,
+        "sha256": "38a6931e1d2b692666239255c4f01507fb2477aeb885746cfc34580072e06bf2"
+      }
+    },
+    {
+      "name": "CCOR2_1A_20261203T031514_V00_NC.fits",
+      "position_hci_km": [
+        145508597.6069627,
+        -12864057.949869076,
+        1473065.6983976436
+      ],
+      "receipt": {
+        "source": "FITS HCI checked against DSUN_OBS",
+        "unit_factor_to_km": 1.0,
+        "sha256": "3dbbedd62159b322142d8bc0cc6442bc6c3702f9309ea5ca21caa621175f6096"
+      }
+    },
+    {
+      "name": "CCOR2_1A_20261203T033014_V00_NC.fits",
+      "position_hci_km": [
+        145510763.156287,
+        -12837502.847801518,
+        1469667.858192809
+      ],
+      "receipt": {
+        "source": "FITS HCI checked against DSUN_OBS",
+        "unit_factor_to_km": 1.0,
+        "sha256": "daaac3ea0067f96d16a1673de167b38711aca9905d8a6eaad2f5b9d10cdb3f4f"
+      }
+    }
+  ],
+  "cross_camera": [
+    {
+      "indices": [
+        0,
+        0
+      ],
+      "result": {
+        "state": "inconclusive",
+        "pairs": [
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 5.993993520736694,
+            "mean_approx_emission_unix": 1796268144.5974097,
+            "frames": [
+              "95158a0d24d6bf75b500e3427f4278b2212cc0bc4b152d8995ee80bd67c92f24",
+              "daaac3ea0067f96d16a1673de167b38711aca9905d8a6eaad2f5b9d10cdb3f4f"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "95158a0d24d6bf75b500e3427f4278b2212cc0bc4b152d8995ee80bd67c92f24"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "daaac3ea0067f96d16a1673de167b38711aca9905d8a6eaad2f5b9d10cdb3f4f"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 5.999714136123657,
+            "mean_approx_emission_unix": 1796266344.643848,
+            "frames": [
+              "685b1fc46545634bd783035b3b2a43953033a6192c1fab4a6585b9b3833e3bde",
+              "38a6931e1d2b692666239255c4f01507fb2477aeb885746cfc34580072e06bf2"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "685b1fc46545634bd783035b3b2a43953033a6192c1fab4a6585b9b3833e3bde"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "38a6931e1d2b692666239255c4f01507fb2477aeb885746cfc34580072e06bf2"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.0334601402282715,
+            "mean_approx_emission_unix": 1796263644.5955853,
+            "frames": [
+              "e28cff0dd84ca74810f7197c3ee23c5d36b7f80a14e87fb2bd6d0b5650861eda",
+              "e9dde23f265e9ffa684470a6a3b0a1be4f08429162ea8e019a52d1b63eab851c"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "e28cff0dd84ca74810f7197c3ee23c5d36b7f80a14e87fb2bd6d0b5650861eda"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "e9dde23f265e9ffa684470a6a3b0a1be4f08429162ea8e019a52d1b63eab851c"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.042945861816406,
+            "mean_approx_emission_unix": 1796262744.5936158,
+            "frames": [
+              "9e044da3d35d8f0fa33ab3fd8f018edc02c7b3da47eb085e45d8b43fe9678873",
+              "74fb5f89a2b5170ecb6a9da6deb8a00765f5d5ae4d508c6c372b2ce0411b84b1"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "9e044da3d35d8f0fa33ab3fd8f018edc02c7b3da47eb085e45d8b43fe9678873"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "74fb5f89a2b5170ecb6a9da6deb8a00765f5d5ae4d508c6c372b2ce0411b84b1"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.050102710723877,
+            "mean_approx_emission_unix": 1796267244.6277533,
+            "frames": [
+              "dcb3a7adc3f5a212ebaa8740f5353a6cb3f9dcce94d9edeca835a1eb031018af",
+              "3dbbedd62159b322142d8bc0cc6442bc6c3702f9309ea5ca21caa621175f6096"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "dcb3a7adc3f5a212ebaa8740f5353a6cb3f9dcce94d9edeca835a1eb031018af"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "3dbbedd62159b322142d8bc0cc6442bc6c3702f9309ea5ca21caa621175f6096"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.085415363311768,
+            "mean_approx_emission_unix": 1796264544.6062748,
+            "frames": [
+              "15c0562bc45a50a5fc6f3c505645ea7267fc9dd8cda9de83ec7e9bcd500e9cf1",
+              "5b321e2b3cae6416240450d7a797eea79edf6f72185807be86724c44884ad384"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "15c0562bc45a50a5fc6f3c505645ea7267fc9dd8cda9de83ec7e9bcd500e9cf1"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "5b321e2b3cae6416240450d7a797eea79edf6f72185807be86724c44884ad384"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.101983070373535,
+            "mean_approx_emission_unix": 1796258244.6715713,
+            "frames": [
+              "8358a5cf3dd4a782dcd7989d8c3de42a662806f16898ae8b17789d4b02793b61",
+              "82c128c04d81d68cf0372866a701c3a5d509fae2d1949fe160f626e7904a9429"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "8358a5cf3dd4a782dcd7989d8c3de42a662806f16898ae8b17789d4b02793b61"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "82c128c04d81d68cf0372866a701c3a5d509fae2d1949fe160f626e7904a9429"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.10871958732605,
+            "mean_approx_emission_unix": 1796259144.6346526,
+            "frames": [
+              "1045eb4dcacb33c21787a03c78254f07bee749ff5d15bc53ef52596b9e94f673",
+              "7fcc0d5dd8720c92269bbc9c6a5011b719b6eee75813c84571a2a4ed1bad1e2f"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "1045eb4dcacb33c21787a03c78254f07bee749ff5d15bc53ef52596b9e94f673"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "7fcc0d5dd8720c92269bbc9c6a5011b719b6eee75813c84571a2a4ed1bad1e2f"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.113824129104614,
+            "mean_approx_emission_unix": 1796265444.6181908,
+            "frames": [
+              "242189128770c55ff56d438c9f3bfc945a24d198cd150448f41c2138a0df5350",
+              "5c47b7b23fbf267728ce05355bfa333387f8e88b83f7a8885a53ac52ae5a9705"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "242189128770c55ff56d438c9f3bfc945a24d198cd150448f41c2138a0df5350"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "5c47b7b23fbf267728ce05355bfa333387f8e88b83f7a8885a53ac52ae5a9705"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.114827871322632,
+            "mean_approx_emission_unix": 1796261844.6188445,
+            "frames": [
+              "5202cc59e77fc8e32789f9be94b79416f23fd0d9983c8d7313a231a86b873324",
+              "d0952d86840419e37d20a84390280279eef40746ebcb80b30df8218945c098cc"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "5202cc59e77fc8e32789f9be94b79416f23fd0d9983c8d7313a231a86b873324"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "d0952d86840419e37d20a84390280279eef40746ebcb80b30df8218945c098cc"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.1211066246032715,
+            "mean_approx_emission_unix": 1796260944.6282713,
+            "frames": [
+              "1d21dd0f2d0932ef1d76b84d782b03d82c6ad0eb1bd8d433f3f5b324841b1cf1",
+              "d9d0f48c6efad7c92758caddc8ea0e5071424f81e65a614a0193dfcdccbd205e"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "1d21dd0f2d0932ef1d76b84d782b03d82c6ad0eb1bd8d433f3f5b324841b1cf1"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "d9d0f48c6efad7c92758caddc8ea0e5071424f81e65a614a0193dfcdccbd205e"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.1327502727508545,
+            "mean_approx_emission_unix": 1796260044.646381,
+            "frames": [
+              "9f78d41c236c3e82c078c31610d621dcaceed7253b794c805dd50a17fcb3c6bb",
+              "b6f3369eb4821b7d77acec87b3810b7a89d0a938e19ecc00b7e609bf65bd6763"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "9f78d41c236c3e82c078c31610d621dcaceed7253b794c805dd50a17fcb3c6bb"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "b6f3369eb4821b7d77acec87b3810b7a89d0a938e19ecc00b7e609bf65bd6763"
+              }
+            ]
+          }
+        ],
+        "usable_geometry_pairs": 0,
+        "local_motion_fit": null,
+        "scope": "approximate near-simultaneous geometric association; no orbit fit or calibrated covariance",
+        "report_allowed": false
+      }
+    },
+    {
+      "indices": [
+        0,
+        1
+      ],
+      "result": {
+        "state": "inconclusive",
+        "pairs": [
+          {
+            "state": "geometric_diagnostic",
+            "position_hci_km": [
+              138023610.4641128,
+              -12651577.487563249,
+              1137167.1515208976
+            ],
+            "separation_km": 241239.81517221208,
+            "radial_distance_rsun": 199.23372080939703,
+            "conditioning_proxy_km": 88064.37245936286,
+            "ranges_km": [
+              8925737.364289697,
+              7495867.610446637
+            ],
+            "ray_angle_deg": 1.5598672495331407,
+            "emission_delta_s": 5.993993520736694,
+            "mean_approx_emission_unix": 1796268144.5974097,
+            "frames": [
+              "95158a0d24d6bf75b500e3427f4278b2212cc0bc4b152d8995ee80bd67c92f24",
+              "daaac3ea0067f96d16a1673de167b38711aca9905d8a6eaad2f5b9d10cdb3f4f"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "95158a0d24d6bf75b500e3427f4278b2212cc0bc4b152d8995ee80bd67c92f24"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "daaac3ea0067f96d16a1673de167b38711aca9905d8a6eaad2f5b9d10cdb3f4f"
+              }
+            ]
+          },
+          {
+            "state": "geometric_diagnostic",
+            "position_hci_km": [
+              137910008.11343533,
+              -12702696.73947789,
+              1139549.8503772425
+            ],
+            "separation_km": 245341.74323338608,
+            "radial_distance_rsun": 199.07787037255176,
+            "conditioning_proxy_km": 88786.67320920007,
+            "ranges_km": [
+              9032816.14406377,
+              7605219.114770732
+            ],
+            "ray_angle_deg": 1.5673983189828102,
+            "emission_delta_s": 5.999714136123657,
+            "mean_approx_emission_unix": 1796266344.643848,
+            "frames": [
+              "685b1fc46545634bd783035b3b2a43953033a6192c1fab4a6585b9b3833e3bde",
+              "38a6931e1d2b692666239255c4f01507fb2477aeb885746cfc34580072e06bf2"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "685b1fc46545634bd783035b3b2a43953033a6192c1fab4a6585b9b3833e3bde"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "38a6931e1d2b692666239255c4f01507fb2477aeb885746cfc34580072e06bf2"
+              }
+            ]
+          },
+          {
+            "state": "geometric_diagnostic",
+            "position_hci_km": [
+              137758596.4702965,
+              -12778959.938606527,
+              1144159.7138373544
+            ],
+            "separation_km": 252408.9385608542,
+            "radial_distance_rsun": 198.8713065545324,
+            "conditioning_proxy_km": 90304.1021093908,
+            "ranges_km": [
+              9173361.357441526,
+              7750196.955690857
+            ],
+            "ray_angle_deg": 1.5672804048891005,
+            "emission_delta_s": 6.0334601402282715,
+            "mean_approx_emission_unix": 1796263644.5955853,
+            "frames": [
+              "e28cff0dd84ca74810f7197c3ee23c5d36b7f80a14e87fb2bd6d0b5650861eda",
+              "e9dde23f265e9ffa684470a6a3b0a1be4f08429162ea8e019a52d1b63eab851c"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "e28cff0dd84ca74810f7197c3ee23c5d36b7f80a14e87fb2bd6d0b5650861eda"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "e9dde23f265e9ffa684470a6a3b0a1be4f08429162ea8e019a52d1b63eab851c"
+              }
+            ]
+          },
+          {
+            "state": "geometric_diagnostic",
+            "position_hci_km": [
+              137631692.1808432,
+              -12801395.296630673,
+              1140902.7355693334
+            ],
+            "separation_km": 253080.94536347617,
+            "radial_distance_rsun": 198.69262613893815,
+            "conditioning_proxy_km": 91821.33206479884,
+            "ranges_km": [
+              9296575.537085978,
+              7875158.355422462
+            ],
+            "ray_angle_deg": 1.5638158301084135,
+            "emission_delta_s": 6.042945861816406,
+            "mean_approx_emission_unix": 1796262744.5936158,
+            "frames": [
+              "9e044da3d35d8f0fa33ab3fd8f018edc02c7b3da47eb085e45d8b43fe9678873",
+              "74fb5f89a2b5170ecb6a9da6deb8a00765f5d5ae4d508c6c372b2ce0411b84b1"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "9e044da3d35d8f0fa33ab3fd8f018edc02c7b3da47eb085e45d8b43fe9678873"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "74fb5f89a2b5170ecb6a9da6deb8a00765f5d5ae4d508c6c372b2ce0411b84b1"
+              }
+            ]
+          },
+          {
+            "state": "geometric_diagnostic",
+            "position_hci_km": [
+              137964915.45569623,
+              -12677075.486958757,
+              1138247.7257649978
+            ],
+            "separation_km": 243293.48305522773,
+            "radial_distance_rsun": 199.153070604091,
+            "conditioning_proxy_km": 88445.92714004278,
+            "ranges_km": [
+              8981250.081794329,
+              7552443.841952465
+            ],
+            "ray_angle_deg": 1.5636513571806752,
+            "emission_delta_s": 6.050102710723877,
+            "mean_approx_emission_unix": 1796267244.6277533,
+            "frames": [
+              "dcb3a7adc3f5a212ebaa8740f5353a6cb3f9dcce94d9edeca835a1eb031018af",
+              "3dbbedd62159b322142d8bc0cc6442bc6c3702f9309ea5ca21caa621175f6096"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "dcb3a7adc3f5a212ebaa8740f5353a6cb3f9dcce94d9edeca835a1eb031018af"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "3dbbedd62159b322142d8bc0cc6442bc6c3702f9309ea5ca21caa621175f6096"
+              }
+            ]
+          },
+          {
+            "state": "geometric_diagnostic",
+            "position_hci_km": [
+              137801262.26756585,
+              -12752952.562771197,
+              1142157.7612870068
+            ],
+            "separation_km": 250408.38075124647,
+            "radial_distance_rsun": 198.92889817836223,
+            "conditioning_proxy_km": 90092.29945879169,
+            "ranges_km": [
+              9134491.178959927,
+              7709703.810179864
+            ],
+            "ray_angle_deg": 1.5636622121359114,
+            "emission_delta_s": 6.085415363311768,
+            "mean_approx_emission_unix": 1796264544.6062748,
+            "frames": [
+              "15c0562bc45a50a5fc6f3c505645ea7267fc9dd8cda9de83ec7e9bcd500e9cf1",
+              "5b321e2b3cae6416240450d7a797eea79edf6f72185807be86724c44884ad384"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "15c0562bc45a50a5fc6f3c505645ea7267fc9dd8cda9de83ec7e9bcd500e9cf1"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "5b321e2b3cae6416240450d7a797eea79edf6f72185807be86724c44884ad384"
+              }
+            ]
+          },
+          {
+            "state": "geometric_diagnostic",
+            "position_hci_km": [
+              137500667.97966906,
+              -12932852.709597781,
+              1155288.226364696
+            ],
+            "separation_km": 263155.31876109954,
+            "radial_distance_rsun": 198.52288508120142,
+            "conditioning_proxy_km": 92680.66282564917,
+            "ranges_km": [
+              9406208.040847769,
+              7995087.562512123
+            ],
+            "ray_angle_deg": 1.5698136011879833,
+            "emission_delta_s": 6.101983070373535,
+            "mean_approx_emission_unix": 1796258244.6715713,
+            "frames": [
+              "8358a5cf3dd4a782dcd7989d8c3de42a662806f16898ae8b17789d4b02793b61",
+              "82c128c04d81d68cf0372866a701c3a5d509fae2d1949fe160f626e7904a9429"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "8358a5cf3dd4a782dcd7989d8c3de42a662806f16898ae8b17789d4b02793b61"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "82c128c04d81d68cf0372866a701c3a5d509fae2d1949fe160f626e7904a9429"
+              }
+            ]
+          },
+          {
+            "state": "geometric_diagnostic",
+            "position_hci_km": [
+              137514616.4870391,
+              -12905979.969231468,
+              1151737.5302478725
+            ],
+            "separation_km": 261471.64372009627,
+            "radial_distance_rsun": 198.53919032937438,
+            "conditioning_proxy_km": 92766.01165441309,
+            "ranges_km": [
+              9396766.168011064,
+              7983394.953931645
+            ],
+            "ray_angle_deg": 1.5664930844854268,
+            "emission_delta_s": 6.10871958732605,
+            "mean_approx_emission_unix": 1796259144.6346526,
+            "frames": [
+              "1045eb4dcacb33c21787a03c78254f07bee749ff5d15bc53ef52596b9e94f673",
+              "7fcc0d5dd8720c92269bbc9c6a5011b719b6eee75813c84571a2a4ed1bad1e2f"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "1045eb4dcacb33c21787a03c78254f07bee749ff5d15bc53ef52596b9e94f673"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "7fcc0d5dd8720c92269bbc9c6a5011b719b6eee75813c84571a2a4ed1bad1e2f"
+              }
+            ]
+          },
+          {
+            "state": "geometric_diagnostic",
+            "position_hci_km": [
+              137859140.374191,
+              -12728452.45548306,
+              1141086.240030641
+            ],
+            "separation_km": 247379.0825417811,
+            "radial_distance_rsun": 199.00848214323196,
+            "conditioning_proxy_km": 89084.43356586879,
+            "ranges_km": [
+              9080184.381629786,
+              7653941.008525691
+            ],
+            "ray_angle_deg": 1.5711050765110908,
+            "emission_delta_s": 6.113824129104614,
+            "mean_approx_emission_unix": 1796265444.6181908,
+            "frames": [
+              "242189128770c55ff56d438c9f3bfc945a24d198cd150448f41c2138a0df5350",
+              "5c47b7b23fbf267728ce05355bfa333387f8e88b83f7a8885a53ac52ae5a9705"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "242189128770c55ff56d438c9f3bfc945a24d198cd150448f41c2138a0df5350"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "5c47b7b23fbf267728ce05355bfa333387f8e88b83f7a8885a53ac52ae5a9705"
+              }
+            ]
+          },
+          {
+            "state": "geometric_diagnostic",
+            "position_hci_km": [
+              137598141.68636823,
+              -12827684.517471038,
+              1143405.5004336345
+            ],
+            "separation_km": 254995.7239542612,
+            "radial_distance_rsun": 198.64814323298737,
+            "conditioning_proxy_km": 91936.1716335206,
+            "ranges_km": [
+              9326063.701401124,
+              7906508.524392868
+            ],
+            "ray_angle_deg": 1.567344771111889,
+            "emission_delta_s": 6.114827871322632,
+            "mean_approx_emission_unix": 1796261844.6188445,
+            "frames": [
+              "5202cc59e77fc8e32789f9be94b79416f23fd0d9983c8d7313a231a86b873324",
+              "d0952d86840419e37d20a84390280279eef40746ebcb80b30df8218945c098cc"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "5202cc59e77fc8e32789f9be94b79416f23fd0d9983c8d7313a231a86b873324"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "d0952d86840419e37d20a84390280279eef40746ebcb80b30df8218945c098cc"
+              }
+            ]
+          },
+          {
+            "state": "geometric_diagnostic",
+            "position_hci_km": [
+              137557669.99213272,
+              -12852680.884616334,
+              1145434.0076052295
+            ],
+            "separation_km": 257898.34837242137,
+            "radial_distance_rsun": 198.59358574198913,
+            "conditioning_proxy_km": 92783.93773105938,
+            "ranges_km": [
+              9362430.120757584,
+              7944812.011807271
+            ],
+            "ray_angle_deg": 1.5596933669481754,
+            "emission_delta_s": 6.1211066246032715,
+            "mean_approx_emission_unix": 1796260944.6282713,
+            "frames": [
+              "1d21dd0f2d0932ef1d76b84d782b03d82c6ad0eb1bd8d433f3f5b324841b1cf1",
+              "d9d0f48c6efad7c92758caddc8ea0e5071424f81e65a614a0193dfcdccbd205e"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "1d21dd0f2d0932ef1d76b84d782b03d82c6ad0eb1bd8d433f3f5b324841b1cf1"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "d9d0f48c6efad7c92758caddc8ea0e5071424f81e65a614a0193dfcdccbd205e"
+              }
+            ]
+          },
+          {
+            "state": "geometric_diagnostic",
+            "position_hci_km": [
+              137533651.91623992,
+              -12879256.004983839,
+              1148453.4941342496
+            ],
+            "separation_km": 259717.02512834483,
+            "radial_distance_rsun": 198.56280687753798,
+            "conditioning_proxy_km": 92800.2234784397,
+            "ranges_km": [
+              9382141.962950481,
+              7966601.738327996
+            ],
+            "ray_angle_deg": 1.563119168361833,
+            "emission_delta_s": 6.1327502727508545,
+            "mean_approx_emission_unix": 1796260044.646381,
+            "frames": [
+              "9f78d41c236c3e82c078c31610d621dcaceed7253b794c805dd50a17fcb3c6bb",
+              "b6f3369eb4821b7d77acec87b3810b7a89d0a938e19ecc00b7e609bf65bd6763"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "9f78d41c236c3e82c078c31610d621dcaceed7253b794c805dd50a17fcb3c6bb"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "b6f3369eb4821b7d77acec87b3810b7a89d0a938e19ecc00b7e609bf65bd6763"
+              }
+            ]
+          }
+        ],
+        "usable_geometry_pairs": 0,
+        "local_motion_fit": null,
+        "scope": "approximate near-simultaneous geometric association; no orbit fit or calibrated covariance",
+        "report_allowed": false
+      }
+    },
+    {
+      "indices": [
+        0,
+        2
+      ],
+      "result": {
+        "state": "inconclusive",
+        "pairs": [
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 5.993993520736694,
+            "mean_approx_emission_unix": 1796268144.5974097,
+            "frames": [
+              "95158a0d24d6bf75b500e3427f4278b2212cc0bc4b152d8995ee80bd67c92f24",
+              "daaac3ea0067f96d16a1673de167b38711aca9905d8a6eaad2f5b9d10cdb3f4f"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "95158a0d24d6bf75b500e3427f4278b2212cc0bc4b152d8995ee80bd67c92f24"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "daaac3ea0067f96d16a1673de167b38711aca9905d8a6eaad2f5b9d10cdb3f4f"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 5.999714136123657,
+            "mean_approx_emission_unix": 1796266344.643848,
+            "frames": [
+              "685b1fc46545634bd783035b3b2a43953033a6192c1fab4a6585b9b3833e3bde",
+              "38a6931e1d2b692666239255c4f01507fb2477aeb885746cfc34580072e06bf2"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "685b1fc46545634bd783035b3b2a43953033a6192c1fab4a6585b9b3833e3bde"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "38a6931e1d2b692666239255c4f01507fb2477aeb885746cfc34580072e06bf2"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.0334601402282715,
+            "mean_approx_emission_unix": 1796263644.5955853,
+            "frames": [
+              "e28cff0dd84ca74810f7197c3ee23c5d36b7f80a14e87fb2bd6d0b5650861eda",
+              "e9dde23f265e9ffa684470a6a3b0a1be4f08429162ea8e019a52d1b63eab851c"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "e28cff0dd84ca74810f7197c3ee23c5d36b7f80a14e87fb2bd6d0b5650861eda"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "e9dde23f265e9ffa684470a6a3b0a1be4f08429162ea8e019a52d1b63eab851c"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.042945861816406,
+            "mean_approx_emission_unix": 1796262744.5936158,
+            "frames": [
+              "9e044da3d35d8f0fa33ab3fd8f018edc02c7b3da47eb085e45d8b43fe9678873",
+              "74fb5f89a2b5170ecb6a9da6deb8a00765f5d5ae4d508c6c372b2ce0411b84b1"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "9e044da3d35d8f0fa33ab3fd8f018edc02c7b3da47eb085e45d8b43fe9678873"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "74fb5f89a2b5170ecb6a9da6deb8a00765f5d5ae4d508c6c372b2ce0411b84b1"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.050102710723877,
+            "mean_approx_emission_unix": 1796267244.6277533,
+            "frames": [
+              "dcb3a7adc3f5a212ebaa8740f5353a6cb3f9dcce94d9edeca835a1eb031018af",
+              "3dbbedd62159b322142d8bc0cc6442bc6c3702f9309ea5ca21caa621175f6096"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "dcb3a7adc3f5a212ebaa8740f5353a6cb3f9dcce94d9edeca835a1eb031018af"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "3dbbedd62159b322142d8bc0cc6442bc6c3702f9309ea5ca21caa621175f6096"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.085415363311768,
+            "mean_approx_emission_unix": 1796264544.6062748,
+            "frames": [
+              "15c0562bc45a50a5fc6f3c505645ea7267fc9dd8cda9de83ec7e9bcd500e9cf1",
+              "5b321e2b3cae6416240450d7a797eea79edf6f72185807be86724c44884ad384"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "15c0562bc45a50a5fc6f3c505645ea7267fc9dd8cda9de83ec7e9bcd500e9cf1"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "5b321e2b3cae6416240450d7a797eea79edf6f72185807be86724c44884ad384"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.101983070373535,
+            "mean_approx_emission_unix": 1796258244.6715713,
+            "frames": [
+              "8358a5cf3dd4a782dcd7989d8c3de42a662806f16898ae8b17789d4b02793b61",
+              "82c128c04d81d68cf0372866a701c3a5d509fae2d1949fe160f626e7904a9429"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "8358a5cf3dd4a782dcd7989d8c3de42a662806f16898ae8b17789d4b02793b61"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "82c128c04d81d68cf0372866a701c3a5d509fae2d1949fe160f626e7904a9429"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.10871958732605,
+            "mean_approx_emission_unix": 1796259144.6346526,
+            "frames": [
+              "1045eb4dcacb33c21787a03c78254f07bee749ff5d15bc53ef52596b9e94f673",
+              "7fcc0d5dd8720c92269bbc9c6a5011b719b6eee75813c84571a2a4ed1bad1e2f"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "1045eb4dcacb33c21787a03c78254f07bee749ff5d15bc53ef52596b9e94f673"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "7fcc0d5dd8720c92269bbc9c6a5011b719b6eee75813c84571a2a4ed1bad1e2f"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.113824129104614,
+            "mean_approx_emission_unix": 1796265444.6181908,
+            "frames": [
+              "242189128770c55ff56d438c9f3bfc945a24d198cd150448f41c2138a0df5350",
+              "5c47b7b23fbf267728ce05355bfa333387f8e88b83f7a8885a53ac52ae5a9705"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "242189128770c55ff56d438c9f3bfc945a24d198cd150448f41c2138a0df5350"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "5c47b7b23fbf267728ce05355bfa333387f8e88b83f7a8885a53ac52ae5a9705"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.114827871322632,
+            "mean_approx_emission_unix": 1796261844.6188445,
+            "frames": [
+              "5202cc59e77fc8e32789f9be94b79416f23fd0d9983c8d7313a231a86b873324",
+              "d0952d86840419e37d20a84390280279eef40746ebcb80b30df8218945c098cc"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "5202cc59e77fc8e32789f9be94b79416f23fd0d9983c8d7313a231a86b873324"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "d0952d86840419e37d20a84390280279eef40746ebcb80b30df8218945c098cc"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.1211066246032715,
+            "mean_approx_emission_unix": 1796260944.6282713,
+            "frames": [
+              "1d21dd0f2d0932ef1d76b84d782b03d82c6ad0eb1bd8d433f3f5b324841b1cf1",
+              "d9d0f48c6efad7c92758caddc8ea0e5071424f81e65a614a0193dfcdccbd205e"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "1d21dd0f2d0932ef1d76b84d782b03d82c6ad0eb1bd8d433f3f5b324841b1cf1"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "d9d0f48c6efad7c92758caddc8ea0e5071424f81e65a614a0193dfcdccbd205e"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.1327502727508545,
+            "mean_approx_emission_unix": 1796260044.646381,
+            "frames": [
+              "9f78d41c236c3e82c078c31610d621dcaceed7253b794c805dd50a17fcb3c6bb",
+              "b6f3369eb4821b7d77acec87b3810b7a89d0a938e19ecc00b7e609bf65bd6763"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "9f78d41c236c3e82c078c31610d621dcaceed7253b794c805dd50a17fcb3c6bb"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "b6f3369eb4821b7d77acec87b3810b7a89d0a938e19ecc00b7e609bf65bd6763"
+              }
+            ]
+          }
+        ],
+        "usable_geometry_pairs": 0,
+        "local_motion_fit": null,
+        "scope": "approximate near-simultaneous geometric association; no orbit fit or calibrated covariance",
+        "report_allowed": false
+      }
+    },
+    {
+      "indices": [
+        1,
+        0
+      ],
+      "result": {
+        "state": "inconclusive",
+        "pairs": [
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 5.993993520736694,
+            "mean_approx_emission_unix": 1796268144.5974097,
+            "frames": [
+              "95158a0d24d6bf75b500e3427f4278b2212cc0bc4b152d8995ee80bd67c92f24",
+              "daaac3ea0067f96d16a1673de167b38711aca9905d8a6eaad2f5b9d10cdb3f4f"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "95158a0d24d6bf75b500e3427f4278b2212cc0bc4b152d8995ee80bd67c92f24"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "daaac3ea0067f96d16a1673de167b38711aca9905d8a6eaad2f5b9d10cdb3f4f"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 5.999714136123657,
+            "mean_approx_emission_unix": 1796266344.643848,
+            "frames": [
+              "685b1fc46545634bd783035b3b2a43953033a6192c1fab4a6585b9b3833e3bde",
+              "38a6931e1d2b692666239255c4f01507fb2477aeb885746cfc34580072e06bf2"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "685b1fc46545634bd783035b3b2a43953033a6192c1fab4a6585b9b3833e3bde"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "38a6931e1d2b692666239255c4f01507fb2477aeb885746cfc34580072e06bf2"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.0334601402282715,
+            "mean_approx_emission_unix": 1796263644.5955853,
+            "frames": [
+              "e28cff0dd84ca74810f7197c3ee23c5d36b7f80a14e87fb2bd6d0b5650861eda",
+              "e9dde23f265e9ffa684470a6a3b0a1be4f08429162ea8e019a52d1b63eab851c"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "e28cff0dd84ca74810f7197c3ee23c5d36b7f80a14e87fb2bd6d0b5650861eda"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "e9dde23f265e9ffa684470a6a3b0a1be4f08429162ea8e019a52d1b63eab851c"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.042945861816406,
+            "mean_approx_emission_unix": 1796262744.5936158,
+            "frames": [
+              "9e044da3d35d8f0fa33ab3fd8f018edc02c7b3da47eb085e45d8b43fe9678873",
+              "74fb5f89a2b5170ecb6a9da6deb8a00765f5d5ae4d508c6c372b2ce0411b84b1"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "9e044da3d35d8f0fa33ab3fd8f018edc02c7b3da47eb085e45d8b43fe9678873"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "74fb5f89a2b5170ecb6a9da6deb8a00765f5d5ae4d508c6c372b2ce0411b84b1"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.050102710723877,
+            "mean_approx_emission_unix": 1796267244.6277533,
+            "frames": [
+              "dcb3a7adc3f5a212ebaa8740f5353a6cb3f9dcce94d9edeca835a1eb031018af",
+              "3dbbedd62159b322142d8bc0cc6442bc6c3702f9309ea5ca21caa621175f6096"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "dcb3a7adc3f5a212ebaa8740f5353a6cb3f9dcce94d9edeca835a1eb031018af"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "3dbbedd62159b322142d8bc0cc6442bc6c3702f9309ea5ca21caa621175f6096"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.085415363311768,
+            "mean_approx_emission_unix": 1796264544.6062748,
+            "frames": [
+              "15c0562bc45a50a5fc6f3c505645ea7267fc9dd8cda9de83ec7e9bcd500e9cf1",
+              "5b321e2b3cae6416240450d7a797eea79edf6f72185807be86724c44884ad384"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "15c0562bc45a50a5fc6f3c505645ea7267fc9dd8cda9de83ec7e9bcd500e9cf1"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "5b321e2b3cae6416240450d7a797eea79edf6f72185807be86724c44884ad384"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.101983070373535,
+            "mean_approx_emission_unix": 1796258244.6715713,
+            "frames": [
+              "8358a5cf3dd4a782dcd7989d8c3de42a662806f16898ae8b17789d4b02793b61",
+              "82c128c04d81d68cf0372866a701c3a5d509fae2d1949fe160f626e7904a9429"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "8358a5cf3dd4a782dcd7989d8c3de42a662806f16898ae8b17789d4b02793b61"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "82c128c04d81d68cf0372866a701c3a5d509fae2d1949fe160f626e7904a9429"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.10871958732605,
+            "mean_approx_emission_unix": 1796259144.6346526,
+            "frames": [
+              "1045eb4dcacb33c21787a03c78254f07bee749ff5d15bc53ef52596b9e94f673",
+              "7fcc0d5dd8720c92269bbc9c6a5011b719b6eee75813c84571a2a4ed1bad1e2f"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "1045eb4dcacb33c21787a03c78254f07bee749ff5d15bc53ef52596b9e94f673"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "7fcc0d5dd8720c92269bbc9c6a5011b719b6eee75813c84571a2a4ed1bad1e2f"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.113824129104614,
+            "mean_approx_emission_unix": 1796265444.6181908,
+            "frames": [
+              "242189128770c55ff56d438c9f3bfc945a24d198cd150448f41c2138a0df5350",
+              "5c47b7b23fbf267728ce05355bfa333387f8e88b83f7a8885a53ac52ae5a9705"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "242189128770c55ff56d438c9f3bfc945a24d198cd150448f41c2138a0df5350"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "5c47b7b23fbf267728ce05355bfa333387f8e88b83f7a8885a53ac52ae5a9705"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.114827871322632,
+            "mean_approx_emission_unix": 1796261844.6188445,
+            "frames": [
+              "5202cc59e77fc8e32789f9be94b79416f23fd0d9983c8d7313a231a86b873324",
+              "d0952d86840419e37d20a84390280279eef40746ebcb80b30df8218945c098cc"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "5202cc59e77fc8e32789f9be94b79416f23fd0d9983c8d7313a231a86b873324"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "d0952d86840419e37d20a84390280279eef40746ebcb80b30df8218945c098cc"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.1211066246032715,
+            "mean_approx_emission_unix": 1796260944.6282713,
+            "frames": [
+              "1d21dd0f2d0932ef1d76b84d782b03d82c6ad0eb1bd8d433f3f5b324841b1cf1",
+              "d9d0f48c6efad7c92758caddc8ea0e5071424f81e65a614a0193dfcdccbd205e"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "1d21dd0f2d0932ef1d76b84d782b03d82c6ad0eb1bd8d433f3f5b324841b1cf1"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "d9d0f48c6efad7c92758caddc8ea0e5071424f81e65a614a0193dfcdccbd205e"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.1327502727508545,
+            "mean_approx_emission_unix": 1796260044.646381,
+            "frames": [
+              "9f78d41c236c3e82c078c31610d621dcaceed7253b794c805dd50a17fcb3c6bb",
+              "b6f3369eb4821b7d77acec87b3810b7a89d0a938e19ecc00b7e609bf65bd6763"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "9f78d41c236c3e82c078c31610d621dcaceed7253b794c805dd50a17fcb3c6bb"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "b6f3369eb4821b7d77acec87b3810b7a89d0a938e19ecc00b7e609bf65bd6763"
+              }
+            ]
+          }
+        ],
+        "usable_geometry_pairs": 0,
+        "local_motion_fit": null,
+        "scope": "approximate near-simultaneous geometric association; no orbit fit or calibrated covariance",
+        "report_allowed": false
+      }
+    },
+    {
+      "indices": [
+        1,
+        1
+      ],
+      "result": {
+        "state": "inconclusive",
+        "pairs": [
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 5.993993520736694,
+            "mean_approx_emission_unix": 1796268144.5974097,
+            "frames": [
+              "95158a0d24d6bf75b500e3427f4278b2212cc0bc4b152d8995ee80bd67c92f24",
+              "daaac3ea0067f96d16a1673de167b38711aca9905d8a6eaad2f5b9d10cdb3f4f"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "95158a0d24d6bf75b500e3427f4278b2212cc0bc4b152d8995ee80bd67c92f24"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "daaac3ea0067f96d16a1673de167b38711aca9905d8a6eaad2f5b9d10cdb3f4f"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 5.999714136123657,
+            "mean_approx_emission_unix": 1796266344.643848,
+            "frames": [
+              "685b1fc46545634bd783035b3b2a43953033a6192c1fab4a6585b9b3833e3bde",
+              "38a6931e1d2b692666239255c4f01507fb2477aeb885746cfc34580072e06bf2"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "685b1fc46545634bd783035b3b2a43953033a6192c1fab4a6585b9b3833e3bde"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "38a6931e1d2b692666239255c4f01507fb2477aeb885746cfc34580072e06bf2"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.0334601402282715,
+            "mean_approx_emission_unix": 1796263644.5955853,
+            "frames": [
+              "e28cff0dd84ca74810f7197c3ee23c5d36b7f80a14e87fb2bd6d0b5650861eda",
+              "e9dde23f265e9ffa684470a6a3b0a1be4f08429162ea8e019a52d1b63eab851c"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "e28cff0dd84ca74810f7197c3ee23c5d36b7f80a14e87fb2bd6d0b5650861eda"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "e9dde23f265e9ffa684470a6a3b0a1be4f08429162ea8e019a52d1b63eab851c"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.042945861816406,
+            "mean_approx_emission_unix": 1796262744.5936158,
+            "frames": [
+              "9e044da3d35d8f0fa33ab3fd8f018edc02c7b3da47eb085e45d8b43fe9678873",
+              "74fb5f89a2b5170ecb6a9da6deb8a00765f5d5ae4d508c6c372b2ce0411b84b1"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "9e044da3d35d8f0fa33ab3fd8f018edc02c7b3da47eb085e45d8b43fe9678873"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "74fb5f89a2b5170ecb6a9da6deb8a00765f5d5ae4d508c6c372b2ce0411b84b1"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.050102710723877,
+            "mean_approx_emission_unix": 1796267244.6277533,
+            "frames": [
+              "dcb3a7adc3f5a212ebaa8740f5353a6cb3f9dcce94d9edeca835a1eb031018af",
+              "3dbbedd62159b322142d8bc0cc6442bc6c3702f9309ea5ca21caa621175f6096"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "dcb3a7adc3f5a212ebaa8740f5353a6cb3f9dcce94d9edeca835a1eb031018af"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "3dbbedd62159b322142d8bc0cc6442bc6c3702f9309ea5ca21caa621175f6096"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.085415363311768,
+            "mean_approx_emission_unix": 1796264544.6062748,
+            "frames": [
+              "15c0562bc45a50a5fc6f3c505645ea7267fc9dd8cda9de83ec7e9bcd500e9cf1",
+              "5b321e2b3cae6416240450d7a797eea79edf6f72185807be86724c44884ad384"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "15c0562bc45a50a5fc6f3c505645ea7267fc9dd8cda9de83ec7e9bcd500e9cf1"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "5b321e2b3cae6416240450d7a797eea79edf6f72185807be86724c44884ad384"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.101983070373535,
+            "mean_approx_emission_unix": 1796258244.6715713,
+            "frames": [
+              "8358a5cf3dd4a782dcd7989d8c3de42a662806f16898ae8b17789d4b02793b61",
+              "82c128c04d81d68cf0372866a701c3a5d509fae2d1949fe160f626e7904a9429"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "8358a5cf3dd4a782dcd7989d8c3de42a662806f16898ae8b17789d4b02793b61"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "82c128c04d81d68cf0372866a701c3a5d509fae2d1949fe160f626e7904a9429"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.10871958732605,
+            "mean_approx_emission_unix": 1796259144.6346526,
+            "frames": [
+              "1045eb4dcacb33c21787a03c78254f07bee749ff5d15bc53ef52596b9e94f673",
+              "7fcc0d5dd8720c92269bbc9c6a5011b719b6eee75813c84571a2a4ed1bad1e2f"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "1045eb4dcacb33c21787a03c78254f07bee749ff5d15bc53ef52596b9e94f673"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "7fcc0d5dd8720c92269bbc9c6a5011b719b6eee75813c84571a2a4ed1bad1e2f"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.113824129104614,
+            "mean_approx_emission_unix": 1796265444.6181908,
+            "frames": [
+              "242189128770c55ff56d438c9f3bfc945a24d198cd150448f41c2138a0df5350",
+              "5c47b7b23fbf267728ce05355bfa333387f8e88b83f7a8885a53ac52ae5a9705"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "242189128770c55ff56d438c9f3bfc945a24d198cd150448f41c2138a0df5350"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "5c47b7b23fbf267728ce05355bfa333387f8e88b83f7a8885a53ac52ae5a9705"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.114827871322632,
+            "mean_approx_emission_unix": 1796261844.6188445,
+            "frames": [
+              "5202cc59e77fc8e32789f9be94b79416f23fd0d9983c8d7313a231a86b873324",
+              "d0952d86840419e37d20a84390280279eef40746ebcb80b30df8218945c098cc"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "5202cc59e77fc8e32789f9be94b79416f23fd0d9983c8d7313a231a86b873324"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "d0952d86840419e37d20a84390280279eef40746ebcb80b30df8218945c098cc"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.1211066246032715,
+            "mean_approx_emission_unix": 1796260944.6282713,
+            "frames": [
+              "1d21dd0f2d0932ef1d76b84d782b03d82c6ad0eb1bd8d433f3f5b324841b1cf1",
+              "d9d0f48c6efad7c92758caddc8ea0e5071424f81e65a614a0193dfcdccbd205e"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "1d21dd0f2d0932ef1d76b84d782b03d82c6ad0eb1bd8d433f3f5b324841b1cf1"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "d9d0f48c6efad7c92758caddc8ea0e5071424f81e65a614a0193dfcdccbd205e"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.1327502727508545,
+            "mean_approx_emission_unix": 1796260044.646381,
+            "frames": [
+              "9f78d41c236c3e82c078c31610d621dcaceed7253b794c805dd50a17fcb3c6bb",
+              "b6f3369eb4821b7d77acec87b3810b7a89d0a938e19ecc00b7e609bf65bd6763"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "9f78d41c236c3e82c078c31610d621dcaceed7253b794c805dd50a17fcb3c6bb"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "b6f3369eb4821b7d77acec87b3810b7a89d0a938e19ecc00b7e609bf65bd6763"
+              }
+            ]
+          }
+        ],
+        "usable_geometry_pairs": 0,
+        "local_motion_fit": null,
+        "scope": "approximate near-simultaneous geometric association; no orbit fit or calibrated covariance",
+        "report_allowed": false
+      }
+    },
+    {
+      "indices": [
+        1,
+        2
+      ],
+      "result": {
+        "state": "inconclusive",
+        "pairs": [
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 5.993993520736694,
+            "mean_approx_emission_unix": 1796268144.5974097,
+            "frames": [
+              "95158a0d24d6bf75b500e3427f4278b2212cc0bc4b152d8995ee80bd67c92f24",
+              "daaac3ea0067f96d16a1673de167b38711aca9905d8a6eaad2f5b9d10cdb3f4f"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "95158a0d24d6bf75b500e3427f4278b2212cc0bc4b152d8995ee80bd67c92f24"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "daaac3ea0067f96d16a1673de167b38711aca9905d8a6eaad2f5b9d10cdb3f4f"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 5.999714136123657,
+            "mean_approx_emission_unix": 1796266344.643848,
+            "frames": [
+              "685b1fc46545634bd783035b3b2a43953033a6192c1fab4a6585b9b3833e3bde",
+              "38a6931e1d2b692666239255c4f01507fb2477aeb885746cfc34580072e06bf2"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "685b1fc46545634bd783035b3b2a43953033a6192c1fab4a6585b9b3833e3bde"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "38a6931e1d2b692666239255c4f01507fb2477aeb885746cfc34580072e06bf2"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.0334601402282715,
+            "mean_approx_emission_unix": 1796263644.5955853,
+            "frames": [
+              "e28cff0dd84ca74810f7197c3ee23c5d36b7f80a14e87fb2bd6d0b5650861eda",
+              "e9dde23f265e9ffa684470a6a3b0a1be4f08429162ea8e019a52d1b63eab851c"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "e28cff0dd84ca74810f7197c3ee23c5d36b7f80a14e87fb2bd6d0b5650861eda"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "e9dde23f265e9ffa684470a6a3b0a1be4f08429162ea8e019a52d1b63eab851c"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.042945861816406,
+            "mean_approx_emission_unix": 1796262744.5936158,
+            "frames": [
+              "9e044da3d35d8f0fa33ab3fd8f018edc02c7b3da47eb085e45d8b43fe9678873",
+              "74fb5f89a2b5170ecb6a9da6deb8a00765f5d5ae4d508c6c372b2ce0411b84b1"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "9e044da3d35d8f0fa33ab3fd8f018edc02c7b3da47eb085e45d8b43fe9678873"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "74fb5f89a2b5170ecb6a9da6deb8a00765f5d5ae4d508c6c372b2ce0411b84b1"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.050102710723877,
+            "mean_approx_emission_unix": 1796267244.6277533,
+            "frames": [
+              "dcb3a7adc3f5a212ebaa8740f5353a6cb3f9dcce94d9edeca835a1eb031018af",
+              "3dbbedd62159b322142d8bc0cc6442bc6c3702f9309ea5ca21caa621175f6096"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "dcb3a7adc3f5a212ebaa8740f5353a6cb3f9dcce94d9edeca835a1eb031018af"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "3dbbedd62159b322142d8bc0cc6442bc6c3702f9309ea5ca21caa621175f6096"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.085415363311768,
+            "mean_approx_emission_unix": 1796264544.6062748,
+            "frames": [
+              "15c0562bc45a50a5fc6f3c505645ea7267fc9dd8cda9de83ec7e9bcd500e9cf1",
+              "5b321e2b3cae6416240450d7a797eea79edf6f72185807be86724c44884ad384"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "15c0562bc45a50a5fc6f3c505645ea7267fc9dd8cda9de83ec7e9bcd500e9cf1"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "5b321e2b3cae6416240450d7a797eea79edf6f72185807be86724c44884ad384"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.101983070373535,
+            "mean_approx_emission_unix": 1796258244.6715713,
+            "frames": [
+              "8358a5cf3dd4a782dcd7989d8c3de42a662806f16898ae8b17789d4b02793b61",
+              "82c128c04d81d68cf0372866a701c3a5d509fae2d1949fe160f626e7904a9429"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "8358a5cf3dd4a782dcd7989d8c3de42a662806f16898ae8b17789d4b02793b61"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "82c128c04d81d68cf0372866a701c3a5d509fae2d1949fe160f626e7904a9429"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.10871958732605,
+            "mean_approx_emission_unix": 1796259144.6346526,
+            "frames": [
+              "1045eb4dcacb33c21787a03c78254f07bee749ff5d15bc53ef52596b9e94f673",
+              "7fcc0d5dd8720c92269bbc9c6a5011b719b6eee75813c84571a2a4ed1bad1e2f"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "1045eb4dcacb33c21787a03c78254f07bee749ff5d15bc53ef52596b9e94f673"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "7fcc0d5dd8720c92269bbc9c6a5011b719b6eee75813c84571a2a4ed1bad1e2f"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.113824129104614,
+            "mean_approx_emission_unix": 1796265444.6181908,
+            "frames": [
+              "242189128770c55ff56d438c9f3bfc945a24d198cd150448f41c2138a0df5350",
+              "5c47b7b23fbf267728ce05355bfa333387f8e88b83f7a8885a53ac52ae5a9705"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "242189128770c55ff56d438c9f3bfc945a24d198cd150448f41c2138a0df5350"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "5c47b7b23fbf267728ce05355bfa333387f8e88b83f7a8885a53ac52ae5a9705"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.114827871322632,
+            "mean_approx_emission_unix": 1796261844.6188445,
+            "frames": [
+              "5202cc59e77fc8e32789f9be94b79416f23fd0d9983c8d7313a231a86b873324",
+              "d0952d86840419e37d20a84390280279eef40746ebcb80b30df8218945c098cc"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "5202cc59e77fc8e32789f9be94b79416f23fd0d9983c8d7313a231a86b873324"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "d0952d86840419e37d20a84390280279eef40746ebcb80b30df8218945c098cc"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.1211066246032715,
+            "mean_approx_emission_unix": 1796260944.6282713,
+            "frames": [
+              "1d21dd0f2d0932ef1d76b84d782b03d82c6ad0eb1bd8d433f3f5b324841b1cf1",
+              "d9d0f48c6efad7c92758caddc8ea0e5071424f81e65a614a0193dfcdccbd205e"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "1d21dd0f2d0932ef1d76b84d782b03d82c6ad0eb1bd8d433f3f5b324841b1cf1"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "d9d0f48c6efad7c92758caddc8ea0e5071424f81e65a614a0193dfcdccbd205e"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.1327502727508545,
+            "mean_approx_emission_unix": 1796260044.646381,
+            "frames": [
+              "9f78d41c236c3e82c078c31610d621dcaceed7253b794c805dd50a17fcb3c6bb",
+              "b6f3369eb4821b7d77acec87b3810b7a89d0a938e19ecc00b7e609bf65bd6763"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "9f78d41c236c3e82c078c31610d621dcaceed7253b794c805dd50a17fcb3c6bb"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "b6f3369eb4821b7d77acec87b3810b7a89d0a938e19ecc00b7e609bf65bd6763"
+              }
+            ]
+          }
+        ],
+        "usable_geometry_pairs": 0,
+        "local_motion_fit": null,
+        "scope": "approximate near-simultaneous geometric association; no orbit fit or calibrated covariance",
+        "report_allowed": false
+      }
+    },
+    {
+      "indices": [
+        2,
+        0
+      ],
+      "result": {
+        "state": "inconclusive",
+        "pairs": [
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 5.993993520736694,
+            "mean_approx_emission_unix": 1796268144.5974097,
+            "frames": [
+              "95158a0d24d6bf75b500e3427f4278b2212cc0bc4b152d8995ee80bd67c92f24",
+              "daaac3ea0067f96d16a1673de167b38711aca9905d8a6eaad2f5b9d10cdb3f4f"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "95158a0d24d6bf75b500e3427f4278b2212cc0bc4b152d8995ee80bd67c92f24"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "daaac3ea0067f96d16a1673de167b38711aca9905d8a6eaad2f5b9d10cdb3f4f"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 5.999714136123657,
+            "mean_approx_emission_unix": 1796266344.643848,
+            "frames": [
+              "685b1fc46545634bd783035b3b2a43953033a6192c1fab4a6585b9b3833e3bde",
+              "38a6931e1d2b692666239255c4f01507fb2477aeb885746cfc34580072e06bf2"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "685b1fc46545634bd783035b3b2a43953033a6192c1fab4a6585b9b3833e3bde"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "38a6931e1d2b692666239255c4f01507fb2477aeb885746cfc34580072e06bf2"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.0334601402282715,
+            "mean_approx_emission_unix": 1796263644.5955853,
+            "frames": [
+              "e28cff0dd84ca74810f7197c3ee23c5d36b7f80a14e87fb2bd6d0b5650861eda",
+              "e9dde23f265e9ffa684470a6a3b0a1be4f08429162ea8e019a52d1b63eab851c"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "e28cff0dd84ca74810f7197c3ee23c5d36b7f80a14e87fb2bd6d0b5650861eda"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "e9dde23f265e9ffa684470a6a3b0a1be4f08429162ea8e019a52d1b63eab851c"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.042945861816406,
+            "mean_approx_emission_unix": 1796262744.5936158,
+            "frames": [
+              "9e044da3d35d8f0fa33ab3fd8f018edc02c7b3da47eb085e45d8b43fe9678873",
+              "74fb5f89a2b5170ecb6a9da6deb8a00765f5d5ae4d508c6c372b2ce0411b84b1"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "9e044da3d35d8f0fa33ab3fd8f018edc02c7b3da47eb085e45d8b43fe9678873"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "74fb5f89a2b5170ecb6a9da6deb8a00765f5d5ae4d508c6c372b2ce0411b84b1"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.050102710723877,
+            "mean_approx_emission_unix": 1796267244.6277533,
+            "frames": [
+              "dcb3a7adc3f5a212ebaa8740f5353a6cb3f9dcce94d9edeca835a1eb031018af",
+              "3dbbedd62159b322142d8bc0cc6442bc6c3702f9309ea5ca21caa621175f6096"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "dcb3a7adc3f5a212ebaa8740f5353a6cb3f9dcce94d9edeca835a1eb031018af"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "3dbbedd62159b322142d8bc0cc6442bc6c3702f9309ea5ca21caa621175f6096"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.085415363311768,
+            "mean_approx_emission_unix": 1796264544.6062748,
+            "frames": [
+              "15c0562bc45a50a5fc6f3c505645ea7267fc9dd8cda9de83ec7e9bcd500e9cf1",
+              "5b321e2b3cae6416240450d7a797eea79edf6f72185807be86724c44884ad384"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "15c0562bc45a50a5fc6f3c505645ea7267fc9dd8cda9de83ec7e9bcd500e9cf1"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "5b321e2b3cae6416240450d7a797eea79edf6f72185807be86724c44884ad384"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.101983070373535,
+            "mean_approx_emission_unix": 1796258244.6715713,
+            "frames": [
+              "8358a5cf3dd4a782dcd7989d8c3de42a662806f16898ae8b17789d4b02793b61",
+              "82c128c04d81d68cf0372866a701c3a5d509fae2d1949fe160f626e7904a9429"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "8358a5cf3dd4a782dcd7989d8c3de42a662806f16898ae8b17789d4b02793b61"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "82c128c04d81d68cf0372866a701c3a5d509fae2d1949fe160f626e7904a9429"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.10871958732605,
+            "mean_approx_emission_unix": 1796259144.6346526,
+            "frames": [
+              "1045eb4dcacb33c21787a03c78254f07bee749ff5d15bc53ef52596b9e94f673",
+              "7fcc0d5dd8720c92269bbc9c6a5011b719b6eee75813c84571a2a4ed1bad1e2f"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "1045eb4dcacb33c21787a03c78254f07bee749ff5d15bc53ef52596b9e94f673"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "7fcc0d5dd8720c92269bbc9c6a5011b719b6eee75813c84571a2a4ed1bad1e2f"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.113824129104614,
+            "mean_approx_emission_unix": 1796265444.6181908,
+            "frames": [
+              "242189128770c55ff56d438c9f3bfc945a24d198cd150448f41c2138a0df5350",
+              "5c47b7b23fbf267728ce05355bfa333387f8e88b83f7a8885a53ac52ae5a9705"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "242189128770c55ff56d438c9f3bfc945a24d198cd150448f41c2138a0df5350"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "5c47b7b23fbf267728ce05355bfa333387f8e88b83f7a8885a53ac52ae5a9705"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.114827871322632,
+            "mean_approx_emission_unix": 1796261844.6188445,
+            "frames": [
+              "5202cc59e77fc8e32789f9be94b79416f23fd0d9983c8d7313a231a86b873324",
+              "d0952d86840419e37d20a84390280279eef40746ebcb80b30df8218945c098cc"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "5202cc59e77fc8e32789f9be94b79416f23fd0d9983c8d7313a231a86b873324"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "d0952d86840419e37d20a84390280279eef40746ebcb80b30df8218945c098cc"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.1211066246032715,
+            "mean_approx_emission_unix": 1796260944.6282713,
+            "frames": [
+              "1d21dd0f2d0932ef1d76b84d782b03d82c6ad0eb1bd8d433f3f5b324841b1cf1",
+              "d9d0f48c6efad7c92758caddc8ea0e5071424f81e65a614a0193dfcdccbd205e"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "1d21dd0f2d0932ef1d76b84d782b03d82c6ad0eb1bd8d433f3f5b324841b1cf1"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "d9d0f48c6efad7c92758caddc8ea0e5071424f81e65a614a0193dfcdccbd205e"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.1327502727508545,
+            "mean_approx_emission_unix": 1796260044.646381,
+            "frames": [
+              "9f78d41c236c3e82c078c31610d621dcaceed7253b794c805dd50a17fcb3c6bb",
+              "b6f3369eb4821b7d77acec87b3810b7a89d0a938e19ecc00b7e609bf65bd6763"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "9f78d41c236c3e82c078c31610d621dcaceed7253b794c805dd50a17fcb3c6bb"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "b6f3369eb4821b7d77acec87b3810b7a89d0a938e19ecc00b7e609bf65bd6763"
+              }
+            ]
+          }
+        ],
+        "usable_geometry_pairs": 0,
+        "local_motion_fit": null,
+        "scope": "approximate near-simultaneous geometric association; no orbit fit or calibrated covariance",
+        "report_allowed": false
+      }
+    },
+    {
+      "indices": [
+        2,
+        1
+      ],
+      "result": {
+        "state": "inconclusive",
+        "pairs": [
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 5.993993520736694,
+            "mean_approx_emission_unix": 1796268144.5974097,
+            "frames": [
+              "95158a0d24d6bf75b500e3427f4278b2212cc0bc4b152d8995ee80bd67c92f24",
+              "daaac3ea0067f96d16a1673de167b38711aca9905d8a6eaad2f5b9d10cdb3f4f"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "95158a0d24d6bf75b500e3427f4278b2212cc0bc4b152d8995ee80bd67c92f24"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "daaac3ea0067f96d16a1673de167b38711aca9905d8a6eaad2f5b9d10cdb3f4f"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 5.999714136123657,
+            "mean_approx_emission_unix": 1796266344.643848,
+            "frames": [
+              "685b1fc46545634bd783035b3b2a43953033a6192c1fab4a6585b9b3833e3bde",
+              "38a6931e1d2b692666239255c4f01507fb2477aeb885746cfc34580072e06bf2"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "685b1fc46545634bd783035b3b2a43953033a6192c1fab4a6585b9b3833e3bde"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "38a6931e1d2b692666239255c4f01507fb2477aeb885746cfc34580072e06bf2"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.0334601402282715,
+            "mean_approx_emission_unix": 1796263644.5955853,
+            "frames": [
+              "e28cff0dd84ca74810f7197c3ee23c5d36b7f80a14e87fb2bd6d0b5650861eda",
+              "e9dde23f265e9ffa684470a6a3b0a1be4f08429162ea8e019a52d1b63eab851c"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "e28cff0dd84ca74810f7197c3ee23c5d36b7f80a14e87fb2bd6d0b5650861eda"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "e9dde23f265e9ffa684470a6a3b0a1be4f08429162ea8e019a52d1b63eab851c"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.042945861816406,
+            "mean_approx_emission_unix": 1796262744.5936158,
+            "frames": [
+              "9e044da3d35d8f0fa33ab3fd8f018edc02c7b3da47eb085e45d8b43fe9678873",
+              "74fb5f89a2b5170ecb6a9da6deb8a00765f5d5ae4d508c6c372b2ce0411b84b1"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "9e044da3d35d8f0fa33ab3fd8f018edc02c7b3da47eb085e45d8b43fe9678873"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "74fb5f89a2b5170ecb6a9da6deb8a00765f5d5ae4d508c6c372b2ce0411b84b1"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.050102710723877,
+            "mean_approx_emission_unix": 1796267244.6277533,
+            "frames": [
+              "dcb3a7adc3f5a212ebaa8740f5353a6cb3f9dcce94d9edeca835a1eb031018af",
+              "3dbbedd62159b322142d8bc0cc6442bc6c3702f9309ea5ca21caa621175f6096"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "dcb3a7adc3f5a212ebaa8740f5353a6cb3f9dcce94d9edeca835a1eb031018af"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "3dbbedd62159b322142d8bc0cc6442bc6c3702f9309ea5ca21caa621175f6096"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.085415363311768,
+            "mean_approx_emission_unix": 1796264544.6062748,
+            "frames": [
+              "15c0562bc45a50a5fc6f3c505645ea7267fc9dd8cda9de83ec7e9bcd500e9cf1",
+              "5b321e2b3cae6416240450d7a797eea79edf6f72185807be86724c44884ad384"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "15c0562bc45a50a5fc6f3c505645ea7267fc9dd8cda9de83ec7e9bcd500e9cf1"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "5b321e2b3cae6416240450d7a797eea79edf6f72185807be86724c44884ad384"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.101983070373535,
+            "mean_approx_emission_unix": 1796258244.6715713,
+            "frames": [
+              "8358a5cf3dd4a782dcd7989d8c3de42a662806f16898ae8b17789d4b02793b61",
+              "82c128c04d81d68cf0372866a701c3a5d509fae2d1949fe160f626e7904a9429"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "8358a5cf3dd4a782dcd7989d8c3de42a662806f16898ae8b17789d4b02793b61"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "82c128c04d81d68cf0372866a701c3a5d509fae2d1949fe160f626e7904a9429"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.10871958732605,
+            "mean_approx_emission_unix": 1796259144.6346526,
+            "frames": [
+              "1045eb4dcacb33c21787a03c78254f07bee749ff5d15bc53ef52596b9e94f673",
+              "7fcc0d5dd8720c92269bbc9c6a5011b719b6eee75813c84571a2a4ed1bad1e2f"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "1045eb4dcacb33c21787a03c78254f07bee749ff5d15bc53ef52596b9e94f673"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "7fcc0d5dd8720c92269bbc9c6a5011b719b6eee75813c84571a2a4ed1bad1e2f"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.113824129104614,
+            "mean_approx_emission_unix": 1796265444.6181908,
+            "frames": [
+              "242189128770c55ff56d438c9f3bfc945a24d198cd150448f41c2138a0df5350",
+              "5c47b7b23fbf267728ce05355bfa333387f8e88b83f7a8885a53ac52ae5a9705"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "242189128770c55ff56d438c9f3bfc945a24d198cd150448f41c2138a0df5350"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "5c47b7b23fbf267728ce05355bfa333387f8e88b83f7a8885a53ac52ae5a9705"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.114827871322632,
+            "mean_approx_emission_unix": 1796261844.6188445,
+            "frames": [
+              "5202cc59e77fc8e32789f9be94b79416f23fd0d9983c8d7313a231a86b873324",
+              "d0952d86840419e37d20a84390280279eef40746ebcb80b30df8218945c098cc"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "5202cc59e77fc8e32789f9be94b79416f23fd0d9983c8d7313a231a86b873324"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "d0952d86840419e37d20a84390280279eef40746ebcb80b30df8218945c098cc"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.1211066246032715,
+            "mean_approx_emission_unix": 1796260944.6282713,
+            "frames": [
+              "1d21dd0f2d0932ef1d76b84d782b03d82c6ad0eb1bd8d433f3f5b324841b1cf1",
+              "d9d0f48c6efad7c92758caddc8ea0e5071424f81e65a614a0193dfcdccbd205e"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "1d21dd0f2d0932ef1d76b84d782b03d82c6ad0eb1bd8d433f3f5b324841b1cf1"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "d9d0f48c6efad7c92758caddc8ea0e5071424f81e65a614a0193dfcdccbd205e"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.1327502727508545,
+            "mean_approx_emission_unix": 1796260044.646381,
+            "frames": [
+              "9f78d41c236c3e82c078c31610d621dcaceed7253b794c805dd50a17fcb3c6bb",
+              "b6f3369eb4821b7d77acec87b3810b7a89d0a938e19ecc00b7e609bf65bd6763"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "9f78d41c236c3e82c078c31610d621dcaceed7253b794c805dd50a17fcb3c6bb"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "b6f3369eb4821b7d77acec87b3810b7a89d0a938e19ecc00b7e609bf65bd6763"
+              }
+            ]
+          }
+        ],
+        "usable_geometry_pairs": 0,
+        "local_motion_fit": null,
+        "scope": "approximate near-simultaneous geometric association; no orbit fit or calibrated covariance",
+        "report_allowed": false
+      }
+    },
+    {
+      "indices": [
+        2,
+        2
+      ],
+      "result": {
+        "state": "inconclusive",
+        "pairs": [
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 5.993993520736694,
+            "mean_approx_emission_unix": 1796268144.5974097,
+            "frames": [
+              "95158a0d24d6bf75b500e3427f4278b2212cc0bc4b152d8995ee80bd67c92f24",
+              "daaac3ea0067f96d16a1673de167b38711aca9905d8a6eaad2f5b9d10cdb3f4f"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "95158a0d24d6bf75b500e3427f4278b2212cc0bc4b152d8995ee80bd67c92f24"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "daaac3ea0067f96d16a1673de167b38711aca9905d8a6eaad2f5b9d10cdb3f4f"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 5.999714136123657,
+            "mean_approx_emission_unix": 1796266344.643848,
+            "frames": [
+              "685b1fc46545634bd783035b3b2a43953033a6192c1fab4a6585b9b3833e3bde",
+              "38a6931e1d2b692666239255c4f01507fb2477aeb885746cfc34580072e06bf2"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "685b1fc46545634bd783035b3b2a43953033a6192c1fab4a6585b9b3833e3bde"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "38a6931e1d2b692666239255c4f01507fb2477aeb885746cfc34580072e06bf2"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.0334601402282715,
+            "mean_approx_emission_unix": 1796263644.5955853,
+            "frames": [
+              "e28cff0dd84ca74810f7197c3ee23c5d36b7f80a14e87fb2bd6d0b5650861eda",
+              "e9dde23f265e9ffa684470a6a3b0a1be4f08429162ea8e019a52d1b63eab851c"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "e28cff0dd84ca74810f7197c3ee23c5d36b7f80a14e87fb2bd6d0b5650861eda"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "e9dde23f265e9ffa684470a6a3b0a1be4f08429162ea8e019a52d1b63eab851c"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.042945861816406,
+            "mean_approx_emission_unix": 1796262744.5936158,
+            "frames": [
+              "9e044da3d35d8f0fa33ab3fd8f018edc02c7b3da47eb085e45d8b43fe9678873",
+              "74fb5f89a2b5170ecb6a9da6deb8a00765f5d5ae4d508c6c372b2ce0411b84b1"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "9e044da3d35d8f0fa33ab3fd8f018edc02c7b3da47eb085e45d8b43fe9678873"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "74fb5f89a2b5170ecb6a9da6deb8a00765f5d5ae4d508c6c372b2ce0411b84b1"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.050102710723877,
+            "mean_approx_emission_unix": 1796267244.6277533,
+            "frames": [
+              "dcb3a7adc3f5a212ebaa8740f5353a6cb3f9dcce94d9edeca835a1eb031018af",
+              "3dbbedd62159b322142d8bc0cc6442bc6c3702f9309ea5ca21caa621175f6096"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "dcb3a7adc3f5a212ebaa8740f5353a6cb3f9dcce94d9edeca835a1eb031018af"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "3dbbedd62159b322142d8bc0cc6442bc6c3702f9309ea5ca21caa621175f6096"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.085415363311768,
+            "mean_approx_emission_unix": 1796264544.6062748,
+            "frames": [
+              "15c0562bc45a50a5fc6f3c505645ea7267fc9dd8cda9de83ec7e9bcd500e9cf1",
+              "5b321e2b3cae6416240450d7a797eea79edf6f72185807be86724c44884ad384"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "15c0562bc45a50a5fc6f3c505645ea7267fc9dd8cda9de83ec7e9bcd500e9cf1"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "5b321e2b3cae6416240450d7a797eea79edf6f72185807be86724c44884ad384"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.101983070373535,
+            "mean_approx_emission_unix": 1796258244.6715713,
+            "frames": [
+              "8358a5cf3dd4a782dcd7989d8c3de42a662806f16898ae8b17789d4b02793b61",
+              "82c128c04d81d68cf0372866a701c3a5d509fae2d1949fe160f626e7904a9429"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "8358a5cf3dd4a782dcd7989d8c3de42a662806f16898ae8b17789d4b02793b61"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "82c128c04d81d68cf0372866a701c3a5d509fae2d1949fe160f626e7904a9429"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.10871958732605,
+            "mean_approx_emission_unix": 1796259144.6346526,
+            "frames": [
+              "1045eb4dcacb33c21787a03c78254f07bee749ff5d15bc53ef52596b9e94f673",
+              "7fcc0d5dd8720c92269bbc9c6a5011b719b6eee75813c84571a2a4ed1bad1e2f"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "1045eb4dcacb33c21787a03c78254f07bee749ff5d15bc53ef52596b9e94f673"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "7fcc0d5dd8720c92269bbc9c6a5011b719b6eee75813c84571a2a4ed1bad1e2f"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.113824129104614,
+            "mean_approx_emission_unix": 1796265444.6181908,
+            "frames": [
+              "242189128770c55ff56d438c9f3bfc945a24d198cd150448f41c2138a0df5350",
+              "5c47b7b23fbf267728ce05355bfa333387f8e88b83f7a8885a53ac52ae5a9705"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "242189128770c55ff56d438c9f3bfc945a24d198cd150448f41c2138a0df5350"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "5c47b7b23fbf267728ce05355bfa333387f8e88b83f7a8885a53ac52ae5a9705"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.114827871322632,
+            "mean_approx_emission_unix": 1796261844.6188445,
+            "frames": [
+              "5202cc59e77fc8e32789f9be94b79416f23fd0d9983c8d7313a231a86b873324",
+              "d0952d86840419e37d20a84390280279eef40746ebcb80b30df8218945c098cc"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "5202cc59e77fc8e32789f9be94b79416f23fd0d9983c8d7313a231a86b873324"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "d0952d86840419e37d20a84390280279eef40746ebcb80b30df8218945c098cc"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.1211066246032715,
+            "mean_approx_emission_unix": 1796260944.6282713,
+            "frames": [
+              "1d21dd0f2d0932ef1d76b84d782b03d82c6ad0eb1bd8d433f3f5b324841b1cf1",
+              "d9d0f48c6efad7c92758caddc8ea0e5071424f81e65a614a0193dfcdccbd205e"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "1d21dd0f2d0932ef1d76b84d782b03d82c6ad0eb1bd8d433f3f5b324841b1cf1"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "d9d0f48c6efad7c92758caddc8ea0e5071424f81e65a614a0193dfcdccbd205e"
+              }
+            ]
+          },
+          {
+            "state": "behind_observer",
+            "emission_delta_s": 6.1327502727508545,
+            "mean_approx_emission_unix": 1796260044.646381,
+            "frames": [
+              "9f78d41c236c3e82c078c31610d621dcaceed7253b794c805dd50a17fcb3c6bb",
+              "b6f3369eb4821b7d77acec87b3810b7a89d0a938e19ecc00b7e609bf65bd6763"
+            ],
+            "observer_evidence": [
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 0.001,
+                "sha256": "9f78d41c236c3e82c078c31610d621dcaceed7253b794c805dd50a17fcb3c6bb"
+              },
+              {
+                "source": "FITS HCI checked against DSUN_OBS",
+                "unit_factor_to_km": 1.0,
+                "sha256": "b6f3369eb4821b7d77acec87b3810b7a89d0a938e19ecc00b7e609bf65bd6763"
+              }
+            ]
+          }
+        ],
+        "usable_geometry_pairs": 0,
+        "local_motion_fit": null,
+        "scope": "approximate near-simultaneous geometric association; no orbit fit or calibrated covariance",
+        "report_allowed": false
+      }
+    }
+  ],
+  "seconds": 14.313754000002518,
+  "controlled_common_trajectory": {
+    "result": {
+      "state": "geometrically_compatible_unverified",
+      "pairs": [
+        {
+          "state": "geometric_diagnostic",
+          "position_hci_km": [
+            340926.9330205023,
+            3286582.031146135,
+            2186384.2943591475
+          ],
+          "separation_km": 17.80132342816047,
+          "radial_distance_rsun": 5.69510770899459,
+          "conditioning_proxy_km": 3618662.5295491405,
+          "ranges_km": [
+            147502702.81276417,
+            146064304.82744005
+          ],
+          "ray_angle_deg": 0.11267613702263721,
+          "emission_delta_s": 5.993993520736694,
+          "mean_approx_emission_unix": 1796268144.5974097,
+          "frames": [
+            "95158a0d24d6bf75b500e3427f4278b2212cc0bc4b152d8995ee80bd67c92f24",
+            "daaac3ea0067f96d16a1673de167b38711aca9905d8a6eaad2f5b9d10cdb3f4f"
+          ],
+          "observer_evidence": [
+            {
+              "source": "FITS HCI checked against DSUN_OBS",
+              "unit_factor_to_km": 0.001,
+              "sha256": "95158a0d24d6bf75b500e3427f4278b2212cc0bc4b152d8995ee80bd67c92f24"
+            },
+            {
+              "source": "FITS HCI checked against DSUN_OBS",
+              "unit_factor_to_km": 1.0,
+              "sha256": "daaac3ea0067f96d16a1673de167b38711aca9905d8a6eaad2f5b9d10cdb3f4f"
+            }
+          ]
+        },
+        {
+          "state": "geometric_diagnostic",
+          "position_hci_km": [
+            269745.1397958845,
+            3322521.2763625765,
+            2168371.5118722287
+          ],
+          "separation_km": 17.121991912913547,
+          "radial_distance_rsun": 5.716041372452572,
+          "conditioning_proxy_km": 3565008.3799489783,
+          "ranges_km": [
+            147577000.37040144,
+            146140474.31029153
+          ],
+          "ray_angle_deg": 0.1144305539922845,
+          "emission_delta_s": 5.999714136123657,
+          "mean_approx_emission_unix": 1796266344.643848,
+          "frames": [
+            "685b1fc46545634bd783035b3b2a43953033a6192c1fab4a6585b9b3833e3bde",
+            "38a6931e1d2b692666239255c4f01507fb2477aeb885746cfc34580072e06bf2"
+          ],
+          "observer_evidence": [
+            {
+              "source": "FITS HCI checked against DSUN_OBS",
+              "unit_factor_to_km": 0.001,
+              "sha256": "685b1fc46545634bd783035b3b2a43953033a6192c1fab4a6585b9b3833e3bde"
+            },
+            {
+              "source": "FITS HCI checked against DSUN_OBS",
+              "unit_factor_to_km": 1.0,
+              "sha256": "38a6931e1d2b692666239255c4f01507fb2477aeb885746cfc34580072e06bf2"
+            }
+          ]
+        },
+        {
+          "state": "geometric_diagnostic",
+          "position_hci_km": [
+            162658.5672107041,
+            3376465.5639287895,
+            2141352.859309023
+          ],
+          "separation_km": 16.449050718527698,
+          "radial_distance_rsun": 5.751826791747726,
+          "conditioning_proxy_km": 3491719.4545276687,
+          "ranges_km": [
+            147687703.42517504,
+            146255100.5878207
+          ],
+          "ray_angle_deg": 0.11692199768239218,
+          "emission_delta_s": 6.0334601402282715,
+          "mean_approx_emission_unix": 1796263644.5955853,
+          "frames": [
+            "e28cff0dd84ca74810f7197c3ee23c5d36b7f80a14e87fb2bd6d0b5650861eda",
+            "e9dde23f265e9ffa684470a6a3b0a1be4f08429162ea8e019a52d1b63eab851c"
+          ],
+          "observer_evidence": [
+            {
+              "source": "FITS HCI checked against DSUN_OBS",
+              "unit_factor_to_km": 0.001,
+              "sha256": "e28cff0dd84ca74810f7197c3ee23c5d36b7f80a14e87fb2bd6d0b5650861eda"
+            },
+            {
+              "source": "FITS HCI checked against DSUN_OBS",
+              "unit_factor_to_km": 1.0,
+              "sha256": "e9dde23f265e9ffa684470a6a3b0a1be4f08429162ea8e019a52d1b63eab851c"
+            }
+          ]
+        },
+        {
+          "state": "geometric_diagnostic",
+          "position_hci_km": [
+            126952.44826087356,
+            3394447.570986946,
+            2132346.93016067
+          ],
+          "separation_km": 16.292757507838722,
+          "radial_distance_rsun": 5.764909676254684,
+          "conditioning_proxy_km": 3469539.5366493897,
+          "ranges_km": [
+            147724353.94833922,
+            146293334.8521949
+          ],
+          "ray_angle_deg": 0.1176994253400645,
+          "emission_delta_s": 6.042945861816406,
+          "mean_approx_emission_unix": 1796262744.5936158,
+          "frames": [
+            "9e044da3d35d8f0fa33ab3fd8f018edc02c7b3da47eb085e45d8b43fe9678873",
+            "74fb5f89a2b5170ecb6a9da6deb8a00765f5d5ae4d508c6c372b2ce0411b84b1"
+          ],
+          "observer_evidence": [
+            {
+              "source": "FITS HCI checked against DSUN_OBS",
+              "unit_factor_to_km": 0.001,
+              "sha256": "9e044da3d35d8f0fa33ab3fd8f018edc02c7b3da47eb085e45d8b43fe9678873"
+            },
+            {
+              "source": "FITS HCI checked against DSUN_OBS",
+              "unit_factor_to_km": 1.0,
+              "sha256": "74fb5f89a2b5170ecb6a9da6deb8a00765f5d5ae4d508c6c372b2ce0411b84b1"
+            }
+          ]
+        },
+        {
+          "state": "geometric_diagnostic",
+          "position_hci_km": [
+            304853.95956614614,
+            3304605.7105849907,
+            2177379.9544039937
+          ],
+          "separation_km": 17.598193993248284,
+          "radial_distance_rsun": 5.705294673005499,
+          "conditioning_proxy_km": 3591425.124186569,
+          "ranges_km": [
+            147540409.23781353,
+            146102870.9928552
+          ],
+          "ray_angle_deg": 0.1135601687421994,
+          "emission_delta_s": 6.050102710723877,
+          "mean_approx_emission_unix": 1796267244.6277533,
+          "frames": [
+            "dcb3a7adc3f5a212ebaa8740f5353a6cb3f9dcce94d9edeca835a1eb031018af",
+            "3dbbedd62159b322142d8bc0cc6442bc6c3702f9309ea5ca21caa621175f6096"
+          ],
+          "observer_evidence": [
+            {
+              "source": "FITS HCI checked against DSUN_OBS",
+              "unit_factor_to_km": 0.001,
+              "sha256": "dcb3a7adc3f5a212ebaa8740f5353a6cb3f9dcce94d9edeca835a1eb031018af"
+            },
+            {
+              "source": "FITS HCI checked against DSUN_OBS",
+              "unit_factor_to_km": 1.0,
+              "sha256": "3dbbedd62159b322142d8bc0cc6442bc6c3702f9309ea5ca21caa621175f6096"
+            }
+          ]
+        },
+        {
+          "state": "geometric_diagnostic",
+          "position_hci_km": [
+            197801.05121025443,
+            3358546.891222718,
+            2150361.1302321116
+          ],
+          "separation_km": 16.81193884251384,
+          "radial_distance_rsun": 5.739356877637992,
+          "conditioning_proxy_km": 3515109.4687684956,
+          "ranges_km": [
+            147651492.7398663,
+            146217441.04781705
+          ],
+          "ray_angle_deg": 0.11611479816841372,
+          "emission_delta_s": 6.085415363311768,
+          "mean_approx_emission_unix": 1796264544.6062748,
+          "frames": [
+            "15c0562bc45a50a5fc6f3c505645ea7267fc9dd8cda9de83ec7e9bcd500e9cf1",
+            "5b321e2b3cae6416240450d7a797eea79edf6f72185807be86724c44884ad384"
+          ],
+          "observer_evidence": [
+            {
+              "source": "FITS HCI checked against DSUN_OBS",
+              "unit_factor_to_km": 0.001,
+              "sha256": "15c0562bc45a50a5fc6f3c505645ea7267fc9dd8cda9de83ec7e9bcd500e9cf1"
+            },
+            {
+              "source": "FITS HCI checked against DSUN_OBS",
+              "unit_factor_to_km": 1.0,
+              "sha256": "5b321e2b3cae6416240450d7a797eea79edf6f72185807be86724c44884ad384"
+            }
+          ]
+        },
+        {
+          "state": "geometric_diagnostic",
+          "position_hci_km": [
+            -51935.865238562226,
+            3484394.377818372,
+            2087320.1526693432
+          ],
+          "separation_km": 16.081529547431117,
+          "radial_distance_rsun": 5.8388585741601045,
+          "conditioning_proxy_km": 3378752.672102661,
+          "ranges_km": [
+            147906351.57049057,
+            146484976.16431406
+          ],
+          "ray_angle_deg": 0.1210155715594524,
+          "emission_delta_s": 6.101983070373535,
+          "mean_approx_emission_unix": 1796258244.6715713,
+          "frames": [
+            "8358a5cf3dd4a782dcd7989d8c3de42a662806f16898ae8b17789d4b02793b61",
+            "82c128c04d81d68cf0372866a701c3a5d509fae2d1949fe160f626e7904a9429"
+          ],
+          "observer_evidence": [
+            {
+              "source": "FITS HCI checked against DSUN_OBS",
+              "unit_factor_to_km": 0.001,
+              "sha256": "8358a5cf3dd4a782dcd7989d8c3de42a662806f16898ae8b17789d4b02793b61"
+            },
+            {
+              "source": "FITS HCI checked against DSUN_OBS",
+              "unit_factor_to_km": 1.0,
+              "sha256": "82c128c04d81d68cf0372866a701c3a5d509fae2d1949fe160f626e7904a9429"
+            }
+          ]
+        },
+        {
+          "state": "geometric_diagnostic",
+          "position_hci_km": [
+            -16280.947337046266,
+            3466419.7403274514,
+            2096325.620757472
+          ],
+          "separation_km": 16.102235000621768,
+          "radial_distance_rsun": 5.8229673488784925,
+          "conditioning_proxy_km": 3394079.098047665,
+          "ranges_km": [
+            147870263.75182992,
+            146446756.6602599
+          ],
+          "ray_angle_deg": 0.12043870637788455,
+          "emission_delta_s": 6.10871958732605,
+          "mean_approx_emission_unix": 1796259144.6346526,
+          "frames": [
+            "1045eb4dcacb33c21787a03c78254f07bee749ff5d15bc53ef52596b9e94f673",
+            "7fcc0d5dd8720c92269bbc9c6a5011b719b6eee75813c84571a2a4ed1bad1e2f"
+          ],
+          "observer_evidence": [
+            {
+              "source": "FITS HCI checked against DSUN_OBS",
+              "unit_factor_to_km": 0.001,
+              "sha256": "1045eb4dcacb33c21787a03c78254f07bee749ff5d15bc53ef52596b9e94f673"
+            },
+            {
+              "source": "FITS HCI checked against DSUN_OBS",
+              "unit_factor_to_km": 1.0,
+              "sha256": "7fcc0d5dd8720c92269bbc9c6a5011b719b6eee75813c84571a2a4ed1bad1e2f"
+            }
+          ]
+        },
+        {
+          "state": "geometric_diagnostic",
+          "position_hci_km": [
+            233133.94669368863,
+            3340606.2244616337,
+            2159368.804756355
+          ],
+          "separation_km": 17.150714474549538,
+          "radial_distance_rsun": 5.727439491141389,
+          "conditioning_proxy_km": 3539612.4233634146,
+          "ranges_km": [
+            147614959.36082715,
+            146179597.3015807
+          ],
+          "ray_angle_deg": 0.11528181201880539,
+          "emission_delta_s": 6.113824129104614,
+          "mean_approx_emission_unix": 1796265444.6181908,
+          "frames": [
+            "242189128770c55ff56d438c9f3bfc945a24d198cd150448f41c2138a0df5350",
+            "5c47b7b23fbf267728ce05355bfa333387f8e88b83f7a8885a53ac52ae5a9705"
+          ],
+          "observer_evidence": [
+            {
+              "source": "FITS HCI checked against DSUN_OBS",
+              "unit_factor_to_km": 0.001,
+              "sha256": "242189128770c55ff56d438c9f3bfc945a24d198cd150448f41c2138a0df5350"
+            },
+            {
+              "source": "FITS HCI checked against DSUN_OBS",
+              "unit_factor_to_km": 1.0,
+              "sha256": "5c47b7b23fbf267728ce05355bfa333387f8e88b83f7a8885a53ac52ae5a9705"
+            }
+          ]
+        },
+        {
+          "state": "geometric_diagnostic",
+          "position_hci_km": [
+            90684.06730633974,
+            3412492.9530441836,
+            2123343.3749943525
+          ],
+          "separation_km": 16.340310923830437,
+          "radial_distance_rsun": 5.778624272465156,
+          "conditioning_proxy_km": 3448721.501185712,
+          "ranges_km": [
+            147761456.05632636,
+            146332142.28854784
+          ],
+          "ray_angle_deg": 0.11844047935318527,
+          "emission_delta_s": 6.114827871322632,
+          "mean_approx_emission_unix": 1796261844.6188445,
+          "frames": [
+            "5202cc59e77fc8e32789f9be94b79416f23fd0d9983c8d7313a231a86b873324",
+            "d0952d86840419e37d20a84390280279eef40746ebcb80b30df8218945c098cc"
+          ],
+          "observer_evidence": [
+            {
+              "source": "FITS HCI checked against DSUN_OBS",
+              "unit_factor_to_km": 0.001,
+              "sha256": "5202cc59e77fc8e32789f9be94b79416f23fd0d9983c8d7313a231a86b873324"
+            },
+            {
+              "source": "FITS HCI checked against DSUN_OBS",
+              "unit_factor_to_km": 1.0,
+              "sha256": "d0952d86840419e37d20a84390280279eef40746ebcb80b30df8218945c098cc"
+            }
+          ]
+        },
+        {
+          "state": "geometric_diagnostic",
+          "position_hci_km": [
+            54976.57388930023,
+            3430474.7032024423,
+            2114337.621649149
+          ],
+          "separation_km": 16.246905436492185,
+          "radial_distance_rsun": 5.792852064972823,
+          "conditioning_proxy_km": 3429129.857527288,
+          "ranges_km": [
+            147797879.31913543,
+            146370392.55233195
+          ],
+          "ray_angle_deg": 0.1191474062681576,
+          "emission_delta_s": 6.1211066246032715,
+          "mean_approx_emission_unix": 1796260944.6282713,
+          "frames": [
+            "1d21dd0f2d0932ef1d76b84d782b03d82c6ad0eb1bd8d433f3f5b324841b1cf1",
+            "d9d0f48c6efad7c92758caddc8ea0e5071424f81e65a614a0193dfcdccbd205e"
+          ],
+          "observer_evidence": [
+            {
+              "source": "FITS HCI checked against DSUN_OBS",
+              "unit_factor_to_km": 0.001,
+              "sha256": "1d21dd0f2d0932ef1d76b84d782b03d82c6ad0eb1bd8d433f3f5b324841b1cf1"
+            },
+            {
+              "source": "FITS HCI checked against DSUN_OBS",
+              "unit_factor_to_km": 1.0,
+              "sha256": "d9d0f48c6efad7c92758caddc8ea0e5071424f81e65a614a0193dfcdccbd205e"
+            }
+          ]
+        },
+        {
+          "state": "geometric_diagnostic",
+          "position_hci_km": [
+            19204.707111164927,
+            3448463.483531297,
+            2105332.2326709013
+          ],
+          "separation_km": 16.20389493048751,
+          "radial_distance_rsun": 5.807650973630226,
+          "conditioning_proxy_km": 3410895.03136434,
+          "ranges_km": [
+            147834262.12891018,
+            146408714.88926104
+          ],
+          "ray_angle_deg": 0.11981479003650015,
+          "emission_delta_s": 6.1327502727508545,
+          "mean_approx_emission_unix": 1796260044.646381,
+          "frames": [
+            "9f78d41c236c3e82c078c31610d621dcaceed7253b794c805dd50a17fcb3c6bb",
+            "b6f3369eb4821b7d77acec87b3810b7a89d0a938e19ecc00b7e609bf65bd6763"
+          ],
+          "observer_evidence": [
+            {
+              "source": "FITS HCI checked against DSUN_OBS",
+              "unit_factor_to_km": 0.001,
+              "sha256": "9f78d41c236c3e82c078c31610d621dcaceed7253b794c805dd50a17fcb3c6bb"
+            },
+            {
+              "source": "FITS HCI checked against DSUN_OBS",
+              "unit_factor_to_km": 1.0,
+              "sha256": "b6f3369eb4821b7d77acec87b3810b7a89d0a938e19ecc00b7e609bf65bd6763"
+            }
+          ]
+        }
+      ],
+      "usable_geometry_pairs": 12,
+      "local_motion_fit": {
+        "speed_km_s": 45.53880899174198,
+        "rms_km": 282.52476582027214,
+        "residuals_km": [
+          124.5897655020644,
+          364.4343856623157,
+          413.25401753485374,
+          418.34503472127443,
+          240.89471224036257,
+          159.39146776338387,
+          80.57663177059537,
+          25.391914142290183,
+          540.4031849998653,
+          143.5284956257724,
+          140.24696486767903,
+          202.08401612793745
+        ],
+        "span_seconds": 9899.925838470459
+      },
+      "scope": "approximate near-simultaneous geometric association; no orbit fit or calibrated covariance",
+      "report_allowed": false
+    },
+    "true_velocity_hci_km_s": [
+      40.0,
+      -20.0,
+      10.0
+    ],
+    "scope": "synthetic positions on actual CCOR cadence and observer vectors; not a real comet or calibrated error estimate"
+  }
+}

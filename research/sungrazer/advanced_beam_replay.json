@@ -1,0 +1,47 @@
+{
+  "beam": {
+    "state": "bounded_screening",
+    "seeds": 1200,
+    "raw_pairs": 85761,
+    "eligible_seeds": 23676,
+    "seed_cap_reached": true,
+    "pruned_branches": 2653,
+    "candidate_cap_reached": true,
+    "search_complete": false,
+    "peak_counts": [
+      416,
+      495,
+      581,
+      488,
+      510,
+      413,
+      534,
+      465,
+      380,
+      447,
+      514,
+      497,
+      480,
+      508,
+      463,
+      499
+    ],
+    "proposal_count": 128
+  },
+  "best_matches": {
+    "core": 0,
+    "c2_edge_weak": 6,
+    "c2_edge_gap": 0,
+    "multi_hypothesis": 5
+  },
+  "proposal_counts": {
+    "core": 3,
+    "c2_edge_weak": 4,
+    "c2_edge_gap": 2,
+    "multi_hypothesis": 128
+  },
+  "seconds": 25.03011219999462,
+  "input_count": 16,
+  "blind_sha256": "54d8c491d78f5d2331bc49e9cdfac09ff04b60d4f7e058e321bcef8e210ec9a0",
+  "scope": "Previously observed development case; not independent evaluation"
+}

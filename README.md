@@ -487,3 +487,5 @@ original FITS track diagnostics and paired injection comparison.
 See [independent integration repairs](docs/integration_repairs.md) for bounded survey recovery, explicit follow-up tasks and per-exposure coronagraph stack evidence. This branch is research-only until deployment acceptance.
 
 The default C2 search now includes a separate bounded weak outer-field pass and an optional-in-budget single-interior-miss linkage pass. The previously observed Meyer replay is recovered on all six labeled exposures; see [method and limitations](docs/sungrazer.md).
+
+Experimental bounded multi-hypothesis motion, quadratic weak-signal stacking and observer-aware geometry are described in [advanced sungrazer research](docs/sungrazer_advanced.md). These are research diagnostics, not a validated automated reporting system.

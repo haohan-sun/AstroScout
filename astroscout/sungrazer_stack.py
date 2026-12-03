@@ -17,6 +17,8 @@ class StackConfig:
     max_templates: int = 256
     max_pixel_evaluations: int = 1_600_000_000
     max_grid_drift_px: float | None = None
+    max_acceleration: float = 0.
+    acceleration_step: float = 12.
 
 
 class StackBudgetError(ValueError):
@@ -69,6 +71,8 @@ def shift_and_stack(cube, times, config=StackConfig()):
             or not 1<=config.max_hypotheses<=64 or not 1<=config.max_templates<=1024
             or not 1<=config.max_pixel_evaluations<=2_000_000_000):
         raise ValueError("invalid stack configuration")
+    if not math.isfinite(config.max_acceleration) or config.max_acceleration<0 or not math.isfinite(config.acceleration_step) or config.acceleration_step<=0:
+        raise ValueError("invalid acceleration grid")
     dt=times-np.median(times)
     span=np.ptp(times)
     spacing=config.velocity_step
@@ -88,22 +92,30 @@ def shift_and_stack(cube, times, config=StackConfig()):
     if not grid:
         return {"hypotheses":[],"velocity_templates":0,"reference_hours":float(np.median(times)),
                 "report_allowed":False,"state":"insufficient_motion_span"}
-    if len(grid)>config.max_templates or len(grid)*cube.size>config.max_pixel_evaluations:
+    an=math.floor(config.max_acceleration/config.acceleration_step)
+    if (2*an+1)**2>2*config.max_templates:
+        raise StackBudgetError("acceleration grid exceeds template budget")
+    aa=config.acceleration_step*np.arange(-an,an+1)
+    accelerations=[(ax,ay) for ax in aa for ay in aa if math.hypot(ax,ay)<=config.max_acceleration]
+    templates=[(vx,vy,ax,ay) for vx,vy in grid for ax,ay in accelerations
+               if max(math.hypot(vx+ax*dt[0],vy+ay*dt[0]),math.hypot(vx+ax*dt[-1],vy+ay*dt[-1]))<=config.max_speed]
+    if len(templates)>config.max_templates or len(templates)*cube.size>config.max_pixel_evaluations:
         raise StackBudgetError("velocity search exceeds pixel or template budget")
     score=score_maps(cube)
     coarse=[]
-    for vx,vy in grid:
-        v=np.array([vx,vy])
-        sums=_stack(score,np.rint(dt[:,None]*v),config.min_frames)
+    for vx,vy,ax,ay in templates:
+        v=np.array([vx,vy]);a=np.array([ax,ay])
+        sums=_stack(score,np.rint(dt[:,None]*v+.5*dt[:,None]**2*a),config.min_frames)
         mask=(sums>=config.threshold-.5)&(sums==maximum_filter(sums,size=5))
         y,x=np.where(mask)
         top=np.argsort(-sums[y,x],kind="stable")[:config.max_hypotheses]
-        coarse.extend((float(sums[y[i],x[i]]),float(x[i]),float(y[i]),float(vx),float(vy)) for i in top)
+        coarse.extend((float(sums[y[i],x[i]]),float(x[i]),float(y[i]),float(vx),float(vy),float(ax),float(ay)) for i in top)
 
     indices=np.arange(len(times),dtype=float)
     def sampled(par):
-        x,y,vx,vy=par
-        return map_coordinates(score,[indices,y+dt*vy,x+dt*vx],order=1,
+        x,y,vx,vy=par[:4]
+        ax,ay=par[4:] if len(par)==6 else (0.,0.)
+        return map_coordinates(score,[indices,y+dt*vy+.5*dt**2*ay,x+dt*vx+.5*dt**2*ax],order=1,
                                mode="constant",cval=np.nan,prefilter=False)
 
     def objective(par):
@@ -115,19 +127,27 @@ def shift_and_stack(cube, times, config=StackConfig()):
 
     candidates=[]
     width=spacing
-    for _,x,y,vx,vy in sorted(coarse,reverse=True)[:4*config.max_hypotheses]:
+    for _,x,y,vx,vy,ax,ay in sorted(coarse,reverse=True)[:4*config.max_hypotheses]:
         if any(np.linalg.norm(np.array(h["reference_xy"])-[x,y])<=3 and
-               np.linalg.norm(np.array(h["velocity_px_hour"])-[vx,vy])<=width for h in candidates):
+               np.linalg.norm(np.array(h["velocity_px_hour"])-[vx,vy])<=width and
+               np.linalg.norm(np.array(h["acceleration_px_hour2"])-[ax,ay])<=config.acceleration_step/2 for h in candidates):
             continue
         bounds=[(x-1.2,x+1.2),(y-1.2,y+1.2),(vx-width,vx+width),(vy-width,vy+width)]
         start=np.array([x,y,vx,vy])
+        if config.max_acceleration>0:
+            start=np.r_[start,ax,ay]
+            aw=config.acceleration_step
+            bounds.extend([(max(-config.max_acceleration,ax-aw),min(config.max_acceleration,ax+aw)),
+                           (max(-config.max_acceleration,ay-aw),min(config.max_acceleration,ay+aw))])
+        def admissible(par):
+            v=par[2:4];a=par[4:] if len(par)==6 else np.zeros(2)
+            return (3/span<=np.linalg.norm(v)<=config.max_speed and np.linalg.norm(a)<=config.max_acceleration
+                    and max(np.linalg.norm(v+a*dt[0]),np.linalg.norm(v+a*dt[-1]))<=config.max_speed)
         sol=minimize(objective,start,method="Powell",bounds=bounds,
                      options={"maxfev":160,"xtol":.08,"ftol":.015})
-        refined_speed=float(np.linalg.norm(sol.x[2:]))
-        point=sol.x if 3/span<=refined_speed<=config.max_speed and sol.fun<objective(start) else start
-        speed=float(np.linalg.norm(point[2:]))
+        point=sol.x if admissible(sol.x) and sol.fun<objective(start) else start
         stat=-objective(point)
-        if stat<config.threshold or not 3/span<=speed<=config.max_speed:
+        if stat<config.threshold or not admissible(point):
             continue
         vals=sampled(point)
         def trimmed(values,min_count):
@@ -138,7 +158,8 @@ def shift_and_stack(cube, times, config=StackConfig()):
         for i in range(len(vals)):
             if np.isfinite(vals[i]):
                 leave.append({"frame_index":i,"score":trimmed(np.delete(vals,i),config.min_frames)})
-        candidates.append({"reference_xy":point[:2].tolist(),"velocity_px_hour":point[2:].tolist(),
+        candidates.append({"reference_xy":point[:2].tolist(),"velocity_px_hour":point[2:4].tolist(),
+                           "acceleration_px_hour2":point[4:].tolist() if len(point)==6 else [0.,0.],
                            "score":stat,"frame_indices":np.flatnonzero(np.isfinite(vals)).tolist(),
                            "positive_frame_indices":np.flatnonzero(np.isfinite(vals)&(vals>0)).tolist(),
                            "frame_scores":[float(v) if np.isfinite(v) else None for v in vals],
@@ -146,7 +167,8 @@ def shift_and_stack(cube, times, config=StackConfig()):
                            "state":"unverified_stack_hypothesis"})
         if len(candidates)>=config.max_hypotheses:
             break
-    return {"hypotheses":sorted(candidates,key=lambda x:-x["score"]),"velocity_templates":len(grid),
+    return {"hypotheses":sorted(candidates,key=lambda x:-x["score"]),"velocity_templates":len(grid),"motion_templates":len(templates),
+            "acceleration_templates":len(accelerations),"max_acceleration_px_hour2":config.max_acceleration,
             "state":"bounded_screening","candidate_cap_reached":len(candidates)>=config.max_hypotheses,
             "coarse_proposals":len(coarse),"refinement_proposal_cap":4*config.max_hypotheses,
             "reference_hours":float(np.median(times)),"report_allowed":False,

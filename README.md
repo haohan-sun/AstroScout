@@ -4,15 +4,16 @@
 
 <br>
 
-[![Version](https://img.shields.io/badge/version-0.6.0-8b75e8?style=flat-square)](pyproject.toml)
+[![Version](https://img.shields.io/badge/version-1.0.0-8b75e8?style=flat-square)](pyproject.toml)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue?style=flat-square)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-optional-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Rubin](https://img.shields.io/badge/Survey-Rubin%20LSST-7055b8?style=flat-square)](https://rubinobservatory.org/)
 [![ZTF](https://img.shields.io/badge/Survey-ZTF-396a93?style=flat-square)](https://www.ztf.caltech.edu/)
-[![Status](https://img.shields.io/badge/status-active%20research-2d8c78?style=flat-square)](#project-status)
+[![Regression](https://github.com/haohan-sun/AstroScout/actions/workflows/regression.yml/badge.svg?branch=main)](https://github.com/haohan-sun/AstroScout/actions/workflows/regression.yml)
+[![Status](https://img.shields.io/badge/status-research%20preview-2d8c78?style=flat-square)](#project-status)
 
-**Discover the unexpected in time-domain astronomy.**
+**Autonomous evidence acquisition and optical transient discovery.**
 
 [Overview](#overview) · [Architecture](#architecture) · [Autonomous Bot](#persistent-autonomous-bot) · [Quickstart](#quickstart) · [Methods](#methods) · [Training](#training--evaluation) · [AEA Research](#active-evidence-acquisition) · [References](#references)
 
@@ -24,7 +25,24 @@
 
 AstroScout is an independent research system for **optical transient detection and evidence-driven astronomical discovery**. It unifies physical image subtraction, learnable source detection, public alert mining, and adaptive scientific review in a single Python workflow.
 
-Modern sky surveys generate a vast stream of alerts. AstroScout focuses on scientifically interesting signals that may be overlooked by conventional filters: faint transients, events with long observation histories, nuclear activity, and unusual stellar brightening.
+AstroScout turns heterogeneous astronomical observations into a traceable candidate-review process: discover sources, acquire evidence, revise conclusions when observations change, and prepare reproducible reports. It targets faint transients, long-history events, nuclear activity, and unusual stellar brightening.
+
+### What is new in v1.0.0
+
+- **Persistent survey and recovery:** provider-specific coverage tracking, exact-ID deduplication, deferred-object recovery, a durable candidate registry and restart-safe checkpoints.
+- **Evidence Revision Graph:** versioned evidence, temporal witnesses, explicit contradictions and targeted rechecks instead of repeatedly rebuilding an entire candidate dossier.
+- **Independent scientific verification:** Rubin pixel diagnostics, original ZTF AVRO packets, local Xingming FITS photometry, catalogue and TNS crossmatches, with missing coverage distinguished from negative evidence.
+- **Adaptive research methods:** budgeted acquisition, conditional ambiguity planning, predictive innovation, cohort risk audits, and cost-sensitive stopping, with reproducible replay experiments.
+- **Controlled report preparation:** version-bound payloads, explicit approval, duplicate protection and a durable TNS outbox; production submission is not enabled by default.
+
+| Start here | Documentation |
+| :--- | :--- |
+| Search public alerts | [Quickstart](#quickstart) · [Survey engine](docs/survey_engine.md) |
+| Run a persistent candidate service | [Autonomous Bot](#persistent-autonomous-bot) · [Deployment](deploy/README.md) |
+| Understand the research algorithms | [Evidence revision](docs/evidence_revision.md) · [Acquisition](docs/acquisition.md) · [Predictive innovation](docs/predictive_innovation.md) |
+| Reproduce evaluations | [Cohort audit](docs/cohort_audit.md) · [Stopping](docs/value_stopping.md) · [Prospective evaluation](docs/prospective_evaluation.md) |
+
+**Release scope:** open-source research software and controlled candidate-mode operation. A source release is not a production service installation or a claim of validated autonomous discovery. No credentials, private candidate archive, or unpublished observations are required for offline tests.
 
 <table>
 <tr>
@@ -89,7 +107,7 @@ astroscout-survey --followup-only --seeds targets.json --output outputs/followup
 
 Optional official TNS cone searches use bot credentials from environment variables, never from source files. The engine does not send discovery reports. See [survey engine documentation](docs/survey_engine.md) for limits, configuration and output schema.
 
-The release branch includes offline CI; provider behavior and full-stream discovery performance still require live validation.
+The repository includes offline CI; provider behavior and full-stream discovery performance still require live validation.
 
 ### Xingming Observatory public archive discovery
 
@@ -103,7 +121,7 @@ The bounded web discovery module reads official public archive links when no API
 
 ## Persistent autonomous Bot
 
-The development branch extends the research engine with a persistent, evidence-gated candidate-review service. It is ready for controlled candidate-mode deployment tests; unattended scientific reporting is not yet validated. Recent ingestion changes preserve explicit Rubin withdrawals and distinguish official TNS lookup errors from empty results.
+The persistent Bot extends the research engine with a persistent, evidence-gated candidate-review service. It is ready for controlled candidate-mode deployment tests; unattended scientific reporting is not yet validated. Recent ingestion changes preserve explicit Rubin withdrawals and distinguish official TNS lookup errors from empty results.
 
 | Capability | Implementation |
 | :--- | :--- |
@@ -149,7 +167,7 @@ See [autonomous review documentation](docs/autonomous_candidate_review.md) and t
 
 ### Validation and release boundaries
 
-The final local regression run on 2026-12-03 passed all 215 tests plus 11 subtests with PyTorch 2.12.0+cu130 (CUDA available), with no skipped tests. This is software verification, not a measurement of survey completeness or astrophysical accuracy.
+A recorded local regression run on 2026-12-03 passed all 215 tests plus 11 subtests with PyTorch 2.12.0+cu130 (CUDA available), with no skipped tests. This is software verification, not a measurement of survey completeness or astrophysical accuracy.
 
 - The evidence revision fault-injection benchmark contains 416 constructed cases. Both methods retain 64 clean controls; the legacy gate admits 352 targeted fault cases, while the revision gate admits none. This is a targeted software stress experiment, not real-sky precision or recall. A separate public Rubin replay processed 20 objects and 197 alert rows. See [research notes and reproduction](docs/evidence_revision.md).
 - Incremental ephemeris replay on 19 eligible public Rubin objects reduces simulated provider requests from 366 to 138 (62.3%); original evidence timestamps and exact query identities are preserved. This is a request-count experiment, not real-provider latency or scientific accuracy.
@@ -335,7 +353,7 @@ A strong brightening anomaly requires a measured baseline, an amplitude of at le
 - A point-like counterpart alone does not establish stellar identity.
 - Known reports, mirror-only non-matches, and missing or expired official checks are kept separate.
 - Review scores are heuristic priorities, not calibrated astrophysical class probabilities.
-- No external discovery report is submitted automatically.
+- The standalone image and survey commands do not submit reports. The separate TNS outbox requires explicit approval and production enablement.
 
 </details>
 
@@ -400,13 +418,13 @@ The phase-3 cohort includes 82,744 archived alert and upper-limit rows. The 2024
 
 [**Research report and reproduction**](docs/aea_phase3.md) · [Aggregate results (CSV)](docs/phase3_aggregate.csv) · [Machine-readable results](docs/phase3_aggregate.json)
 
-For real-data research, use the optional `research` extra and the scripts described in the report. Independently measured Gaia, Pan-STARRS and FITS acquisition costs are supported by a separate live-provider budget module. No external LLM is required; no report is sent automatically.
+For real-data research, use the optional `research` extra and the scripts described in the report. Independently measured Gaia, Pan-STARRS and FITS acquisition costs are supported by a separate live-provider budget module. No external LLM is required for the research module.
 
 ## Project status
 
 AstroScout is an active independent research project. This public source release includes the core algorithms, CLI, alert-review scripts, and regression tests. The desktop workbench, datasets, trained weights, unpublished candidate records, and credentials are not distributed.
 
-The next research priorities include a fresh confirmatory cohort, provider-specific evidence features with measured query costs, and independent survey validation. Survey-wide completeness and discovery precision remain to be validated.
+The next research priorities are prospective survey validation, independent scientific confirmation, and measurement of provider coverage, candidate precision, latency and long-running reliability. Production deployment additionally requires the acceptance checks in the deployment guide.
 
 ## References
 

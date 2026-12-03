@@ -1,0 +1,135 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.21628415",
+  "files": {
+    "agn_sources.zip": [
+      "7254d2e2c9f26a247673e7bd32cf1b6c",
+      0,
+      5113
+    ],
+    "sne_sources.zip": [
+      "348b785380296743e0bf589241cb88f5",
+      1,
+      1042
+    ]
+  },
+  "coverage": {
+    "agn_sources.zip": {
+      "total": 5113,
+      "eligible": 5098,
+      "no_eligible_anchor": 15
+    },
+    "sne_sources.zip": {
+      "total": 1042,
+      "eligible": 1039,
+      "no_eligible_anchor": 3
+    }
+  },
+  "cutoff_jd": 2459215.5,
+  "features": [
+    "snr",
+    "prior_count",
+    "span",
+    "baseline_z",
+    "mad_noise",
+    "median_abs_snr",
+    "anchor_contrast",
+    "independent_ratio",
+    "independent_conditional",
+    "ou_ratio",
+    "ou_conditional",
+    "ou_z"
+  ],
+  "result": {
+    "state": "evaluated",
+    "train": [
+      4765,
+      663
+    ],
+    "test": [
+      333,
+      376
+    ],
+    "metrics": {
+      "logistic_basic": {
+        "roc_auc": 0.8876828956616191,
+        "average_precision": 0.8818656417517065,
+        "balanced_accuracy_at_0_5": 0.7050428087662131,
+        "brier": 0.20134379279593667
+      },
+      "logistic_previous_witness": {
+        "roc_auc": 0.9009168743211295,
+        "average_precision": 0.8901718361616295,
+        "balanced_accuracy_at_0_5": 0.7277769791067663,
+        "brier": 0.17730244239916504
+      },
+      "logistic_independent": {
+        "roc_auc": 0.8963325027154814,
+        "average_precision": 0.8854356723403929,
+        "balanced_accuracy_at_0_5": 0.7325809852405597,
+        "brier": 0.17705179247650205
+      },
+      "logistic_correlated": {
+        "roc_auc": 0.9279918216088429,
+        "average_precision": 0.9159906438303544,
+        "balanced_accuracy_at_0_5": 0.8038743530764807,
+        "brier": 0.13206499533256638
+      },
+      "random_forest_basic": {
+        "roc_auc": 0.902027027027027,
+        "average_precision": 0.8944074819730432,
+        "balanced_accuracy_at_0_5": 0.7636373075202862,
+        "brier": 0.16389007408114883
+      },
+      "random_forest_correlated": {
+        "roc_auc": 0.9288743530764805,
+        "average_precision": 0.9225475461899317,
+        "balanced_accuracy_at_0_5": 0.847713404894256,
+        "brier": 0.11594426188649869
+      },
+      "anchor_snr": {
+        "roc_auc": 0.7447127979042873,
+        "average_precision": 0.7829953475122214
+      },
+      "previous_witness": {
+        "roc_auc": 0.8285572806849403,
+        "average_precision": 0.8111471727145624
+      },
+      "independent_ratio": {
+        "roc_auc": 0.8684269375758737,
+        "average_precision": 0.8614608313497377
+      },
+      "ou_ratio": {
+        "roc_auc": 0.9259711839499073,
+        "average_precision": 0.9091463304078526
+      },
+      "ou_trigger_conditioned": {
+        "roc_auc": 0.7802696313334612,
+        "average_precision": 0.8277909686427608
+      }
+    },
+    "comparisons": {
+      "logistic_correlated_minus_logistic_basic": {
+        "delta_auc": 0.040308925947223795,
+        "paired_stratified_object_bootstrap_95": [
+          0.026553415117245065,
+          0.055663376142099465
+        ]
+      },
+      "logistic_correlated_minus_logistic_independent": {
+        "delta_auc": 0.03165931889336149,
+        "paired_stratified_object_bootstrap_95": [
+          0.020195195195195085,
+          0.043117252891189145
+        ]
+      },
+      "random_forest_correlated_minus_random_forest_basic": {
+        "delta_auc": 0.0268473260494535,
+        "paired_stratified_object_bootstrap_95": [
+          0.014651420037058247,
+          0.039412817072391734
+        ]
+      }
+    }
+  },
+  "scope": "retrospective nuclear-source cohort, SN vs catalogue AGN; pseudo-trigger not actual alert, no full stream performance or future discovery guarantee"
+}

@@ -133,3 +133,7 @@ The --acquisition-robust flag requires --acquisition-budget. It uses the conditi
 ### Early evidence diagnostic
 
 Early evidence is an assessment-only diagnostic using admissible prior forced measurements or exact anchor AVRO nondetection limits. Missing coverage stays unavailable. It does not change grades, the current acquisition policy or reporting authorization. Existing pinned deployments should not change versions during an active preregistered study.
+
+### Predictive innovation diagnostic
+
+The assessment can record a prior-only stochastic variability contrast for graph-admissible Rubin signed measurements. It is not a classifier or reporting gate and does not add outbound calls. The external ZTF nuclear-source benchmark is offline and requires the public ZIP archives and research dependencies; see [protocol](../docs/predictive_innovation.md). Do not change a pinned prospective study version.

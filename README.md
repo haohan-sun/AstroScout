@@ -459,3 +459,7 @@ Experimental conditional-ambiguity planning and a same-band ZTF temporal witness
 ## Early scientific evidence diagnostics
 
 Anchor-conditioned signed and censored photometry contrasts are recorded after the evidence audit. The diagnostic compares zero prior difference flux with several levels of persistent activity and reports model sensitivity; it never grants reporting permission. See [method and model-mismatch experiments](docs/early_evidence.md).
+
+## Causal predictive innovation
+
+The experimental signed-history diagnostic compares stationary variability with a positive innovation, using a prior-only OU/independent predictive mixture. A timestamp-separated external nuclear ZTF benchmark evaluates class discrimination, not reportability. See [method and benchmark](docs/predictive_innovation.md). Scientific admission remains unchanged.

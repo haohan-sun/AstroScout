@@ -167,4 +167,6 @@ def assess(row,snapshot,results,version,now=None):
         _assess_base(row,validated_snapshot,{k:v for k,v in clean.items() if k!=task},version,now)["checks"])
     from .early_evidence import diagnostic
     result["early_evidence"]=diagnostic(row,snapshot,clean)
+    from .innovation import diagnostic as innovation_diagnostic
+    result["predictive_innovation"]=innovation_diagnostic(row,snapshot,clean)
     return result

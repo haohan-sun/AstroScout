@@ -1,0 +1,371 @@
+{
+  "c2": {
+    "input_files": 12,
+    "source_directory": "https://umbra.nascom.nasa.gov/pub/lasco/lastimage/level_05/261202/c2/",
+    "groups": [
+      {
+        "frames": 12,
+        "tracklets": 2,
+        "state_counts": {
+          "background_drift_like": 2
+        },
+        "peak_counts": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "analysis_step": 1,
+        "exposures": [
+          {
+            "name": "23908422.fts",
+            "sha256": "b649e0061d07847871741de9cafe8e5ca95917e7d5d8f2d6c3654b30e8aeeacb",
+            "utc": "2026-12-02T20:24:34.519000+00:00"
+          },
+          {
+            "name": "23908423.fts",
+            "sha256": "beca1e6ac123eb58a2a5451dbf18d8cdf39f8e10d51cfd8472f374ad96b24c4a",
+            "utc": "2026-12-02T20:36:22.611000+00:00"
+          },
+          {
+            "name": "23908424.fts",
+            "sha256": "b6481e5e0423c97edc0176bf2c8eebb3f993aeaa3484d2d70e45af31f2c5c4d1",
+            "utc": "2026-12-02T20:48:33.603000+00:00"
+          },
+          {
+            "name": "23908425.fts",
+            "sha256": "cf4de2dcba6a1d1ff0db47976a101bd2305cad62039feb5f2cacdc40aa0ca98d",
+            "utc": "2026-12-02T22:00:34.451000+00:00"
+          },
+          {
+            "name": "23908426.fts",
+            "sha256": "fd4d40ff6bc1bce872ea1112ba52ed9b724091a6080d43b2f9b0225cdac46bbe",
+            "utc": "2026-12-02T22:12:23.143000+00:00"
+          },
+          {
+            "name": "23908427.fts",
+            "sha256": "82b9c2ed6856347f2fc843710723bd73191bf1b8a92c8ef27cd515e212684617",
+            "utc": "2026-12-02T22:24:33.634000+00:00"
+          },
+          {
+            "name": "23908428.fts",
+            "sha256": "4c6fef74745e50113177075c120f623caf1ec11125adbc4a6c7cd55e51117c27",
+            "utc": "2026-12-02T22:36:24.025000+00:00"
+          },
+          {
+            "name": "23908429.fts",
+            "sha256": "30f063e07827757d62c9ecc36a381ced7bc2e56ba0c0e7f7859f59e8fc3f6530",
+            "utc": "2026-12-02T23:00:25.808000+00:00"
+          },
+          {
+            "name": "23908434.fts",
+            "sha256": "1c0d82049bdb21e292973aa8ec8a41726b3ef1346573c92398274dd19384c680",
+            "utc": "2026-12-02T23:12:33.599000+00:00"
+          },
+          {
+            "name": "23908435.fts",
+            "sha256": "6c039b93f5425475340f9a4276e2fcb6f783d1716d13c35c7951728c9fc9f0a3",
+            "utc": "2026-12-02T23:24:23.991000+00:00"
+          },
+          {
+            "name": "23908436.fts",
+            "sha256": "46e308faae1697bb9e47cbf4b087086640352a9e47db0f901e2775105c9159ae",
+            "utc": "2026-12-02T23:36:33.483000+00:00"
+          },
+          {
+            "name": "23908437.fts",
+            "sha256": "2ea460280a1658053c4cab4c51d80687ad65e9bcbf1108c47b5a434eaba74499",
+            "utc": "2026-12-02T23:48:23.174000+00:00"
+          }
+        ]
+      }
+    ],
+    "rejected": []
+  },
+  "c3": {
+    "input_files": 12,
+    "source_directory": "https://umbra.nascom.nasa.gov/pub/lasco/lastimage/level_05/261202/c3/",
+    "groups": [
+      {
+        "frames": 8,
+        "tracklets": 48,
+        "state_counts": {
+          "background_drift_like": 47,
+          "shared_motion_unresolved": 1
+        },
+        "peak_counts": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "analysis_step": 1,
+        "exposures": [
+          {
+            "name": "33896922.fts",
+            "sha256": "680390889369dc17c95f491631326fd1d0d5d4cf36e50c420fc2d3785831d8e7",
+            "utc": "2026-12-02T22:06:25.647000+00:00"
+          },
+          {
+            "name": "33896923.fts",
+            "sha256": "30a892ffd42bce435f1175b4fd259ba3133858a65bea4092cc5bfd7cb3e46d58",
+            "utc": "2026-12-02T22:18:11.138000+00:00"
+          },
+          {
+            "name": "33896924.fts",
+            "sha256": "ba73547a08231ac00a8f3aa1c085e839d913518d1be736b436588e3ab44b56b8",
+            "utc": "2026-12-02T22:30:25.429000+00:00"
+          },
+          {
+            "name": "33896927.fts",
+            "sha256": "13ae64abdbd7259cb6245478d8dac8962ac0cf1b3ad6d93f04133f0a2081c71a",
+            "utc": "2026-12-02T22:54:28.613000+00:00"
+          },
+          {
+            "name": "33896935.fts",
+            "sha256": "2f204f69718a7736dda3199dfc82b895a46ae6bc8a19dfc828622fd78bbf30f0",
+            "utc": "2026-12-02T23:18:25.595000+00:00"
+          },
+          {
+            "name": "33896936.fts",
+            "sha256": "13bfa0696f1b4858d453c4d4c92dcef154b1193974b73ed027235cf0afba36fa",
+            "utc": "2026-12-02T23:30:10.487000+00:00"
+          },
+          {
+            "name": "33896937.fts",
+            "sha256": "e0aac35586ebff943eb1586a9ca4106337e037829118cfd0f81e286ccd678412",
+            "utc": "2026-12-02T23:42:25.678000+00:00"
+          },
+          {
+            "name": "33896938.fts",
+            "sha256": "777b00af6ebbb27c5d1d0960252e304c9987996deab68f96ff5fec392e76e850",
+            "utc": "2026-12-02T23:54:12.070000+00:00"
+          }
+        ]
+      }
+    ],
+    "rejected": [
+      {
+        "group": "('c3', (1024, 1024), 'Clear', 'Clear', 'TRUE')",
+        "reason": "duplicate exposure",
+        "excluded": [
+          {
+            "name": "33896928.fts",
+            "sha256": "44c94096c7ba1f27d80d683244ac966ec3cd496e3427adb14bde642a134b6eef",
+            "utc": "2026-12-02T23:06:09.404000+00:00"
+          },
+          {
+            "name": "33896934.fts",
+            "sha256": "e701eaf3083c4418d8b0b4508a090b6905e83e97d2dfcfca128afe5a2c935fed",
+            "utc": "2026-12-02T23:06:09.404000+00:00"
+          }
+        ]
+      },
+      {
+        "group": "('c3', (512, 512), 'Blue', 'Clear', 'TRUE')",
+        "reason": "insufficient compatible frames",
+        "frames": 1
+      },
+      {
+        "group": "('c3', (512, 512), 'Orange', 'Clear', 'TRUE')",
+        "reason": "insufficient compatible frames",
+        "frames": 1
+      }
+    ]
+  },
+  "ccor1": {
+    "input_files": 12,
+    "source_directory": "https://services.swpc.noaa.gov/products/ccor1/fits/",
+    "groups": [
+      {
+        "frames": 12,
+        "tracklets": 69,
+        "state_counts": {
+          "background_drift_like": 69
+        },
+        "peak_counts": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "analysis_step": 2,
+        "exposures": [
+          {
+            "name": "CCOR1_1B_20261203T004525_V00_NC.fits",
+            "sha256": "8358a5cf3dd4a782dcd7989d8c3de42a662806f16898ae8b17789d4b02793b61",
+            "utc": "2026-12-03T00:45:39.743000+00:00"
+          },
+          {
+            "name": "CCOR1_1B_20261203T010025_V00_NC.fits",
+            "sha256": "1045eb4dcacb33c21787a03c78254f07bee749ff5d15bc53ef52596b9e94f673",
+            "utc": "2026-12-03T01:00:39.716000+00:00"
+          },
+          {
+            "name": "CCOR1_1B_20261203T011525_V00_NC.fits",
+            "sha256": "9f78d41c236c3e82c078c31610d621dcaceed7253b794c805dd50a17fcb3c6bb",
+            "utc": "2026-12-03T01:15:39.746000+00:00"
+          },
+          {
+            "name": "CCOR1_1B_20261203T013025_V00_NC.fits",
+            "sha256": "1d21dd0f2d0932ef1d76b84d782b03d82c6ad0eb1bd8d433f3f5b324841b1cf1",
+            "utc": "2026-12-03T01:30:39.728000+00:00"
+          },
+          {
+            "name": "CCOR1_1B_20261203T014525_V00_NC.fits",
+            "sha256": "5202cc59e77fc8e32789f9be94b79416f23fd0d9983c8d7313a231a86b873324",
+            "utc": "2026-12-03T01:45:39.721000+00:00"
+          },
+          {
+            "name": "CCOR1_1B_20261203T020025_V00_NC.fits",
+            "sha256": "9e044da3d35d8f0fa33ab3fd8f018edc02c7b3da47eb085e45d8b43fe9678873",
+            "utc": "2026-12-03T02:00:39.665000+00:00"
+          },
+          {
+            "name": "CCOR1_1B_20261203T021525_V00_NC.fits",
+            "sha256": "e28cff0dd84ca74810f7197c3ee23c5d36b7f80a14e87fb2bd6d0b5650861eda",
+            "utc": "2026-12-03T02:15:39.667000+00:00"
+          },
+          {
+            "name": "CCOR1_1B_20261203T023025_V00_NC.fits",
+            "sha256": "15c0562bc45a50a5fc6f3c505645ea7267fc9dd8cda9de83ec7e9bcd500e9cf1",
+            "utc": "2026-12-03T02:30:39.708000+00:00"
+          },
+          {
+            "name": "CCOR1_1B_20261203T024525_V00_NC.fits",
+            "sha256": "242189128770c55ff56d438c9f3bfc945a24d198cd150448f41c2138a0df5350",
+            "utc": "2026-12-03T02:45:39.738000+00:00"
+          },
+          {
+            "name": "CCOR1_1B_20261203T030025_V00_NC.fits",
+            "sha256": "685b1fc46545634bd783035b3b2a43953033a6192c1fab4a6585b9b3833e3bde",
+            "utc": "2026-12-03T03:00:39.710000+00:00"
+          },
+          {
+            "name": "CCOR1_1B_20261203T031525_V00_NC.fits",
+            "sha256": "dcb3a7adc3f5a212ebaa8740f5353a6cb3f9dcce94d9edeca835a1eb031018af",
+            "utc": "2026-12-03T03:15:39.722000+00:00"
+          },
+          {
+            "name": "CCOR1_1B_20261203T033025_V00_NC.fits",
+            "sha256": "95158a0d24d6bf75b500e3427f4278b2212cc0bc4b152d8995ee80bd67c92f24",
+            "utc": "2026-12-03T03:30:39.666000+00:00"
+          }
+        ]
+      }
+    ],
+    "rejected": []
+  },
+  "ccor2": {
+    "input_files": 12,
+    "source_directory": "https://services.swpc.noaa.gov/products/ccor2/fits/",
+    "groups": [
+      {
+        "frames": 12,
+        "tracklets": 35,
+        "state_counts": {
+          "background_drift_like": 34,
+          "unverified_tracklet": 1
+        },
+        "peak_counts": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "analysis_step": 2,
+        "exposures": [
+          {
+            "name": "CCOR2_1A_20261203T004514_V00_NC.fits",
+            "sha256": "82c128c04d81d68cf0372866a701c3a5d509fae2d1949fe160f626e7904a9429",
+            "utc": "2026-12-03T00:45:28.910000+00:00"
+          },
+          {
+            "name": "CCOR2_1A_20261203T010014_V00_NC.fits",
+            "sha256": "7fcc0d5dd8720c92269bbc9c6a5011b719b6eee75813c84571a2a4ed1bad1e2f",
+            "utc": "2026-12-03T01:00:28.869000+00:00"
+          },
+          {
+            "name": "CCOR2_1A_20261203T011514_V00_NC.fits",
+            "sha256": "b6f3369eb4821b7d77acec87b3810b7a89d0a938e19ecc00b7e609bf65bd6763",
+            "utc": "2026-12-03T01:15:28.868000+00:00"
+          },
+          {
+            "name": "CCOR2_1A_20261203T013014_V00_NC.fits",
+            "sha256": "d9d0f48c6efad7c92758caddc8ea0e5071424f81e65a614a0193dfcdccbd205e",
+            "utc": "2026-12-03T01:30:28.855000+00:00"
+          },
+          {
+            "name": "CCOR2_1A_20261203T014514_V00_NC.fits",
+            "sha256": "d0952d86840419e37d20a84390280279eef40746ebcb80b30df8218945c098cc",
+            "utc": "2026-12-03T01:45:28.848000+00:00"
+          },
+          {
+            "name": "CCOR2_1A_20261203T020014_V00_NC.fits",
+            "sha256": "74fb5f89a2b5170ecb6a9da6deb8a00765f5d5ae4d508c6c372b2ce0411b84b1",
+            "utc": "2026-12-03T02:00:28.858000+00:00"
+          },
+          {
+            "name": "CCOR2_1A_20261203T021514_V00_NC.fits",
+            "sha256": "e9dde23f265e9ffa684470a6a3b0a1be4f08429162ea8e019a52d1b63eab851c",
+            "utc": "2026-12-03T02:15:28.864000+00:00"
+          },
+          {
+            "name": "CCOR2_1A_20261203T023014_V00_NC.fits",
+            "sha256": "5b321e2b3cae6416240450d7a797eea79edf6f72185807be86724c44884ad384",
+            "utc": "2026-12-03T02:30:28.848000+00:00"
+          },
+          {
+            "name": "CCOR2_1A_20261203T024514_V00_NC.fits",
+            "sha256": "5c47b7b23fbf267728ce05355bfa333387f8e88b83f7a8885a53ac52ae5a9705",
+            "utc": "2026-12-03T02:45:28.845000+00:00"
+          },
+          {
+            "name": "CCOR2_1A_20261203T030014_V00_NC.fits",
+            "sha256": "38a6931e1d2b692666239255c4f01507fb2477aeb885746cfc34580072e06bf2",
+            "utc": "2026-12-03T03:00:28.927000+00:00"
+          },
+          {
+            "name": "CCOR2_1A_20261203T031514_V00_NC.fits",
+            "sha256": "3dbbedd62159b322142d8bc0cc6442bc6c3702f9309ea5ca21caa621175f6096",
+            "utc": "2026-12-03T03:15:28.885000+00:00"
+          },
+          {
+            "name": "CCOR2_1A_20261203T033014_V00_NC.fits",
+            "sha256": "daaac3ea0067f96d16a1673de167b38711aca9905d8a6eaad2f5b9d10cdb3f4f",
+            "utc": "2026-12-03T03:30:28.882000+00:00"
+          }
+        ]
+      }
+    ],
+    "rejected": []
+  }
+}

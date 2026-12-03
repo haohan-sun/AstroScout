@@ -473,3 +473,7 @@ An exploratory real-data study compares richer statistical light-curve baselines
 An offline randomized audit certifies frozen policy class-wise error bounds without assuming that historical calibration transfers across distribution shift. The direct uniform and shared stratified designs handle unresolved sampled labels conservatively. See [protocol and limitations](docs/cohort_audit.md). This is not reporting authorization or a future-population guarantee.
 
 The current-cohort audit also supports direct false-clearance and nonadmitted-positive proportion bounds, with shared randomized prefixes and conservative unresolved labels. See the targeted audit follow-up in [cohort audit](docs/cohort_audit.md).
+
+## Experimental sungrazer search (separate branch)
+
+Read-only FITS motion screening for LASCO C2/C3 and CCOR-1/2. See [algorithm, sources and limitations](docs/sungrazer.md). Tracklets are not comet identifications; no reporting or private archive mutation.

@@ -28,6 +28,7 @@ astroscout-archive-sync = "astroscout.archive_sync:main"
 astroscout-train-registry = "astroscout.model_registry:main"
 astroscout-survey = "astroscout.survey_engine:main"
 astroscout-xingming = "astroscout.data.xingming:main"
+astroscout-sungrazer = "astroscout.sungrazer:main"
 astroscout-lookup = "astroscout.data.scientific_lookup:main"
 [tool.setuptools.packages.find]
 include = ["astroscout*"]

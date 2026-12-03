@@ -98,6 +98,11 @@ def record(store,alias,result,at,*,runtime_error=None):
              "runtime_error":runtime_error,"pending":result.get("pending",[]),
              "graph_digest":(result.get("assessment") or {}).get("evidence_graph",{}).get("digest"),
              "evidence":{"row":row,"snapshot":snapshot,"results":results,"decision":result.get("decision")}}
+    first=store.db.execute("SELECT first_seen FROM inbox WHERE lower(survey)=? AND oid=?",(survey,target["oid"])).fetchall()
+    if len(first)==1 and first[0][0]<=at:
+        payload["local_inbox_first_seen_utc"]=datetime.fromtimestamp(first[0][0],timezone.utc).isoformat()
+    else:
+        payload["local_inbox_first_seen_utc"]=None
     h=policy.digest(payload)
     store.db.execute("INSERT INTO prospective_decisions(study_id,oid,digest,payload) VALUES (?,?,?,?)",
                      (spec["study_id"],target["oid"],h,json.dumps(payload,sort_keys=True,allow_nan=False)))
@@ -191,6 +196,36 @@ def audit_priority(rows,labels,budget,seed):
     return chosen
 
 
+def coverage_audit(db,spec,rows):
+    """Separate inbox coverage from enrolled review coverage, never infer labels."""
+    from collections import Counter
+    from statistics import median
+    start=policy.instant(spec["start_utc"]).timestamp()
+    end=policy.instant(spec["end_utc"]).timestamp()
+    enrolled={(r["survey"].lower(),r["oid"]):r for r in rows}
+    inbox=db.execute("SELECT lower(survey),oid,first_seen,state FROM inbox WHERE first_seen>=? AND first_seen<?",(start,end)).fetchall()
+    public=[r for r in inbox if r[0] in ("rubin","ztf")]
+    per={}
+    for survey in ("rubin","ztf"):
+        subset=[r for r in public if r[0]==survey]
+        matched=[r for r in subset if (survey,r[1]) in enrolled]
+        states=Counter(r[3] for r in subset)
+        delays=[]
+        for _,oid,seen,_ in matched:
+            d=enrolled[(survey,oid)]
+            recorded=d.get("local_inbox_first_seen_utc")
+            if recorded is not None and abs(policy.instant(recorded).timestamp()-seen)<.001:
+                delay=policy.instant(d["decision_utc"]).timestamp()-seen
+                if delay>=0:delays.append(delay)
+        per[survey]={"local_inbox_objects":len(subset),"enrolled_from_inbox":len(matched),
+            "not_enrolled_from_inbox":len(subset)-len(matched),
+            "inbox_states_at_evaluation":dict(states),
+            "recorded_delay_n":len(delays),"median_local_queue_to_decision_seconds":median(delays) if delays else None}
+    scans=db.execute("SELECT provider,state,count(*) FROM scans WHERE end>? AND start<? GROUP BY provider,state",(start,end)).fetchall()
+    return {"survey":per,"scan_windows_overlapping_study":[{"provider":p,"state":s,"count":n} for p,s,n in scans],
+            "scope":"local discovered inbox and recorded reviews; not all provider alerts; local first-seen is not broker arrival; inbox states reflect evaluation time, not historic cutoff"}
+
+
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--state",required=True,type=Path)
@@ -205,6 +240,7 @@ def main(argv=None):
         spec,rows=read_decisions(db,a.study_id)
         err=db.execute("SELECT value FROM meta WHERE key=?",("prospective_error:"+a.study_id,)).fetchone()
         status=json.loads(err[0]) if err else None
+        coverage=coverage_audit(db,spec,rows)
     finally:db.close()
     raw=json.loads(a.labels.read_text(encoding="utf-8")) if a.labels else []
     labels=label_map(rows,raw)
@@ -216,7 +252,7 @@ def main(argv=None):
         output=[{k:r[k] for k in ("decision_id","oid","survey","decision_utc","version")} for r in pool]
     else:
         if a.audit_budget is not None:p.error("audit budget requires --blind-audit")
-        output={"study":spec,"study_error":status,"evaluation":bounds(rows,labels)}
+        output={"study":spec,"study_error":status,"evaluation":bounds(rows,labels),"coverage_audit":coverage}
     with a.output.open("x",encoding="utf-8") as f:
         json.dump(output,f,indent=2,allow_nan=False)
     return 0

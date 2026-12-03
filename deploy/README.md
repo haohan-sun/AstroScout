@@ -137,3 +137,7 @@ Early evidence is an assessment-only diagnostic using admissible prior forced me
 ### Predictive innovation diagnostic
 
 The assessment can record a prior-only stochastic variability contrast for graph-admissible Rubin signed measurements. It is not a classifier or reporting gate and does not add outbound calls. The external ZTF nuclear-source benchmark is offline and requires the public ZIP archives and research dependencies; see [protocol](../docs/predictive_innovation.md). Do not change a pinned prospective study version.
+
+### Research-only evidence-value stopping
+
+The new cost-sensitive stopping study is an offline benchmark, not a production flag. The existing prospective audit adds local inbox coverage and timing; neither is equivalent to a complete broker stream or actual alert arrival. Maintain the pinned deployment until storage and source acceptance pass. See [research protocol](../docs/value_stopping.md).

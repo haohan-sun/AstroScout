@@ -1,0 +1,1456 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.21628415",
+  "reference_sha256": "2efd54e00e6ce481768459041caf103e28d305f5a1939d0757ee7f4c64d9356b",
+  "cache_sha256": "116ae2a1280c3bd4a475bb61073e0244d2d06dd62551e9230d360b0fcfff4cf7",
+  "result": {
+    "spatial_audit": {
+      "pairs": 0,
+      "cross_partition_groups": 0,
+      "conflicting_groups_removed": 0,
+      "excluded": 0
+    },
+    "splits": {
+      "fit": [
+        2591,
+        246
+      ],
+      "policy": [
+        1447,
+        225
+      ],
+      "calibration": [
+        727,
+        192
+      ],
+      "test": [
+        333,
+        376
+      ]
+    },
+    "models": {
+      "metadata": {
+        "auc": {
+          "6": 0.566649095904415,
+          "12": 0.5469458820522649,
+          "24": 0.5698038463995911,
+          "64": 0.5145078589227525
+        },
+        "ap": {
+          "6": 0.5812474329858004,
+          "12": 0.5740152843429758,
+          "24": 0.5828005594356631,
+          "64": 0.5442701429019251
+        }
+      },
+      "rich": {
+        "auc": {
+          "6": 0.8795045045045045,
+          "12": 0.9127931122611974,
+          "24": 0.9086400230017251,
+          "64": 0.9149495239920772
+        },
+        "ap": {
+          "6": 0.8674693369193254,
+          "12": 0.9101173117188208,
+          "24": 0.895170841225919,
+          "64": 0.9077927114156026
+        },
+        "policies": {
+          "fixed6": {
+            "margin": 0.495,
+            "calibration": {
+              "coverage": 0.2546245919477693,
+              "selective_error": 0.008547008547008548,
+              "mean_prior_nights": 6.0,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 232,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 2,
+                  "wrong": 2,
+                  "wrong_admission_fraction": 0.010416666666666666,
+                  "conditional_error": 1.0
+                }
+              }
+            },
+            "upper": [
+              0.013199785697723215,
+              0.07284632952899418
+            ],
+            "test": {
+              "coverage": 0.1466854724964739,
+              "selective_error": 0.028846153846153848,
+              "mean_prior_nights": 6.0,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 101,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 3,
+                  "wrong": 3,
+                  "wrong_admission_fraction": 0.007978723404255319,
+                  "conditional_error": 1.0
+                }
+              }
+            }
+          },
+          "fixed12": {
+            "margin": 0.495,
+            "calibration": {
+              "coverage": 0.3340587595212187,
+              "selective_error": 0.013029315960912053,
+              "mean_prior_nights": 11.84766050054407,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 303,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 4,
+                  "wrong": 4,
+                  "wrong_admission_fraction": 0.020833333333333332,
+                  "conditional_error": 1.0
+                }
+              }
+            },
+            "upper": [
+              0.013199785697723215,
+              0.09207106696876828
+            ],
+            "test": {
+              "coverage": 0.18758815232722145,
+              "selective_error": 0.03007518796992481,
+              "mean_prior_nights": 11.933709449929479,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 128,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 5,
+                  "wrong": 4,
+                  "wrong_admission_fraction": 0.010638297872340425,
+                  "conditional_error": 0.8
+                }
+              }
+            }
+          },
+          "fixed24": {
+            "margin": 0.495,
+            "calibration": {
+              "coverage": 0.32426550598476606,
+              "selective_error": 0.006711409395973154,
+              "mean_prior_nights": 22.66594124047878,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 296,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 2,
+                  "wrong": 2,
+                  "wrong_admission_fraction": 0.010416666666666666,
+                  "conditional_error": 1.0
+                }
+              }
+            },
+            "upper": [
+              0.013199785697723215,
+              0.07284632952899418
+            ],
+            "test": {
+              "coverage": 0.1861777150916784,
+              "selective_error": 0.022727272727272728,
+              "mean_prior_nights": 23.253878702397742,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 123,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 9,
+                  "wrong": 3,
+                  "wrong_admission_fraction": 0.007978723404255319,
+                  "conditional_error": 0.3333333333333333
+                }
+              }
+            }
+          },
+          "fixed64": {
+            "margin": 0.48,
+            "calibration": {
+              "coverage": 0.5832426550598476,
+              "selective_error": 0.007462686567164179,
+              "mean_prior_nights": 46.13928182807399,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 515,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 21,
+                  "wrong": 4,
+                  "wrong_admission_fraction": 0.020833333333333332,
+                  "conditional_error": 0.19047619047619047
+                }
+              }
+            },
+            "upper": [
+              0.013199785697723215,
+              0.09207106696876828
+            ],
+            "test": {
+              "coverage": 0.36812411847672777,
+              "selective_error": 0.038314176245210725,
+              "mean_prior_nights": 51.139633286318755,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 214,
+                  "wrong": 1,
+                  "wrong_admission_fraction": 0.003003003003003003,
+                  "conditional_error": 0.004672897196261682
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 47,
+                  "wrong": 9,
+                  "wrong_admission_fraction": 0.023936170212765957,
+                  "conditional_error": 0.19148936170212766
+                }
+              }
+            }
+          },
+          "sequential": {
+            "margin": 0.499,
+            "calibration": {
+              "coverage": 0.19042437431991294,
+              "selective_error": 0.011428571428571429,
+              "mean_prior_nights": 40.86615886833515,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 173,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 2,
+                  "wrong": 2,
+                  "wrong_admission_fraction": 0.010416666666666666,
+                  "conditional_error": 1.0
+                }
+              }
+            },
+            "upper": [
+              0.013199785697723215,
+              0.07284632952899418
+            ],
+            "test": {
+              "coverage": 0.0930888575458392,
+              "selective_error": 0.0,
+              "mean_prior_nights": 48.5148095909732,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 66,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 0,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": null
+                }
+              }
+            }
+          },
+          "learned_0.0": {
+            "margin": 0.4,
+            "calibration": {
+              "coverage": 0.6441784548422198,
+              "selective_error": 0.07263513513513513,
+              "mean_prior_nights": 34.20783460282916,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 449,
+                  "wrong": 42,
+                  "wrong_admission_fraction": 0.0577716643741403,
+                  "conditional_error": 0.0935412026726058
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 143,
+                  "wrong": 1,
+                  "wrong_admission_fraction": 0.005208333333333333,
+                  "conditional_error": 0.006993006993006993
+                }
+              }
+            },
+            "upper": [
+              0.09799932781149247,
+              0.061935594784317316
+            ],
+            "test": {
+              "coverage": 0.7094499294781382,
+              "selective_error": 0.09145129224652088,
+              "mean_prior_nights": 28.764456981664317,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 206,
+                  "wrong": 41,
+                  "wrong_admission_fraction": 0.12312312312312312,
+                  "conditional_error": 0.19902912621359223
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 297,
+                  "wrong": 5,
+                  "wrong_admission_fraction": 0.013297872340425532,
+                  "conditional_error": 0.016835016835016835
+                }
+              }
+            }
+          },
+          "recalibrated_fixed6": {
+            "margin": 0.35,
+            "calibration": {
+              "coverage": 0.16104461371055495,
+              "selective_error": 0.27702702702702703,
+              "mean_prior_nights": 6.0,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 41,
+                  "wrong": 41,
+                  "wrong_admission_fraction": 0.05639614855570839,
+                  "conditional_error": 1.0
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 107,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                }
+              }
+            },
+            "upper": [
+              0.09627896454333335,
+              0.04906848804875742
+            ],
+            "test": {
+              "coverage": 0.36530324400564174,
+              "selective_error": 0.11969111969111969,
+              "mean_prior_nights": 6.0,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 31,
+                  "wrong": 31,
+                  "wrong_admission_fraction": 0.09309309309309309,
+                  "conditional_error": 1.0
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 228,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                }
+              }
+            }
+          },
+          "recalibrated_fixed12": {
+            "margin": 0.4,
+            "calibration": {
+              "coverage": 0.1719260065288357,
+              "selective_error": 0.17088607594936708,
+              "mean_prior_nights": 11.84766050054407,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 37,
+                  "wrong": 26,
+                  "wrong_admission_fraction": 0.03576341127922971,
+                  "conditional_error": 0.7027027027027027
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 121,
+                  "wrong": 1,
+                  "wrong_admission_fraction": 0.005208333333333333,
+                  "conditional_error": 0.008264462809917356
+                }
+              }
+            },
+            "upper": [
+              0.0697223333790345,
+              0.061935594784317316
+            ],
+            "test": {
+              "coverage": 0.41748942172073344,
+              "selective_error": 0.10135135135135136,
+              "mean_prior_nights": 11.933709449929479,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 37,
+                  "wrong": 30,
+                  "wrong_admission_fraction": 0.09009009009009009,
+                  "conditional_error": 0.8108108108108109
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 259,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                }
+              }
+            }
+          },
+          "recalibrated_fixed24": {
+            "margin": 0.4,
+            "calibration": {
+              "coverage": 0.5353645266594124,
+              "selective_error": 0.044715447154471545,
+              "mean_prior_nights": 22.66594124047878,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 363,
+                  "wrong": 19,
+                  "wrong_admission_fraction": 0.026134800550206328,
+                  "conditional_error": 0.05234159779614325
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 129,
+                  "wrong": 3,
+                  "wrong_admission_fraction": 0.015625,
+                  "conditional_error": 0.023255813953488372
+                }
+              }
+            },
+            "upper": [
+              0.05664523840438267,
+              0.08277248125781501
+            ],
+            "test": {
+              "coverage": 0.6022566995768688,
+              "selective_error": 0.07962529274004684,
+              "mean_prior_nights": 23.253878702397742,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 159,
+                  "wrong": 30,
+                  "wrong_admission_fraction": 0.09009009009009009,
+                  "conditional_error": 0.18867924528301888
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 268,
+                  "wrong": 4,
+                  "wrong_admission_fraction": 0.010638297872340425,
+                  "conditional_error": 0.014925373134328358
+                }
+              }
+            }
+          },
+          "recalibrated_fixed64": {
+            "margin": 0.4,
+            "calibration": {
+              "coverage": 0.6409140369967355,
+              "selective_error": 0.03904923599320883,
+              "mean_prior_nights": 46.13928182807399,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 451,
+                  "wrong": 21,
+                  "wrong_admission_fraction": 0.02888583218707015,
+                  "conditional_error": 0.04656319290465632
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 138,
+                  "wrong": 2,
+                  "wrong_admission_fraction": 0.010416666666666666,
+                  "conditional_error": 0.014492753623188406
+                }
+              }
+            },
+            "upper": [
+              0.06044337026314928,
+              0.07284632952899418
+            ],
+            "test": {
+              "coverage": 0.6953455571227081,
+              "selective_error": 0.07910750507099391,
+              "mean_prior_nights": 51.139633286318755,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 204,
+                  "wrong": 33,
+                  "wrong_admission_fraction": 0.0990990990990991,
+                  "conditional_error": 0.16176470588235295
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 289,
+                  "wrong": 6,
+                  "wrong_admission_fraction": 0.015957446808510637,
+                  "conditional_error": 0.020761245674740483
+                }
+              }
+            }
+          },
+          "recalibrated_sequential": {
+            "margin": 0.45,
+            "calibration": {
+              "coverage": 0.1838955386289445,
+              "selective_error": 0.20710059171597633,
+              "mean_prior_nights": 38.755168661588684,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 35,
+                  "wrong": 35,
+                  "wrong_admission_fraction": 0.048143053645116916,
+                  "conditional_error": 1.0
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 134,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                }
+              }
+            },
+            "upper": [
+              0.08584071016491715,
+              0.04906848804875742
+            ],
+            "test": {
+              "coverage": 0.44428772919605075,
+              "selective_error": 0.11746031746031746,
+              "mean_prior_nights": 32.98589562764457,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 37,
+                  "wrong": 37,
+                  "wrong_admission_fraction": 0.1111111111111111,
+                  "conditional_error": 1.0
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 278,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                }
+              }
+            }
+          },
+          "learned_0.001": {
+            "margin": 0.45,
+            "calibration": {
+              "coverage": 0.18171926006528835,
+              "selective_error": 0.20359281437125748,
+              "mean_prior_nights": 33.523394994559304,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 34,
+                  "wrong": 34,
+                  "wrong_admission_fraction": 0.04676753782668501,
+                  "conditional_error": 1.0
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 133,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                }
+              }
+            },
+            "upper": [
+              0.08407969444080336,
+              0.04906848804875742
+            ],
+            "test": {
+              "coverage": 0.43441466854724964,
+              "selective_error": 0.11688311688311688,
+              "mean_prior_nights": 28.176304654442877,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 36,
+                  "wrong": 36,
+                  "wrong_admission_fraction": 0.10810810810810811,
+                  "conditional_error": 1.0
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 272,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                }
+              }
+            }
+          },
+          "learned_0.003": {
+            "margin": 0.45,
+            "calibration": {
+              "coverage": 0.1795429815016322,
+              "selective_error": 0.21212121212121213,
+              "mean_prior_nights": 30.321001088139283,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 35,
+                  "wrong": 35,
+                  "wrong_admission_fraction": 0.048143053645116916,
+                  "conditional_error": 1.0
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 130,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                }
+              }
+            },
+            "upper": [
+              0.08584071016491715,
+              0.04906848804875742
+            ],
+            "test": {
+              "coverage": 0.4217207334273625,
+              "selective_error": 0.11036789297658862,
+              "mean_prior_nights": 23.768688293370946,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 33,
+                  "wrong": 33,
+                  "wrong_admission_fraction": 0.0990990990990991,
+                  "conditional_error": 1.0
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 266,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                }
+              }
+            }
+          },
+          "learned_0.008": {
+            "margin": 0.4,
+            "calibration": {
+              "coverage": 0.5516866158868335,
+              "selective_error": 0.08284023668639054,
+              "mean_prior_nights": 14.803046789989118,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 396,
+                  "wrong": 39,
+                  "wrong_admission_fraction": 0.05364511691884457,
+                  "conditional_error": 0.09848484848484848
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 111,
+                  "wrong": 3,
+                  "wrong_admission_fraction": 0.015625,
+                  "conditional_error": 0.02702702702702703
+                }
+              }
+            },
+            "upper": [
+              0.09282243084255336,
+              0.08277248125781501
+            ],
+            "test": {
+              "coverage": 0.5599435825105783,
+              "selective_error": 0.08564231738035265,
+              "mean_prior_nights": 11.098730606488012,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 166,
+                  "wrong": 30,
+                  "wrong_admission_fraction": 0.09009009009009009,
+                  "conditional_error": 0.18072289156626506
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 231,
+                  "wrong": 4,
+                  "wrong_admission_fraction": 0.010638297872340425,
+                  "conditional_error": 0.017316017316017316
+                }
+              }
+            }
+          }
+        },
+        "calibration_selected": "learned_0.008"
+      },
+      "rich_physical": {
+        "auc": {
+          "6": 0.8952622835601559,
+          "12": 0.9119944412497605,
+          "24": 0.9107884480224906,
+          "64": 0.9142946137626988
+        },
+        "ap": {
+          "6": 0.8957167317035359,
+          "12": 0.9041202343263071,
+          "24": 0.8908439578123304,
+          "64": 0.903571345208031
+        },
+        "policies": {
+          "fixed6": {
+            "margin": 0.495,
+            "calibration": {
+              "coverage": 0.2578890097932535,
+              "selective_error": 0.008438818565400843,
+              "mean_prior_nights": 6.0,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 235,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 2,
+                  "wrong": 2,
+                  "wrong_admission_fraction": 0.010416666666666666,
+                  "conditional_error": 1.0
+                }
+              }
+            },
+            "upper": [
+              0.013199785697723215,
+              0.07284632952899418
+            ],
+            "test": {
+              "coverage": 0.14386459802538787,
+              "selective_error": 0.0392156862745098,
+              "mean_prior_nights": 6.0,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 97,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 5,
+                  "wrong": 4,
+                  "wrong_admission_fraction": 0.010638297872340425,
+                  "conditional_error": 0.8
+                }
+              }
+            }
+          },
+          "fixed12": {
+            "margin": 0.495,
+            "calibration": {
+              "coverage": 0.4047878128400435,
+              "selective_error": 0.008064516129032258,
+              "mean_prior_nights": 11.84766050054407,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 369,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 3,
+                  "wrong": 3,
+                  "wrong_admission_fraction": 0.015625,
+                  "conditional_error": 1.0
+                }
+              }
+            },
+            "upper": [
+              0.013199785697723215,
+              0.08277248125781501
+            ],
+            "test": {
+              "coverage": 0.20874471086036672,
+              "selective_error": 0.033783783783783786,
+              "mean_prior_nights": 11.933709449929479,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 143,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 5,
+                  "wrong": 5,
+                  "wrong_admission_fraction": 0.013297872340425532,
+                  "conditional_error": 1.0
+                }
+              }
+            }
+          },
+          "fixed24": {
+            "margin": 0.499,
+            "calibration": {
+              "coverage": 0.07834602829162132,
+              "selective_error": 0.0,
+              "mean_prior_nights": 22.66594124047878,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 72,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 0,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": null
+                }
+              }
+            },
+            "upper": [
+              0.013199785697723215,
+              0.04906848804875742
+            ],
+            "test": {
+              "coverage": 0.0465444287729196,
+              "selective_error": 0.0,
+              "mean_prior_nights": 23.253878702397742,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 33,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 0,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": null
+                }
+              }
+            }
+          },
+          "fixed64": {
+            "margin": 0.48,
+            "calibration": {
+              "coverage": 0.5669205658324266,
+              "selective_error": 0.009596928982725527,
+              "mean_prior_nights": 46.13928182807399,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 504,
+                  "wrong": 1,
+                  "wrong_admission_fraction": 0.001375515818431912,
+                  "conditional_error": 0.001984126984126984
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 17,
+                  "wrong": 4,
+                  "wrong_admission_fraction": 0.020833333333333332,
+                  "conditional_error": 0.23529411764705882
+                }
+              }
+            },
+            "upper": [
+              0.016711742686550655,
+              0.09207106696876828
+            ],
+            "test": {
+              "coverage": 0.3624823695345557,
+              "selective_error": 0.042801556420233464,
+              "mean_prior_nights": 51.139633286318755,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 205,
+                  "wrong": 1,
+                  "wrong_admission_fraction": 0.003003003003003003,
+                  "conditional_error": 0.004878048780487805
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 52,
+                  "wrong": 10,
+                  "wrong_admission_fraction": 0.026595744680851064,
+                  "conditional_error": 0.19230769230769232
+                }
+              }
+            }
+          },
+          "sequential": {
+            "margin": 0.499,
+            "calibration": {
+              "coverage": 0.19477693144722524,
+              "selective_error": 0.0,
+              "mean_prior_nights": 39.83133841131665,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 179,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 0,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": null
+                }
+              }
+            },
+            "upper": [
+              0.013199785697723215,
+              0.04906848804875742
+            ],
+            "test": {
+              "coverage": 0.09449929478138223,
+              "selective_error": 0.014925373134328358,
+              "mean_prior_nights": 48.08885754583921,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 66,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 1,
+                  "wrong": 1,
+                  "wrong_admission_fraction": 0.0026595744680851063,
+                  "conditional_error": 1.0
+                }
+              }
+            }
+          },
+          "learned_0.0": {
+            "margin": 0.4,
+            "calibration": {
+              "coverage": 0.6474428726877041,
+              "selective_error": 0.06554621848739496,
+              "mean_prior_nights": 35.73667029379761,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 452,
+                  "wrong": 35,
+                  "wrong_admission_fraction": 0.048143053645116916,
+                  "conditional_error": 0.07743362831858407
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 143,
+                  "wrong": 4,
+                  "wrong_admission_fraction": 0.020833333333333332,
+                  "conditional_error": 0.027972027972027972
+                }
+              }
+            },
+            "upper": [
+              0.08584071016491715,
+              0.09207106696876828
+            ],
+            "test": {
+              "coverage": 0.7320169252468265,
+              "selective_error": 0.09248554913294797,
+              "mean_prior_nights": 28.891396332863188,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 212,
+                  "wrong": 39,
+                  "wrong_admission_fraction": 0.11711711711711711,
+                  "conditional_error": 0.18396226415094338
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 307,
+                  "wrong": 9,
+                  "wrong_admission_fraction": 0.023936170212765957,
+                  "conditional_error": 0.029315960912052116
+                }
+              }
+            }
+          },
+          "recalibrated_fixed6": {
+            "margin": 0.35,
+            "calibration": {
+              "coverage": 0.16213275299238303,
+              "selective_error": 0.2080536912751678,
+              "mean_prior_nights": 6.0,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 31,
+                  "wrong": 31,
+                  "wrong_admission_fraction": 0.04264099037138927,
+                  "conditional_error": 1.0
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 118,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                }
+              }
+            },
+            "upper": [
+              0.07875508150147836,
+              0.04906848804875742
+            ],
+            "test": {
+              "coverage": 0.3906911142454161,
+              "selective_error": 0.10469314079422383,
+              "mean_prior_nights": 6.0,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 29,
+                  "wrong": 29,
+                  "wrong_admission_fraction": 0.08708708708708708,
+                  "conditional_error": 1.0
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 248,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                }
+              }
+            }
+          },
+          "recalibrated_fixed12": {
+            "margin": 0.4,
+            "calibration": {
+              "coverage": 0.15669205658324264,
+              "selective_error": 0.16666666666666666,
+              "mean_prior_nights": 11.84766050054407,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 24,
+                  "wrong": 24,
+                  "wrong_admission_fraction": 0.033012379642365884,
+                  "conditional_error": 1.0
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 120,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                }
+              }
+            },
+            "upper": [
+              0.06604414941267026,
+              0.04906848804875742
+            ],
+            "test": {
+              "coverage": 0.4104372355430183,
+              "selective_error": 0.10652920962199312,
+              "mean_prior_nights": 11.933709449929479,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 31,
+                  "wrong": 31,
+                  "wrong_admission_fraction": 0.09309309309309309,
+                  "conditional_error": 1.0
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 260,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                }
+              }
+            }
+          },
+          "recalibrated_fixed24": {
+            "margin": 0.4,
+            "calibration": {
+              "coverage": 0.47878128400435255,
+              "selective_error": 0.056818181818181816,
+              "mean_prior_nights": 22.66594124047878,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 308,
+                  "wrong": 22,
+                  "wrong_admission_fraction": 0.030261348005502064,
+                  "conditional_error": 0.07142857142857142
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 132,
+                  "wrong": 3,
+                  "wrong_admission_fraction": 0.015625,
+                  "conditional_error": 0.022727272727272728
+                }
+              }
+            },
+            "upper": [
+              0.062322335349791,
+              0.08277248125781501
+            ],
+            "test": {
+              "coverage": 0.6191819464033851,
+              "selective_error": 0.0774487471526196,
+              "mean_prior_nights": 23.253878702397742,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 152,
+                  "wrong": 28,
+                  "wrong_admission_fraction": 0.08408408408408409,
+                  "conditional_error": 0.18421052631578946
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 287,
+                  "wrong": 6,
+                  "wrong_admission_fraction": 0.015957446808510637,
+                  "conditional_error": 0.020905923344947737
+                }
+              }
+            }
+          },
+          "recalibrated_fixed64": {
+            "margin": 0.45,
+            "calibration": {
+              "coverage": 0.15669205658324264,
+              "selective_error": 0.13194444444444445,
+              "mean_prior_nights": 46.13928182807399,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 19,
+                  "wrong": 19,
+                  "wrong_admission_fraction": 0.026134800550206328,
+                  "conditional_error": 1.0
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 125,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                }
+              }
+            },
+            "upper": [
+              0.05664523840438267,
+              0.04906848804875742
+            ],
+            "test": {
+              "coverage": 0.42595204513399154,
+              "selective_error": 0.09271523178807947,
+              "mean_prior_nights": 51.139633286318755,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 28,
+                  "wrong": 28,
+                  "wrong_admission_fraction": 0.08408408408408409,
+                  "conditional_error": 1.0
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 274,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                }
+              }
+            }
+          },
+          "recalibrated_sequential": {
+            "margin": 0.45,
+            "calibration": {
+              "coverage": 0.17736670293797607,
+              "selective_error": 0.18404907975460122,
+              "mean_prior_nights": 39.24156692056583,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 30,
+                  "wrong": 30,
+                  "wrong_admission_fraction": 0.04126547455295736,
+                  "conditional_error": 1.0
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 133,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                }
+              }
+            },
+            "upper": [
+              0.07696533978637414,
+              0.04906848804875742
+            ],
+            "test": {
+              "coverage": 0.45839210155148097,
+              "selective_error": 0.11076923076923077,
+              "mean_prior_nights": 32.22566995768688,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 36,
+                  "wrong": 36,
+                  "wrong_admission_fraction": 0.10810810810810811,
+                  "conditional_error": 1.0
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 289,
+                  "wrong": 0,
+                  "wrong_admission_fraction": 0.0,
+                  "conditional_error": 0.0
+                }
+              }
+            }
+          },
+          "learned_0.001": {
+            "margin": 0.4,
+            "calibration": {
+              "coverage": 0.6213275299238302,
+              "selective_error": 0.06654991243432574,
+              "mean_prior_nights": 33.23612622415669,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 431,
+                  "wrong": 34,
+                  "wrong_admission_fraction": 0.04676753782668501,
+                  "conditional_error": 0.07888631090487239
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 140,
+                  "wrong": 4,
+                  "wrong_admission_fraction": 0.020833333333333332,
+                  "conditional_error": 0.02857142857142857
+                }
+              }
+            },
+            "upper": [
+              0.08407969444080336,
+              0.09207106696876828
+            ],
+            "test": {
+              "coverage": 0.7094499294781382,
+              "selective_error": 0.09145129224652088,
+              "mean_prior_nights": 25.21438645980254,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 198,
+                  "wrong": 37,
+                  "wrong_admission_fraction": 0.1111111111111111,
+                  "conditional_error": 0.18686868686868688
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 305,
+                  "wrong": 9,
+                  "wrong_admission_fraction": 0.023936170212765957,
+                  "conditional_error": 0.029508196721311476
+                }
+              }
+            }
+          },
+          "learned_0.003": {
+            "margin": 0.4,
+            "calibration": {
+              "coverage": 0.6104461371055495,
+              "selective_error": 0.0766488413547237,
+              "mean_prior_nights": 30.38520130576714,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 425,
+                  "wrong": 39,
+                  "wrong_admission_fraction": 0.05364511691884457,
+                  "conditional_error": 0.09176470588235294
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 136,
+                  "wrong": 4,
+                  "wrong_admission_fraction": 0.020833333333333332,
+                  "conditional_error": 0.029411764705882353
+                }
+              }
+            },
+            "upper": [
+              0.09282243084255336,
+              0.09207106696876828
+            ],
+            "test": {
+              "coverage": 0.693935119887165,
+              "selective_error": 0.0975609756097561,
+              "mean_prior_nights": 22.09873060648801,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 195,
+                  "wrong": 39,
+                  "wrong_admission_fraction": 0.11711711711711711,
+                  "conditional_error": 0.2
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 297,
+                  "wrong": 9,
+                  "wrong_admission_fraction": 0.023936170212765957,
+                  "conditional_error": 0.030303030303030304
+                }
+              }
+            }
+          },
+          "learned_0.008": {
+            "margin": 0.4,
+            "calibration": {
+              "coverage": 0.514689880304679,
+              "selective_error": 0.07610993657505286,
+              "mean_prior_nights": 16.50272034820457,
+              "by_true_class": {
+                "0": {
+                  "n": 727,
+                  "accepted": 348,
+                  "wrong": 32,
+                  "wrong_admission_fraction": 0.04401650618982118,
+                  "conditional_error": 0.09195402298850575
+                },
+                "1": {
+                  "n": 192,
+                  "accepted": 125,
+                  "wrong": 4,
+                  "wrong_admission_fraction": 0.020833333333333332,
+                  "conditional_error": 0.032
+                }
+              }
+            },
+            "upper": [
+              0.0805371733943128,
+              0.09207106696876828
+            ],
+            "test": {
+              "coverage": 0.6050775740479548,
+              "selective_error": 0.0979020979020979,
+              "mean_prior_nights": 12.496473906911142,
+              "by_true_class": {
+                "0": {
+                  "n": 333,
+                  "accepted": 164,
+                  "wrong": 34,
+                  "wrong_admission_fraction": 0.1021021021021021,
+                  "conditional_error": 0.2073170731707317
+                },
+                "1": {
+                  "n": 376,
+                  "accepted": 265,
+                  "wrong": 8,
+                  "wrong_admission_fraction": 0.02127659574468085,
+                  "conditional_error": 0.03018867924528302
+                }
+              }
+            }
+          }
+        },
+        "calibration_selected": "learned_0.0"
+      }
+    },
+    "family_size": 784,
+    "objective": "calibration coverage - 0.005 * prior-night count; class-conditional wrong-admission CP upper <= 0.10",
+    "scope": "observed retrospective cohort; temporal shift invalidates future risk guarantee; no comparison with published checkpoint; prior-night counts not network cost"
+  }
+}

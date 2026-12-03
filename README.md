@@ -463,3 +463,7 @@ Anchor-conditioned signed and censored photometry contrasts are recorded after t
 ## Causal predictive innovation
 
 The experimental signed-history diagnostic compares stationary variability with a positive innovation, using a prior-only OU/independent predictive mixture. A timestamp-separated external nuclear ZTF benchmark evaluates class discrimination, not reportability. See [method and benchmark](docs/predictive_innovation.md). Scientific admission remains unchanged.
+
+## Evidence-value stopping and stronger baseline audit
+
+An exploratory real-data study compares richer statistical light-curve baselines, physical predictive features and learned cost-sensitive stopping, with time-separated fitting/calibration and a spatial identity audit. See [results and limitations](docs/value_stopping.md). No learned policy is promoted. Prospective evaluation reports local inbox coverage and queue-to-decision delay separately from scientific adjudication.

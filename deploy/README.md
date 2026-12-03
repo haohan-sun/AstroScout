@@ -141,3 +141,7 @@ The assessment can record a prior-only stochastic variability contrast for graph
 ### Research-only evidence-value stopping
 
 The new cost-sensitive stopping study is an offline benchmark, not a production flag. The existing prospective audit adds local inbox coverage and timing; neither is equivalent to a complete broker stream or actual alert arrival. Maintain the pinned deployment until storage and source acceptance pass. See [research protocol](../docs/value_stopping.md).
+
+### Offline current-cohort risk audit
+
+After a preregistered study closes and durable storage is validated, use the private cohort audit session CLI to freeze the paired cohort and request blind random adjudication. The certificate is finite-cohort only and never permits automatic reporting. See [audit protocol](../docs/cohort_audit.md). Keep the existing deployment acceptance version pinned.

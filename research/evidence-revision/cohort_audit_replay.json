@@ -1,0 +1,273 @@
+{
+  "cohort": 709,
+  "strata": 18,
+  "seeds": 20,
+  "risk_target": 0.1,
+  "actual": {
+    "rich_learned": {
+      "coverage": 0.5599435825105783,
+      "class0": 0.09009009009009009,
+      "class1": 0.010638297872340425
+    },
+    "physical_learned": {
+      "coverage": 0.7320169252468265,
+      "class0": 0.11711711711711711,
+      "class1": 0.023936170212765957
+    },
+    "rich_fixed12": {
+      "coverage": 0.41748942172073344,
+      "class0": 0.09009009009009009,
+      "class1": 0.0
+    },
+    "physical_conservative": {
+      "coverage": 0.20874471086036672,
+      "class0": 0.0,
+      "class1": 0.013297872340425532
+    }
+  },
+  "methods": {
+    "proportional": {
+      "40": {
+        "mean_audits": 40,
+        "any_certified_fraction": 0,
+        "mean_certified_coverage": 0.0,
+        "mean_rich_learned_class0_upper": 0.7735025340350783,
+        "selected_counts": {
+          "rich_learned": 0,
+          "physical_learned": 0,
+          "rich_fixed12": 0,
+          "physical_conservative": 0,
+          "null": 20
+        }
+      },
+      "80": {
+        "mean_audits": 80,
+        "any_certified_fraction": 0,
+        "mean_certified_coverage": 0.0,
+        "mean_rich_learned_class0_upper": 0.5752528409889518,
+        "selected_counts": {
+          "rich_learned": 0,
+          "physical_learned": 0,
+          "rich_fixed12": 0,
+          "physical_conservative": 0,
+          "null": 20
+        }
+      },
+      "160": {
+        "mean_audits": 160,
+        "any_certified_fraction": 0,
+        "mean_certified_coverage": 0.0,
+        "mean_rich_learned_class0_upper": 0.3647562585354004,
+        "selected_counts": {
+          "rich_learned": 0,
+          "physical_learned": 0,
+          "rich_fixed12": 0,
+          "physical_conservative": 0,
+          "null": 20
+        }
+      },
+      "320": {
+        "mean_audits": 320,
+        "any_certified_fraction": 0.45,
+        "mean_certified_coverage": 0.09393511988716502,
+        "mean_rich_learned_class0_upper": 0.21716926736292239,
+        "selected_counts": {
+          "rich_learned": 0,
+          "physical_learned": 0,
+          "rich_fixed12": 0,
+          "physical_conservative": 9,
+          "null": 11
+        }
+      },
+      "480": {
+        "mean_audits": 479,
+        "any_certified_fraction": 1,
+        "mean_certified_coverage": 0.20874471086036672,
+        "mean_rich_learned_class0_upper": 0.15246876872390785,
+        "selected_counts": {
+          "rich_learned": 0,
+          "physical_learned": 0,
+          "rich_fixed12": 0,
+          "physical_conservative": 20,
+          "null": 0
+        }
+      },
+      "709": {
+        "mean_audits": 709,
+        "any_certified_fraction": 1,
+        "mean_certified_coverage": 0.5599435825105783,
+        "mean_rich_learned_class0_upper": 0.09009009009009009,
+        "selected_counts": {
+          "rich_learned": 20,
+          "physical_learned": 0,
+          "rich_fixed12": 0,
+          "physical_conservative": 0,
+          "null": 0
+        }
+      }
+    },
+    "width": {
+      "40": {
+        "mean_audits": 40,
+        "any_certified_fraction": 0,
+        "mean_certified_coverage": 0.0,
+        "mean_rich_learned_class0_upper": 0.7083243899159103,
+        "selected_counts": {
+          "rich_learned": 0,
+          "physical_learned": 0,
+          "rich_fixed12": 0,
+          "physical_conservative": 0,
+          "null": 20
+        }
+      },
+      "80": {
+        "mean_audits": 80,
+        "any_certified_fraction": 0,
+        "mean_certified_coverage": 0.0,
+        "mean_rich_learned_class0_upper": 0.5537449961171698,
+        "selected_counts": {
+          "rich_learned": 0,
+          "physical_learned": 0,
+          "rich_fixed12": 0,
+          "physical_conservative": 0,
+          "null": 20
+        }
+      },
+      "160": {
+        "mean_audits": 160,
+        "any_certified_fraction": 0,
+        "mean_certified_coverage": 0.0,
+        "mean_rich_learned_class0_upper": 0.37405021711069314,
+        "selected_counts": {
+          "rich_learned": 0,
+          "physical_learned": 0,
+          "rich_fixed12": 0,
+          "physical_conservative": 0,
+          "null": 20
+        }
+      },
+      "320": {
+        "mean_audits": 319,
+        "any_certified_fraction": 0.8,
+        "mean_certified_coverage": 0.16699576868829338,
+        "mean_rich_learned_class0_upper": 0.212647895359344,
+        "selected_counts": {
+          "rich_learned": 0,
+          "physical_learned": 0,
+          "rich_fixed12": 0,
+          "physical_conservative": 16,
+          "null": 4
+        }
+      },
+      "480": {
+        "mean_audits": 478.5,
+        "any_certified_fraction": 1,
+        "mean_certified_coverage": 0.20874471086036672,
+        "mean_rich_learned_class0_upper": 0.14963953569160163,
+        "selected_counts": {
+          "rich_learned": 0,
+          "physical_learned": 0,
+          "rich_fixed12": 0,
+          "physical_conservative": 20,
+          "null": 0
+        }
+      },
+      "709": {
+        "mean_audits": 709,
+        "any_certified_fraction": 1,
+        "mean_certified_coverage": 0.5599435825105783,
+        "mean_rich_learned_class0_upper": 0.09009009009009009,
+        "selected_counts": {
+          "rich_learned": 20,
+          "physical_learned": 0,
+          "rich_fixed12": 0,
+          "physical_conservative": 0,
+          "null": 0
+        }
+      }
+    },
+    "uniform_direct": {
+      "40": {
+        "mean_audits": 40,
+        "any_certified_fraction": 0,
+        "mean_certified_coverage": 0.0,
+        "mean_rich_learned_class0_upper": 0.44141439736162325,
+        "selected_counts": {
+          "rich_learned": 0,
+          "physical_learned": 0,
+          "rich_fixed12": 0,
+          "physical_conservative": 0,
+          "null": 20
+        }
+      },
+      "80": {
+        "mean_audits": 80,
+        "any_certified_fraction": 0,
+        "mean_certified_coverage": 0.0,
+        "mean_rich_learned_class0_upper": 0.3004717014770839,
+        "selected_counts": {
+          "rich_learned": 0,
+          "physical_learned": 0,
+          "rich_fixed12": 0,
+          "physical_conservative": 0,
+          "null": 20
+        }
+      },
+      "160": {
+        "mean_audits": 160,
+        "any_certified_fraction": 0.35,
+        "mean_certified_coverage": 0.07306064880112835,
+        "mean_rich_learned_class0_upper": 0.21655253385281473,
+        "selected_counts": {
+          "rich_learned": 0,
+          "physical_learned": 0,
+          "rich_fixed12": 0,
+          "physical_conservative": 7,
+          "null": 13
+        }
+      },
+      "320": {
+        "mean_audits": 320,
+        "any_certified_fraction": 1,
+        "mean_certified_coverage": 0.20874471086036672,
+        "mean_rich_learned_class0_upper": 0.16573729931970602,
+        "selected_counts": {
+          "rich_learned": 0,
+          "physical_learned": 0,
+          "rich_fixed12": 0,
+          "physical_conservative": 20,
+          "null": 0
+        }
+      },
+      "480": {
+        "mean_audits": 480,
+        "any_certified_fraction": 1,
+        "mean_certified_coverage": 0.20874471086036672,
+        "mean_rich_learned_class0_upper": 0.1414884177023698,
+        "selected_counts": {
+          "rich_learned": 0,
+          "physical_learned": 0,
+          "rich_fixed12": 0,
+          "physical_conservative": 20,
+          "null": 0
+        }
+      },
+      "709": {
+        "mean_audits": 709,
+        "any_certified_fraction": 1,
+        "mean_certified_coverage": 0.5599435825105783,
+        "mean_rich_learned_class0_upper": 0.09009009009009009,
+        "selected_counts": {
+          "rich_learned": 20,
+          "physical_learned": 0,
+          "rich_fixed12": 0,
+          "physical_conservative": 0,
+          "null": 0
+        }
+      }
+    }
+  },
+  "simultaneous_class_bound_violations": 0,
+  "scope": "randomized audit simulation of fixed observed retrospective cohort, not new independent test or reportability labels; repeated seeds not independent sky samples",
+  "reference_sha256": "7b07cf3eb9142748dcefafb38dde062190c5837f4467bba814d339d8f5cd2874"
+}

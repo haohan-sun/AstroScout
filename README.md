@@ -467,3 +467,7 @@ The experimental signed-history diagnostic compares stationary variability with 
 ## Evidence-value stopping and stronger baseline audit
 
 An exploratory real-data study compares richer statistical light-curve baselines, physical predictive features and learned cost-sensitive stopping, with time-separated fitting/calibration and a spatial identity audit. See [results and limitations](docs/value_stopping.md). No learned policy is promoted. Prospective evaluation reports local inbox coverage and queue-to-decision delay separately from scientific adjudication.
+
+## Current-cohort scientific risk audit
+
+An offline randomized audit certifies frozen policy class-wise error bounds without assuming that historical calibration transfers across distribution shift. The direct uniform and shared stratified designs handle unresolved sampled labels conservatively. See [protocol and limitations](docs/cohort_audit.md). This is not reporting authorization or a future-population guarantee.

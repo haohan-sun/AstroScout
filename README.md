@@ -2,8 +2,6 @@
 
 <img src="assets/astroscout-banner.svg" width="100%" alt="AstroScout — Autonomous Astronomical Discovery Agent">
 
-# AstroScout
-
 **An autonomous research system for discovering, investigating and revising astronomical candidates.**
 
 [![Release](https://img.shields.io/badge/release-1.0.0-8270c5?style=flat-square)](https://github.com/haohan-sun/AstroScout/releases)
@@ -12,7 +10,7 @@
 [![Regression](https://github.com/haohan-sun/AstroScout/actions/workflows/candidate-review.yml/badge.svg?branch=main)](https://github.com/haohan-sun/AstroScout/actions/workflows/candidate-review.yml)
 [![Stage](https://img.shields.io/badge/stage-research%20release-8b75e8?style=flat-square)](#release-status)
 
-[Quickstart](#quickstart) · [Architecture](#architecture) · [Algorithms](#research-methods) · [Results](#research-evidence) · [Deployment](#deployment) · [中文说明](docs/quickstart_zh.md)
+[Scientific evidence](#scientific-evidence-in-action) · [Quickstart](#quickstart) · [Architecture](#architecture) · [Algorithms](#research-methods) · [Results](#research-evidence) · [Deployment](#deployment) · [中文说明](docs/quickstart_zh.md)
 
 </div>
 
@@ -58,6 +56,22 @@ Machine-readable experiment records, chronological comparisons, controlled fault
 </td>
 </tr>
 </table>
+
+## Scientific evidence in action
+
+<div align="center">
+<img src="assets/readme-ztf-evidence.png" width="100%" alt="Three labeled ZTF transient light curves with measured difference magnitudes and uncertainty bars">
+<br>
+<sub>Actual public ZTF photometry from the frozen historical replay. These are previously reported events, not new AstroScout discoveries.</sub>
+</div>
+
+<div align="center">
+<img src="papers/astroscout-ii/figures/meyer_native.png" width="100%" alt="Real SOHO LASCO C2 exposures and residual crops from historical Meyer comet recovery">
+<br>
+<sub>Historical Meyer comet recovery: original C2 exposures and temporal residuals, with post-search position overlays.</sub>
+</div>
+
+[Optical replay data](research/verification-replay/trace_rest) · [Meyer replay](research/sungrazer/meyer_integration_replay.json) · [Figure reproduction](scripts/render_readme_figures.py)
 
 ## What is new in v1.0.0
 
@@ -205,9 +219,9 @@ The research program evaluates different capabilities with matched baselines rat
 | [Motion recovery](research/sungrazer/manuscript_motion_baselines.json) | 11/12 quadratic stack, 10/12 linear stack, 5/12 peak linkage | Injections on real C2 backgrounds |
 
 <div align="center">
-<img src="papers/astroscout-ii/figures/meyer_native.png" width="620" alt="Native C2 FITS and residual crops from the historical Meyer replay">
+<img src="assets/readme-research-results.png" width="100%" alt="Controlled benchmarks for selective repair, shared allocation and motion recovery">
 <br>
-<sub>Historical Meyer candidate: original images and temporal residuals, with post-search position overlays.</sub>
+<sub>Selected controlled comparisons; not a measurement of sky-wide discovery accuracy.</sub>
 </div>
 
 The tables report development-cohort and controlled experiments; repeated target-cycle outcomes are not unique discoveries. Strong fixed-feature, fixed-budget and circuit-breaker baselines remain competitive in some conditions. Full results retain both positive and negative comparisons.

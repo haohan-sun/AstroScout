@@ -6,11 +6,11 @@
 
 **An autonomous research system for discovering, investigating and revising astronomical candidates.**
 
-[![Release](https://img.shields.io/badge/release-0.7.0rc1-8270c5?style=flat-square)](https://github.com/haohan-sun/AstroScout/releases)
+[![Release](https://img.shields.io/badge/release-1.0.0-8270c5?style=flat-square)](https://github.com/haohan-sun/AstroScout/releases)
 [![License](https://img.shields.io/badge/license-Apache%202.0-527da3?style=flat-square)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![Regression](https://github.com/haohan-sun/AstroScout/actions/workflows/candidate-review.yml/badge.svg?branch=main)](https://github.com/haohan-sun/AstroScout/actions/workflows/candidate-review.yml)
-[![Stage](https://img.shields.io/badge/stage-research%20preview-8b75e8?style=flat-square)](#release-status)
+[![Stage](https://img.shields.io/badge/stage-research%20release-8b75e8?style=flat-square)](#release-status)
 
 [Quickstart](#quickstart) · [Architecture](#architecture) · [Algorithms](#research-methods) · [Results](#research-evidence) · [Deployment](#deployment) · [中文说明](docs/quickstart_zh.md)
 
@@ -59,6 +59,16 @@ Machine-readable experiment records, chronological comparisons, controlled fault
 </tr>
 </table>
 
+## What is new in v1.0.0
+
+- **Evidence-driven review:** version-bound evidence, temporal witnesses, physical inference and selective repair of contradictory or expired observations.
+- **Autonomous scientific acquisition:** claim-aware evidence selection, shared budgets, service availability and restart-safe task reservations.
+- **Multi-survey discovery:** Rubin, ZTF and local FITS investigation, alongside a separate resumable coronagraph workflow for SOHO and NOAA images.
+- **Reproducible evaluation:** chronological comparisons, controlled fault injection, cohort risk audits and historical comet recovery.
+- **Controlled reporting:** durable candidate registry, explicit report authorization and a separate TNS outbox.
+
+Version 1.0.0 is the first public major source release. Production reporting and unattended service acceptance remain separate from software availability.
+
 ## Architecture
 
 ```mermaid
@@ -87,7 +97,7 @@ Python 3.11 or newer is required. Use a dedicated virtual environment.
 ```bash
 git clone https://github.com/haohan-sun/AstroScout.git
 cd AstroScout
-git checkout v0.7.0rc1
+git checkout v1.0.0
 python -m venv .venv
 ```
 
@@ -222,7 +232,7 @@ The deployment guide describes the separate writer lease and verified checkpoint
 
 ## Release status
 
-**0.7.0rc1 is a public research preview.** Local regression, controlled replay and source-package installation are the release gates. The sustained live survey, endpoint-specific quota calibration, cloud deployment, and prospective scientific evaluation are separate milestones. Coronagraph batch screening does not yet share the Bot's live target budget. Check [CHANGELOG](CHANGELOG.md) for changes and [release operations](docs/release_operations.md) for scope.
+**1.0.0 is the first public major research release.** The release candidate passed 364 regression tests and 29 subtests, with no failures or skips, in the Windows Python 3.11 environment. Local regression, controlled replay and source-package installation are the release gates. The sustained live survey, endpoint-specific quota calibration, cloud deployment, and prospective scientific evaluation are separate milestones. Coronagraph batch screening does not yet share the Bot's live target budget. Check [CHANGELOG](CHANGELOG.md) for changes and [release operations](docs/release_operations.md) for scope.
 
 ## Citation and license
 

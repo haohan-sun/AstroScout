@@ -2,12 +2,12 @@
 
 AstroScout 是面向天文瞬变源及运动目标的自主科研系统。它不仅搜索天体，还保存科学证据，按照观测版本重新评价结论，并主动选择下一项核验任务。
 
-当前版本为 0.7.0rc1 研究预发布。先安装和运行离线测试，再按实际需求选择公开数据查询。安装不会自动启动巡天或提交报告。
+当前版本为 1.0.0 研究预发布。先安装和运行离线测试，再按实际需求选择公开数据查询。安装不会自动启动巡天或提交报告。
 
 ```bash
 git clone https://github.com/haohan-sun/AstroScout.git
 cd AstroScout
-git checkout v0.7.0rc1
+git checkout v1.0.0
 python -m venv .venv
 ```
 

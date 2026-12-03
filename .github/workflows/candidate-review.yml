@@ -1,7 +1,9 @@
 name: Candidate review policy tests
 on:
   push:
-    branches: [main, 'feature/autonomous-candidate-review', 'feature/sungrazer-search', 'feature/science-integration']
+    branches: [main, 'release/**', 'feature/autonomous-candidate-review', 'feature/sungrazer-search', 'feature/science-integration']
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

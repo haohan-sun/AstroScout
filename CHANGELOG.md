@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.7.0rc1 — research preview
+## 1.0.0 — first major research release
 
 - Version-bound evidence graph, contradictory-source rejection, targeted repair and temporal witness checks.
 - Persistent verification, finite-cohort auditing, CASA claim-aware acquisition, shared-budget optimization and shared service-state research.

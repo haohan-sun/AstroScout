@@ -4,7 +4,7 @@ title: "AstroScout: Autonomous Astronomical Discovery Agent"
 type: software
 authors:
   - name: AstroScout contributors
-version: 0.7.0rc1
+version: 1.0.0
 date-released: 2026-12-04
 repository-code: https://github.com/haohan-sun/AstroScout
 license: Apache-2.0

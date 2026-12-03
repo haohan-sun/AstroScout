@@ -1,6 +1,6 @@
 # Research preview operation and acceptance
 
-0.7.0rc1 is intended for local research and explicitly selected read-only
+1.0.0 is intended for local research and explicitly selected read-only
 public data experiments. The main branch is the public preview; v0.6.0
 preserves the original submission baseline. Do not move that tag.
 

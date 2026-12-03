@@ -1,10 +1,10 @@
 """Read-only coronagraph candidate search. Pixel tracklets, not comet identifications."""
 import argparse,hashlib,json,math,re
 from pathlib import Path
-from datetime import datetime,timezone
+from datetime import datetime, timedelta, timezone
 from dataclasses import dataclass
 import numpy as np
-from scipy.ndimage import map_coordinates,gaussian_filter,maximum_filter,binary_erosion
+from scipy.ndimage import map_coordinates,gaussian_filter,maximum_filter,binary_erosion,binary_opening,binary_dilation
 from scipy.spatial import cKDTree
 from astropy.io import fits
 from astropy.wcs import WCS
@@ -18,8 +18,8 @@ MAX_FRAMES=24
 RADII={"c2":(2400,5500),"c3":(4200,26000),"ccor1":(4600,15000),"ccor2":(3800,20000)}
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 def url_for(camera,date):
+    day=datetime.strptime(date,"%Y-%m-%d").strftime("%y%m%d")
     if camera in ("c2","c3"):
-        day=datetime.strptime(date,"%Y-%m-%d").strftime("%y%m%d")
         return f"https://umbra.nascom.nasa.gov/pub/lasco/lastimage/level_05/{day}/{camera}/"
     if camera in ("ccor1","ccor2"):return f"https://services.swpc.noaa.gov/products/{camera}/fits/"
     raise ValueError("unknown instrument")
@@ -36,7 +36,12 @@ def download(camera,date,root,limit=12):
     base=url_for(camera,date);root=Path(root);root.mkdir(parents=True,exist_ok=True)
     listing=get(base,2*1024*1024).decode("utf-8")
     pattern=r'(?i)href=["\']([A-Za-z0-9_.-]+\.(?:fts|fits))["\']'
-    names=sorted(set(re.findall(pattern,listing)))[-limit:]
+    names=set(re.findall(pattern,listing))
+    if camera in ("ccor1","ccor2"):
+        day=datetime.strptime(date,"%Y-%m-%d").strftime("%Y%m%d")
+        name_pattern=rf"{camera.upper()}_[A-Za-z0-9]+_{day}T[0-9]{{6}}_[A-Za-z0-9_]+\.fits"
+        names={name for name in names if re.fullmatch(name_pattern,name)}
+    names=sorted(names)[-limit:]
     if not names:raise ValueError("no FITS names")
     records=[]
     for name in names:
@@ -71,6 +76,50 @@ class Frame:
         if self.wcs is not None:return self.wcs.world_to_pixel_values(a/3600,b/3600)
         c,s=math.cos(math.radians(h["CROTA2"])),math.sin(math.radians(h["CROTA2"]))
         return (c*a+s*b)/h["CDELT1"]+h["CRPIX1"]-1,(-s*a+c*b)/h["CDELT2"]+h["CRPIX2"]-1
+def _utc(value, clock=None):
+    stamp=str(value).strip().replace("/","-")
+    if "T" not in stamp and clock is not None:
+        stamp+="T"+str(clock).strip()
+    if "T" not in stamp:
+        raise ValueError("date without UTC exposure time")
+    parsed=datetime.fromisoformat(stamp.replace("Z","+00:00"))
+    return parsed.replace(tzinfo=timezone.utc) if parsed.tzinfo is None else parsed.astimezone(timezone.utc)
+
+
+def _exposure_midpoint(header,camera):
+    if camera in ("c2","c3"):
+        if str(header.get("TIMESYS","UTC")).strip().upper() not in ("UTC","UT"):
+            raise ValueError("unsupported LASCO time system")
+        exposure=float(header["EXPTIME"])
+        if not math.isfinite(exposure) or not 0<exposure<=86400:
+            raise ValueError("invalid exposure")
+        start=_utc(header["DATE-OBS"],header.get("TIME-OBS"))
+        expected=start+timedelta(seconds=exposure/2)
+        if "MID_DATE" not in header and "MID_TIME" not in header:
+            return expected
+        if "MID_DATE" not in header or "MID_TIME" not in header:
+            raise ValueError("incomplete LASCO midpoint")
+        day=float(header["MID_DATE"])
+        seconds=float(header["MID_TIME"])
+        if not day.is_integer() or not 40000<=day<=100000 or not 0<=seconds<86400:
+            raise ValueError("invalid LASCO midpoint")
+        midpoint=datetime(1858,11,17,tzinfo=timezone.utc)+timedelta(days=day,seconds=seconds)
+        if abs((midpoint-expected).total_seconds())>2:
+            raise ValueError("LASCO midpoint inconsistent with exposure start")
+        return midpoint
+    begin=_utc(header["DATE-BEG"]) if header.get("DATE-BEG") else None
+    end=_utc(header["DATE-END"]) if header.get("DATE-END") else None
+    if header.get("DATE-AVG"):
+        midpoint=_utc(header["DATE-AVG"])
+    elif begin is not None and end is not None:
+        midpoint=begin+(end-begin)/2
+    else:
+        midpoint=_utc(header["DATE-OBS"],header.get("TIME-OBS"))
+    if (begin is not None and midpoint<begin) or (end is not None and midpoint>end):
+        raise ValueError("CCOR midpoint outside exposure window")
+    return midpoint
+
+
 def load(path,camera):
     path=Path(path)
     if not 0<path.stat().st_size<=MAX_BYTES:raise ValueError("FITS size cap")
@@ -81,10 +130,6 @@ def load(path,camera):
         if len(candidates)!=1:raise ValueError("ambiguous or oversized image HDU")
         obj=candidates[0];h=obj.header.copy();data=np.asarray(obj.data,dtype=np.float32)
     if data.ndim!=2 or min(data.shape)<64 or np.isfinite(data).mean()<.4:raise ValueError("invalid image")
-    date=str(h.get("DATE-AVG") or h["DATE-OBS"]).strip().replace("/","-")
-    if "T" not in date:date+="T"+str(h["TIME-OBS"]).strip()
-    dt=datetime.fromisoformat(date.replace("Z","+00:00"))
-    if dt.tzinfo is None:dt=dt.replace(tzinfo=timezone.utc)
     w=None
     if camera in ("c2","c3"):
         if h.get("INSTRUME")!="LASCO" or str(h.get("DETECTOR")).lower()!=camera or str(h.get("TELESCOP")).strip()!="SOHO":raise ValueError("instrument mismatch")
@@ -97,9 +142,30 @@ def load(path,camera):
         if str(h.get("INSTRUME")).lower()!=camera or str(h.get("LEVEL")) not in ("1A","1B"):raise ValueError("unsupported CCOR instrument/product")
         w=WCS(h,naxis=2)
         if not all(str(u)=="deg" for u in w.wcs.cunit) or list(w.wcs.ctype)!=["HPLN-ZPN","HPLT-ZPN"]:raise ValueError("unsupported CCOR WCS")
+        # The compressed float HDU can carry BLANK=0, which astropy
+        # ignores for float data. Mask before interpolation.
+        data[data==0]=np.nan
+        if np.isfinite(data).mean()<.4:
+            raise ValueError("insufficient valid CCOR pixels")
         group=(camera,data.shape,str(h["LEVEL"]),str(h.get("BUNIT")))
     if any(not math.isfinite(float(h[k])) for k in ("CRPIX1","CRPIX2","CDELT1","CDELT2")) or min(abs(float(h[k])) for k in ("CDELT1","CDELT2"))<=0:raise ValueError("invalid geometry")
-    return Frame(path.name,sha(raw),dt.timestamp(),camera,group,data,h,w)
+    return Frame(path.name,sha(raw),_exposure_midpoint(h,camera).timestamp(),camera,group,data,h,w)
+
+def lasco_c3_bleed_mask(frame):
+    """Conservative C3 warning for a bright, extended native detector-row plateau."""
+    if frame.camera!="c3" or frame.header.get("BITPIX")!=16:
+        return None
+    peak=float(frame.header.get("DATAMAX",0))
+    background=float(frame.header.get("DATAAVG",0))
+    exposure=float(frame.header["EXPTIME"])
+    if not math.isfinite(peak) or not math.isfinite(background) or peak<8000 or peak<4*background:
+        return None
+    high=frame.data>=.90*peak/exposure
+    plateau=binary_opening(high,structure=np.ones((1,9),dtype=bool))
+    if not plateau.any():
+        return None
+    return binary_dilation(plateau,structure=np.ones((9,5),dtype=bool))
+
 
 def register(frames):
     ref=frames[0];step=max(1,math.ceil(max(ref.data.shape)/1024))
@@ -110,12 +176,13 @@ def register(frames):
     for f in frames:
         px,py=f.pixel(a,b)
         finite=np.isfinite(px)&np.isfinite(py)
-        z=map_coordinates(f.data,[np.where(finite,py,-1),np.where(finite,px,-1)],order=1,mode="constant",cval=np.nan,prefilter=False)
+        bleed=lasco_c3_bleed_mask(f)
+        data=f.data if bleed is None else np.where(bleed,np.nan,f.data)
+        z=map_coordinates(data,[np.where(finite,py,-1),np.where(finite,px,-1)],order=1,mode="constant",cval=np.nan,prefilter=False)
         z[~geom|~finite]=np.nan
-        if f.camera.startswith("ccor"):z[z==0]=np.nan
         cube.append(z.astype(np.float32))
     return np.asarray(cube),ref,step
-def peaks(cube,threshold=5.,cap=100):
+def score_maps(cube):
     # Robust background from the same compatible short sequence, followed
     # by compact-source bandpass and local block MAD. Not calibrated sigma.
     import warnings
@@ -135,7 +202,15 @@ def peaks(cube,threshold=5.,cap=100):
                 if len(v)<64:continue
                 med=np.median(v);mad=1.4826*np.median(abs(v-med))
                 if mad>0:score[sl]=(sm[sl]-med)/mad
-        cand=good&(score>=threshold)&(score==maximum_filter(score,5))
+        result.append(np.where(good,score,np.nan))
+    return np.asarray(result,dtype=np.float32)
+
+
+def peaks(cube,threshold=5.,cap=100):
+    result=[]
+    for score in score_maps(cube):
+        clean=np.nan_to_num(score,nan=-np.inf)
+        cand=np.isfinite(score)&(score>=threshold)&(clean==maximum_filter(clean,5))
         ys,xs=np.where(cand);idx=np.argsort(-score[ys,xs],kind="stable")[:cap]
         result.append(np.column_stack((xs[idx],ys[idx],score[ys[idx],xs[idx]])))
     return result
@@ -177,7 +252,7 @@ def tracks(points,times,min_hits=5,tolerance=2.5,min_speed=.7,max_speed=100.):
         used.update(k);out.append(v)
     return out
 
-def search(paths,camera):
+def search(paths,camera,*,stack_config=None):
     paths=list(paths)
     if camera not in INSTRUMENTS or len(paths)>MAX_FRAMES:raise ValueError("invalid camera or frame budget")
     groups={};reject=[]
@@ -222,14 +297,29 @@ def search(paths,camera):
             support=sum(np.linalg.norm(v-np.array(other["velocity_solar_arcsec_hour"]))<=40 for other in candidates)
             item["similar_motion_tracklets"]=int(support)
             if support>=3 and item["state"]=="unverified_tracklet":item["state"]="shared_motion_unresolved"
-        out.append({"group":str(key),"frames":[{"name":f.name,"sha256":f.digest,"utc":datetime.fromtimestamp(f.t,timezone.utc).isoformat()} for f in frames],"analysis_step":step,"compatible_input_only":True,"peak_counts":[len(x) for x in pts],"tracks":candidates})
+        group={"group":str(key),"frames":[{"name":f.name,"sha256":f.digest,"utc":datetime.fromtimestamp(f.t,timezone.utc).isoformat()} for f in frames],"analysis_step":step,"compatible_input_only":True,"peak_counts":[len(x) for x in pts],"tracks":candidates}
+        if camera=="c3":
+            group["saturation_warnings"]=[{"frame":f.name,"state":"bright_source_row_bleed",
+                                            "masked_native_pixels":int(np.count_nonzero(mask))}
+                                           for f in frames if (mask:=lasco_c3_bleed_mask(f)) is not None]
+        if stack_config is not None:
+            from .sungrazer_stack import StackBudgetError, shift_and_stack
+            try:
+                group["stack"]=shift_and_stack(cube,t,stack_config)
+            except StackBudgetError as error:
+                group["stack"]={"state":"budget_exceeded","reason":str(error),"report_allowed":False}
+            group["stack_reference_frame"]=ref.name
+        out.append(group)
     return {"camera":camera,"groups":out,"rejected":reject,"report_allowed":False,"scope":"uncalibrated short-sequence tracklets; consecutive compatible retained frames, not proof of uninterrupted original exposures; drift tags are heuristic; stars, planets, CME, spacecraft dust, registration errors and known comets not cleared"}
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--camera",choices=INSTRUMENTS,required=True);p.add_argument("--date",required=True);p.add_argument("--input",type=Path,required=True);p.add_argument("--output",type=Path,required=True);p.add_argument("--download",action="store_true");p.add_argument("--limit",type=int,default=12);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--camera",choices=INSTRUMENTS,required=True);p.add_argument("--date",required=True);p.add_argument("--input",type=Path,required=True);p.add_argument("--output",type=Path,required=True);p.add_argument("--download",action="store_true");p.add_argument("--limit",type=int,default=12)
+    p.add_argument("--shift-and-stack",action="store_true",help="Experimental weak linear-motion screening")
+    a=p.parse_args()
     if a.output.exists() or not 5<=a.limit<=MAX_FRAMES:raise ValueError("output exists or invalid limit")
     source=download(a.camera,a.date,a.input,a.limit) if a.download else []
     paths=[a.input/r["name"] for r in source] if source else sorted(p for p in a.input.iterdir() if p.suffix.lower() in (".fits",".fts"))[-a.limit:]
-    result=search(paths,a.camera);result["downloads"]=source
+    from .sungrazer_stack import StackConfig
+    result=search(paths,a.camera,stack_config=StackConfig() if a.shift_and_stack else None);result["downloads"]=source
     with a.output.open("x",encoding="utf-8") as f:json.dump(result,f,indent=2,allow_nan=False)
     print(a.camera,"frames",sum(len(g["frames"]) for g in result["groups"]),"tracklets",sum(len(g["tracks"]) for g in result["groups"]),"rejected",len(result["rejected"]))
 if __name__=="__main__":main()

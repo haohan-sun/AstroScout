@@ -12,8 +12,8 @@ to the private archive, run the existing Bot or submit observations.
 
 See the [Sungrazer official guide](https://sungrazer.nrl.navy.mil/soho_guide)
 and [NOAA coronagraph information](https://www.spaceweather.gov/products/coronagraph).
-The CCOR feeds are rolling, not a historical date-specific retrieval interface.
-The --date option selects LASCO directories only. Use locally staged historic
+The CCOR feeds are rolling. The downloader filters their filenames to the
+requested UTC day before applying the frame limit. Use the NCEI archive or locally staged historic
 FITS for reproducibility. The current downloader is bounded and requires the
 expected FITS signature. Public input files are not committed.
 
@@ -23,7 +23,12 @@ Separate instrument/product/shape/filter groups. Reject conflicting repeated
 exposures, including identical times with distinct file hashes. For LASCO use
 the legacy linear solar-coordinate header transform and exposure-normalized
 counts; for CCOR use the compressed science HDU and its ZPN WCS, retaining
-instrument-specific processing. Register onto the first retained frame and
+instrument-specific processing. Use LASCO MID_DATE/MID_TIME with a check
+against exposure start and duration, and check the CCOR exposure midpoint
+against its recorded time window. Mask missing native CCOR pixels and
+LASCO C3 bright horizontal detector-row bleed before interpolation.
+The C3 warning flags a morphology shared by planets and bright stars.
+Register onto the first retained frame and
 mask conservative annuli. Subtract temporal median background, apply compact
 spatial bandpass and local MAD normalization. The score is not calibrated SNR.
 Link peaks with time-aware velocity prediction and least squares motion
@@ -51,6 +56,18 @@ Use the reproducible local smoke test to inspect all four data directories:
 
     python -m scripts.sungrazer_smoke --input <parent-with-c2-c3-ccor1-ccor2> --output <summary-json> --date 2026-12-02
 
+Use `--shift-and-stack` with `astroscout.sungrazer` for a bounded secondary
+search. It sums signed residuals on a linear velocity grid, drops the strongest
+positive epoch, requires positive support in multiple epochs, and refines
+surviving positions and velocities by bilinear interpolation. Search scores
+depend on template count and background structure. The output retains an
+explicit state when the motion span or search budget is insufficient.
+
+The offline GPU experiment in `scripts/train_sungrazer.py` compares a small
+learned reranker with an aligned physical score on grouped exposure sequences.
+Injected targets and annotated SOHO display frames have separate evaluation
+protocols. Keep models in shadow and retain the simpler score as the reference.
+
 This is an initial separate research module, not a trained detector or an
 operational automated comet discovery service. The public smoke record
 contains the actual acquisition filenames, dates, hashes and screening counts.
@@ -58,3 +75,14 @@ contains the actual acquisition filenames, dates, hashes and screening counts.
 ## Initial live-file smoke result
 
 2026-12-02 UTC LASCO files and 2026-12-03 UTC CCOR files: 12 files per instrument, 48 total. 44 frames entered compatible processing groups. C3 had two distinct files sharing the same observation timestamp and onboard time; both were excluded, along with two singleton filter groups. After the duplicate handling fix all four instruments completed. Results: C2 2/2 background-drift-like tracks; C3 47/48 drift-like, one shared-motion unresolved; CCOR-1 69/69 drift-like; CCOR-2 34/35 drift-like, one unverified. This is a heuristic classification of tracklets, not validated true-negative elimination. The remaining public evidence is in research/sungrazer/unresolved_tracks.json. The CCOR-2 track has five retained exposures from 01:45 to 02:45 UTC and includes repeated quantized positions, so it is particularly important not to infer smooth physical motion from its linear fit alone. Neither candidate has known-object clearance. A NumPy integer serialization error was found in the real-data run, fixed, and the four-instrument smoke repeated successfully. No independent comet test set or learned model has been introduced.
+
+## Recheck of the two historical tracks
+
+The [recheck record](../research/sungrazer/track_recheck.json) links the initial
+manifest to native-pixel diagnostics. Run `research/sungrazer/recheck.py`
+against the original FITS and any additional public exposures to regenerate
+science and differential panels, time tracks, and coordinate tables. The C3
+track is a bright-source saturation warning. The CCOR-2 track traces the
+differential response of a dark feature. Neither passes positive-source
+morphology review. The updated smoke run contains other unverified proposals
+and is a system rehearsal, with no completeness or sky-absence inference.

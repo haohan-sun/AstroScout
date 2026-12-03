@@ -477,3 +477,7 @@ The current-cohort audit also supports direct false-clearance and nonadmitted-po
 ## Experimental sungrazer search (separate branch)
 
 Read-only FITS motion screening for LASCO C2/C3 and CCOR-1/2. See [algorithm, sources and limitations](docs/sungrazer.md). Tracklets are not comet identifications; no reporting or private archive mutation.
+
+The offline branch includes optional linear shift-and-stack, C3 saturation
+warnings and native CCOR blank masking. Research scripts reproduce the
+original FITS track diagnostics and paired injection comparison.

@@ -1,5 +1,10 @@
 # Candidate-mode deployment
 
+Run the coronagraph search in a separate research checkout with staged public
+FITS and a separate output directory. The optional GPU reranker is offline
+and requires the learning dependencies. Keep the scheduled survey on its pinned
+revision and leave all report controls in force.
+
 Do not enable production TNS submissions until the real sandbox round trip,
 instrument mapping, science validation, and operational soak tests pass.
 Install the code in a dedicated checkout, use Python 3.11+ and pip install -e

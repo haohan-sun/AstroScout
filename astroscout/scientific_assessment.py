@@ -17,6 +17,7 @@ def finite(x):
 
 def tns_identity(oid,official):
     """Require a literal exact survey internal name in an official object record."""
+    names=set()
     for item in official:
         if not isinstance(item,dict):
             continue
@@ -27,8 +28,31 @@ def tns_identity(oid,official):
         if isinstance(raw,list) and oid in raw and policy.TNS_NAME.fullmatch(name):
             # A coordinate-cone query established the candidate set; still
             # require exact object name, rather than positional similarity.
-            return name
-    return None
+            names.add(name)
+    return next(iter(names)) if len(names)==1 else None
+
+def official_tns_identity(oid,detail,snapshot,now):
+    """Read the actual authenticated cone-search receipt, not a top-level
+    object list. A positional match alone never establishes event identity."""
+    if not isinstance(detail,dict) or detail.get("authority")!="official_api":return None
+    attempts=detail.get("attempts",[])
+    if not isinstance(attempts,list):return None
+    pos=(snapshot.get("review") or {}).get("position") or snapshot.get("position") or {}
+    ra,dec=pos.get("ra_deg",pos.get("ra")),pos.get("dec_deg",pos.get("dec"))
+    rows=[]
+    for a in attempts:
+        if not isinstance(a,dict) or a.get("provider")!="tns_authenticated":continue
+        if a.get("state")=="no_match":return None
+        if a.get("state")!="match":continue
+        try:
+            if not (all(finite(z) for z in (ra,dec,a.get("query_ra_deg"),a.get("query_dec_deg"),a.get("radius_arcsec")))
+                and abs(a["query_ra_deg"]-ra)<=1e-9 and abs(a["query_dec_deg"]-dec)<=1e-9
+                and 10<=a["radius_arcsec"]<=60 and re.fullmatch(r"[0-9a-f]{64}",str(a.get("sha256","")))
+                and 0<=(now-policy.instant(a["checked_utc"])).total_seconds()<=600
+                and isinstance(a.get("results"),list) and a["results"]):return None
+        except (KeyError,TypeError,ValueError,AttributeError):return None
+        rows.extend(a["results"])
+    return tns_identity(oid,rows)
 
 def _assess_base(row,snapshot,results,version,now=None):
     now=now or datetime.now(UTC)
@@ -54,7 +78,7 @@ def _assess_base(row,snapshot,results,version,now=None):
         if tns.get("state")=="no_match":
             add("tns","tns","no_match",authority)
         elif tns.get("state")=="match" and authority=="official_api":
-            name=tns_identity(oid,tns.get("objects",[]))
+            name=official_tns_identity(oid,t,snapshot,now)
             if name:
                 add("tns","tns","same_event",authority,identity_verified=True,tns_name=name)
     minor=item("minor_planet")

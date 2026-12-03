@@ -1,0 +1,13 @@
+\begin{table*}[t]\centering\small
+\caption{Mean realized claim utility minus logical query cost on controlled held-out response episodes. Each regime contains 64 episodes. All policies have the same budget, reply trace, cached starting evidence and actual scientific gate.}
+\label{tab:casa}
+\begin{tabular}{lrrrrrr}\toprule
+&\multicolumn{3}{c}{In-distribution services}&\multicolumn{3}{c}{Service-outage shift}\\
+Policy & 8 & 16 & 22 & 8 & 16 & 22\\\midrule
+Fixed order & 0.4457 & 0.4723 & 0.5230 & 0.2911 & 0.3151 & 0.3265\\
+Success/cost & 0.4465 & 0.4460 & 0.5202 & 0.2915 & 0.2675 & 0.3252\\
+Retrieval DP & 0.4770 & 0.4680 & 0.5230 & 0.3098 & 0.3105 & 0.3265\\
+Claim greedy & 0.4909 & 0.5077 & 0.5055 & 0.3377 & 0.3482 & 0.3438\\
+Claim open-loop & 0.4909 & 0.5034 & 0.5358 & 0.3375 & 0.3470 & 0.3595\\
+CASA (ours) & 0.4909 & 0.5069 & 0.5450 & 0.3375 & 0.3479 & 0.3637\\
+\bottomrule\end{tabular}\end{table*}

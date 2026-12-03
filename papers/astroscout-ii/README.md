@@ -29,3 +29,7 @@ The evidence manifest lists SHA-256 digests. Preserve compact experimental resul
 Complete the 30-day frozen prospective study and independent adjudication, external compatible classifier comparisons and event-level comet recovery/false-alarm evaluation. Resolve author list, affiliation and target journal format. Check the real image figure and final PDF layout. Keep the claims aligned with the measured protocols.
 
 The current review now blocks contradictory persisted source identities and mismatched version digests, retains previous same-version dependency information for repair ranking, and stops dependent queries when synchronization fails. The last change preserves all unresolved tasks for subsequent retries. No user data or original research evidence was removed.
+
+## Claim-aware acquisition revision
+
+CASA optimizes the expected utility of actual rule-backed scientific conclusions rather than query completion. With 128 training traces and 64 held-out episodes in each of two controlled response regimes, with six policies and three budgets, the 22-token comparison obtains the same terminal decisions with 23.0% / 28.9% fewer logical tokens versus the earlier retrieval DP. Greedy and open-loop comparators share the same claim model. See docs/scientific_acquisition.md and research/evidence-revision/scientific_acquisition_replay.json. The real runtime records eligible full traces; the new policy is experimental, not deployed.

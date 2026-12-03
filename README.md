@@ -493,3 +493,7 @@ Experimental bounded multi-hypothesis motion, quadratic weak-signal stacking and
 ## Integrated research status
 
 [Full project research summary and evidence inventory](docs/project_research_summary.md), including reference-detector coverage repairs, early-evidence numerical revision and current limitations.
+
+### Claim-aware scientific acquisition (research)
+
+[CASA](docs/scientific_acquisition.md) plans queries using verified claim support, rather than task completion alone. The runtime records eligible full traces in its private SQLite state; the experimental flag requires prior same-survey experience. No production activation is implied.

@@ -12,7 +12,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A transient alert is the beginning of a scientific investigation. Its interpretation can change when a new image arrives, a catalogue returns a conflicting counterpart, or an earlier measurement proves unreliable. We introduce AstroScout II, a persistent astronomical discovery agent that maintains the evidence behind a candidate and decides which part of that evidence needs to be checked again. The agent binds observations to their physical identities, tracks the evidence required by a scientific claim, and revises claims when their support changes. It combines selective repair, physical models for sparse photometry and moving objects, and independent audits of frozen decisions. In 192 controlled repeated-review episodes, AstroScout resolves all 96 repairable cases and blocks all 96 unresolved cases with 384 task attempts. Full refresh achieves the same outcomes using 1,344 attempts; caching without targeted repair recovers none of the 96 repairable cases within the same review round. The agent also retains all 64 clean and repeat controls while blocking 352 constructed provenance faults. On retrospective ZTF nuclear-transient data, learned stopping increases decision coverage from 41.75\% to 55.99\% over a recalibrated fixed-12-night comparator while using fewer prior nights on average. In a complementary coronagraph task, motion-compensated stacking recovers 11 of 12 injected signals on real C2 backgrounds, compared with five for peak linkage. These results show how selective evidence repair can reduce repeated scientific work while preserving the support required by a decision.
+A transient alert is the beginning of a scientific investigation. Its interpretation can change when a new image arrives, a catalogue returns a conflicting counterpart, or an earlier measurement proves unreliable. We introduce AstroScout II, a persistent astronomical discovery agent that maintains the evidence behind a candidate and decides which part of that evidence needs to be checked again. The agent binds observations to their physical identities, tracks the evidence required by a scientific claim, and revises claims when their support changes. It combines selective repair, claim-aware evidence acquisition, physical models for sparse photometry and moving objects, and independent audits of frozen decisions. In 192 controlled repeated-review episodes, AstroScout resolves all 96 repairable cases and blocks all 96 unresolved cases with 384 task attempts. Full refresh achieves the same outcomes using 1,344 attempts; caching without targeted repair recovers none of the 96 repairable cases within the same review round. In a separate controlled acquisition study, claim-aware planning reduces logical query costs by 23.0\% under ordinary service conditions and 28.9\% under increased outages, preserving the available terminal decisions. On retrospective ZTF nuclear-transient data, learned stopping increases decision coverage from 41.75\% to 55.99\% over a recalibrated fixed-12-night comparator while using fewer prior nights on average. In a complementary coronagraph task, motion-compensated stacking recovers 11 of 12 injected signals on real C2 backgrounds, compared with five for peak linkage. These results show how selective evidence repair can reduce repeated scientific work while preserving the support required by a decision.
 \end{abstract}
 \section{Introduction}
 Consider a newly brightening source near a galaxy. An image classifier identifies a point source, a second broker returns the same alert, and a catalogue search finds no counterpart. The source appears promising. A later catalogue reply, however, contains a variable object at the same position. Should the agent keep its original judgment, restart the investigation, or repeat only the disputed check? This is a problem of scientific reasoning over time. It requires an agent to remember which observations support its conclusion and what changes when that support is lost.
@@ -26,7 +26,7 @@ Our earlier APES and ATO research investigated how to schedule targets and choos
 The main contributions of AstroScout II are:
 \begin{itemize}
 \item \textbf{Scientific claims with explicit dependencies.} We connect each admissible measurement or query to its physical identity and version. Removing a task and recomputing the claim identifies which evidence matters to that claim. This allows a contradiction to withdraw the affected conclusion and initiate a targeted retry.
-\item \textbf{Persistent scientific verification.} We preserve valid observations across review rounds and repair invalid ones. The agent records the outcome of retries and uses earlier repair experience to order subsequent tasks. Our main repeated-review experiment isolates the benefit of repair from that of caching.
+\item \textbf{Persistent scientific verification.} We preserve valid observations across review rounds and repair invalid ones. The agent records the outcome of retries and uses earlier repair experience to order subsequent tasks. Claim-aware acquisition learns which combinations of replies can support a scientific conclusion and selects subsequent queries using a finite decision tree. Our matched experiments isolate the benefits of repair and claim-aware planning.
 \item \textbf{Physical inference and independent assessment.} We derive temporal innovation and motion-compensation diagnostics for sparse astronomical observations, study cost-sensitive stopping, and audit the resulting fixed decisions using finite-population sampling.
 \end{itemize}
 The experiments follow these contributions: repeated verification with controlled faults, chronological transient inference, finite-cohort risk estimation, and motion recovery on real astronomical backgrounds.
@@ -83,13 +83,40 @@ The resulting dependency set tells the agent what a claim would lose if a task f
 
 When observation synchronization fails, the reviewer defers dependent queries until the source can be refreshed. This avoids spending the remaining budget on an outdated snapshot. The implementation checks duplicate identities before collapsing repeated records, including when restoring a persisted snapshot. It also recomputes the observation-version digest. These checks prevent a later copy of a contradictory source record from hiding the earlier copy. The reviewer stores both versions of the evidence graph and records which claims were withdrawn, added or revised.
 
-\subsection{Bounded acquisition and repair}
-A verification state $s$ contains task outcomes and remaining resources $b$. Under a finite modeled outcome distribution, the acquisition planner evaluates
+\subsection{Repair and claim-aware acquisition}
+Repair memory estimates the success of a retry for a specific task and fault. With a Beta$(1,1)$ prior, $r$ successful repairs in $n$ attempts give the score $(r+1)/(n+2)$. The reviewer gives priority to repairs that affect previous claims. Exact-epoch verification also retains a valid query response while acquiring newly required evidence.
+
+Retrieval success alone does not establish a scientific result. For example, a historical photometry query may return significant earlier activity rather than support a new transient. We therefore introduce \emph{Claim-Aware Scientific Acquisition} (CASA), which values the conclusions supported by a collection of replies. We call a subset of tasks a claim certificate when the actual scientific reviewer verifies the specified claim using that subset and the synchronized observation snapshot.
+
+A full attempted verification trace $j$ contains categorical task outcomes $\mathbf z_j$ and verified certificates $\mathcal C_j=\{(c,M_c)\}$, where $M_c$ is the task subset for claim $c$. We extract certificates by checking the complete evidence and then re-evaluating each specified supporting subset with the same scientific rules. A failed query has its own outcome; an unattempted query never enters the full-trace training cohort.
+
+Let $Q$ be the observed task set and let $H$ contain the training traces whose categorical replies agree with the observed replies. Each trace has an empirical frequency weight $w_j$. For this implementation, the utility of evidence acquired in trace $j$ is
 \begin{equation}
- V(s,b)=\max\{U(s),\max_{k:c_k\le b}
- \sum_z p_k(z\mid s)V(s\oplus(k,z),b-c_k)\}.
+ u_j(Q)=
+ \begin{cases}
+ 1,&\text{a terminal certificate is covered},\\
+ \frac18\sum_{c\in\mathcal F_j}\mathbb1\{M_c\subseteq Q\},
+ &\text{otherwise},
+ \end{cases}
 \end{equation}
-The implemented utility $U$ represents task completion and $c_k$ a logical query cost. Conditional outcome models use historical full verification cohorts. Repair memory estimates retry success for task and fault combinations with Beta$(1,1)$ smoothing: $(r+1)/(n+2)$ for $r$ repairs in $n$ attempts. Mandatory prerequisites remain enforced. Exact-epoch verification reuses admissible cached results and requests new or expired evidence. The planner optimizes its stated finite utility model; learning physical information value is an extension of this design.
+where the four partial findings concern point-source reality, event history, the minor-planet check and the registry search. The terminal endpoints are a verified existing report and eligibility for preparation of a new report. These findings describe evidence under the current reviewer, not a probability of an astrophysical class.
+
+The expected utility on the compatible trace set is
+\begin{equation}
+ U(H,Q)=\frac{\sum_{j\in H}w_j u_j(Q)}
+ {\sum_{j\in H}w_j}.
+\end{equation}
+For a remaining budget $b$, querying task $k$ partitions $H$ into subsets $H_{k,z}$ according to its observed outcome $z$. CASA computes
+\begin{align}
+ V(H,Q,b)=\max\bigg\{&U(H,Q),\\
+ \max_{k\notin Q,\ c_k\le b}\bigg[
+ &-\lambda c_k+
+ \sum_z p(z\mid H,k)V(H_{k,z},Q\cup\{k\},b-c_k)
+ \bigg]\bigg\}.
+\end{align}
+Here $p(z\mid H,k)$ is the relative empirical weight of that subset. The stop option represents the value of retaining the evidence already acquired. Because each of the six optional tasks is attempted at most once, the tree is finite. Memoization reuses states with the same compatible trace subset, acquired tasks and remaining budget. This is an exact optimizer for the finite empirical model and specified utility. If no training trace supports the observed outcome combination, the reviewer falls back to its retrieval planner.
+
+The planner selects queries; the scientific reviewer evaluates their real replies. In particular, early termination on a known event requires an authenticated, coordinate-bound registry receipt with an exact survey identifier. Report preparation still requires every applicable scientific check. The persistent implementation collects full nonbudgeted first-round traces by object and version, stores their digests, and trains only on earlier, same-survey records excluding the current target. Experimental use requires at least 64 eligible prior traces.
 
 \section{Physics-guided inference}
 \subsection{Causal predictive innovation}
@@ -186,6 +213,15 @@ Persistent revision &384&96&96\\
 \end{tabular}
 \end{table}
 Persistent revision achieves the same 192 correct endpoint decisions as full refresh while using 71.43\% fewer task attempts (Table~\ref{tab:repair}). Caching alone uses one task per episode, but leaves every repairable case unresolved within that round. Targeted repair therefore supplies the missing operation between simple caching and a complete re-investigation. The controlled faults establish the mechanism's behavior; naturally occurring conflicts and network costs are endpoints of the prospective study.
+\subsection{Claim-aware evidence acquisition}
+We compare CASA with the earlier task-resolution dynamic program, fixed ordering, and success-per-cost ordering. To isolate the value of the decision tree, we also compare greedy one-step claim acquisition and an open-loop subset optimizer that replans after each new reply. Both use CASA's empirical trace model and claim utility. The price is $\lambda=0.01$ per logical cost token and the six task costs are $(2,2,3,6,4,5)$ in registry, broker, history, image, minor-planet and catalogue order. All policies perform mandatory synchronization before using the optional-task budget.
+
+We fit the models on 128 complete controlled response traces and evaluate 64 held-out episodes under each of two service regimes. The reply generator combines five types of scientific evidence (new-event-like support, existing registry report, earlier activity, ambiguous imaging and moving-source context) with correlated provider outages. The second regime increases the prevalence of outages. Half of the test episodes begin with a prespecified subset of cached task replies. The actual review function processes the same underlying replies for every policy; the fully attempted trace establishes the reference outcome. We count supported findings and terminal decisions only when the actual gate agrees with the full trace.
+
+\input{tables/scientific_acquisition.tex}
+
+At budget 22, CASA obtains all 30 available terminal decisions in the ordinary regime using 512 cost tokens, compared with 665 for retrieval DP. Under increased outages it obtains all 16 available terminal decisions using 585 tokens, compared with 823. This is a reduction of 23.0\% and 28.9\%, respectively. The open-loop comparator also obtains all terminal decisions, at costs of 546 and 599 tokens. Greedy claim acquisition uses fewer tokens but misses six and three terminal decisions at this budget. At budget 16, greedy and full-tree acquisition have similar realized utility; thus the benefit of lookahead depends on the opportunity to complete complementary evidence. No evaluated policy produces a terminal decision inconsistent with the full controlled trace. The results demonstrate the effect of valuing scientific conclusions instead of completed queries under the specified response model.
+
 \subsection{Evidence integrity and incremental reuse}
 The controlled revision experiment contains 32 fixtures, each with clean, exact-repeat and eleven fault conditions. The previous gate accepts all 352 intentionally constructed faults. The revised gate blocks all 352 and preserves all 64 clean/repeat controls. Faults include mismatched images, catalogue conflicts, expired queries and contradictory forced photometry. On 194 real Rubin records from 19 objects, 76 injected conflicts are blocked. In a simulated-transport exact-epoch replay, query reuse reduces requests from 366 to 138 (62.3\%). These experiments evaluate the targeted integrity invariants and query reuse.
 
@@ -230,14 +266,14 @@ We compare peak linkage, linear stacking and quadratic stacking on 12 controlled
 Exact-epoch SOHO ephemerides exclude compatibility with Mercury, Venus, Mars and Halley under the queried tolerances. Nine real CCOR tracklet pairings are inconclusive. A controlled common 3-D trajectory on actual CCOR observation times and observer positions yields 12 usable pairs and estimated speed 45.539 km/s, against an injected 45.826 km/s. This verifies the geometric calculation on the controlled trajectory.
 
 \section{Discussion}
-The repeated-review experiment captures the practical distinction between remembering previous data and remembering why a scientific decision was made. Full refresh restores all repairable controls by repeating every task. The persistent reviewer reaches the same decisions by repairing the disputed evidence. This is the central measured advantage of AstroScout II.
+The repeated-review experiment captures the practical distinction between remembering previous data and remembering why a scientific decision was made. The acquisition experiment extends this principle to the decision about what to check next: evidence with a common scientific purpose can be worth more together than separately. Full refresh restores all repairable controls by repeating every task. The persistent reviewer reaches the same decisions by repairing the disputed evidence. This is the central measured advantage of AstroScout II.
 
 The photometric and coronagraph experiments address complementary physical questions. Historical flux provides a reference for a newly brightening source; motion compensation combines weak signals at positions consistent with a trajectory. These diagnostics help decide what a candidate warrants investigating. The risk audit then distinguishes a policy's coverage from the reliability of its positive claims.
 
 Our evaluation uses a controlled fault protocol and previously observed development data. The next empirical step is a frozen prospective deployment with independent adjudication of candidate outcomes. Its endpoints are event-level discovery and verification delay, task and network cost, candidate purity, missed events, and persistence across interruptions. We will compare target scheduling and routing policies under matched resource budgets, and measure the marginal benefit of each scientific repair operation. The current results motivate this protocol and define reproducible comparators.
 
 \section{Conclusion}
-AstroScout II maintains the evidence behind a scientific decision so that the next observation can update that decision without restarting the entire investigation. In controlled repeated reviews, targeted repair restores admissible claims with 71.43\% fewer task attempts than full refresh and preserves the same decisions. The agent's physical models and finite-cohort audits extend this principle to sparse temporal observations and explicit risk evaluation. Together these components support a persistent approach to astronomical discovery in which the work of checking, revising and qualifying a candidate is itself a measurable scientific process.
+AstroScout II maintains the evidence behind a scientific decision so that the next observation can update that decision without restarting the entire investigation. In controlled repeated reviews, targeted repair restores admissible claims with 71.43\% fewer task attempts than full refresh and preserves the same decisions. Claim-aware acquisition reduces the cost of reaching available scientific decisions by recognizing complementary evidence and stopping on verified conclusions. The agent's physical models and finite-cohort audits extend this principle to sparse temporal observations and explicit risk evaluation. Together these components support a persistent approach to astronomical discovery in which the work of checking, revising and qualifying a candidate is itself a measurable scientific process.
 
 \section*{Code and data availability}
 Code and machine-readable results are in \url{https://github.com/haohan-sun/AstroScout}, branch \texttt{feature/science-integration}. ZTF data are identified by DOI \cite{anildata}. Coronagraph manifests retain public source identities, exposure times and file hashes. The experiment inventory accompanies this draft.

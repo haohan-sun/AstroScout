@@ -261,7 +261,7 @@ class Live:
             return {"state":state,"response":items,"summary":summary,"available_nights":len(nights),"sampled_nights":len(keys)}
         raise ValueError("unknown task")
 
-def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkpoint=None,repair_stats=None,acquisition_budget=None,acquisition_stats=None,acquisition_cohorts=None,acquisition_robust=False):
+def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkpoint=None,repair_stats=None,acquisition_budget=None,acquisition_stats=None,acquisition_cohorts=None,acquisition_robust=False,certificate_model=None,acquisition_method="exact",stop_on_certificate=False):
     try:
         snap=read(folder/"cloud-followup"/"latest.json")
     except (OSError,ValueError):
@@ -297,11 +297,23 @@ def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkp
             except (ValueError,TypeError,KeyError,AttributeError):
                 pass
     planner=None
+    if certificate_model is not None:
+        from .scientific_acquisition import CertificatePlanner
+        if not isinstance(certificate_model,CertificatePlanner) or acquisition_budget is None or acquisition_robust:
+            raise ValueError("certificate planning requires a bounded experimental acquisition budget")
+        from .acquisition import COSTS
+        if certificate_model.costs!=COSTS:
+            raise ValueError("certificate model and runtime costs must match")
+    if acquisition_method not in (("adaptive","open_loop","greedy") if certificate_model is not None else ("exact","fixed","cheap","greedy","success_cost")):
+        raise ValueError("invalid acquisition method")
+    if stop_on_certificate and acquisition_budget is None:raise ValueError("certificate stopping requires budget")
     if acquisition_robust and acquisition_budget is None:
         raise ValueError('robust acquisition requires a budget')
     robust_meta=None
     acquisition_trace=[]
     acquisition_observation=None
+    scientific_observation=None
+    scientific_observation_error=None
     attempted=set()
     if acquisition_budget is not None:
         from .acquisition import Planner,estimates,model_selection
@@ -335,19 +347,36 @@ def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkp
                 if planner and "sync" not in ordered:
                     if not complete(results.get("sync",{})):
                         break
-                    current_graph,_=audit_graph(row,snap,results,version(row,snap))
+                    current_graph,admissible_results=audit_graph(row,snap,results,version(row,snap))
                     blocked=set(current_graph["retry_tasks"])
                     resolved={t for t in planner.costs if complete(results.get(t,{})) and t not in blocked}
                     for t in planner.costs:
                         if t in blocked and t not in attempted and t not in ordered and not results.get(t,{}).get("defer_retry"):
                             ordered.append(t)
                     observed={t:t in resolved for t in attempted if t in planner.costs}
-                    task,value=planner.choose(resolved,ordered,remaining_budget,observed=observed)
+                    evidence_meta={}
+                    if certificate_model is not None or stop_on_certificate:
+                        from .scientific_acquisition import evidence_state
+                        es=evidence_state(row,snap,results,version(row,snap),datetime.now(UTC),
+                                          graph_clean=(current_graph,admissible_results))
+                        if es["terminal"] is not None:
+                            acquisition_trace.append({"stop":"actual_scientific_certificate","terminal":es["terminal"]})
+                            break
+                    if certificate_model is not None:
+                        context={t:v for t,v in es["tokens"].items() if t in attempted or t in resolved}
+                        task,evidence_meta=certificate_model.choose(context,ordered,remaining_budget,acquisition_method)
+                        value=evidence_meta.get("expected_net_utility")
+                        if evidence_meta["state"]=="out_of_support":
+                            task,value=planner.choose(resolved,ordered,remaining_budget,observed=observed)
+                            evidence_meta["fallback"]="retrieval_planner"
+                    else:
+                        task,value=planner.choose(resolved,ordered,remaining_budget,policy=acquisition_method,observed=observed)
                     if task is None:
+                        acquisition_trace.append({"stop":"no_selected_task","remaining_budget":remaining_budget,**evidence_meta})
                         break
                     remaining_budget-=planner.costs[task]
                     acquisition_trace.append({"task":task,"remaining_budget":remaining_budget,
-                                              "planned_terminal_utility":value,"resolved_before":sorted(resolved)})
+                                              "planned_terminal_utility":value,"resolved_before":sorted(resolved),**evidence_meta})
                     ordered.remove(task)
                 else:
                     task=ordered.pop(0)
@@ -393,6 +422,14 @@ def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkp
                 if version_now and set(ACQ_TASKS)<=first and "sync" in first:
                     resolved=[t for t in ACQ_TASKS if complete(results.get(t,{})) and t not in retry_tasks]
                     acquisition_observation={"version":version_now,"mask":mask(resolved)}
+                    try:
+                        from .scientific_acquisition import SCENARIO_SCHEMA,extract_scenario
+                        scenario=extract_scenario(row,snap,results,version_now,datetime.now(UTC))
+                        scientific_observation={"schema":SCENARIO_SCHEMA,"version":version_now,"scenario":scenario,
+                            "scenario_digest":policy.digest(scenario),
+                            "trace_digest":policy.digest({t:policy.digest(results[t]) for t in TASKS})}
+                    except (ValueError,TypeError,KeyError,AttributeError) as exc:
+                        scientific_observation_error=type(exc).__name__
             if planner:
                 break
     v=version(row,snap)
@@ -413,10 +450,13 @@ def review_one(row,folder,adapter=None,*,rounds=3,advisor=None,prior=None,checkp
             "results":results,"attempts":attempts,"pending":pending,
             "checks":checks,"assessment":assessment,"repair_observations":repairs,"submitted":0,
             **({"acquisition_observation":acquisition_observation} if acquisition_observation else {}),
+            **({"scientific_acquisition_observation":scientific_observation} if scientific_observation else {}),
+            **({"scientific_acquisition_observation_error":scientific_observation_error} if scientific_observation_error else {}),
             **({"acquisition":{"budget":acquisition_budget,"remaining":remaining_budget,"probabilities":planner.p,
                                "joint_model":planner.scenarios is not None,"training_cohorts":len(cohorts),
                                "model_selection":selection,"robust":robust_meta,"cost_tokens":planner.costs,"utility_bundles":[[m,w] for m,w in planner.bundles],
-                               "trace":acquisition_trace,"scope":"task-resolution utility, not scientific confidence"}} if planner else {})}
+                               "trace":acquisition_trace,"method":acquisition_method,
+                               "scope":"expected verified-claim utility; never release permission" if certificate_model is not None else "task-resolution utility, not scientific confidence"}} if planner else {})}
 
 def labels(rows,results,historical):
     out=[]

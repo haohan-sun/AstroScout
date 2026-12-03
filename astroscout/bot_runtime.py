@@ -98,6 +98,10 @@ class Store:
           alias TEXT NOT NULL REFERENCES targets(alias), version TEXT NOT NULL,
           mask INTEGER NOT NULL CHECK(mask BETWEEN 0 AND 63), time REAL NOT NULL,
           PRIMARY KEY(alias,version));
+        CREATE TABLE IF NOT EXISTS scientific_cohorts(
+          alias TEXT NOT NULL REFERENCES targets(alias), version TEXT NOT NULL,
+          schema TEXT NOT NULL, scenario TEXT NOT NULL, digest TEXT NOT NULL, trace_digest TEXT NOT NULL, time REAL NOT NULL,
+          PRIMARY KEY(alias,version,schema));
         CREATE TABLE IF NOT EXISTS prospective_studies(
           id TEXT PRIMARY KEY, spec TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS prospective_decisions(
@@ -246,6 +250,27 @@ class Store:
             (exclude_alias,survey)).fetchall()
         return [m for m, in reversed(rows)]
 
+    def scientific_cohorts(self,exclude_alias,survey,*,at=None):
+        from .scientific_acquisition import SCENARIO_SCHEMA
+        at=now() if at is None else at
+        records=self.db.execute(
+            "SELECT c.scenario,c.digest,c.trace_digest FROM scientific_cohorts c JOIN targets t ON t.alias=c.alias "
+            "WHERE c.alias!=? AND lower(t.survey)=lower(?) AND c.schema=? AND c.time<=? AND NOT EXISTS ("
+            "SELECT 1 FROM scientific_cohorts e WHERE e.alias=c.alias AND e.schema=c.schema AND "
+            "(e.time<c.time OR (e.time=c.time AND e.version<c.version))) "
+            "ORDER BY c.time DESC,c.alias,c.version LIMIT 512",
+            (exclude_alias,survey,SCENARIO_SCHEMA,at)).fetchall()
+        out=[]
+        for raw,digest,trace in reversed(records):
+            try:
+                item=json.loads(raw)
+                if policy.digest(item)!=digest or not re.fullmatch(r"[0-9a-f]{64}",trace):raise ValueError("scientific cohort integrity")
+                out.append(item)
+            except (TypeError,ValueError,AttributeError):
+                # Do not silently train on a damaged cohort.
+                raise ValueError("scientific cohort integrity")
+        return out
+
     def repair_stats(self,exclude_alias):
         # One observed repair outcome per object/version/fault, exclude current object.
         # No scientific class labels, and no inference from merely missing data.
@@ -271,6 +296,14 @@ class Store:
             if observation and observation.get("version")==result.get("version"):
                 self.db.execute("INSERT OR IGNORE INTO acquisition_cohorts(alias,version,mask,time) VALUES (?,?,?,?)",
                     (alias,observation["version"],observation["mask"],at))
+            scientific=result.get("scientific_acquisition_observation")
+            if scientific and scientific.get("version")==result.get("version") and observation and observation.get("version")==result.get("version"):
+                from .scientific_acquisition import SCENARIO_SCHEMA,CertificatePlanner
+                if scientific.get("schema")==SCENARIO_SCHEMA and policy.digest(scientific["scenario"])==scientific.get("scenario_digest") and re.fullmatch(r"[0-9a-f]{64}",scientific.get("trace_digest","")):
+                    # Validate the scenario format before it enters the persistent cohort.
+                    CertificatePlanner([scientific["scenario"]])
+                    self.db.execute("INSERT OR IGNORE INTO scientific_cohorts(alias,version,schema,scenario,digest,trace_digest,time) VALUES (?,?,?,?,?,?,?)",
+                        (alias,scientific["version"],SCENARIO_SCHEMA,dumps(scientific["scenario"]),scientific["scenario_digest"],scientific["trace_digest"],at))
             for trial in result.get("repair_observations",[]):
                 if trial.get("version") and trial.get("task") in review.TASKS and type(trial.get("success")) is int and trial["success"] in (0,1):
                     self.db.execute("INSERT OR IGNORE INTO repair_observations(alias,version,task,code,success,time) VALUES (?,?,?,?,?,?)",
@@ -557,7 +590,7 @@ def xmo_review(row,folder,prior,image_archive=None,egress=None,milliquas=None):
             "decision":{"grade":"C","report_allowed":False,"decision":"xmo_followup","archive_disposition":target.get("current_report_disposition")}}
 
 def tick(store,archive,*,live=False,discover=False,limit=10,rounds=2,advisor=False,
-         observers=None,adapter=None,wall_seconds=900,report_config=None,xmo_root=None,xmo_egress=None,acquisition_budget=None,acquisition_robust=False):
+         observers=None,adapter=None,wall_seconds=900,report_config=None,xmo_root=None,xmo_egress=None,acquisition_budget=None,acquisition_robust=False,scientific_acquisition=False):
     deadline=time.monotonic()+wall_seconds
     store.import_archive(archive)
     if not live:
@@ -600,11 +633,22 @@ def tick(store,archive,*,live=False,discover=False,limit=10,rounds=2,advisor=Fal
                 def checkpoint(snap,results,item):
                     store.journal(alias,item)
                     store.checkpoint(alias,snap,results)
+                certificate_model=None
+                scientific_meta=None
+                if scientific_acquisition:
+                    from .scientific_acquisition import CertificatePlanner
+                    traces=store.scientific_cohorts(alias,row["survey"])
+                    scientific_meta={"training_traces":len(traces),"training_digest":policy.digest(traces),
+                        "state":"insufficient_training" if len(traces)<64 else "experimental_claim_planning"}
+                    if len(traces)>=64:certificate_model=CertificatePlanner(traces,price=.01)
                 result=review.review_one(row,archive/row["folder"],adapter,rounds=rounds,
                     advisor=review.api_advisor if advisor else None,prior=prior,checkpoint=checkpoint,
                     repair_stats=store.repair_stats(alias),acquisition_budget=acquisition_budget,
                     acquisition_cohorts=store.acquisition_cohorts(alias,row['survey']) if acquisition_budget is not None else None,
-                    acquisition_robust=acquisition_robust)
+                    acquisition_robust=acquisition_robust,certificate_model=certificate_model,
+                    acquisition_method="adaptive" if certificate_model is not None else "exact",
+                    stop_on_certificate=scientific_acquisition)
+                if scientific_meta is not None:result["scientific_acquisition_model"]=scientific_meta
             else:
                 result=xmo_review(row,archive/row["folder"],prior,image_archive,xmo_egress,local_milliquas)
             if report_config and result.get("decision",{}).get("report_allowed") and not result.get("pending"):
@@ -653,6 +697,7 @@ def main(argv=None):
     p.add_argument("--limit",type=int,default=10)
     p.add_argument("--rounds",type=int,default=2)
     p.add_argument("--acquisition-robust",action="store_true",help="Experimental conditional ambiguity planner; requires acquisition budget")
+    p.add_argument("--scientific-acquisition",action="store_true",help="Experimental claim-aware acquisition; requires budget and >=64 prior full same-survey traces, otherwise retrieval fallback")
     p.add_argument("--acquisition-budget",type=int,help="Experimental per-target evidence cost tokens (excludes mandatory sync)")
     p.add_argument("--interval",type=int,default=60)
     p.add_argument("--rubin-observer",default="X05")
@@ -660,6 +705,8 @@ def main(argv=None):
     a=p.parse_args(argv)
     if a.state.resolve().is_relative_to(a.archive.resolve()):
         p.error("state must be outside private archive")
+    if a.scientific_acquisition and (a.acquisition_budget is None or a.acquisition_robust):
+        p.error("scientific acquisition requires a budget and cannot be combined with robust retrieval planning")
     if a.acquisition_robust and a.acquisition_budget is None:
         p.error('robust acquisition requires --acquisition-budget')
     if a.acquisition_budget is not None and (not a.live or not 0<=a.acquisition_budget<=100):
@@ -728,7 +775,7 @@ def main(argv=None):
                         raise
                 summary=tick(store,a.archive,live=a.live,discover=a.discover,limit=a.limit,
                     rounds=a.rounds,advisor=a.advisor,observers={"rubin":a.rubin_observer,"ztf":a.ztf_observer},
-                    report_config=report_config,xmo_root=a.xmo_root,xmo_egress=xmo_egress,acquisition_budget=a.acquisition_budget,acquisition_robust=a.acquisition_robust)
+                    report_config=report_config,xmo_root=a.xmo_root,xmo_egress=xmo_egress,acquisition_budget=a.acquisition_budget,acquisition_robust=a.acquisition_robust,scientific_acquisition=a.scientific_acquisition)
                 # Preserve cycle state before any remote publication.
                 if advance:
                     advance()

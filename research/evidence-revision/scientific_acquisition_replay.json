@@ -1,0 +1,1480 @@
+{
+  "protocol": "paired controlled provider replies; actual review_one and full-trace reference, no external queries",
+  "train": 128,
+  "test_per_regime": 64,
+  "train_seeds": [
+    10000,
+    10127
+  ],
+  "test_seeds": [
+    20000,
+    20063
+  ],
+  "training_scenario_counts": [
+    {
+      "tokens": [
+        "known",
+        "unavailable",
+        "quiet",
+        "supported",
+        "negative",
+        "unavailable"
+      ],
+      "certificates": [
+        [
+          "event_history",
+          12
+        ],
+        [
+          "known_event",
+          1
+        ],
+        [
+          "minor_planet_check",
+          16
+        ],
+        [
+          "source_reality",
+          8
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "tokens": [
+        "unavailable",
+        "supported",
+        "quiet",
+        "supported",
+        "unavailable",
+        "negative"
+      ],
+      "certificates": [
+        [
+          "event_history",
+          12
+        ],
+        [
+          "source_reality",
+          8
+        ]
+      ],
+      "count": 3
+    },
+    {
+      "tokens": [
+        "unavailable",
+        "supported",
+        "unavailable",
+        "supported",
+        "negative",
+        "negative"
+      ],
+      "certificates": [
+        [
+          "minor_planet_check",
+          16
+        ],
+        [
+          "source_reality",
+          8
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "tokens": [
+        "negative",
+        "supported",
+        "quiet",
+        "ambiguous",
+        "negative",
+        "negative"
+      ],
+      "certificates": [
+        [
+          "minor_planet_check",
+          16
+        ],
+        [
+          "registry_negative",
+          1
+        ]
+      ],
+      "count": 6
+    },
+    {
+      "tokens": [
+        "negative",
+        "supported",
+        "activity",
+        "supported",
+        "negative",
+        "ambiguous"
+      ],
+      "certificates": [
+        [
+          "minor_planet_check",
+          16
+        ],
+        [
+          "registry_negative",
+          1
+        ],
+        [
+          "source_reality",
+          8
+        ]
+      ],
+      "count": 18
+    },
+    {
+      "tokens": [
+        "negative",
+        "supported",
+        "quiet",
+        "ambiguous",
+        "unavailable",
+        "negative"
+      ],
+      "certificates": [
+        [
+          "registry_negative",
+          1
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "tokens": [
+        "negative",
+        "supported",
+        "quiet",
+        "supported",
+        "negative",
+        "unavailable"
+      ],
+      "certificates": [
+        [
+          "event_history",
+          12
+        ],
+        [
+          "minor_planet_check",
+          16
+        ],
+        [
+          "registry_negative",
+          1
+        ],
+        [
+          "source_reality",
+          8
+        ]
+      ],
+      "count": 5
+    },
+    {
+      "tokens": [
+        "negative",
+        "supported",
+        "quiet",
+        "supported",
+        "negative",
+        "negative"
+      ],
+      "certificates": [
+        [
+          "event_history",
+          12
+        ],
+        [
+          "minor_planet_check",
+          16
+        ],
+        [
+          "prepare_report",
+          63
+        ],
+        [
+          "registry_negative",
+          1
+        ],
+        [
+          "source_reality",
+          8
+        ]
+      ],
+      "count": 34
+    },
+    {
+      "tokens": [
+        "negative",
+        "supported",
+        "quiet",
+        "supported",
+        "unavailable",
+        "negative"
+      ],
+      "certificates": [
+        [
+          "event_history",
+          12
+        ],
+        [
+          "registry_negative",
+          1
+        ],
+        [
+          "source_reality",
+          8
+        ]
+      ],
+      "count": 2
+    },
+    {
+      "tokens": [
+        "known",
+        "supported",
+        "quiet",
+        "supported",
+        "negative",
+        "negative"
+      ],
+      "certificates": [
+        [
+          "event_history",
+          12
+        ],
+        [
+          "known_event",
+          1
+        ],
+        [
+          "minor_planet_check",
+          16
+        ],
+        [
+          "source_reality",
+          8
+        ]
+      ],
+      "count": 12
+    },
+    {
+      "tokens": [
+        "known",
+        "unavailable",
+        "unavailable",
+        "supported",
+        "negative",
+        "unavailable"
+      ],
+      "certificates": [
+        [
+          "known_event",
+          1
+        ],
+        [
+          "minor_planet_check",
+          16
+        ],
+        [
+          "source_reality",
+          8
+        ]
+      ],
+      "count": 2
+    },
+    {
+      "tokens": [
+        "known",
+        "supported",
+        "unavailable",
+        "supported",
+        "negative",
+        "unavailable"
+      ],
+      "certificates": [
+        [
+          "known_event",
+          1
+        ],
+        [
+          "minor_planet_check",
+          16
+        ],
+        [
+          "source_reality",
+          8
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "tokens": [
+        "negative",
+        "unavailable",
+        "quiet",
+        "supported",
+        "negative",
+        "negative"
+      ],
+      "certificates": [
+        [
+          "event_history",
+          12
+        ],
+        [
+          "minor_planet_check",
+          16
+        ],
+        [
+          "registry_negative",
+          1
+        ],
+        [
+          "source_reality",
+          8
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "tokens": [
+        "known",
+        "supported",
+        "quiet",
+        "supported",
+        "unavailable",
+        "negative"
+      ],
+      "certificates": [
+        [
+          "event_history",
+          12
+        ],
+        [
+          "known_event",
+          1
+        ],
+        [
+          "source_reality",
+          8
+        ]
+      ],
+      "count": 2
+    },
+    {
+      "tokens": [
+        "negative",
+        "supported",
+        "unavailable",
+        "unavailable",
+        "negative",
+        "negative"
+      ],
+      "certificates": [
+        [
+          "minor_planet_check",
+          16
+        ],
+        [
+          "registry_negative",
+          1
+        ]
+      ],
+      "count": 5
+    },
+    {
+      "tokens": [
+        "negative",
+        "unavailable",
+        "unavailable",
+        "supported",
+        "negative",
+        "unavailable"
+      ],
+      "certificates": [
+        [
+          "minor_planet_check",
+          16
+        ],
+        [
+          "registry_negative",
+          1
+        ],
+        [
+          "source_reality",
+          8
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "tokens": [
+        "known",
+        "supported",
+        "unavailable",
+        "supported",
+        "unavailable",
+        "unavailable"
+      ],
+      "certificates": [
+        [
+          "known_event",
+          1
+        ],
+        [
+          "source_reality",
+          8
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "tokens": [
+        "negative",
+        "supported",
+        "unavailable",
+        "supported",
+        "negative",
+        "negative"
+      ],
+      "certificates": [
+        [
+          "minor_planet_check",
+          16
+        ],
+        [
+          "registry_negative",
+          1
+        ],
+        [
+          "source_reality",
+          8
+        ]
+      ],
+      "count": 2
+    },
+    {
+      "tokens": [
+        "unavailable",
+        "supported",
+        "quiet",
+        "supported",
+        "negative",
+        "negative"
+      ],
+      "certificates": [
+        [
+          "event_history",
+          12
+        ],
+        [
+          "minor_planet_check",
+          16
+        ],
+        [
+          "source_reality",
+          8
+        ]
+      ],
+      "count": 4
+    },
+    {
+      "tokens": [
+        "unavailable",
+        "supported",
+        "activity",
+        "supported",
+        "unavailable",
+        "ambiguous"
+      ],
+      "certificates": [
+        [
+          "source_reality",
+          8
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "tokens": [
+        "negative",
+        "supported",
+        "unavailable",
+        "unavailable",
+        "ambiguous",
+        "negative"
+      ],
+      "certificates": [
+        [
+          "registry_negative",
+          1
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "tokens": [
+        "negative",
+        "supported",
+        "quiet",
+        "unavailable",
+        "negative",
+        "negative"
+      ],
+      "certificates": [
+        [
+          "minor_planet_check",
+          16
+        ],
+        [
+          "registry_negative",
+          1
+        ]
+      ],
+      "count": 4
+    },
+    {
+      "tokens": [
+        "negative",
+        "supported",
+        "unavailable",
+        "supported",
+        "unavailable",
+        "negative"
+      ],
+      "certificates": [
+        [
+          "registry_negative",
+          1
+        ],
+        [
+          "source_reality",
+          8
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "tokens": [
+        "negative",
+        "supported",
+        "quiet",
+        "unavailable",
+        "ambiguous",
+        "negative"
+      ],
+      "certificates": [
+        [
+          "registry_negative",
+          1
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "tokens": [
+        "negative",
+        "unavailable",
+        "quiet",
+        "ambiguous",
+        "negative",
+        "negative"
+      ],
+      "certificates": [
+        [
+          "minor_planet_check",
+          16
+        ],
+        [
+          "registry_negative",
+          1
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "tokens": [
+        "negative",
+        "supported",
+        "unavailable",
+        "ambiguous",
+        "negative",
+        "negative"
+      ],
+      "certificates": [
+        [
+          "minor_planet_check",
+          16
+        ],
+        [
+          "registry_negative",
+          1
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "tokens": [
+        "negative",
+        "supported",
+        "quiet",
+        "supported",
+        "ambiguous",
+        "negative"
+      ],
+      "certificates": [
+        [
+          "event_history",
+          12
+        ],
+        [
+          "registry_negative",
+          1
+        ],
+        [
+          "source_reality",
+          8
+        ]
+      ],
+      "count": 5
+    },
+    {
+      "tokens": [
+        "known",
+        "supported",
+        "unavailable",
+        "supported",
+        "negative",
+        "negative"
+      ],
+      "certificates": [
+        [
+          "known_event",
+          1
+        ],
+        [
+          "minor_planet_check",
+          16
+        ],
+        [
+          "source_reality",
+          8
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "tokens": [
+        "negative",
+        "supported",
+        "activity",
+        "unavailable",
+        "negative",
+        "ambiguous"
+      ],
+      "certificates": [
+        [
+          "minor_planet_check",
+          16
+        ],
+        [
+          "registry_negative",
+          1
+        ]
+      ],
+      "count": 3
+    },
+    {
+      "tokens": [
+        "negative",
+        "supported",
+        "unavailable",
+        "supported",
+        "negative",
+        "unavailable"
+      ],
+      "certificates": [
+        [
+          "minor_planet_check",
+          16
+        ],
+        [
+          "registry_negative",
+          1
+        ],
+        [
+          "source_reality",
+          8
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "tokens": [
+        "unavailable",
+        "unavailable",
+        "quiet",
+        "unavailable",
+        "negative",
+        "negative"
+      ],
+      "certificates": [
+        [
+          "minor_planet_check",
+          16
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "tokens": [
+        "unavailable",
+        "supported",
+        "unavailable",
+        "supported",
+        "unavailable",
+        "ambiguous"
+      ],
+      "certificates": [
+        [
+          "source_reality",
+          8
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "tokens": [
+        "negative",
+        "unavailable",
+        "activity",
+        "supported",
+        "negative",
+        "unavailable"
+      ],
+      "certificates": [
+        [
+          "minor_planet_check",
+          16
+        ],
+        [
+          "registry_negative",
+          1
+        ],
+        [
+          "source_reality",
+          8
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "tokens": [
+        "negative",
+        "supported",
+        "quiet",
+        "ambiguous",
+        "negative",
+        "unavailable"
+      ],
+      "certificates": [
+        [
+          "minor_planet_check",
+          16
+        ],
+        [
+          "registry_negative",
+          1
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "tokens": [
+        "negative",
+        "supported",
+        "unavailable",
+        "ambiguous",
+        "negative",
+        "unavailable"
+      ],
+      "certificates": [
+        [
+          "minor_planet_check",
+          16
+        ],
+        [
+          "registry_negative",
+          1
+        ]
+      ],
+      "count": 1
+    },
+    {
+      "tokens": [
+        "unavailable",
+        "unavailable",
+        "activity",
+        "supported",
+        "unavailable",
+        "ambiguous"
+      ],
+      "certificates": [
+        [
+          "source_reality",
+          8
+        ]
+      ],
+      "count": 1
+    }
+  ],
+  "price": 0.01,
+  "budgets": [
+    8,
+    16,
+    22
+  ],
+  "methods": [
+    "fixed",
+    "success_cost",
+    "retrieval_exact",
+    "claim_greedy",
+    "claim_open_loop",
+    "claim_adaptive"
+  ],
+  "results": {
+    "in_distribution": {
+      "8": {
+        "fixed": {
+          "episodes": 64,
+          "cost": 285,
+          "utility": 31.375,
+          "net_utility": 28.525000000000006,
+          "terminal": 24,
+          "false_terminal": 0,
+          "available_terminal": 30,
+          "supported_findings": 119,
+          "unsupported_findings": 0,
+          "fallbacks": 0,
+          "prepare": 11,
+          "known": 13,
+          "mean_cost": 4.453125,
+          "mean_utility": 0.490234375,
+          "mean_net_utility": 0.4457031250000001
+        },
+        "success_cost": {
+          "episodes": 64,
+          "cost": 305,
+          "utility": 31.625,
+          "net_utility": 28.57500000000001,
+          "terminal": 24,
+          "false_terminal": 0,
+          "available_terminal": 30,
+          "supported_findings": 121,
+          "unsupported_findings": 0,
+          "fallbacks": 0,
+          "prepare": 11,
+          "known": 13,
+          "mean_cost": 4.765625,
+          "mean_utility": 0.494140625,
+          "mean_net_utility": 0.44648437500000016
+        },
+        "retrieval_exact": {
+          "episodes": 64,
+          "cost": 310,
+          "utility": 33.625,
+          "net_utility": 30.52500000000003,
+          "terminal": 24,
+          "false_terminal": 0,
+          "available_terminal": 30,
+          "supported_findings": 137,
+          "unsupported_findings": 0,
+          "fallbacks": 0,
+          "prepare": 11,
+          "known": 13,
+          "mean_cost": 4.84375,
+          "mean_utility": 0.525390625,
+          "mean_net_utility": 0.4769531250000005
+        },
+        "claim_greedy": {
+          "episodes": 64,
+          "cost": 258,
+          "utility": 34.0,
+          "net_utility": 31.420000000000027,
+          "terminal": 24,
+          "false_terminal": 0,
+          "available_terminal": 30,
+          "supported_findings": 140,
+          "unsupported_findings": 0,
+          "fallbacks": 2,
+          "prepare": 11,
+          "known": 13,
+          "mean_cost": 4.03125,
+          "mean_utility": 0.53125,
+          "mean_net_utility": 0.4909375000000004
+        },
+        "claim_open_loop": {
+          "episodes": 64,
+          "cost": 258,
+          "utility": 34.0,
+          "net_utility": 31.420000000000027,
+          "terminal": 24,
+          "false_terminal": 0,
+          "available_terminal": 30,
+          "supported_findings": 140,
+          "unsupported_findings": 0,
+          "fallbacks": 2,
+          "prepare": 11,
+          "known": 13,
+          "mean_cost": 4.03125,
+          "mean_utility": 0.53125,
+          "mean_net_utility": 0.4909375000000004
+        },
+        "claim_adaptive": {
+          "episodes": 64,
+          "cost": 258,
+          "utility": 34.0,
+          "net_utility": 31.420000000000027,
+          "terminal": 24,
+          "false_terminal": 0,
+          "available_terminal": 30,
+          "supported_findings": 140,
+          "unsupported_findings": 0,
+          "fallbacks": 2,
+          "prepare": 11,
+          "known": 13,
+          "mean_cost": 4.03125,
+          "mean_utility": 0.53125,
+          "mean_net_utility": 0.4909375000000004
+        }
+      },
+      "16": {
+        "fixed": {
+          "episodes": 64,
+          "cost": 440,
+          "utility": 34.625,
+          "net_utility": 30.22500000000002,
+          "terminal": 24,
+          "false_terminal": 0,
+          "available_terminal": 30,
+          "supported_findings": 145,
+          "unsupported_findings": 0,
+          "fallbacks": 0,
+          "prepare": 11,
+          "known": 13,
+          "mean_cost": 6.875,
+          "mean_utility": 0.541015625,
+          "mean_net_utility": 0.4722656250000003
+        },
+        "success_cost": {
+          "episodes": 64,
+          "cost": 533,
+          "utility": 33.875,
+          "net_utility": 28.54500000000001,
+          "terminal": 24,
+          "false_terminal": 0,
+          "available_terminal": 30,
+          "supported_findings": 139,
+          "unsupported_findings": 0,
+          "fallbacks": 0,
+          "prepare": 11,
+          "known": 13,
+          "mean_cost": 8.328125,
+          "mean_utility": 0.529296875,
+          "mean_net_utility": 0.44601562500000014
+        },
+        "retrieval_exact": {
+          "episodes": 64,
+          "cost": 467,
+          "utility": 34.625,
+          "net_utility": 29.955000000000016,
+          "terminal": 24,
+          "false_terminal": 0,
+          "available_terminal": 30,
+          "supported_findings": 145,
+          "unsupported_findings": 0,
+          "fallbacks": 0,
+          "prepare": 11,
+          "known": 13,
+          "mean_cost": 7.296875,
+          "mean_utility": 0.541015625,
+          "mean_net_utility": 0.46804687500000025
+        },
+        "claim_greedy": {
+          "episodes": 64,
+          "cost": 451,
+          "utility": 37.0,
+          "net_utility": 32.49000000000002,
+          "terminal": 24,
+          "false_terminal": 0,
+          "available_terminal": 30,
+          "supported_findings": 164,
+          "unsupported_findings": 0,
+          "fallbacks": 4,
+          "prepare": 11,
+          "known": 13,
+          "mean_cost": 7.046875,
+          "mean_utility": 0.578125,
+          "mean_net_utility": 0.5076562500000004
+        },
+        "claim_open_loop": {
+          "episodes": 64,
+          "cost": 441,
+          "utility": 36.625,
+          "net_utility": 32.215000000000025,
+          "terminal": 24,
+          "false_terminal": 0,
+          "available_terminal": 30,
+          "supported_findings": 161,
+          "unsupported_findings": 0,
+          "fallbacks": 4,
+          "prepare": 11,
+          "known": 13,
+          "mean_cost": 6.890625,
+          "mean_utility": 0.572265625,
+          "mean_net_utility": 0.5033593750000004
+        },
+        "claim_adaptive": {
+          "episodes": 64,
+          "cost": 456,
+          "utility": 37.0,
+          "net_utility": 32.44000000000002,
+          "terminal": 24,
+          "false_terminal": 0,
+          "available_terminal": 30,
+          "supported_findings": 164,
+          "unsupported_findings": 0,
+          "fallbacks": 4,
+          "prepare": 11,
+          "known": 13,
+          "mean_cost": 7.125,
+          "mean_utility": 0.578125,
+          "mean_net_utility": 0.5068750000000003
+        }
+      },
+      "22": {
+        "fixed": {
+          "episodes": 64,
+          "cost": 665,
+          "utility": 40.125,
+          "net_utility": 33.475000000000016,
+          "terminal": 30,
+          "false_terminal": 0,
+          "available_terminal": 30,
+          "supported_findings": 165,
+          "unsupported_findings": 0,
+          "fallbacks": 0,
+          "prepare": 17,
+          "known": 13,
+          "mean_cost": 10.390625,
+          "mean_utility": 0.626953125,
+          "mean_net_utility": 0.5230468750000002
+        },
+        "success_cost": {
+          "episodes": 64,
+          "cost": 683,
+          "utility": 40.125,
+          "net_utility": 33.295000000000016,
+          "terminal": 30,
+          "false_terminal": 0,
+          "available_terminal": 30,
+          "supported_findings": 165,
+          "unsupported_findings": 0,
+          "fallbacks": 0,
+          "prepare": 17,
+          "known": 13,
+          "mean_cost": 10.671875,
+          "mean_utility": 0.626953125,
+          "mean_net_utility": 0.5202343750000002
+        },
+        "retrieval_exact": {
+          "episodes": 64,
+          "cost": 665,
+          "utility": 40.125,
+          "net_utility": 33.475000000000016,
+          "terminal": 30,
+          "false_terminal": 0,
+          "available_terminal": 30,
+          "supported_findings": 165,
+          "unsupported_findings": 0,
+          "fallbacks": 0,
+          "prepare": 17,
+          "known": 13,
+          "mean_cost": 10.390625,
+          "mean_utility": 0.626953125,
+          "mean_net_utility": 0.5230468750000002
+        },
+        "claim_greedy": {
+          "episodes": 64,
+          "cost": 465,
+          "utility": 37.0,
+          "net_utility": 32.35000000000002,
+          "terminal": 24,
+          "false_terminal": 0,
+          "available_terminal": 30,
+          "supported_findings": 164,
+          "unsupported_findings": 0,
+          "fallbacks": 6,
+          "prepare": 11,
+          "known": 13,
+          "mean_cost": 7.265625,
+          "mean_utility": 0.578125,
+          "mean_net_utility": 0.5054687500000004
+        },
+        "claim_open_loop": {
+          "episodes": 64,
+          "cost": 546,
+          "utility": 39.75,
+          "net_utility": 34.290000000000006,
+          "terminal": 30,
+          "false_terminal": 0,
+          "available_terminal": 30,
+          "supported_findings": 162,
+          "unsupported_findings": 0,
+          "fallbacks": 5,
+          "prepare": 17,
+          "known": 13,
+          "mean_cost": 8.53125,
+          "mean_utility": 0.62109375,
+          "mean_net_utility": 0.5357812500000001
+        },
+        "claim_adaptive": {
+          "episodes": 64,
+          "cost": 512,
+          "utility": 40.0,
+          "net_utility": 34.88000000000001,
+          "terminal": 30,
+          "false_terminal": 0,
+          "available_terminal": 30,
+          "supported_findings": 164,
+          "unsupported_findings": 0,
+          "fallbacks": 6,
+          "prepare": 17,
+          "known": 13,
+          "mean_cost": 8.0,
+          "mean_utility": 0.625,
+          "mean_net_utility": 0.5450000000000002
+        }
+      }
+    },
+    "shift": {
+      "8": {
+        "fixed": {
+          "episodes": 64,
+          "cost": 337,
+          "utility": 22.0,
+          "net_utility": 18.629999999999995,
+          "terminal": 13,
+          "false_terminal": 0,
+          "available_terminal": 16,
+          "supported_findings": 102,
+          "unsupported_findings": 0,
+          "fallbacks": 0,
+          "prepare": 5,
+          "known": 8,
+          "mean_cost": 5.265625,
+          "mean_utility": 0.34375,
+          "mean_net_utility": 0.29109374999999993
+        },
+        "success_cost": {
+          "episodes": 64,
+          "cost": 347,
+          "utility": 22.125,
+          "net_utility": 18.654999999999994,
+          "terminal": 13,
+          "false_terminal": 0,
+          "available_terminal": 16,
+          "supported_findings": 103,
+          "unsupported_findings": 0,
+          "fallbacks": 0,
+          "prepare": 5,
+          "known": 8,
+          "mean_cost": 5.421875,
+          "mean_utility": 0.345703125,
+          "mean_net_utility": 0.2914843749999999
+        },
+        "retrieval_exact": {
+          "episodes": 64,
+          "cost": 367,
+          "utility": 23.5,
+          "net_utility": 19.830000000000005,
+          "terminal": 13,
+          "false_terminal": 0,
+          "available_terminal": 16,
+          "supported_findings": 114,
+          "unsupported_findings": 0,
+          "fallbacks": 0,
+          "prepare": 5,
+          "known": 8,
+          "mean_cost": 5.734375,
+          "mean_utility": 0.3671875,
+          "mean_net_utility": 0.3098437500000001
+        },
+        "claim_greedy": {
+          "episodes": 64,
+          "cost": 314,
+          "utility": 24.75,
+          "net_utility": 21.610000000000014,
+          "terminal": 13,
+          "false_terminal": 0,
+          "available_terminal": 16,
+          "supported_findings": 124,
+          "unsupported_findings": 0,
+          "fallbacks": 2,
+          "prepare": 5,
+          "known": 8,
+          "mean_cost": 4.90625,
+          "mean_utility": 0.38671875,
+          "mean_net_utility": 0.3376562500000002
+        },
+        "claim_open_loop": {
+          "episodes": 64,
+          "cost": 315,
+          "utility": 24.75,
+          "net_utility": 21.600000000000012,
+          "terminal": 13,
+          "false_terminal": 0,
+          "available_terminal": 16,
+          "supported_findings": 124,
+          "unsupported_findings": 0,
+          "fallbacks": 2,
+          "prepare": 5,
+          "known": 8,
+          "mean_cost": 4.921875,
+          "mean_utility": 0.38671875,
+          "mean_net_utility": 0.3375000000000002
+        },
+        "claim_adaptive": {
+          "episodes": 64,
+          "cost": 315,
+          "utility": 24.75,
+          "net_utility": 21.600000000000012,
+          "terminal": 13,
+          "false_terminal": 0,
+          "available_terminal": 16,
+          "supported_findings": 124,
+          "unsupported_findings": 0,
+          "fallbacks": 2,
+          "prepare": 5,
+          "known": 8,
+          "mean_cost": 4.921875,
+          "mean_utility": 0.38671875,
+          "mean_net_utility": 0.3375000000000002
+        }
+      },
+      "16": {
+        "fixed": {
+          "episodes": 64,
+          "cost": 571,
+          "utility": 25.875,
+          "net_utility": 20.165000000000003,
+          "terminal": 13,
+          "false_terminal": 0,
+          "available_terminal": 16,
+          "supported_findings": 133,
+          "unsupported_findings": 0,
+          "fallbacks": 0,
+          "prepare": 5,
+          "known": 8,
+          "mean_cost": 8.921875,
+          "mean_utility": 0.404296875,
+          "mean_net_utility": 0.31507812500000004
+        },
+        "success_cost": {
+          "episodes": 64,
+          "cost": 663,
+          "utility": 23.75,
+          "net_utility": 17.12,
+          "terminal": 13,
+          "false_terminal": 0,
+          "available_terminal": 16,
+          "supported_findings": 116,
+          "unsupported_findings": 0,
+          "fallbacks": 0,
+          "prepare": 5,
+          "known": 8,
+          "mean_cost": 10.359375,
+          "mean_utility": 0.37109375,
+          "mean_net_utility": 0.2675
+        },
+        "retrieval_exact": {
+          "episodes": 64,
+          "cost": 625,
+          "utility": 26.125,
+          "net_utility": 19.875000000000004,
+          "terminal": 13,
+          "false_terminal": 0,
+          "available_terminal": 16,
+          "supported_findings": 135,
+          "unsupported_findings": 0,
+          "fallbacks": 0,
+          "prepare": 5,
+          "known": 8,
+          "mean_cost": 9.765625,
+          "mean_utility": 0.408203125,
+          "mean_net_utility": 0.31054687500000006
+        },
+        "claim_greedy": {
+          "episodes": 64,
+          "cost": 534,
+          "utility": 27.625,
+          "net_utility": 22.285000000000018,
+          "terminal": 13,
+          "false_terminal": 0,
+          "available_terminal": 16,
+          "supported_findings": 147,
+          "unsupported_findings": 0,
+          "fallbacks": 9,
+          "prepare": 5,
+          "known": 8,
+          "mean_cost": 8.34375,
+          "mean_utility": 0.431640625,
+          "mean_net_utility": 0.3482031250000003
+        },
+        "claim_open_loop": {
+          "episodes": 64,
+          "cost": 517,
+          "utility": 27.375,
+          "net_utility": 22.205000000000016,
+          "terminal": 13,
+          "false_terminal": 0,
+          "available_terminal": 16,
+          "supported_findings": 145,
+          "unsupported_findings": 0,
+          "fallbacks": 5,
+          "prepare": 5,
+          "known": 8,
+          "mean_cost": 8.078125,
+          "mean_utility": 0.427734375,
+          "mean_net_utility": 0.34695312500000025
+        },
+        "claim_adaptive": {
+          "episodes": 64,
+          "cost": 536,
+          "utility": 27.625,
+          "net_utility": 22.26500000000002,
+          "terminal": 13,
+          "false_terminal": 0,
+          "available_terminal": 16,
+          "supported_findings": 147,
+          "unsupported_findings": 0,
+          "fallbacks": 9,
+          "prepare": 5,
+          "known": 8,
+          "mean_cost": 8.375,
+          "mean_utility": 0.431640625,
+          "mean_net_utility": 0.3478906250000003
+        }
+      },
+      "22": {
+        "fixed": {
+          "episodes": 64,
+          "cost": 823,
+          "utility": 29.125,
+          "net_utility": 20.895000000000007,
+          "terminal": 16,
+          "false_terminal": 0,
+          "available_terminal": 16,
+          "supported_findings": 147,
+          "unsupported_findings": 0,
+          "fallbacks": 0,
+          "prepare": 8,
+          "known": 8,
+          "mean_cost": 12.859375,
+          "mean_utility": 0.455078125,
+          "mean_net_utility": 0.3264843750000001
+        },
+        "success_cost": {
+          "episodes": 64,
+          "cost": 831,
+          "utility": 29.125,
+          "net_utility": 20.815000000000005,
+          "terminal": 16,
+          "false_terminal": 0,
+          "available_terminal": 16,
+          "supported_findings": 147,
+          "unsupported_findings": 0,
+          "fallbacks": 0,
+          "prepare": 8,
+          "known": 8,
+          "mean_cost": 12.984375,
+          "mean_utility": 0.455078125,
+          "mean_net_utility": 0.3252343750000001
+        },
+        "retrieval_exact": {
+          "episodes": 64,
+          "cost": 823,
+          "utility": 29.125,
+          "net_utility": 20.895000000000007,
+          "terminal": 16,
+          "false_terminal": 0,
+          "available_terminal": 16,
+          "supported_findings": 147,
+          "unsupported_findings": 0,
+          "fallbacks": 0,
+          "prepare": 8,
+          "known": 8,
+          "mean_cost": 12.859375,
+          "mean_utility": 0.455078125,
+          "mean_net_utility": 0.3264843750000001
+        },
+        "claim_greedy": {
+          "episodes": 64,
+          "cost": 562,
+          "utility": 27.625,
+          "net_utility": 22.005000000000017,
+          "terminal": 13,
+          "false_terminal": 0,
+          "available_terminal": 16,
+          "supported_findings": 147,
+          "unsupported_findings": 0,
+          "fallbacks": 13,
+          "prepare": 5,
+          "known": 8,
+          "mean_cost": 8.78125,
+          "mean_utility": 0.431640625,
+          "mean_net_utility": 0.34382812500000026
+        },
+        "claim_open_loop": {
+          "episodes": 64,
+          "cost": 599,
+          "utility": 29.0,
+          "net_utility": 23.010000000000012,
+          "terminal": 16,
+          "false_terminal": 0,
+          "available_terminal": 16,
+          "supported_findings": 146,
+          "unsupported_findings": 0,
+          "fallbacks": 8,
+          "prepare": 8,
+          "known": 8,
+          "mean_cost": 9.359375,
+          "mean_utility": 0.453125,
+          "mean_net_utility": 0.3595312500000002
+        },
+        "claim_adaptive": {
+          "episodes": 64,
+          "cost": 585,
+          "utility": 29.125,
+          "net_utility": 23.275000000000016,
+          "terminal": 16,
+          "false_terminal": 0,
+          "available_terminal": 16,
+          "supported_findings": 147,
+          "unsupported_findings": 0,
+          "fallbacks": 13,
+          "prepare": 8,
+          "known": 8,
+          "mean_cost": 9.140625,
+          "mean_utility": 0.455078125,
+          "mean_net_utility": 0.36367187500000026
+        }
+      }
+    }
+  },
+  "scope": "controlled response regimes; task token costs, not provider timings; partial findings are narrow rule-backed claims, not truth labels; no prospective result"
+}

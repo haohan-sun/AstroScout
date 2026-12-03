@@ -14,13 +14,16 @@
     "research/sungrazer/manuscript_motion_baselines.json": "8da2bdcb4b16781aa40a941fa5967f48d39e83cbd2226127539813342ff2f99f",
     "research/sungrazer/observer_geometry_smoke.json": "a13e7af0a251f5ed5eebacad4346133cbac6d63e3cba6dfce6e76d8f3267e33c",
     "research/sungrazer/known_object_smoke.json": "2e172eb02ddeab4c8dc62abbca3e6b42f8bb9a280ae14d958b846ef556acd23e",
-    "research/evidence-revision/longitudinal_revision_ablation.json": "6c0f33fb6db958f317a5c38e34fbd612e57e077780f38a570dc5e2ea1a51670c"
+    "research/evidence-revision/longitudinal_revision_ablation.json": "6c0f33fb6db958f317a5c38e34fbd612e57e077780f38a570dc5e2ea1a51670c",
+    "research/evidence-revision/scientific_acquisition_replay.json": "8c49e7fcc97e9dbd1f67671ad0a200fe7ca07bddaecbbaed93250610271d353c"
   },
   "paper_assets": {
-    "main.tex": "71869d460255dac4da4735e2d469d77c27db45e50923ac6adc768d908f4966a0",
+    "main.tex": "26928ccf41a6ac4312db20614cfb924a0e3b4a9a7bd2dd0b215c33aef099549f",
     "figures/meyer_native.png": "81a7108f0d57938c45b0fb448579f3e45fb3f1a196ce127a3acaa962f3183ece",
     "tables/motion_baselines.tex": "7b7a199130aa8dc2a458c2fd5e15b4a67895ca4a54dc89cb9903ae41b5247fbf",
-    "tables/transient_baselines.tex": "180fa180ef61466e010b1e615a5eabbe4f1699c4d2890b849fc471bef84d990c"
+    "tables/transient_baselines.tex": "180fa180ef61466e010b1e615a5eabbe4f1699c4d2890b849fc471bef84d990c",
+    "README.md": "8fa2e2af19c743d640a74a462ae6bbb8c57a3aa7751706b5fec5cd491a409737",
+    "tables/scientific_acquisition.tex": "5817967e03b02fcdd4522b9167ca109583d8e345f277d625084998e097f087fe"
   },
   "cleanup": {
     "removed": "one incomplete 3808-byte manuscript_motion_baselines.json after serialization failure; regenerated successfully",
@@ -49,5 +52,13 @@
     "astroscout/review_agent.py": "000267f153ee0960fbeaad0d09ba353ef747f03c3fe409dcd4b16136417278f8",
     "astroscout/repair_memory.py": "4c3827021a62da7a3489b4a5c1311d1fa1c570f3f8d770daa1dc4cac3f2be7ff",
     "scripts/benchmark_longitudinal_revision.py": "b23b54c4a0ee19c63d8d136a42b2cda5deb266cceadba120d0d3d5e4e6117493"
+  },
+  "scientific_acquisition_parent": "700277354e2fc976e7de433e31b792a0f34a7dd1",
+  "scientific_acquisition_code_sha256": {
+    "astroscout/scientific_acquisition.py": "6eea7f46fa74954093740eba0eb719834df74d9680f245c67256c4013c5a0949",
+    "astroscout/review_agent.py": "7f381fc2f825949b9608d32d8f75efb440f7dfd5c5369e9c56d4f1657bb6d99c",
+    "astroscout/bot_runtime.py": "939b15145bc1c5eec4075d408278304da8e982e6513c139d0c35beb9cc68c5cd",
+    "astroscout/scientific_assessment.py": "2767b52b6de4fcec7bfdef210fcfb2eaf7374b63380aae2c01ed7d0777c892f3",
+    "scripts/benchmark_scientific_acquisition.py": "834bc84022df50a2f38f06e14b625c22163b061ff6d0ef4e94d21e129bcab2cd"
   }
 }

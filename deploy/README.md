@@ -84,6 +84,49 @@ astroscout-survey --hours 48 --pages 2 --page-size 30 --rubin-limit 40 --max-obj
 
 A new run writes an in-progress manifest before result persistence, then records complete or failed persistence. Exit code 2 denotes incomplete bounded coverage, not necessarily a persistence failure. Check manifest.persistence_state and ranked.json, and retain provider source JSON. In a real local re-run on 2026-12-03, 37 public Rubin IDs were identified and 20 inspected. All 20 raw source files, ranked.json and manifest.json were saved; coverage remained incomplete by budget. NumPy scalars are converted explicitly; exact integer IDs are preserved and NaN is rejected.
 
+The read-only runner now claims its output directory before contacting a
+provider. It records requested UTC bounds, per-provider states, deferred
+objects, inspection failures, and the scope of optional TNS and catalogue
+checks. Each completed object writes its own `inspection.json` and, when
+available, its source history as soon as the request returns. After a run,
+`followup-seeds.json` lists public objects deferred by the budget or needing
+retry. For an interrupted run the seed file can still include objects with
+a saved receipt. Check their per-object files before resuming.
+
+Resume in a new output directory. Set the object budget to accommodate the
+chosen public seeds, or divide a large seed file into smaller batches.
+
+```bash
+astroscout-survey --followup-only --seeds /private/prior-run/followup-seeds.json \
+  --max-objects 200 --tns-limit 0 --catalog-limit 0 --output /private/followup-run
+```
+
+The persistent Bot reports `scan_coverage` by provider in `status.json`.
+Check `covered_lag_seconds`, `pending_age_seconds` and `retention_gaps` before
+interpreting an empty discovery run. Saturated ALeRCE windows are retried
+with a smaller time span. Older intervals beyond the bounded lookback are
+recorded as gaps. Fink coverage applies to the configured tag queries.
+
+### Priority Rubin watch
+
+Maintain a JSON array of public Rubin DIA object IDs as strings. The watch
+can run independently of tag discovery, and rotates through the list under
+the configured per-run limit.
+
+```bash
+python -m scripts.live_transient_v2 --watch-only \
+  --watch-list /private/public-rubin-priority.json --watch-limit 20 \
+  --root /private/rubin-watch-output
+```
+
+Use a stable private output path for the cursor and per-object snapshots.
+Inspect `watch.json` for newly seen, withdrawn, and changed evidence.
+An empty or failed response preserves the previous evidence and reports an
+unresolved fetch state. A later stale copy does not reverse a recorded
+withdrawal. The watch does not require a candidate archive checkout or call
+TNS. Watch-list membership is operator-controlled. Keep the Dot scheduled
+version pinned while accepting the changes in a separate read-only run.
+
 ### Numbered mode: operator prerequisites
 
 1. Use a clean, dedicated checkout of the canonical private archive, including all numbered targets. Verify the exact remote HEAD and repository privacy. Never reinitialize automatically after checkpoint loss.

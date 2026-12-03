@@ -9,7 +9,8 @@ import json
 import math
 import re
 import time
-from concurrent.futures import ThreadPoolExecutor
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from statistics import median
@@ -26,6 +27,9 @@ MIRROR = "https://transients.fyi/api/objects/lookup"
 TAGS = ("most_likely_sn", "sn_near_galaxy_candidate", "hostless_candidate",
         "extragalactic_new_candidate")
 UTC = timezone.utc
+INSPECTION_RETRY_STATES = {"unavailable","empty_response","observation_conflict"}
+TNS_COMPLETED_STATES = {"match","no_match"}
+CATALOG_COMPLETED_STATES = TNS_COMPLETED_STATES | {"outside_nominal_coverage"}
 
 def identifier(value, survey):
     if isinstance(value, bool) or not isinstance(value, (str, int)):
@@ -66,7 +70,7 @@ def discover_ztf(start, end, page_size, max_pages, query=request_json):
     """Page through recent objects without class or probability constraints."""
     ids, manifest = set(), []
     lo, hi = Time(start).mjd, Time(end).mjd
-    previous = None
+    seen_pages = {}
     for page in range(1, max_pages+1):
         try:
             data = query("GET", ALERCE+"objects/", params={
@@ -74,23 +78,38 @@ def discover_ztf(start, end, page_size, max_pages, query=request_json):
                 "order_by":"lastmjd", "order_mode":"DESC"})
             rows = records(data, "items")
             current = set()
+            returned = set()
+            outside_window = 0
             for row in rows:
                 oid = identifier(row["oid"], "ztf")
                 mjd = number(row.get("lastmjd"))
                 if mjd is None:
                     raise ValueError("missing lastmjd")
+                returned.add(oid)
                 if lo <= mjd <= hi:
                     current.add(oid)
+                # Broker rounding at the exact edges should not strand a
+                # window. A material scope mismatch cannot clear its cursor.
+                elif mjd<lo-1e-6 or mjd>hi+1e-6:
+                    outside_window+=1
             ids.update(current)
             state = "ok"
-            if previous is not None and current and current == previous:
+            signature = frozenset(returned)
+            repeats_page = seen_pages.get(signature)
+            if outside_window:
+                state = "window_mismatch"
+            elif signature and repeats_page is not None:
                 state = "repeated_page"
             elif len(rows) >= page_size and page == max_pages:
                 state = "budget_limit"
-            manifest.append({"provider":"alerce", "page":page, "rows":len(rows), "state":state})
+            receipt={"provider":"alerce", "page":page, "rows":len(rows), "state":state,
+                     "in_window_objects":len(current),"outside_window_rows":outside_window}
+            if state == "repeated_page":
+                receipt["repeats_page"]=repeats_page
+            manifest.append(receipt)
             if state != "ok" or len(rows) < page_size:
                 break
-            previous = current
+            seen_pages[signature] = page
         except Exception as exc:
             manifest.append({"provider":"alerce", "page":page, "state":"unavailable",
                              "error_type":type(exc).__name__})
@@ -115,7 +134,7 @@ def discover_rubin(start, end, limit, tags=TAGS, query=request_json):
                 if lo <= mjd <= hi:
                     current.add(oid)
             ids.update(current)
-            manifest.append({"provider":"fink","tag":tag,"rows":len(rows),
+            manifest.append({"provider":"fink","tag":tag,"rows":len(rows),"in_window_objects":len(current),
                              "state":"budget_limit" if len(rows)>=limit else "ok"})
         except Exception as exc:
             manifest.append({"provider":"fink","tag":tag,"state":"unavailable",
@@ -262,16 +281,23 @@ def mirror_context(survey,oid,query):
         pass
     return {"state":"unavailable","context":{}}
 
-def analyze(survey,oid,rows,context,cutoff_mjd):
+def analyze(survey,oid,rows,context,cutoff_mjd,*,end_mjd=None):
     rows=unique_rows(rows,survey,oid)
+    recent_cutoff=Time(cutoff_mjd,format="mjd",scale="utc").tai.mjd if survey=="rubin" else cutoff_mjd
+    epoch_key="r:midpointMjdTai" if survey=="rubin" else "mjd"
+    analysis_rows=rows
+    if end_mjd is not None:
+        end=Time(end_mjd,format="mjd",scale="utc").tai.mjd if survey=="rubin" else end_mjd
+        analysis_rows=[r for r in rows if (epoch:=number(r.get(epoch_key))) is not None and epoch<=end]
     if survey=="rubin":
-        good=[r for r in rows if valid(r)]
-        review=review_rubin(rows,context)
+        good=[r for r in analysis_rows if valid(r)]
+        review=review_rubin(analysis_rows,context)
         nights=len({int(r["r:visit"])//100000 for r in good})
         history={}
-        event_nights=nights
+        event_nights=len({int(r["r:visit"])//100000 for r in good
+                          if float(r["r:midpointMjdTai"])>=recent_cutoff})
     else:
-        good=[r for r in rows if ztf_quality(r)]
+        good=[r for r in analysis_rows if ztf_quality(r)]
         history=historical_baseline(good,cutoff_mjd)
         recent=[r for r in good if float(r["mjd"])>=cutoff_mjd]
         review=review_ztf(recent or good,history if recent else {},context)
@@ -288,14 +314,13 @@ def analyze(survey,oid,rows,context,cutoff_mjd):
         state="followup_required"
     else:
         state="candidate_review"
-    latest=max((number(r.get("r:midpointMjdTai" if survey=="rubin" else "mjd")) for r in good),default=None)
-    recent_cutoff=Time(cutoff_mjd,format="mjd",scale="utc").tai.mjd if survey=="rubin" else cutoff_mjd
+    latest=max((number(r.get(epoch_key)) for r in good),default=None)
     return {"review":review,"quality_nights":nights,"event_nights":event_nights,"position":pos,"state":state,
             "latest_quality_mjd":latest,"recent_quality_detection":bool(latest is not None and latest>=recent_cutoff),
             "history":history,"official_tns":"not_checked",
             "minor_planet_ephemeris":"not_checked","rows":rows}
 
-def inspect(survey,oid,cutoff_mjd,query=request_json):
+def inspect(survey,oid,cutoff_mjd,query=request_json,*,end_mjd=None):
     try:
         if survey=="rubin":
             rows=records(query("POST",FINK+"sources",payload={"diaObjectId":oid,"output-format":"json"}))
@@ -305,7 +330,7 @@ def inspect(survey,oid,cutoff_mjd,query=request_json):
             return {"survey":survey,"oid":oid,"state":"empty_response"}
         mirror=mirror_context(survey,oid,query)
         ctx={**mirror["context"],"lookup_ok":mirror["state"]!="unavailable"}
-        result=analyze(survey,oid,rows,ctx,cutoff_mjd)
+        result=analyze(survey,oid,rows,ctx,cutoff_mjd,end_mjd=end_mjd)
         if mirror["state"]=="match":
             result["state"]="known_report"
         return {"survey":survey,"oid":oid,"mirror_state":mirror["state"],**result}
@@ -314,6 +339,37 @@ def inspect(survey,oid,cutoff_mjd,query=request_json):
                 "conflicts":exc.conflicts,"rows":rows}
     except Exception as exc:
         return {"survey":survey,"oid":oid,"state":"unavailable","error_type":type(exc).__name__}
+
+
+def inspection_needs_retry(item):
+    return (
+        item["state"] in INSPECTION_RETRY_STATES or item.get("mirror_state")=="unavailable"
+        or (isinstance(item.get("official_tns"),dict)
+            and item["official_tns"]["state"] not in TNS_COMPLETED_STATES)
+        or any(not any(r["state"] in CATALOG_COMPLETED_STATES and not r.get("truncated") for r in attempts)
+               for attempts in item.get("catalog_evidence",{}).values())
+    )
+
+
+def coverage_receipt(channels, pairs, selected, results, tns_limit, catalog_limit):
+    scheduled=set(selected)
+    completed={(item["survey"],item["oid"]) for item in results}
+    retry={(item["survey"],item["oid"]) for item in results if inspection_needs_retry(item)}
+    def targets(ids):
+        return [{"survey":survey,"oid":oid} for survey,oid in sorted(ids)]
+    return {
+        "channels":channels,
+        "deferred_targets":targets(pairs-scheduled),
+        "pending_inspections":targets(scheduled-completed),
+        "retry_targets":targets(retry),
+        "inspection_states":dict(Counter(item["state"] for item in results)),
+        "mirror_unavailable":sum(item.get("mirror_state")=="unavailable" for item in results),
+        "tns":{"state":"enabled" if tns_limit else "disabled","limit":tns_limit,
+               "results":dict(Counter(item["official_tns"]["state"] for item in results
+                                      if isinstance(item.get("official_tns"),dict)))},
+        "catalogs":{"state":"enabled" if catalog_limit else "disabled","limit":catalog_limit,
+                    "targets_attempted":sum("catalog_evidence" in item for item in results)},
+    }
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
@@ -343,32 +399,56 @@ def main(argv=None):
         p.error("seed count exceeds object budget")
     manifest=[]
     pairs=set(seeds)
-    if not a.followup_only:
-        rub,rm=discover_rubin(start,now,a.rubin_limit)
-        ztf,zm=discover_ztf(start,now,a.page_size,a.pages)
-        manifest.extend(rm+zm)
-        pairs.update(("rubin",x) for x in rub)
-        pairs.update(("ztf",x) for x in ztf)
-    # Explicit targets are never displaced by a discovery budget.
-    # Interleave survey candidates to avoid exhausting the budget on one survey.
-    queues={name:sorted(x for x in pairs-seeds if x[0]==name) for name in ("rubin","ztf")}
-    from itertools import zip_longest
-    balanced=[x for group in zip_longest(*queues.values()) for x in group if x is not None]
-    selected=sorted(seeds)+balanced[:a.max_objects-len(seeds)]
+    selected=[]
+    ranked=[]
     a.output.mkdir(parents=True,exist_ok=True)
-    failure={"run_utc":now.isoformat(),"window_start_utc":start.isoformat(),
-             "requests":manifest,"objects_identified":len(pairs),"objects_selected":len(selected),
-             "coverage_incomplete":True,"persistence_state":"in_progress","automatic_submission":False}
-    dump(a.output/"manifest.json",failure)
+
+    def receipt(state, **extra):
+        return {"run_utc":now.isoformat(),"window_start_utc":start.isoformat(),"window_end_utc":now.isoformat(),
+                "requests":manifest,"objects_identified":len(pairs),"objects_selected":len(selected),
+                "objects_inspected":len(ranked),"coverage_incomplete":True,"persistence_state":state,
+                "automatic_submission":False,
+                "coverage":coverage_receipt(manifest,pairs,selected,ranked,a.tns_limit,a.catalog_limit),**extra}
+
+    path=a.output/"manifest.json"
+    followup=a.output/"followup-seeds.json"
+
+    def save_followup(manifest):
+        scope=manifest["coverage"]
+        dump(followup,scope["pending_inspections"]+scope["retry_targets"]+scope["deferred_targets"])
+
+    # Claim the run before outbound requests. Two schedulers cannot share a receipt.
+    with path.open("x",encoding="utf-8") as stream:
+        json.dump(receipt("in_progress",phase="discovery"),stream,indent=2,allow_nan=False)
     try:
+        if not a.followup_only:
+            rub,rm=discover_rubin(start,now,a.rubin_limit)
+            manifest.extend(rm)
+            pairs.update(("rubin",x) for x in rub)
+            dump(path,receipt("in_progress",phase="discovery"))
+            ztf,zm=discover_ztf(start,now,a.page_size,a.pages)
+            manifest.extend(zm)
+            pairs.update(("ztf",x) for x in ztf)
+        # Give explicit targets first use of the budget and interleave surveys.
+        queues={name:sorted(x for x in pairs-seeds if x[0]==name) for name in ("rubin","ztf")}
+        from itertools import zip_longest
+        balanced=[x for group in zip_longest(*queues.values()) for x in group if x is not None]
+        selected=sorted(seeds)+balanced[:a.max_objects-len(seeds)]
+        active=receipt("in_progress",phase="inspection")
+        dump(path,active)
+        save_followup(active)
+        cutoff,end_mjd=Time(start).mjd,Time(now).mjd
         with ThreadPoolExecutor(max_workers=a.workers) as pool:
-            results=list(pool.map(lambda pair:inspect(*pair,Time(start).mjd),selected))
-        ranked=[]
-        for result in results:
-            rows=result.pop("rows",None)
-            if rows is not None:
-                dump(a.output/"targets"/result["survey"]/result["oid"]/"sources.json",rows)
-            ranked.append(result)
+            futures=[pool.submit(inspect,survey,oid,cutoff,end_mjd=end_mjd) for survey,oid in selected]
+            for future in as_completed(futures):
+                result=future.result()
+                rows=result.pop("rows",None)
+                target=a.output/"targets"/result["survey"]/result["oid"]
+                if rows is not None:
+                    dump(target/"sources.json",rows)
+                dump(target/"inspection.json",result)
+                ranked.append(result)
+        dump(path,receipt("in_progress",phase="verification"))
         ranked.sort(key=lambda x:(0 if x["state"]=="candidate_review" else 1,
                                   not x.get("recent_quality_detection",False),
                                   -x.get("review",{}).get("review_priority",0),x["oid"]))
@@ -392,19 +472,18 @@ def main(argv=None):
                 item["catalog_evidence"]=catalogs(pos["ra_deg"],pos["dec_deg"],extended=True)
                 catalog_checked+=1
         dump(a.output/"ranked.json",ranked)
-        incomplete=any(x["state"]!="ok" for x in manifest) or len(selected)<len(pairs) or any(
-            x["state"] in {"unavailable","empty_response","observation_conflict"} or x.get("mirror_state")=="unavailable" for x in ranked)
-        if a.tns_limit and any(isinstance(x.get("official_tns"),dict) and x["official_tns"]["state"] not in {"match","no_match"} for x in ranked):
-            incomplete=True
-        if any(not any(r["state"] in {"match","no_match","outside_nominal_coverage"} and not r.get("truncated") for r in attempts) for x in ranked for attempts in x.get("catalog_evidence",{}).values()):
-            incomplete=True
-        dump(a.output/"manifest.json",{"run_utc":now.isoformat(),"window_start_utc":start.isoformat(),
-             "persistence_state":"complete","requests":manifest,"seeds":len(seeds),"objects_identified":len(pairs),
-             "objects_inspected":len(selected),"coverage_incomplete":incomplete,
-             "scope":"bounded Rubin tags, unclassified ZTF recent-object query, optional external seeds",
-             "official_tns_attempted":checked,"catalog_attempted":catalog_checked,"automatic_submission":False})
+        incomplete=(any(x["state"]!="ok" for x in manifest) or len(selected)<len(pairs)
+                    or any(inspection_needs_retry(item) for item in ranked))
+        completed=receipt("complete",phase="complete",seeds=len(seeds),
+             scope="public seed follow-up only" if a.followup_only else
+                   "bounded Rubin tags, unclassified ZTF recent-object query, optional external seeds",
+             official_tns_attempted=checked,catalog_attempted=catalog_checked)
+        completed["coverage_incomplete"]=incomplete
+        save_followup(completed)
+        dump(path,completed)
     except BaseException as exc:
-        dump(a.output/"manifest.json",dict(failure,persistence_state="failed",error=type(exc).__name__))
+        lost=receipt("failed",error=type(exc).__name__)
+        dump(path,lost)
         raise
     print("Objects inspected:",len(selected),"coverage incomplete:",incomplete)
     return 2 if incomplete else 0

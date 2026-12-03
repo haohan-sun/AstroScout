@@ -1,6 +1,7 @@
 """Bounded Rubin live ingestion and shadow ranking, never submits TNS reports."""
-import argparse, json, math
-from collections import defaultdict
+import argparse, hashlib, json, math, re
+from bisect import bisect_right
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -16,6 +17,130 @@ from astroscout.transient_review import review_rubin, sort_key
 BASE="https://api.lsst.fink-portal.org/api/v1/"
 TAGS=("most_likely_sn","sn_near_galaxy_candidate","hostless_candidate","extragalactic_new_candidate")
 COLS="r:diaObjectId,r:diaSourceId,r:visit,r:midpointMjdTai,r:band,r:ra,r:dec,r:snr,r:psfFlux,r:psfFluxErr,r:reliability,r:isNegative,r:isDipole,r:pixelFlags,r:psfFlux_flag,r:ssObjectId,r:templateFlux,r:timeWithdrawnMjdTai,f:xm_tns_fullname,f:xm_gaiadr3_DR3Name,f:xm_vsx_Type,f:xm_milliquas_type"
+WATCH_FIELDS=COLS.split(",")
+WATCH_BATCH=20
+WATCH_MAX_IDS=1000
+WATCH_MAX_PER_RUN=100
+
+
+def public_rubin_id(value):
+    return isinstance(value,str) and re.fullmatch(r"[1-9][0-9]{0,18}",value) and int(value)<2**63
+
+
+def read_watch_list(path):
+    if path.stat().st_size>64*1024:
+        raise ValueError("watch list exceeds 64 KiB")
+    ids=json.loads(path.read_text(encoding="utf-8-sig"))
+    if not isinstance(ids,list) or len(ids)>WATCH_MAX_IDS or not all(map(public_rubin_id,ids)):
+        raise ValueError(f"watch list must contain at most {WATCH_MAX_IDS} public Rubin object ID strings")
+    return sorted(set(ids),key=int)
+
+
+def watch_source_groups(rows, ids):
+    """Bind each observation to one explicitly requested public object."""
+    groups=defaultdict(list)
+    allowed=set(ids)
+    for row in rows:
+        if not isinstance(row,dict):
+            continue
+        oid=str(row.get("r:diaObjectId"))
+        sid=str(row.get("r:diaSourceId"))
+        if oid not in allowed or not public_rubin_id(sid):
+            continue
+        withdraw=row.get("r:timeWithdrawnMjdTai")
+        tai=number(withdraw)
+        if present(withdraw) and (tai is None or type(withdraw) is bool):
+            continue
+        if (tai is None or tai<=0) and (number(row.get("r:midpointMjdTai")) or 0)<=0:
+            continue
+        clean={k:row[k] for k in WATCH_FIELDS if k in row and k!="r:timeWithdrawnMjdTai"}
+        clean.update({"r:diaObjectId":oid,"r:diaSourceId":sid})
+        if tai is not None and tai>0:
+            clean["r:timeWithdrawnMjdTai"]=tai
+        try:
+            json.dumps(clean,allow_nan=False)
+        except (TypeError,ValueError):
+            continue
+        groups[oid].append(clean)
+    return groups
+
+
+def watch_target(path, oid, rows, request_ok, now):
+    result={"oid":oid,"status":"unavailable" if not request_ok else "no_rows","observed_rows":len(rows)}
+    try:
+        previous=json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+        if previous is not None:
+            if not isinstance(previous,dict) or previous.get("oid")!=oid or not isinstance(previous.get("sources"),list):
+                raise ValueError("invalid watch checkpoint")
+            result.update(review=previous.get("review"),updated_utc=previous.get("updated_utc"),
+                          last_change=previous.get("last_change"))
+        if not rows:
+            return result
+        old_rows=previous["sources"] if previous is not None else []
+        old={r["r:diaSourceId"]:r for r in old_rows}
+        # A partial tombstone still identifies the withdrawn observation; retain
+        # previously measured fields so a retraction remains reviewable.
+        observed=[{**old.get(r["r:diaSourceId"],{}),**r} if withdrawn(r) else r for r in rows]
+        combined=deduplicate(observed+old_rows)
+        new={r["r:diaSourceId"]:r for r in combined}
+        result["status"]="unchanged"
+        if old==new:
+            return result
+        review=review_rubin(combined)
+        added=list(new.keys()-old.keys())
+        updated=[sid for sid in new.keys() & old.keys() if new[sid]!=old[sid]]
+        removed=[sid for sid in added+updated if withdrawn(new[sid]) and not withdrawn(old.get(sid,{}))]
+        review_keys=("disposition","duplicate_state","quality_detections","independent_nights","review_priority")
+        ordered=[new[sid] for sid in sorted(new,key=int)]
+        digest=hashlib.sha256(json.dumps(ordered,sort_keys=True,allow_nan=False).encode()).hexdigest()
+        change={key+"_count":len(items) for key,items in
+                (("added",added),("updated",updated),("withdrawn",removed))}
+        change.update({key+"_source_ids":sorted(items,key=int)[:20] for key,items in
+                       (("added",added),("updated",updated),("withdrawn",removed))})
+        change.update(id=digest,before={k:previous["review"][k] for k in review_keys} if previous else None,
+                      after={k:review[k] for k in review_keys})
+        payload={"oid":oid,"updated_utc":now.isoformat(),"sources":ordered,
+                 "review":review,"last_change":change}
+        atomic(path,payload)
+        result.update(status="changed",change=change,review=review,updated_utc=payload["updated_utc"],
+                      last_change=change)
+    except (OSError,ValueError,TypeError,KeyError,OverflowError,ZeroDivisionError) as error:
+        result.update(status="state_error",error_type=type(error).__name__)
+    return result
+
+
+def run_watch(root, out, ids, limit, now, run):
+    cursor=root/"rubin-watch-state.json"
+    summary={"configured":len(ids),"attempted":0,"deferred":len(ids),"status_counts":{}}
+    targets=[]
+    if ids:
+        try:
+            with exclusive(root/"rubin-watch.lock"):
+                last=json.loads(cursor.read_text(encoding="utf-8")).get("last_oid") if cursor.exists() else None
+                if last is not None and not public_rubin_id(last):
+                    raise ValueError("invalid watch cursor")
+                index=bisect_right([int(oid) for oid in ids],int(last)) if last is not None else 0
+                selected=(ids[index:]+ids[:index])[:limit]
+                batches=[selected[i:i+WATCH_BATCH] for i in range(0,len(selected),WATCH_BATCH)]
+                data=run([(f"watch_history_{i}","POST",BASE+"sources",
+                           {"diaObjectId":",".join(batch),"columns":COLS,"output-format":"json"},list)
+                          for i,batch in enumerate(batches)])
+                for i,batch in enumerate(batches):
+                    key=f"watch_history_{i}"
+                    groups=watch_source_groups(data.get(key,[]),batch)
+                    for oid in batch:
+                        targets.append(watch_target(root/"rubin-watch"/(oid+".json"),oid,
+                                                    groups[oid],key in data,now))
+                summary.update(attempted=len(selected),deferred=len(ids)-len(selected),
+                               status_counts=dict(Counter(target["status"] for target in targets)))
+                atomic(cursor,{"last_oid":selected[-1],"last_poll_utc":now.isoformat()})
+        except (OSError,ValueError,AttributeError,TypeError) as error:
+            summary.update(state="unavailable",error_type=type(error).__name__)
+    if "state" not in summary:
+        incomplete=summary["deferred"] or any(k not in {"changed","unchanged"} for k in summary["status_counts"])
+        summary["state"]="partial" if incomplete else "checked"
+    atomic(out/"watch.json",{"run_utc":now.isoformat(),**summary,"targets":targets})
+    return summary
 
 
 def store_rubin_history(candidate, oid, rows, context, now):
@@ -43,16 +168,28 @@ def store_rubin_history(candidate, oid, rows, context, now):
     return [r for r in combined if str(r["r:diaSourceId"]) in source_ids]
 
 
-def main():
+def main(argv=None):
     ap=argparse.ArgumentParser()
     ap.add_argument("--hours",type=float,default=12)
     ap.add_argument("--limit",type=int,default=600)
     ap.add_argument("--root",type=Path,default=Path("outputs/live-survey"))
     ap.add_argument('--recovery-hours',type=float,default=0,help='Optional longer tag lookback, bounded by per-tag limit; not full archive coverage')
     ap.add_argument("--core-root",type=Path,default=Path("outputs/core-candidates"))
-    args=ap.parse_args()
-    if args.recovery_hours<0:ap.error('recovery-hours must be nonnegative')
+    ap.add_argument("--watch-list",type=Path,help="Optional JSON array of explicitly public Rubin object ID strings")
+    ap.add_argument("--watch-limit",type=int,default=20,help="Maximum direct public watch targets per run (1..100)")
+    ap.add_argument("--watch-only",action="store_true",help="Recheck the public watch list without tag discovery")
+    args=ap.parse_args(argv)
+    if not math.isfinite(args.hours) or args.hours<=0:ap.error("hours must be finite and positive")
+    if not math.isfinite(args.recovery_hours) or args.recovery_hours<0:ap.error("recovery-hours must be finite and nonnegative")
     if not 1<=args.limit<=1000:ap.error("limit must be 1..1000")
+    if not 1<=args.watch_limit<=WATCH_MAX_PER_RUN:ap.error("watch-limit must be 1..100")
+    if args.watch_only and args.watch_list is None:ap.error("watch-only requires watch-list")
+    watch_ids=None
+    if args.watch_list is not None:
+        try:
+            watch_ids=read_watch_list(args.watch_list)
+        except (OSError,ValueError) as error:
+            ap.error(str(error))
     now=datetime.now(timezone.utc)
     out=args.root/("v2-live-"+now.strftime("%Y%m%dT%H%M%S%fZ"))
     out.mkdir(parents=True)
@@ -61,9 +198,13 @@ def main():
         key,method,url,params,kind=task
         info={"ok":False,"rows":None}
         try:
+            watch_request=key.startswith("watch_history_")
             response=requests.request(method,url,json=params if method=="POST" else None,
-                                      params=params if method=="GET" else None,timeout=(6,15))
+                                      params=params if method=="GET" else None,timeout=(6,15),
+                                      **({"allow_redirects":False} if watch_request else {}))
             response.raise_for_status()
+            if watch_request and not 200<=response.status_code<300:
+                raise ValueError("unexpected watch response status")
             data=response.json()
             if not isinstance(data,kind):raise ValueError("unexpected response type")
             if kind is dict and not isinstance(data.get("results"),list):raise ValueError("missing lookup results")
@@ -78,9 +219,11 @@ def main():
         with ThreadPoolExecutor(5) as ex: res=list(ex.map(query,tasks))
         for key,data,info in res: manifest["requests"][key]=info
         return {k:d for k,d,i in res if i["ok"]}
+    if watch_ids is not None:
+        manifest["watch"]=run_watch(args.root,out,watch_ids,args.watch_limit,now,run)
     lookback=max(args.hours,args.recovery_hours)
     manifest["retrieval_start_utc"]=start_time(now,lookback)
-    tags=run([(tag,"POST",BASE+"tags",dict(tag=tag,n=str(args.limit),startdate=manifest["retrieval_start_utc"],columns=COLS),list) for tag in TAGS])
+    tags={} if args.watch_only else run([(tag,"POST",BASE+"tags",dict(tag=tag,n=str(args.limit),startdate=manifest["retrieval_start_utc"],columns=COLS),list) for tag in TAGS])
     alerts=deduplicate([r for a in tags.values() for r in a])
     # Enforce the window locally; API timestamps are TAI MJD, input window is UTC.
     threshold=Time(now,scale="utc").tai.mjd-lookback/24
@@ -143,7 +286,8 @@ def main():
                     histories_returned=sum(bool(histories[i]) for i in ids),contexts_returned=len(contexts),
                     saturated_tags=[k for k,v in tags.items() if len(v)>=args.limit],
                     latest_alert_utc=Time(max(float(r["r:midpointMjdTai"]) for r in fresh),format="mjd",scale="tai").utc.isot if fresh else None,
-                    scope="tag-selected Rubin alerts only; not full survey coverage; no official TNS check")
+                    scope="explicit Rubin watch only; no official TNS check" if args.watch_only else
+                    "tag-selected Rubin discovery; optional explicit watch reported separately; no official TNS check")
     (out/"ranked.json").write_text(json.dumps(ranked,indent=2),encoding="utf-8")
     queues=defaultdict(list)
     for r in ranked:

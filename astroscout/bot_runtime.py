@@ -25,6 +25,10 @@ from . import review_agent as review
 UTC=timezone.utc
 SCHEMA=1
 XMO=re.compile(r"XMO\d{8}J\d{8}[PN]\d{7,8}")
+SCAN_SCOPES={"ztf":"alerce_recent_objects", "rubin":"fink_selected_tags"}
+SCAN_OVERLAP=1800
+SCAN_LOOKBACK=7*86400
+MIN_ZTF_SCAN_SPAN=300
 def now():
     return time.time()
 
@@ -280,7 +284,7 @@ class Store:
                             (dumps(result),grade,at,at+interval,fail,alias))
         return bool(enrolled)
 
-    def enqueue(self,survey,oids,manifest,start,end):
+    def enqueue(self,survey,oids,manifest,start,end,*,coverage=None):
         state="complete_window" if manifest and all(x["state"]=="ok" for x in manifest) else "incomplete_window"
         with self.db:
             self.db.execute("INSERT INTO scans(provider,start,end,state,manifest) VALUES (?,?,?,?,?)",
@@ -289,8 +293,21 @@ class Store:
                 self.db.execute("INSERT OR IGNORE INTO inbox(survey,oid,first_seen,next_due) VALUES (?,?,?,?)",
                                 (survey,oid,now(),now()))
             if state=="complete_window":
-                self.setmeta("watermark:"+survey,end)
+                self.setmeta("watermark:"+survey,max(end,self.getmeta("watermark:"+survey,end)))
+            if coverage is not None:
+                self.setmeta("scan_coverage:"+survey,coverage)
         return state
+
+    def scan_coverage(self,survey):
+        saved=self.getmeta("scan_coverage:"+survey)
+        if saved is not None:
+            return saved
+        covered=self.getmeta("watermark:"+survey) if survey=="ztf" else None
+        pending=None
+        if covered is None:
+            pending=self.db.execute("SELECT min(start) FROM scans WHERE provider=?",(survey,)).fetchone()[0]
+        return {"scope":SCAN_SCOPES[survey],"covered_through":covered,"current_segment_start":None,
+                "oldest_pending":pending,"retention_gaps":[],"latest_attempt":None}
 
     def pending_inbox(self,limit):
         return self.db.execute("SELECT * FROM inbox WHERE state!='registered' AND next_due<=? ORDER BY next_due,first_seen LIMIT ?",
@@ -331,10 +348,17 @@ class Store:
                     item["pending"]=sorted(set(item["pending"]+["refresh_required"]))
                     item["decision"]=dict(item["decision"] or {},grade="A",report_allowed=False,decision="refresh_required")
             items.append(item)
-        return {"schema":SCHEMA,"as_of":datetime.now(UTC).isoformat(),
+        as_of=now()
+        coverage={survey:self.scan_coverage(survey) for survey in SCAN_SCOPES}
+        for item in coverage.values():
+            covered,pending=item["covered_through"],item["oldest_pending"]
+            item["covered_lag_seconds"]=max(0,as_of-covered) if covered is not None else None
+            item["pending_age_seconds"]=max(0,as_of-pending) if pending is not None else None
+        return {"schema":SCHEMA,"as_of":datetime.fromtimestamp(as_of,UTC).isoformat(),
                 "targets":items,"counts":dict(Counter(x["grade"] for x in items)),
                 "inbox":dict(self.db.execute("SELECT state,count(*) FROM inbox GROUP BY state").fetchall()),
                 "scans":[dict(x) for x in self.db.execute("SELECT provider,start,end,state FROM scans ORDER BY id DESC LIMIT 20")],
+                "scan_coverage":coverage,
                 "last_scan":self.getmeta("last_scan"),"last_cycle":self.getmeta("last_cycle"),
                 "allocation_blocked":self.getmeta("allocation_blocked"),
                 "checkpoint_generation":self.getmeta("checkpoint_generation"),
@@ -385,24 +409,63 @@ class Store:
 
 def discovery(store, *, hours=6, pages=5, limit=100):
     from . import survey_engine as se
-    end=now()
-    for survey in ("ztf","rubin"):
-        # Explicitly overlap windows; do not advance on truncated or failed query.
-        watermark=store.getmeta("watermark:"+survey)
-        desired=(watermark-1800) if watermark is not None else end-hours*3600
-        start=max(end-7*86400,desired)
-        a,b=datetime.fromtimestamp(start,UTC),datetime.fromtimestamp(end,UTC)
+    if not math.isfinite(hours) or not 0<hours<=168 or pages<1 or limit<1:
+        raise ValueError("invalid discovery budget")
+    cycle_end=now()
+    span=hours*3600
+    for survey in SCAN_SCOPES:
+        coverage=store.scan_coverage(survey)
+        covered=coverage["covered_through"]
+        pending=coverage["oldest_pending"]
+        probe_span=min(span,coverage.get("ztf_scan_span_seconds",span))
+        overlap=min(SCAN_OVERLAP,probe_span/4) if survey=="ztf" else SCAN_OVERLAP
+        desired=pending if pending is not None else covered-overlap if covered is not None else cycle_end-span
+        start=max(cycle_end-SCAN_LOOKBACK,desired)
+        end=min(cycle_end,start+probe_span) if survey=="ztf" else cycle_end
+        if start>=end:
+            continue
+        a=datetime.fromtimestamp(start,UTC)
+        b=datetime.fromtimestamp(end,UTC)
         if survey=="ztf":
             ids,manifest=se.discover_ztf(a,b,100,pages)
         else:
             ids,manifest=se.discover_rubin(a,b,limit)
-            # Tag-filtered REST is not a complete unfiltered alert feed.
-            manifest.append({"provider":"fink","state":"tag_selected_scope"})
-        if desired<start:
-            manifest.append({"provider":survey,"state":"older_gap_unresolved","start":desired,"end":start})
-        store.enqueue(survey,ids,manifest,start,end)
+
+        requests=manifest
+        states=Counter(entry["state"] for entry in requests)
+        successful=bool(states) and set(states)=={"ok"}
+        if survey=="ztf":
+            if states.keys() & {"budget_limit","repeated_page"}:
+                coverage["ztf_scan_span_seconds"]=min(span,max(MIN_ZTF_SCAN_SPAN,(end-start)/2))
+            elif successful:
+                coverage["ztf_scan_span_seconds"]=min(span,probe_span*2)
+        else:
+            # Successful tag requests contribute to scoped coverage, not the
+            # existing scan state's unfiltered-alert completeness semantics.
+            manifest=[*manifest,{"provider":"fink","state":"tag_selected_scope"}]
+
+        missed_from=max(desired,covered) if covered is not None else desired
+        if missed_from<start:
+            gaps=coverage["retention_gaps"]
+            if gaps and gaps[-1]["end"]>=missed_from:
+                gaps[-1]["end"]=max(start,gaps[-1]["end"])
+            else:
+                gaps.append({"start":missed_from,"end":start})
+            manifest=[*manifest,{"provider":survey,"state":"older_gap_unresolved","start":missed_from,"end":start}]
+
+        if successful:
+            if covered is None or covered<start or coverage["current_segment_start"] is None:
+                coverage["current_segment_start"]=start
+            coverage["covered_through"]=max(covered,end) if covered is not None else end
+            coverage["oldest_pending"]=end if end<cycle_end else None
+        else:
+            coverage["oldest_pending"]=start
+        coverage["latest_attempt"]={"at":cycle_end,"start":start,"end":end,"objects":len(ids),
+                                    "state":"ok" if successful else "incomplete",
+                                    "states":dict(states) or {"empty_manifest":1},"requests":requests}
+        store.enqueue(survey,ids,manifest,start,end,coverage=coverage)
     with store.db:
-        store.setmeta("last_scan",end)
+        store.setmeta("last_scan",cycle_end)
 
 def qualify(store,adapter,limit=20):
     for x in store.pending_inbox(limit):

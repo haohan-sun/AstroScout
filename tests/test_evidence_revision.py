@@ -90,7 +90,7 @@ class DeploymentTests(unittest.TestCase):
         rows=[rubin(123456789012345678,1),rubin(123456789012345679,2)]
         with tempfile.TemporaryDirectory() as d:
             out=Path(d)/"out"
-            def inspect(*args):
+            def inspect(*args,**kwargs):
                 return dict(survey.analyze("rubin",OID,rows,{"lookup_ok":True},Time(61369,format="mjd").mjd),
                     survey="rubin",oid=OID,mirror_state="mirror_no_match_only")
             with patch.object(survey,"discover_ztf",return_value=(set(),[{"state":"ok"}])), \

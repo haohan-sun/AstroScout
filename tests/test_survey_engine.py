@@ -1,7 +1,10 @@
 import tempfile
 import unittest
+import json
+from threading import Event
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest.mock import patch
 from astropy.time import Time
 from astroscout import survey_engine as e
 
@@ -49,6 +52,85 @@ class SurveyTest(unittest.TestCase):
             return {"items":[{"oid":ZID,"lastmjd":Time(NOW).mjd}]}
         _,m=e.discover_ztf(START,NOW,1,3,query)
         self.assertEqual(m[-1]["state"],"repeated_page")
+
+    def test_nonconsecutive_pagination_cycle_is_visible(self):
+        alternate="ZTF26aaaaaab"
+        def query(method,url,params):
+            oid=[ZID,alternate,ZID][params["page"]-1]
+            return {"items":[{"oid":oid,"lastmjd":Time(NOW).mjd}]}
+        ids,manifest=e.discover_ztf(START,NOW,1,5,query)
+        self.assertEqual(ids,{ZID,alternate})
+        self.assertEqual(manifest[-1]["state"],"repeated_page")
+        self.assertEqual(manifest[-1]["repeats_page"],1)
+
+    def test_provider_scope_mismatch_preserves_in_window_objects(self):
+        def query(*args,**kwargs):
+            return {"items":[{"oid":ZID,"lastmjd":Time(NOW).mjd},
+                             {"oid":"ZTF26aaaaaab","lastmjd":Time(NOW).mjd+1}]}
+        ids,manifest=e.discover_ztf(START,NOW,10,2,query)
+        self.assertEqual(ids,{ZID})
+        self.assertEqual(manifest[0]["state"],"window_mismatch")
+        self.assertEqual(manifest[0]["outside_window_rows"],1)
+
+    def test_readonly_manifest_records_public_backlog_and_progress(self):
+        requests=[{"provider":"fink","tag":"example","state":"budget_limit"}]
+        inspection={"survey":"rubin","oid":OID,"state":"empty_response"}
+        with tempfile.TemporaryDirectory() as directory:
+            output=Path(directory)
+            with patch.object(e,"discover_rubin",return_value=({OID},requests)), \
+                    patch.object(e,"discover_ztf",return_value=({ZID},[])), \
+                    patch.object(e,"inspect",return_value=inspection):
+                status=e.main(["--output",str(output),"--max-objects","1","--tns-limit","0","--catalog-limit","0"])
+            manifest=json.loads((output/"manifest.json").read_text())
+            self.assertEqual(status,2)
+            self.assertEqual(manifest["coverage"]["channels"][0]["state"],"budget_limit")
+            self.assertEqual(manifest["coverage"]["deferred_targets"],[{"survey":"ztf","oid":ZID}])
+            self.assertEqual(manifest["coverage"]["inspection_states"],{"empty_response":1})
+            self.assertEqual(manifest["coverage"]["tns"]["state"],"disabled")
+            self.assertEqual(manifest["coverage"]["catalogs"]["state"],"disabled")
+            target=output/"targets"/"rubin"/OID/"inspection.json"
+            self.assertEqual(json.loads(target.read_text())["state"],"empty_response")
+            retry=e.read_seed_file(output/"followup-seeds.json")
+            self.assertEqual(retry,{("rubin",OID),("ztf",ZID)})
+
+    def test_discovery_interruption_has_a_run_receipt(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output=Path(directory)
+            def interrupt(*args):
+                manifest=json.loads((output/"manifest.json").read_text())
+                self.assertEqual(manifest["phase"],"discovery")
+                raise KeyboardInterrupt
+            with patch.object(e,"discover_rubin",side_effect=interrupt), self.assertRaises(KeyboardInterrupt):
+                e.main(["--output",str(output)])
+            manifest=json.loads((output/"manifest.json").read_text())
+            self.assertEqual(manifest["persistence_state"],"failed")
+            self.assertEqual(manifest["error"],"KeyboardInterrupt")
+
+    def test_saved_inspection_survives_a_later_worker_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output=Path(directory)/"out"
+            seeds=Path(directory)/"seeds.json"
+            seeds.write_text(json.dumps([{"survey":"rubin","oid":OID},{"survey":"ztf","oid":ZID}]))
+            saved=Event()
+            receipt=output/"targets"/"rubin"/OID/"inspection.json"
+            original_dump=e.dump
+            def persist(path,data):
+                original_dump(path,data)
+                if path==receipt:
+                    saved.set()
+            def inspect(survey,oid,cutoff,*,end_mjd):
+                if survey=="rubin":
+                    return {"survey":survey,"oid":oid,"state":"followup_required","rows":[rubin(1,1)]}
+                self.assertTrue(saved.wait(5),"first receipt must be written before all results return")
+                raise RuntimeError("fixture interrupted a later worker")
+            with patch.object(e,"inspect",side_effect=inspect), patch.object(e,"dump",side_effect=persist):
+                with self.assertRaises(RuntimeError):
+                    e.main(["--followup-only","--seeds",str(seeds),"--output",str(output)])
+            self.assertTrue(receipt.is_file())
+            self.assertTrue(receipt.with_name("sources.json").is_file())
+            manifest=json.loads((output/"manifest.json").read_text())
+            self.assertEqual(manifest["persistence_state"],"failed")
+            self.assertEqual(manifest["coverage"]["pending_inspections"],[{"survey":"ztf","oid":ZID}])
     def test_rubin_window(self):
         def query(*a,**kw):
             return [{"r:diaObjectId":OID,"r:midpointMjdTai":Time(NOW).tai.mjd}]
@@ -84,6 +166,35 @@ class SurveyTest(unittest.TestCase):
         r=e.analyze("ztf",ZID,rows,{},61360)
         self.assertEqual(r["event_nights"],1)
         self.assertEqual(r["state"],"followup_required")
+
+    def test_rubin_independent_recent_nights_use_tai_cutoff(self):
+        cutoff=Time(START)
+        at_cutoff=cutoff.tai.mjd
+        rows=[rubin(1,1),rubin(2,2),rubin(3,3)]
+        for r,epoch in zip(rows,[at_cutoff-2,at_cutoff-0.0001,at_cutoff]):
+            r["r:midpointMjdTai"]=epoch
+        result=e.analyze("rubin",OID,rows,{},cutoff.mjd)
+        self.assertEqual(result["quality_nights"],3)
+        self.assertEqual(result["event_nights"],1)
+        self.assertEqual(result["state"],"followup_required")
+
+    def test_post_window_exposure_stays_in_raw_receipt_but_not_event(self):
+        start,end=Time(START),Time(NOW)
+        rows=[rubin(1,1),rubin(2,2)]
+        rows[0]["r:midpointMjdTai"]=end.tai.mjd
+        rows[1]["r:midpointMjdTai"]=end.tai.mjd+0.01
+        result=e.analyze("rubin",OID,rows,{},start.mjd,end_mjd=end.mjd)
+        self.assertEqual(len(result["rows"]),2)
+        self.assertEqual(result["event_nights"],1)
+        self.assertEqual(result["state"],"followup_required")
+
+    def test_failed_optional_verification_stays_in_retry_queue(self):
+        record={"survey":"rubin","oid":OID,"state":"candidate_review",
+                "official_tns":{"state":"rate_limited"},
+                "catalog_evidence":{"gaia":[{"state":"unavailable"}]}}
+        receipt=e.coverage_receipt([], {("rubin",OID)}, [("rubin",OID)], [record], 1, 1)
+        self.assertEqual(receipt["retry_targets"],[{"survey":"rubin","oid":OID}])
+        self.assertEqual(receipt["tns"]["results"],{"rate_limited":1})
     def test_failed_provider_not_negative(self):
         def fail(*a,**kw):raise ValueError("bad response")
         self.assertEqual(e.inspect("rubin",OID,61370,fail)["state"],"unavailable")

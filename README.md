@@ -10,7 +10,7 @@
 [![Regression](https://github.com/haohan-sun/AstroScout/actions/workflows/candidate-review.yml/badge.svg?branch=main)](https://github.com/haohan-sun/AstroScout/actions/workflows/candidate-review.yml)
 [![Stage](https://img.shields.io/badge/stage-research%20release-8b75e8?style=flat-square)](#release-status)
 
-[Scientific evidence](#scientific-evidence-in-action) · [Quickstart](#quickstart) · [Architecture](#architecture) · [Algorithms](#research-methods) · [Results](#research-evidence) · [Deployment](#deployment) · [中文说明](docs/quickstart_zh.md)
+[Discoveries](#recent-discoveries-reported-to-tns) · [Scientific evidence](#scientific-evidence-in-action) · [Quickstart](#quickstart) · [Architecture](#architecture) · [Algorithms](#research-methods) · [Results](#research-evidence) · [Deployment](#deployment) · [中文说明](docs/quickstart_zh.md)
 
 </div>
 
@@ -56,6 +56,40 @@ Machine-readable experiment records, chronological comparisons, controlled fault
 </td>
 </tr>
 </table>
+
+## Recent discoveries reported to TNS
+
+AstroScout independently identified the following four optical transient candidates in public Rubin Observatory LSST alerts via Fink. All four received public Transient Name Server designations on 2 December 2026. The panels show real Rubin reference, science and difference-image cutouts at two observing epochs. The AT designations are discovery registrations, not spectroscopic classifications.
+
+<div align="center">
+<table>
+<tr>
+<td width="50%" align="center">
+<a href="https://www.wis-tns.org/object/2026almj"><b>AT 2026almj</b></a><br>
+<a href="assets/discoveries/AT2026almj.png"><img src="assets/discoveries/AT2026almj.png" width="100%" alt="Rubin reference, science and difference images of AT 2026almj"></a><br>
+<sub>TNS report 335051</sub>
+</td>
+<td width="50%" align="center">
+<a href="https://www.wis-tns.org/object/2026alpt"><b>AT 2026alpt</b></a><br>
+<a href="assets/discoveries/AT2026alpt.png"><img src="assets/discoveries/AT2026alpt.png" width="100%" alt="Rubin reference, science and difference images of AT 2026alpt"></a><br>
+<sub>TNS report 335145</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<a href="https://www.wis-tns.org/object/2026alpu"><b>AT 2026alpu</b></a><br>
+<a href="assets/discoveries/AT2026alpu.png"><img src="assets/discoveries/AT2026alpu.png" width="100%" alt="Rubin reference, science and difference images of AT 2026alpu"></a><br>
+<sub>TNS report 335147</sub>
+</td>
+<td width="50%" align="center">
+<a href="https://www.wis-tns.org/object/2026alpx"><b>AT 2026alpx</b></a><br>
+<a href="assets/discoveries/AT2026alpx.png"><img src="assets/discoveries/AT2026alpx.png" width="100%" alt="Rubin reference, science and difference images of AT 2026alpx"></a><br>
+<sub>TNS report 335150</sub>
+</td>
+</tr>
+</table>
+<sub>Observations: Rubin Observatory / LSST. Public alerts: Fink. Evidence visualization: AstroScout. Select any image for full resolution.</sub>
+</div>
 
 ## Scientific evidence in action
 

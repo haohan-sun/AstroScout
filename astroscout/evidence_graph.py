@@ -157,6 +157,17 @@ def audit(row,snapshot,results,version,now=None):
     if isinstance(cat.get("response"),dict):
         for name,attempts in sorted(cat["response"].items()):
             states={x.get("state") for x in records(attempts) if not x.get("truncated")}
+            pos=(snapshot.get("review") or {}).get("position") or snapshot.get("position") or {}
+            ra,dec=pos.get("ra_deg",pos.get("ra")),pos.get("dec_deg",pos.get("dec"))
+            for a in records(attempts):
+                if a.get("query_schema")=="catalogue-cone-v1" and a.get("state") in ("match","no_match","snapshot_no_match_only"):
+                    if not (same(a.get("query_ra_deg"),ra,1e-9) and same(a.get("query_dec_deg"),dec,1e-9)
+                            and same(a.get("radius_arcsec"),5.,1e-9)):
+                        reject("catalogs","catalogue_query_binding_mismatch",name)
+            if name=="milliquas":
+                from .data.scientific_lookup import milliquas_snapshot_negative
+                if any(milliquas_snapshot_negative(a) for a in records(attempts)):
+                    states.add("no_match")
             if "match" in states or "no_match" in states:root("catalogue",name,"catalogs")
             if {"match","no_match"}<=states:reject("catalogs","conflicting_catalogue_cone",name)
     # A secondary broker must compare the actual photometry, not just repeat IDs.

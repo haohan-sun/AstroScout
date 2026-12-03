@@ -11,6 +11,7 @@ import math
 import os
 import re
 import tarfile
+from urllib.parse import urlencode
 from pathlib import Path
 from .candidate_review import digest
 
@@ -42,7 +43,7 @@ def parse_packet(raw,oid,row):
     from astropy.wcs import WCS
     import numpy as np
     from .ztf_stamp import inspect_difference
-    if not OID.fullmatch(oid) or len(raw)>MAX_PACKET:
+    if not OID.fullmatch(oid) or not isinstance(raw,bytes) or not 0<len(raw)<=MAX_PACKET:
         raise ValueError("invalid packet identity or size")
     stream=iter(reader(io.BytesIO(raw)))
     p=next(stream)
@@ -53,7 +54,10 @@ def parse_packet(raw,oid,row):
         raise ValueError("packet identity mismatch")
     if exact_id(c["pid"])!=exact_id(row["pid"]):
         raise ValueError("exposure identity mismatch")
-    if abs(float(c["jd"])-(float(row["mjd"])+2400000.5))>1e-7 or int(c["fid"])!=int(row["fid"]):
+    values=[float(z) for z in (c["jd"],row["mjd"],c["ra"],c["dec"],row["ra"],row["dec"],c["magpsf"],row["magpsf"])]
+    if not all(math.isfinite(z) for z in values) or not (0<=values[2]<360 and -90<=values[3]<=90 and 0<=values[4]<360 and -90<=values[5]<=90):
+        raise ValueError("invalid physical fields")
+    if abs(float(c["jd"])-(float(row["mjd"])+2400000.5))>1e-7 or exact_id(c["fid"])!=exact_id(row["fid"]):
         raise ValueError("epoch/filter mismatch")
     if sep(float(c["ra"]),float(c["dec"]),float(row["ra"]),float(row["dec"]))>.3:
         raise ValueError("position mismatch")
@@ -138,7 +142,7 @@ def select_exposure(records,row):
         return None
     return matches[0]
 
-def bounded_get(url,cap,session=None):
+def bounded_get(url,cap,session=None,*,content_types=None):
     import requests
     session=session or requests
     with session.get(url,timeout=(6,20),stream=True,allow_redirects=False) as resp:
@@ -150,6 +154,8 @@ def bounded_get(url,cap,session=None):
             return "rate_limited",None
         if resp.status_code!=200:
             return "unavailable",None
+        if content_types is not None and resp.headers.get("Content-Type","").split(";")[0].strip().lower() not in content_types:
+            return "invalid_content_type",None
         if int(resp.headers.get("Content-Length") or 0)>cap:
             return "budget_limit",None
         data=bytearray()
@@ -184,6 +190,22 @@ def irsa_packet(oid,row):
         return {"state":"packet_not_found" if not matches else "duplicate_packet","source_url":url},None
     return {"state":"retrieved","source_url":url,"archive_sha256":hashlib.sha256(raw).hexdigest()},matches[0]
 
+def alerce_packet(oid,row,*,session=None):
+    """Public alert packet only, no coordinates or private alias transmitted."""
+    sid=exact_id(row["candid"])
+    if not OID.fullmatch(oid):
+        raise ValueError("invalid public ZTF object")
+    url="https://avro.alerce.online/get_avro?"+urlencode({"oid":oid,"candid":sid})
+    state,raw=bounded_get(url,MAX_PACKET,session,content_types={
+        "application/octet-stream","application/avro","application/x-avro","application/avro-binary","binary/octet-stream","app/avro+binary"})
+    result={"provider":"alerce_original_alert","state":state,"source_url":url}
+    if raw is not None:
+        if not raw.startswith(b"Obj\x01"):
+            return dict(result,state="invalid_avro_signature"),None
+        result.update(state="retrieved",bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
+    return result,raw
+
+
 def acquire(root,work,oid,row,*,remote=True):
     sid=exact_id(row["candid"]); attempts=[]
     work=Path(work); cache=work/"original.avro"
@@ -194,25 +216,43 @@ def acquire(root,work,oid,row,*,remote=True):
                 raise ValueError("packet size")
             raw=p.read_bytes()
             result,images=parse_packet(raw,oid,row)
-            result.update(provider="original_alert",source_path=str(p))
+            result.update(provider="original_alert",source_path=str(p),packet_bytes=len(raw))
+            if p==cache:
+                from .review_agent import read
+                try:
+                    meta=read(work/"original-provenance.json")
+                except (OSError,ValueError):
+                    meta={}
+                if isinstance(meta,dict) and meta.get("packet_sha256")==result["packet_sha256"]:
+                    result.update({k:meta[k] for k in ("provider","source_url") if k in meta})
+                    attempts.extend(meta.get("attempts",[]))
             break
         except Exception as e:
             attempts.append({"provider":"local_avro","state":"invalid_or_unavailable","error":type(e).__name__})
     else:
         if not remote:
             return {"state":"unavailable","attempts":attempts}
-        try:
-            a,raw=irsa_packet(oid,row);attempts.append(a)
-            if raw is None:
-                return {"state":a["state"],"attempts":attempts}
-            result,images=parse_packet(raw,oid,row)
-            result.update(provider="irsa_original_alert",source_url=a["source_url"])
-        except Exception as e:
-            return {"state":"unavailable","attempts":attempts+[{"provider":"irsa","error":type(e).__name__}]}
+        for provider,fetch in (("irsa_original_alert",irsa_packet),("alerce_original_alert",alerce_packet)):
+            try:
+                a,raw=fetch(oid,row)
+                a=dict(a,provider=provider)
+                attempts.append(a)
+                if raw is None:
+                    continue
+                result,images=parse_packet(raw,oid,row)
+                result.update(provider=provider,source_url=a["source_url"],packet_bytes=len(raw))
+                break
+            except Exception as e:
+                attempts.append({"provider":provider,"state":"invalid_or_unavailable","error":type(e).__name__})
+        else:
+            return {"state":"rate_limited" if any(a.get("state")=="rate_limited" for a in attempts) else "unavailable",
+                    "attempts":attempts}
     work.mkdir(parents=True,exist_ok=True)
     tmp=cache.with_suffix(".tmp");tmp.write_bytes(raw);os.replace(tmp,cache)
     for kind,data in images.items():
         p=work/("original_"+kind.lower()+".fits")
         tmp=p.with_suffix(".tmp");tmp.write_bytes(data);os.replace(tmp,p)
     result["attempts"]=attempts
+    from .review_agent import atomic
+    atomic(work/"original-provenance.json",{k:result[k] for k in ("packet_sha256","provider","source_url","attempts") if k in result})
     return result

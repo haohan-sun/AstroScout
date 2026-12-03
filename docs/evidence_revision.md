@@ -57,3 +57,11 @@ Reproduce with python -m scripts.benchmark_incremental_epoch --input <public-sur
 Permission-required, unconfigured, privacy-blocked and rate-limited tasks defer until a subsequent review cycle. Missing retrieval tasks cannot produce S readiness. The runtime and generated archive distinguish the last completed grade from current readiness; an expired S becomes a follow-up status, and in-progress review is explicitly marked. The production outbox also rechecks the retrieval tasks and their scientific evidence before submission. Broker comparisons reject contradictory duplicate source IDs and nonfinite or boolean scientific fields.
 
 Incremental revision regression: 215 tests and 11 subtests passed locally with PyTorch 2.12.0+cu130 and CUDA available.
+
+## Source integrity before deduplication
+
+The ingest path now checks physical fields of repeated exact source IDs before choosing the quality-preferred row. Inconsistent photometry, epoch, exposure identity or position yields an explicit observation_conflict state, preserves both raw records with field-level conflict descriptions and digests, and prevents sync clearance. Identical repeats and non-scientific metadata variants can still be deduplicated. This prevents evidence loss upstream of the revision graph.
+
+A paired public replay uses 19 eligible Rubin targets and 194 source rows from the previous bounded scan. All 19 clean inputs and 19 identical-repeat controls remain admissible to ingestion. Four injected fault types per target produce 76 cases: all are blocked rather than silently reduced to one row. These are constructed faults on real observations, not estimates of real broker corruption or astrophysical classification performance. See research/evidence-revision/ingestion_conflicts_replay.json. Reproduce with python -m scripts.benchmark_ingestion_conflicts --input <public-survey-run-directory> --output <result.json>.
+
+New typed catalogue cone evidence binds provider responses to exact query coordinates and radius. Local historical catalogue negatives retain their release and cutoff scope. An empty or failed HTTP response is not a verified empty catalogue.

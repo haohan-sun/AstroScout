@@ -126,7 +126,12 @@ def _assess_base(row,snapshot,results,version,now=None):
     cats=item("catalogs")
     response=cats.get("response",{})
     def state(name,want):
-        return any(x.get("state")==want and not x.get("truncated") for x in response.get(name,[]))
+        from .data.scientific_lookup import milliquas_snapshot_negative
+        return any((x.get("state")==want and not x.get("truncated")) or
+                   (name=="milliquas" and want=="no_match" and milliquas_snapshot_negative(x))
+                   for x in response.get(name,[]))
+    if any(x.get("state")=="snapshot_no_match_only" for x in response.get("milliquas",[])):
+        notes.append("milliquas_v8_membership_only_not_current_agn_exclusion")
     for name in ("vsx","gaia","simbad","milliquas"):
         if state(name,"match"):
             notes.append(name+"_counterpart_requires_identity_analysis")

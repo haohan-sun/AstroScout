@@ -105,7 +105,7 @@ def evidence_files(state):
         if base.is_dir():
             for p in sorted(base.rglob("*")):
                 if p.is_symlink():raise ValueError("unsafe evidence link")
-                if p.is_file() and p.suffix.lower() in (".fits",".fts",".fz",".avro",".json",".gz"):
+                if p.is_file() and p.suffix.lower() in (".fits",".fts",".fz",".avro",".json",".gz",".zip"):
                     if not p.resolve().is_relative_to(state):raise ValueError("unsafe evidence path")
                     yield p
 

@@ -1,0 +1,10 @@
+{
+  "targets": 19,
+  "source_rows": 194,
+  "clean_admitted": 19,
+  "repeat_admitted": 19,
+  "conflicting_duplicate_rejected": 76,
+  "fault_cases": 76,
+  "pre_audit_silent_dedup_fault_cases": 76,
+  "scope": "real public Rubin rows with injected faults; not real-world corruption prevalence or astrophysical accuracy"
+}

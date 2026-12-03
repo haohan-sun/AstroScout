@@ -149,6 +149,53 @@ def ztf_quality(row):
             and number(row.get("fid")) in {1,2,3}
             and not ztf_known_sso(row) and not present(row.get("dubious")))
 
+class ObservationConflict(ValueError):
+    def __init__(self,conflicts):
+        super().__init__("inconsistent duplicate observation records")
+        self.conflicts=conflicts
+
+def duplicate_conflicts(rows,survey):
+    """Identify incompatible science fields before quality-based deduplication.
+
+    Missing fields are not contradictory values. Both original records are
+    retained by the survey response when a contradiction is found.
+    """
+    from .candidate_review import digest
+    keys=("r:visit","r:midpointMjdTai","r:band","r:psfFlux","r:psfFluxErr",
+          "r:ra","r:dec","r:timeWithdrawnMjdTai") if survey=="rubin" else (
+          "pid","mjd","fid","magpsf","sigmapsf","ra","dec","isdiffpos")
+    sidkey="r:diaSourceId" if survey=="rubin" else "candid"
+    exact_keys={"r:visit","pid","fid","r:band","isdiffpos"}
+    versions={}
+    faults=[]
+    for r in rows:
+        sid=str(r.get(sidkey))
+        for prev in versions.get(sid,[]):
+            fields=[]
+            for k in keys:
+                a,b=prev.get(k),r.get(k)
+                if a is None or b is None:
+                    if k=="r:timeWithdrawnMjdTai" and k in prev and k in r and a!=b:
+                        fields.append(k)
+                    continue
+                if k in exact_keys:
+                    if str(a)!=str(b):fields.append(k)
+                else:
+                    x,y=number(a),number(b)
+                    if x is None or y is None or not math.isclose(x,y,rel_tol=1e-10,abs_tol=1e-8):
+                        fields.append(k)
+            if fields:
+                faults.append({"source_id":sid,"fields":fields,"row_digests":[digest(prev),digest(r)]})
+                break
+        if not faults or faults[-1]["source_id"]!=sid:
+            # Keep a bounded set of nonidentical rows; never make an unbounded
+            # comparison of repeated metadata variants.
+            if len(versions.get(sid,[]))>=16:
+                faults.append({"source_id":sid,"fields":["duplicate_variant_budget"],"row_digests":[]})
+            elif r not in versions.get(sid,[]):
+                versions.setdefault(sid,[]).append(r)
+    return faults
+
 def unique_rows(rows,survey,oid):
     unique={}
     id_key="r:diaSourceId" if survey=="rubin" else "candid"
@@ -164,6 +211,8 @@ def unique_rows(rows,survey,oid):
             raise ValueError("missing or inexact source ID")
         if str(k) not in unique or (qc(row) and not qc(unique[str(k)])):
             unique[str(k)]=row
+    faults=duplicate_conflicts(rows,survey)
+    if faults:raise ObservationConflict(faults)
     return list(unique.values())
 
 def position(rows,survey):
@@ -260,6 +309,9 @@ def inspect(survey,oid,cutoff_mjd,query=request_json):
         if mirror["state"]=="match":
             result["state"]="known_report"
         return {"survey":survey,"oid":oid,"mirror_state":mirror["state"],**result}
+    except ObservationConflict as exc:
+        return {"survey":survey,"oid":oid,"state":"observation_conflict",
+                "conflicts":exc.conflicts,"rows":rows}
     except Exception as exc:
         return {"survey":survey,"oid":oid,"state":"unavailable","error_type":type(exc).__name__}
 
@@ -337,14 +389,14 @@ def main(argv=None):
                 if checked<a.tns_limit:
                     time.sleep(7)
             if catalog_checked<a.catalog_limit and item["state"]=="candidate_review":
-                item["catalog_evidence"]=catalogs(pos["ra_deg"],pos["dec_deg"])
+                item["catalog_evidence"]=catalogs(pos["ra_deg"],pos["dec_deg"],extended=True)
                 catalog_checked+=1
         dump(a.output/"ranked.json",ranked)
         incomplete=any(x["state"]!="ok" for x in manifest) or len(selected)<len(pairs) or any(
-            x["state"] in {"unavailable","empty_response"} or x.get("mirror_state")=="unavailable" for x in ranked)
+            x["state"] in {"unavailable","empty_response","observation_conflict"} or x.get("mirror_state")=="unavailable" for x in ranked)
         if a.tns_limit and any(isinstance(x.get("official_tns"),dict) and x["official_tns"]["state"] not in {"match","no_match"} for x in ranked):
             incomplete=True
-        if any(all(r["state"]=="unavailable" for r in attempts) for x in ranked for attempts in x.get("catalog_evidence",{}).values()):
+        if any(not any(r["state"] in {"match","no_match","outside_nominal_coverage"} and not r.get("truncated") for r in attempts) for x in ranked for attempts in x.get("catalog_evidence",{}).values()):
             incomplete=True
         dump(a.output/"manifest.json",{"run_utc":now.isoformat(),"window_start_utc":start.isoformat(),
              "persistence_state":"complete","requests":manifest,"seeds":len(seeds),"objects_identified":len(pairs),

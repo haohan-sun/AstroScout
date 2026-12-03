@@ -103,3 +103,21 @@ The private FITS cache directory also contains the exact-epoch SkyBoT cache. Kee
 ### Optional prospective scientific audit
 
 After validating durable storage, preregister a private study window using --study-config. The runtime checkpoints each first enrolled decision before continuing. Keep the code fingerprint fixed throughout the window; a change stops enrollment. Independent blind labels and evaluation are handled offline; see [prospective evaluation](../docs/prospective_evaluation.md). No automatic reporting or label generation is enabled. The existing Dot release remains pinned until its deployment acceptance is complete.
+
+## Dot issues #5 and #6: original packets and catalogue fallback
+
+ZTF now tries validated local packets, exact IRSA exposure packets, then the public ALeRCE original AVRO endpoint. ALeRCE uses app/avro+binary in actual responses. The fallback has a 2 MiB packet cap, no redirects, a binary MIME allowlist, AVRO magic and strict identity/physical-field verification; it retains original provider provenance and separate attempts. A provider rate limit defers remote original-packet retrieval for five minutes within the running adapter. Neither packet origin nor complete triplets imply native WCS or mask clearance.
+
+Public Rubin/ZTF catalogue checks now use the IRSA gaia_dr3_source and NASA HEASARC aavsovsx fallback routes, retaining all attempts. VOTable QUERY_STATUS must be OK, schemas and returned cone coordinates must validate, and overflow or HTTP errors do not establish no-match. Private XMO still uses only its existing authorized remote hosts. The new destinations are NOT implicitly authorized for XMO.
+
+### Local Milliquas v8
+
+Stage the original author's complete ZIP at <state>/fits/_catalogs/milliquas.zip (https://www.quasars.org/milliquas.zip). Use the trusted, independently recorded SHA-256 of the actual approved archive, not a guessed checksum. Dot may reuse its already downloaded public artifact. Run:
+
+    python -m astroscout.milliquas --root <state>/fits/_catalogs --sha256 <verified-full-sha256>
+
+The loader validates the archive digest, bounded member sizes, ZIP member CRC, all 1,021,800 records, coordinates and names. It builds a spherical cKDTree in memory, including wraparound and pole handling. The public v8 release covers literature through June 30, 2023; a negative means only absence from that frozen catalogue, not current absence of an AGN. The ZIP and its manifest remain in private durable checkpoints; do not commit the full catalogue or private target coordinates to public Git. The local index can also query XMO without any external coordinate transfer. If the staged index is missing or invalid, the online VizieR route is attempted for public targets and failure stays unresolved.
+
+Public live controls: the IRSA Gaia cone returned 15 verified rows, HEASARC VSX returned one RR Lyr row, and ALeRCE returned a 64,971-byte packet from a public replay object with exact identity and three cutouts. Its WCS/mask evidence was not verified; its packet has zero prior limits. The Milliquas author download returned HTTP 406 in the development environment, although Dot independently reported a successful full download. Full-release indexing of that file and the 3C 273 control remain Dot acceptance items. Synthetic local index tests verify release checksum, incomplete file rejection, wraparound, pole geometry and private-only querying. Do not mark #6 fully accepted until the staged file is actually validated in the target environment.
+
+Latest development regression for the Dot fallback release: 231 tests and 11 subtests passed locally. This does not replace independent Dot cloud acceptance.

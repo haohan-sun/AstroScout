@@ -4,6 +4,7 @@ import hashlib
 import io
 import math
 import os
+import time
 from pathlib import Path
 from . import review_agent as ra
 from . import candidate_review as policy
@@ -75,6 +76,7 @@ class ImageCache:
         self.root=Path(root)
         self.budget=budget
         self.archive=archive
+        self.original_retry_after=0.
     def get(self,survey,oid,sid,kind):
         from .survey_engine import FINK
         from .data.catalogs import fink_cutout
@@ -140,7 +142,9 @@ class ImageCache:
             try:
                 if survey=="ztf":
                     from .ztf_original import acquire
-                    original=acquire(self.archive,cache.parent,oid,r)
+                    original=acquire(self.archive,cache.parent,oid,r,remote=time.monotonic()>=self.original_retry_after)
+                    if any(a.get("state")=="rate_limited" for a in original.get("attempts",[])):
+                        self.original_retry_after=time.monotonic()+300
                     if original.get("packet_identity_verified"):
                         d.update(original)
                         if original["triplet_complete"] and original.get("status")!="unavailable":
@@ -174,7 +178,8 @@ class ImageCache:
         summary=combine_image_evidence(items)
         missing=len(good)-sum(x.get("status")!="unavailable" for x in items)
         return {"state":summary["state"] if good and not missing else "incomplete",
-                "response":items,"summary":summary,"available_sources":len(good),"missing_sources":missing}
+                "response":items,"summary":summary,"available_sources":len(good),"missing_sources":missing,
+                "defer_retry":survey=="ztf" and time.monotonic()<self.original_retry_after}
 
 class ProductionLive(ra.Live):
     def __init__(self,work,observers,*,image_budget=6,archive=None):
@@ -182,6 +187,8 @@ class ProductionLive(ra.Live):
         self.cache=ImageCache(work,budget=image_budget,archive=archive)
         from .epoch_cache import EpochCache
         self.epoch_cache=EpochCache(Path(work)/"_epoch_cache")
+        self._milliquas=None
+        self._milliquas_failed=False
     def epoch_lookup(self,ra,dec,jd,observer):
         return self.epoch_cache.query(float(ra),float(dec),float(jd),observer)
     def __call__(self,task,row,snap):
@@ -198,18 +205,33 @@ class ProductionLive(ra.Live):
             pos=(snap.get("review") or {}).get("position") or snap.get("position") or {}
             x,y=pos.get("ra_deg",pos.get("ra")),pos.get("dec_deg",pos.get("dec"))
             if x is not None and y is not None and isinstance(result.get("response"),dict):
-                query=sl.adql(x,y,5,'"VII/294/catalog"',"*","RAJ2000","DEJ2000")
-                q=sl.tap(sl.VIZIER,query,"vizier_milliquas")
-                result["response"]["milliquas"]=[q]
+                from .milliquas import RELEASE,CUTOFF,staged
+                if self._milliquas is None and not self._milliquas_failed:
+                    try:
+                        self._milliquas=staged(Path(self.work)/"_catalogs")
+                    except Exception:
+                        self._milliquas_failed=True
+                attempts=[]
+                if self._milliquas is not None:
+                    attempts.append(self._milliquas.query(x,y,5))
+                if not attempts or attempts[0].get("truncated"):
+                    q=sl.catalogue_route(x,y,5,(sl.VIZIER,'"VII/294/catalog"',"*","RAJ2000","DEJ2000","Name","vizier_milliquas"),sl.requests)
+                    if sl.usable_catalog(q):
+                        q.update(release=RELEASE,coverage_through_utc=CUTOFF,
+                                 scope="historical catalogue membership only; not current AGN exclusion")
+                        if q["state"]=="no_match":q["state"]="snapshot_no_match_only"
+                    attempts.append(q)
+                result["response"]["milliquas"]=attempts
                 from .extra_sources import extra_catalogs
                 extras=extra_catalogs(x,y)
                 result["response"].update(extras)
                 # Additional sources are tracked explicitly; no-match is not assumed coverage.
-                for source,attempts in extras.items():
-                    if not any(a.get("state") in ("match","no_match") and not a.get("truncated") for a in attempts):
+                for source,extra_attempts in extras.items():
+                    if not any(a.get("state") in ("match","no_match") and not a.get("truncated") for a in extra_attempts):
                         result["state"]="incomplete"
                         result.setdefault("missing",[]).append(source)
-                if q.get("state") not in ("match","no_match") or q.get("truncated"):
+                # Historical absence alone does not prove current AGN absence.
+                if not any(sl.usable_catalog(a) or sl.milliquas_snapshot_negative(a) for a in attempts):
                     result["state"]="incomplete"
                     result.setdefault("missing",[]).append("milliquas")
         if task=="tns" and result.get("state")=="match" and result.get("response",{}).get("authority")=="official_api":

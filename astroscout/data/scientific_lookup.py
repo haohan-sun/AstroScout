@@ -23,6 +23,8 @@ from .tns_snapshot import snapshot_lookup
 
 TNS_WEB="https://www.wis-tns.org/search"
 GAIA="https://gea.esac.esa.int/tap-server/tap/sync"
+IRSA_GAIA="https://irsa.ipac.caltech.edu/TAP/sync"
+HEASARC_VSX="https://heasarc.gsfc.nasa.gov/xamin/vo/tap/sync"
 VIZIER="https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync"
 SIMBAD="https://simbad.cds.unistra.fr/simbad/sim-tap/sync"
 SIMBAD_MIRROR="https://simbad.cfa.harvard.edu/simbad/sim-tap/sync"
@@ -180,7 +182,7 @@ def tns_lookup(ra,dec,radius=10,*,mirror_state="unavailable",session=requests,ap
         return {"state":"snapshot_no_match_only","authority":"official_staged_csv","coverage_through_utc":staged["coverage_through_utc"],"attempts":attempts}
     return {"state":"mirror_match" if mirror_state=="match" else "mirror_no_match_only" if mirror_state=="mirror_no_match_only" else "unverified","authority":"mirror_only" if mirror_state in ("match","mirror_no_match_only") else "none","attempts":attempts}
 
-def tap(endpoint,query,provider,*,session=requests):
+def tap(endpoint,query,provider,*,session=requests,required=(),cone=None):
     try:
         r=get(endpoint,{"REQUEST":"doQuery","LANG":"ADQL","FORMAT":"votable","QUERY":query},session)
         v=parse(io.BytesIO(r.content))
@@ -192,6 +194,8 @@ def tap(endpoint,query,provider,*,session=requests):
         if "OK" not in states or any(s not in ("OK",) for s in states):
             raise ValueError("TAP unsuccessful or overflow")
         table=v.get_first_table().to_table(use_names_over_ids=True)
+        if not set(required)<=set(table.colnames):
+            raise ValueError("unexpected catalogue schema")
         rows=[]
         for row in table:
             item={}
@@ -202,12 +206,25 @@ def tap(endpoint,query,provider,*,session=requests):
                 elif hasattr(value,"item"):item[name]=value.item()
                 else:item[name]=value
                 if isinstance(item[name],float) and not math.isfinite(item[name]):item[name]=None
+            if cone:
+                ra,dec,radius,racol,deccol,idcol=cone
+                x,y=float(item[racol]),float(item[deccol])
+                validate(x,y,radius)
+                identity=item.get(idcol)
+                if not isinstance(identity,(str,int)) or isinstance(identity,bool) or not str(identity).strip():
+                    raise ValueError("missing exact catalogue identifier")
+                distance=float(SkyCoord(ra*u.deg,dec*u.deg).separation(SkyCoord(x*u.deg,y*u.deg)).arcsec)
+                if distance>radius+.01:
+                    raise ValueError("catalogue response outside query cone")
+                item["separation_arcsec"]=distance
             rows.append(item)
         return stamp(provider,"match" if rows else "no_match",results=rows,
                      source_url=endpoint,query=query,sha256=hashlib.sha256(r.content).hexdigest(),
                      truncated=len(rows)>=50)
     except Exception as e:
-        return stamp(provider,"unavailable",error=error(e),source_url=endpoint)
+        code=error(e)
+        state="rate_limited" if code=="rate_limited" else "permission_required" if code in ("http_401","http_403") else "unavailable"
+        return stamp(provider,state,error=code,source_url=endpoint)
 
 def adql(ra,dec,radius,table,columns,racol,deccol):
     validate(ra,dec,radius)
@@ -249,18 +266,49 @@ def panstarrs(ra,dec,radius,*,session=requests):
     except Exception as e:
         return stamp("panstarrs_dr2","unavailable",error=error(e))
 
-def catalogs(ra,dec,radius=5,*,session=requests):
+def usable_catalog(attempt):
+    return attempt.get("state") in ("match","no_match") and not attempt.get("truncated")
+
+def milliquas_snapshot_negative(a):
+    return (a.get("state")=="snapshot_no_match_only" and a.get("release")=="Milliquas v8 (2023)"
+            and a.get("coverage_through_utc")=="2023-06-30" and not a.get("truncated")
+            and a.get("results")==[] and isinstance(a.get("sha256"),str)
+            and re.fullmatch(r"[0-9a-f]{64}",a["sha256"]) is not None)
+
+def catalogue_route(ra,dec,radius,route,session):
+    endpoint,table,columns,racol,deccol,idcol,provider=route
+    required=tuple(columns.split(",")) if columns!="*" else (racol,deccol,idcol)
+    a=tap(endpoint,adql(ra,dec,radius,table,columns,racol,deccol),provider,
+               session=session,required=required,cone=(ra,dec,radius,racol,deccol,idcol))
+    return dict(a,query_schema="catalogue-cone-v1",query_ra_deg=ra,query_dec_deg=dec,radius_arcsec=radius)
+
+def chain(ra,dec,radius,routes,session):
+    attempts=[]
+    for route in routes:
+        result=catalogue_route(ra,dec,radius,route,session)
+        attempts.append(result)
+        if usable_catalog(result):break
+    return attempts
+
+def catalogs(ra,dec,radius=5,*,session=requests,extended=False):
+    # Extended remote destinations are opt-in at the public-survey caller.
+    # The private XMO path deliberately uses the original destination set.
     validate(ra,dec,radius)
-    g=tap(GAIA,adql(ra,dec,radius,"gaiadr3.gaia_source","source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag","ra","dec"),"gaia_dr3",session=session)
-    out={"gaia":[g]}
-    if g["state"]=="unavailable":
-        out["gaia"].append(tap(VIZIER,adql(ra,dec,radius,'"I/355/gaiadr3"',"*","RA_ICRS","DE_ICRS"),"vizier_gaia_dr3",session=session))
+    fields="source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag"
+    gaia=[(GAIA,"gaiadr3.gaia_source",fields,"ra","dec","source_id","gaia_dr3")]
+    if extended:
+        gaia.append((IRSA_GAIA,"gaia_dr3_source",fields,"ra","dec","source_id","irsa_gaia_dr3"))
+    gaia.append((VIZIER,'"I/355/gaiadr3"',"*","RA_ICRS","DE_ICRS","Source","vizier_gaia_dr3"))
+    out={"gaia":chain(ra,dec,radius,gaia,session)}
     q=adql(ra,dec,radius,"basic","main_id,ra,dec,otype","ra","dec")
     s=tap(SIMBAD,q,"simbad",session=session)
     out["simbad"]=[s]
-    if s["state"]=="unavailable":
+    if not usable_catalog(s):
         out["simbad"].append(tap(SIMBAD_MIRROR,q,"simbad_mirror",session=session))
-    out["vsx"]=[tap(VIZIER,adql(ra,dec,radius,'"B/vsx/vsx"',"*","RAJ2000","DEJ2000"),"vizier_vsx",session=session)]
+    vsx=[(VIZIER,'"B/vsx/vsx"',"*","RAJ2000","DEJ2000","Name","vizier_vsx")]
+    if extended:
+        vsx.append((HEASARC_VSX,"aavsovsx","name,ra,dec,period","ra","dec","name","heasarc_vsx"))
+    out["vsx"]=chain(ra,dec,radius,vsx,session)
     out["ned"]=[tap(NED,adql(ra,dec,radius,"objdir","ra,dec","ra","dec"),"ned_objdir",session=session)]
     out["panstarrs"]=[panstarrs(ra,dec,radius,session=session)]
     return out

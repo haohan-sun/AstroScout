@@ -143,7 +143,7 @@ class Live:
         if task=="sync":
             now=datetime.now(UTC)
             item=se.inspect(survey,oid,Time(now-timedelta(days=7)).mjd)
-            if not item.get("rows"):
+            if item.get("state")=="observation_conflict" or not item.get("rows"):
                 return {"state":"unavailable","response":item}
             if survey=="ztf":
                 item["rows"]=[dict(r,oid=r.get("oid",oid)) for r in item["rows"]]
@@ -180,7 +180,7 @@ class Live:
             return {"state":result["state"],"response":result,
                     "defer_retry":any(x.get("state")=="rate_limited" for x in result.get("attempts",[]))}
         if task=="catalogs":
-            result=sl.catalogs(ra,dec)
+            result=sl.catalogs(ra,dec,extended=survey in ("rubin","ztf"))
             missing=[k for k in CATALOGS if not any(complete(x) and not x.get("truncated") for x in result.get(k,[]))]
             return {"state":"incomplete" if missing else "complete","response":result,"missing":missing}
         rows=snap["rows"]

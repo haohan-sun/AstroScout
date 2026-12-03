@@ -1,0 +1,32 @@
+{
+  "scope": "published public controls, no private targets",
+  "catalogues": {
+    "gaia": {
+      "state": "match",
+      "rows": 15,
+      "provider": "irsa_gaia_dr3",
+      "response_sha256": "c92998927d7a815a3d10427b4c4a8a693f75924dc04f5678ddc580aadca395df"
+    },
+    "vsx": {
+      "state": "match",
+      "rows": 1,
+      "provider": "heasarc_vsx",
+      "response_sha256": "febaa0f2b148a3f41cf0f8deca482fcc30ae0b083601a13b9fa151085bb9da86"
+    }
+  },
+  "alerce_packet": {
+    "provider": "alerce_original_alert",
+    "bytes": 64971,
+    "packet_identity_verified": true,
+    "triplet_complete": true,
+    "prior_limits": 0,
+    "astrometry_verified": false,
+    "mask_verified": false,
+    "packet_sha256": "43b35ad46ebf41e3e85f391d916af4545230ced36e93b5cd17aceef61c1da1b9"
+  },
+  "milliquas": {
+    "development_download_http": 406,
+    "full_index_acceptance": "pending in Dot environment",
+    "local_synthetic_geometry_integrity_tests": "passed"
+  }
+}

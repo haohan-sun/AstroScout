@@ -412,7 +412,7 @@ def qualify(store,adapter,limit=20):
                 raise
             store.inbox_result(x,"retry",{"error":type(e).__name__})
 
-def xmo_review(row,folder,prior,image_archive=None,egress=None):
+def xmo_review(row,folder,prior,image_archive=None,egress=None,milliquas=None):
     """Audit XMO archives and requery TNS/catalogs, but no invented image coverage."""
     from .data import scientific_lookup as sl
     target=review.read(folder/"target.json")
@@ -429,6 +429,11 @@ def xmo_review(row,folder,prior,image_archive=None,egress=None):
                 results[name]={"state":result.get("state","queried"),"response":result}
             except Exception as e:
                 results[name]={"state":"unavailable","error":type(e).__name__}
+    if milliquas is not None and ra is not None and dec is not None:
+        try:
+            results["milliquas_local"]=review.json_native(milliquas.query(float(ra),float(dec)))
+        except Exception as e:
+            results["milliquas_local"]={"state":"unavailable","error":type(e).__name__}
     if image_archive is not None and ra is not None and dec is not None:
         try:
             results["image_coverage"]=review.json_native(image_archive.review(row["AS_alias"],float(ra),float(dec)))
@@ -467,6 +472,13 @@ def tick(store,archive,*,live=False,discover=False,limit=10,rounds=2,advisor=Fal
     if xmo_root and any(e["survey"].startswith("XMO") for e in entries):
         from .xmo_followup import LocalXMO
         image_archive=LocalXMO(xmo_root,store.root/"xmo")
+    local_milliquas=None
+    if any(e["survey"].startswith("XMO") for e in entries):
+        try:
+            from .milliquas import staged
+            local_milliquas=staged(store.root/"fits"/"_catalogs")
+        except Exception:
+            pass
     for entry in entries:
         if time.monotonic()>=deadline:
             break
@@ -483,7 +495,7 @@ def tick(store,archive,*,live=False,discover=False,limit=10,rounds=2,advisor=Fal
                     advisor=review.api_advisor if advisor else None,prior=prior,checkpoint=checkpoint,
                     repair_stats=store.repair_stats(alias))
             else:
-                result=xmo_review(row,archive/row["folder"],prior,image_archive,xmo_egress)
+                result=xmo_review(row,archive/row["folder"],prior,image_archive,xmo_egress,local_milliquas)
             if report_config and result.get("decision",{}).get("report_allowed") and not result.get("pending"):
                 from .report_builder import build_report
                 try:

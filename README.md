@@ -441,3 +441,9 @@ For academic work using AstroScout, please cite the repository and the specific 
 ## Prospective scientific evaluation
 
 Optional shadow studies freeze first-review evidence and paired assessment decisions before independent adjudication. Sharp finite-cohort bounds retain unlabeled cases, and disagreement-first audit allocation reduces uncertainty in paired error differences without assuming random follow-up. See [protocol and reproducible controlled simulation](docs/prospective_evaluation.md). This does not change report eligibility or establish real-sky accuracy.
+
+## Resilient public evidence acquisition
+
+Original ZTF AVRO retrieval includes a bounded ALeRCE fallback after IRSA. Gaia and VSX add typed IRSA/HEASARC routes; Milliquas v8 supports a pinned local spherical index. Duplicate observation conflicts are quarantined before deduplication. See [deployment and source acceptance](deploy/README.md) and [evidence-revision experiments](docs/evidence_revision.md). Private XMO external egress permissions are unchanged.
+
+Latest development regression for the Dot fallback release: 231 tests and 11 subtests passed locally. This does not replace independent Dot cloud acceptance.

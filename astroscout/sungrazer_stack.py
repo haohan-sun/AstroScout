@@ -62,12 +62,12 @@ def shift_and_stack(cube, times, config=StackConfig()):
     """
     cube=np.asarray(cube)
     times=np.asarray(times,dtype=float)
-    if cube.ndim!=3 or len(times)!=len(cube) or len(times)<5 or len(times)>24:
-        raise ValueError("expected a compatible cube with 5–24 frames")
+    if cube.ndim!=3 or len(times)!=len(cube) or len(times)<4 or len(times)>24:
+        raise ValueError("expected a compatible cube with 4–24 frames")
     if not np.isfinite(times).all() or (np.diff(times)<=0).any():
         raise ValueError("times must be finite and strictly increasing")
     if (not all(math.isfinite(x) and x>0 for x in (config.max_speed,config.velocity_step,config.threshold))
-            or not 5<=config.min_frames<=len(times)
+            or not 4<=config.min_frames<=len(times)
             or not 1<=config.max_hypotheses<=64 or not 1<=config.max_templates<=1024
             or not 1<=config.max_pixel_evaluations<=2_000_000_000):
         raise ValueError("invalid stack configuration")

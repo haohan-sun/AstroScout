@@ -32,6 +32,8 @@ astroscout-sungrazer = "astroscout.sungrazer:main"
 astroscout-lookup = "astroscout.data.scientific_lookup:main"
 astroscout-coronagraph-batch = "astroscout.offline_batch:main"
 astroscout-storage = "astroscout.runtime_maintenance:main"
+astroscout-integrated = "astroscout.integrated_runtime:main"
+astroscout-agent = "astroscout.agent_api:main"
 [tool.setuptools.packages.find]
 include = ["astroscout*"]
 [tool.pytest.ini_options]

@@ -35,10 +35,22 @@ def frame_header(path):
     if not h.get("DATE-OBS"):
         raise ValueError("no observation time")
     date=Time(h["DATE-OBS"],scale="utc")
-    time_conflict=False
-    if h.get("MJD-OBS") is not None:
-        time_conflict=abs(float(date.mjd)-float(h["MJD-OBS"]))*86400>2
+    time_conflict=False;corroborating=[];sentinels=[];conflicts=[]
+    # HMT sets MJD-OBS=0 in actual science headers while JD and JD-OBS
+    # retain the exposure epoch. Only treat zero as missing when a valid
+    # independent absolute JD field corroborates DATE-OBS.
+    for k,expected in (("JD",float(date.jd)),("JD-OBS",float(date.jd)),("MJD-OBS",float(date.mjd))):
+        if h.get(k) is None:continue
+        try:value=float(h[k])
+        except (ValueError,TypeError):conflicts.append(k);continue
+        if k=="MJD-OBS" and value==0:sentinels.append(k);continue
+        if not math.isfinite(value) or abs(expected-value)*86400>2:conflicts.append(k)
+        else:corroborating.append(k)
+    if sentinels and not corroborating:conflicts.extend(sentinels)
+    if str(h.get("TIMESYS","UTC")).strip().upper() not in ("UTC","UT"):conflicts.append("TIMESYS")
+    time_conflict=bool(conflicts)
     return {"path":str(path),"utc":date.isot,"mjd":float(date.mjd),"time_conflict":time_conflict,
+        "time_evidence":{"corroborating":corroborating,"missing_sentinels":sentinels,"conflicts":conflicts},
         "object":str(h.get("OBJECT","")).strip().casefold(),"filter":str(h.get("FILTER") or "").strip().casefold(),
         "instrument":str(h.get("INSTRUME") or "").strip(),"telescope":str(h.get("TELESCOP") or "").strip(),
         "kind":str(h.get("IMAGETYP") or "").strip().lower(),"size":[int(h["NAXIS2"]),int(h["NAXIS1"])],

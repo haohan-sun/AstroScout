@@ -180,7 +180,8 @@ class Live:
             return {"state":result["state"],"response":result,
                     "defer_retry":any(x.get("state")=="rate_limited" for x in result.get("attempts",[]))}
         if task=="catalogs":
-            result=sl.catalogs(ra,dec,extended=survey in ("rubin","ztf"))
+            controller=getattr(self,"route_controller",None) if survey in ("rubin","ztf") else None
+            result=sl.catalogs(ra,dec,extended=survey in ("rubin","ztf"),**({"controller":controller} if controller else {}))
             missing=[k for k in CATALOGS if not any(complete(x) and not x.get("truncated") for x in result.get(k,[]))]
             return {"state":"incomplete" if missing else "complete","response":result,"missing":missing}
         rows=snap["rows"]

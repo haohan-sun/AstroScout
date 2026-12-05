@@ -32,15 +32,23 @@ def get(url,cap):
             if len(raw)>cap:raise ValueError("response size cap")
         return bytes(raw)
 def download(camera,date,root,limit=12):
-    if not 5<=limit<=MAX_FRAMES:raise ValueError("invalid frame limit")
+    if not (4 if camera=="c3" else 5)<=limit<=MAX_FRAMES:raise ValueError("invalid frame limit")
     base=url_for(camera,date);root=Path(root);root.mkdir(parents=True,exist_ok=True)
-    listing=get(base,2*1024*1024).decode("utf-8")
+    try:listing=get(base,2*1024*1024).decode("utf-8")
+    except (ValueError,requests.RequestException,UnicodeError):
+        if camera not in ("c2","c3"):raise
+        listing=""
     pattern=r'(?i)href=["\']([A-Za-z0-9_.-]+\.(?:fts|fits))["\']'
     names=set(re.findall(pattern,listing))
     if camera in ("ccor1","ccor2"):
         day=datetime.strptime(date,"%Y-%m-%d").strftime("%Y%m%d")
         name_pattern=rf"{camera.upper()}_[A-Za-z0-9]+_{day}T[0-9]{{6}}_[A-Za-z0-9_]+\.fits"
         names={name for name in names if re.fullmatch(name_pattern,name)}
+    if not names and camera in ("c2","c3"):
+        day=datetime.strptime(date,"%Y-%m-%d").strftime("%y%m%d")
+        base=f"https://lasco-www.nrl.navy.mil/lz/level_05/{day}/{camera}/"
+        header=get(base+"img_hdr.txt",2*1024*1024).decode("utf-8",errors="replace")
+        names=set(re.findall(r"(?i)\b[A-Za-z0-9_-]+\.(?:fts|fits)\b",header))
     names=sorted(names)[-limit:]
     if not names:raise ValueError("no FITS names")
     records=[]
@@ -218,7 +226,7 @@ def peaks(cube,threshold=5.,cap=100):
     return result
 
 def tracks(points,times,min_hits=5,tolerance=2.5,min_speed=.7,max_speed=100.,*,max_missed=0):
-    """Link at least five observed peaks; optionally bridge one interior miss."""
+    """Link the requested number of observed peaks; optionally bridge one interior miss."""
     if max_missed not in (0,1):raise ValueError("max_missed must be 0 or 1")
     if len(points)!=len(times) or len(times)<min_hits or np.any(np.diff(times)<=0):return []
     trees=[cKDTree(p[:,:2]) if len(p) else None for p in points]
@@ -367,7 +375,7 @@ def c2_edge_search(frames, *, peak_cap=3000, pair_cap=150000):
         receipt["gap_proposals"]=len(extra)
     return dict(receipt,state="screened",tracks=candidates)
 
-def native_field_search(frames, *, pair_cap=150000, peak_cap=3000):
+def native_field_search(frames, *, pair_cap=150000, peak_cap=3000, min_hits=5):
     """Contiguous reference-detector footprint outside conservative inner mask.
 
     No outer radial limit. Finite-pixel support and known masks are enforced
@@ -406,7 +414,7 @@ def native_field_search(frames, *, pair_cap=150000, peak_cap=3000):
     receipt["seed_pairs"]=pairs
     if pairs>pair_cap:
         return dict(receipt,state="budget_exceeded",reason="seed_pair_cap",tracks=[]),cube
-    found=tracks(pts,t,tolerance=3.,max_speed=120./step,min_speed=.7/step)
+    found=tracks(pts,t,tolerance=3.,max_speed=120./step,min_speed=.7/step,min_hits=min_hits)
     candidates=format_tracks(found,pts,frames,ref,step)
     for h in candidates:
         h["search_pass"]="native_field"
@@ -434,21 +442,22 @@ def search(paths,camera,*,stack_config=None,beam_search=False):
             # All representations of an ambiguous exposure are excluded, even
             # if one looks better. Preserve the conflict and do not count it twice.
             frames=[f for f in frames if times[f.t]==1 and hashes[f.digest]==1]
-        if len(frames)<5:
+        min_hits=4 if camera=="c3" else 5
+        if len(frames)<min_hits:
             reject.append({"group":str(key),"reason":"insufficient compatible frames","frames":len(frames)});continue
         cube,ref,step=register(frames);pts=peaks(cube)
         t=np.array([(f.t-ref.t)/3600 for f in frames])
-        found=tracks(pts,t,max_speed=100/step,min_speed=.7/step)
+        found=tracks(pts,t,max_speed=100/step,min_speed=.7/step,min_hits=min_hits)
         candidates=format_tracks(found,pts,frames,ref,step)
         for candidate in candidates:candidate["search_pass"]="core"
-        group={"group":str(key),"frames":[{"name":f.name,"sha256":f.digest,"utc":datetime.fromtimestamp(f.t,timezone.utc).isoformat()} for f in frames],"analysis_step":step,"compatible_input_only":True,"peak_counts":[len(x) for x in pts],"tracks":candidates}
+        group={"group":str(key),"frames":[{"name":f.name,"sha256":f.digest,"utc":datetime.fromtimestamp(f.t,timezone.utc).isoformat()} for f in frames],"analysis_step":step,"compatible_input_only":True,"required_measured_hits":min_hits,"peak_counts":[len(x) for x in pts],"tracks":candidates}
         if camera=="c2":
             edge=c2_edge_search(frames)
             group["edge_search"]={k:v for k,v in edge.items() if k!="tracks"}
             # Retain proposals from both passes: overlap is possible, and
             # proposal counts must not be interpreted as unique objects.
             group["tracks"].extend(edge["tracks"])
-        field,wide=native_field_search(frames)
+        field,wide=native_field_search(frames,min_hits=min_hits)
         group["native_field_search"]={k:v for k,v in field.items() if k!="tracks"}
         group["tracks"].extend(field["tracks"])
         if beam_search:
@@ -462,7 +471,7 @@ def search(paths,camera,*,stack_config=None,beam_search=False):
             if max(counts)>3000:
                 result={"state":"budget_exceeded","reason":"peak_cap","tracks":[]}
             else:
-                result=beam_tracks(bpts,t,max_speed=120./step,max_acceleration=40./step,ranked_budget=True)
+                result=beam_tracks(bpts,t,max_speed=120./step,max_acceleration=40./step,ranked_budget=True,min_hits=min_hits)
             extra=format_tracks(result.pop("tracks"),bpts,frames,ref,step)
             for h in extra:h["search_pass"]="multi_hypothesis"
             group["beam_search"]=dict(result,peak_counts=counts,proposal_count=len(extra))
@@ -475,7 +484,9 @@ def search(paths,camera,*,stack_config=None,beam_search=False):
             from .sungrazer_stack import StackBudgetError, shift_and_stack
             try:
                 stack_cube=wide
-                group["stack"]=shift_and_stack(stack_cube,t,stack_config)
+                from dataclasses import replace
+                config=replace(stack_config,min_frames=min_hits) if camera=="c3" else stack_config
+                group["stack"]=shift_and_stack(stack_cube,t,config)
                 group["stack"]["field_scope"]="reference_detector_no_outer_radius"
                 for h in group["stack"]["hypotheses"]:
                     h["observations"]=stack_observations(h,frames,ref,step,group["stack"]["reference_hours"],t)

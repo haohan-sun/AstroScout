@@ -289,3 +289,7 @@ If AstroScout is useful in your research, cite the software version and the exac
 Released under [Apache License 2.0](LICENSE). Third-party data, survey terms and model weights retain their respective licenses. AstroScout is an independent research project, not an official Rubin, ZTF, SOHO, NOAA or TNS service.
 
 [Report a bug](https://github.com/haohan-sun/AstroScout/issues) · [Security](SECURITY.md) · [Releases](https://github.com/haohan-sun/AstroScout/releases)
+
+## External agents
+
+AstroScout exposes a provider-neutral public research tool API for Codex and other agents. See [AGENTS.md](AGENTS.md), [the API contract](docs/agent_api.md) and the task skills in [.agents/skills](.agents/skills). No external model or production service is enabled by default.

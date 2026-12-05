@@ -31,6 +31,10 @@ class Portfolio:
         s,seen,a,fixed=state
         if not s:return fixed,None
         return self.model._solve(s,seen,a,b)
+    def action_values(self,state,b):
+        if not state[0]:return {}
+        return {t:-self.model.price*self.model.costs[t]+sum(p*self.value(nxt,b-self.model.costs[t])[0] for p,nxt in self.outcomes(state,t))
+                for t in TASKS if state[2]&BITS[t] and self.model.costs[t]<=b}
     def outcomes(self,state,t):
         s,seen,a,_=state;bit=BITS[t]
         if not s or not a&bit:raise ValueError("unavailable action")

@@ -15,7 +15,7 @@ def run(root,output,*,limit=12,beam=False,stack=False):
     root=Path(root).resolve();output=Path(output).resolve()
     if not root.is_dir() or output.is_relative_to(root) or root.is_relative_to(output):
         raise ValueError("separate input and output directories required")
-    if not 5<=limit<=sungrazer.MAX_FRAMES:raise ValueError("frame limit")
+    if not 4<=limit<=sungrazer.MAX_FRAMES:raise ValueError("frame limit")
     output.mkdir(parents=True,exist_ok=True)
     result={}
     for camera in sungrazer.INSTRUMENTS:
@@ -24,7 +24,7 @@ def run(root,output,*,limit=12,beam=False,stack=False):
         if folder.is_symlink():raise ValueError("symlink input directory")
         files=sorted(p for p in folder.iterdir() if p.suffix.lower() in (".fits",".fts"))
         files=files[-limit:]
-        if len(files)<5:
+        if len(files)<(4 if camera=="c3" else 5):
             result[camera]={"state":"insufficient_frames","frames":len(files)};continue
         if any(p.is_symlink() or not p.is_file() or p.stat().st_size>sungrazer.MAX_BYTES for p in files):
             raise ValueError("unsafe FITS input")

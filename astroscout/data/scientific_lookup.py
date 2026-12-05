@@ -282,15 +282,15 @@ def catalogue_route(ra,dec,radius,route,session):
                session=session,required=required,cone=(ra,dec,radius,racol,deccol,idcol))
     return dict(a,query_schema="catalogue-cone-v1",query_ra_deg=ra,query_dec_deg=dec,radius_arcsec=radius)
 
-def chain(ra,dec,radius,routes,session):
+def chain(ra,dec,radius,routes,session,controller=None):
     attempts=[]
     for route in routes:
-        result=catalogue_route(ra,dec,radius,route,session)
+        result=controller.call(route[-1],lambda:catalogue_route(ra,dec,radius,route,session)) if controller else catalogue_route(ra,dec,radius,route,session)
         attempts.append(result)
         if usable_catalog(result):break
     return attempts
 
-def catalogs(ra,dec,radius=5,*,session=requests,extended=False):
+def catalogs(ra,dec,radius=5,*,session=requests,extended=False,controller=None):
     # Extended remote destinations are opt-in at the public-survey caller.
     # The private XMO path deliberately uses the original destination set.
     validate(ra,dec,radius)
@@ -299,12 +299,17 @@ def catalogs(ra,dec,radius=5,*,session=requests,extended=False):
     if extended:
         gaia.append((IRSA_GAIA,"gaia_dr3_source",fields,"ra","dec","source_id","irsa_gaia_dr3"))
     gaia.append((VIZIER,'"I/355/gaiadr3"',"*","RA_ICRS","DE_ICRS","Source","vizier_gaia_dr3"))
-    out={"gaia":chain(ra,dec,radius,gaia,session)}
+    if controller:gaia=controller.order("Gaia",gaia,lambda r:r[-1])
+    out={"gaia":chain(ra,dec,radius,gaia,session,controller)}
     q=adql(ra,dec,radius,"basic","main_id,ra,dec,otype","ra","dec")
-    s=tap(SIMBAD,q,"simbad",session=session)
-    out["simbad"]=[s]
-    if not usable_catalog(s):
-        out["simbad"].append(tap(SIMBAD_MIRROR,q,"simbad_mirror",session=session))
+    routes=[(SIMBAD,"simbad"),(SIMBAD_MIRROR,"simbad_mirror")]
+    if controller:routes=controller.order("SIMBAD",routes,lambda r:r[-1])
+    out["simbad"]=[]
+    for endpoint,name in routes:
+        f=lambda:tap(endpoint,q,name,session=session)
+        result=controller.call(name,f) if controller else f()
+        out["simbad"].append(result)
+        if usable_catalog(result):break
     vsx=[(VIZIER,'"B/vsx/vsx"',"*","RAJ2000","DEJ2000","Name","vizier_vsx")]
     if extended:
         vsx.append((HEASARC_VSX,"aavsovsx","name,ra,dec,period","ra","dec","name","heasarc_vsx"))

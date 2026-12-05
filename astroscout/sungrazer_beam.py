@@ -6,9 +6,9 @@ from scipy.spatial import cKDTree
 def beam_tracks(points,times,*,max_speed=120.,max_acceleration=40.,tolerance=3.,
                 min_hits=5,max_missed=2,beam_width=4,branch_width=3,seed_cap=1200,candidate_cap=128,ranked_budget=False):
     times=np.asarray(times,float)
-    if not 5<=len(times)<=24 or len(points)!=len(times) or not np.isfinite(times).all() or np.any(np.diff(times)<=0):
+    if not 4<=len(times)<=24 or len(points)!=len(times) or not np.isfinite(times).all() or np.any(np.diff(times)<=0):
         raise ValueError("invalid sequence")
-    if not all(math.isfinite(x) and x>0 for x in (max_speed,max_acceleration,tolerance)) or not 1<=beam_width<=8 or not 1<=branch_width<=4 or not 0<=max_missed<=2 or not 5<=min_hits<=len(times) or not 1<=seed_cap<=20000 or not 1<=candidate_cap<=512:
+    if not all(math.isfinite(x) and x>0 for x in (max_speed,max_acceleration,tolerance)) or not 1<=beam_width<=8 or not 1<=branch_width<=4 or not 0<=max_missed<=2 or not 4<=min_hits<=len(times) or not 1<=seed_cap<=20000 or not 1<=candidate_cap<=512:
         raise ValueError("invalid search parameters")
     pts=[np.asarray(x,float).reshape(-1,3) for x in points]
     if any(not np.isfinite(x).all() or len(x)>3000 for x in pts):raise ValueError("invalid points")

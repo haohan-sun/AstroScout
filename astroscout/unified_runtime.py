@@ -37,6 +37,22 @@ CREATE TABLE IF NOT EXISTS unified_requests(
   created REAL NOT NULL, ended REAL, result TEXT, digest TEXT, health INTEGER,
   UNIQUE(cycle,alias,task));
 CREATE INDEX IF NOT EXISTS unified_request_cycle ON unified_requests(cycle,state);
+CREATE TABLE IF NOT EXISTS unified_aea_observations(
+ request_id INTEGER PRIMARY KEY REFERENCES unified_requests(id),alias TEXT NOT NULL,survey TEXT NOT NULL,
+ version TEXT NOT NULL,task TEXT NOT NULL,context TEXT NOT NULL,outcome TEXT NOT NULL,observed_at REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS unified_aea_cycles(
+ cycle INTEGER PRIMARY KEY REFERENCES unified_cycles(cycle),model_digest TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS unified_aea_decisions(
+ request_id INTEGER PRIMARY KEY REFERENCES unified_requests(id),payload TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS unified_repair_trials(
+ alias TEXT NOT NULL,version TEXT NOT NULL,task TEXT NOT NULL,code TEXT NOT NULL,success INTEGER NOT NULL,cycle INTEGER NOT NULL,
+ PRIMARY KEY(alias,version,task,code));
+CREATE TABLE IF NOT EXISTS unified_partial_claims(
+ alias TEXT NOT NULL,version TEXT NOT NULL,claim TEXT NOT NULL,verified INTEGER NOT NULL CHECK(verified IN (0,1)),
+ checked REAL NOT NULL,digest TEXT NOT NULL,PRIMARY KEY(alias,version,claim));
+CREATE TABLE IF NOT EXISTS unified_partial_claim_errors(
+ alias TEXT NOT NULL,version TEXT NOT NULL,checked REAL NOT NULL,error TEXT NOT NULL,
+ PRIMARY KEY(alias,version,checked));
 """
 def dump(v):return json.dumps(v,sort_keys=True,separators=(",",":"),allow_nan=False)
 def load(v,default):return json.loads(v) if v is not None else default
@@ -54,14 +70,16 @@ class UnifiedRuntime:
             self.db.commit()
         except BaseException:
             self.db.rollback();raise
-    def open(self,cycle,budget,limit,at,*,policy_name="rolling"):
+    def open(self,cycle,budget,limit,at,*,policy_name="rolling",enrollment_policy="oldest"):
         if type(cycle) is not int or cycle<0 or type(budget) is not int or not 3<=budget<=64 or type(limit) is not int or not 1<=limit<=12:
             raise ValueError("invalid cycle bounds")
-        if policy_name not in ("rolling","oldest"):raise ValueError("invalid policy")
+        if policy_name not in ("rolling","oldest","calibration") or enrollment_policy not in ("oldest","apes","calibration"):raise ValueError("invalid policy")
         # Reserve space for one synchronization and a cheapest science task
         # per enrolled target; a smaller budget creates a smaller pool.
         count=min(limit,budget//3)
-        cfg=dump({"limit":limit,"policy":policy_name,"schema":1,"costs":COST})
+        if policy_name=="calibration":
+            if budget<sum(COST.values()) or limit!=1 or enrollment_policy!="calibration":raise ValueError("full-trace calibration requires one target and full task budget")
+        cfg=dump({"limit":limit,"policy":policy_name,"schema":1,"costs":COST,**({"enrollment":enrollment_policy} if enrollment_policy!="oldest" else {})})
         with self.tx():
             last=self.db.execute("SELECT max(cycle) FROM unified_cycles").fetchone()[0]
             if last is not None and cycle<last:raise ValueError("past cycle")
@@ -73,10 +91,35 @@ class UnifiedRuntime:
             # Shadow scheduling is independent of ordinary target grades.
             self.db.execute("""INSERT OR IGNORE INTO unified_targets(alias,oid,survey)
                 SELECT alias,oid,lower(survey) FROM targets WHERE lower(survey) IN ('rubin','ztf')""")
-            self.db.execute("""INSERT INTO unified_members
+            if enrollment_policy=="oldest":
+                self.db.execute("""INSERT INTO unified_members
                 SELECT ?,u.alias FROM unified_targets u JOIN targets t ON t.alias=u.alias
                 WHERE u.oid=t.oid AND u.survey=lower(t.survey)
                 ORDER BY u.last_service,u.last_science,u.alias LIMIT ?""",(cycle,count))
+            elif enrollment_policy=="calibration":
+                self.db.execute("""INSERT INTO unified_members SELECT ?,u.alias FROM unified_targets u
+                    WHERE NOT EXISTS (SELECT 1 FROM scientific_cohorts c WHERE c.alias=u.alias)
+                    ORDER BY u.last_service,u.alias LIMIT 1""",(cycle,))
+            else:
+                from .apes import Target,select
+                entries=self.db.execute("""SELECT u.*,t.row_json FROM unified_targets u JOIN targets t ON t.alias=u.alias
+                     WHERE u.oid=t.oid AND u.survey=lower(t.survey)""").fetchall()
+                pool=[]
+                for u in entries:
+                    claim=load(u["claim"],{});results=load(u["results"],{})
+                    last=u["last_service"]/3600 if u["last_service"] else None
+                    # Pending observed evidence requests, not hypothetical future arrivals.
+                    pending=[] if claim.get("terminal") else [at/3600 for k in TASKS if not review.complete(results.get(k,{})) or k in claim.get("blocked",[])]
+                    first=(last if last is not None else at/3600)
+                    if self.db.execute("SELECT 1 FROM sqlite_master WHERE name='integration_candidates'").fetchone():
+                        discovered=self.db.execute("SELECT first_seen FROM integration_candidates WHERE key=?",(u["survey"]+":"+u["oid"],)).fetchone()
+                        if discovered:first=discovered[0]/3600
+                    pool.append(Target(oid=u["alias"],first=first,last_attempt=last,last_success=last if u["version"] else None,
+                                       attempted_version=0 if u["version"] else -1,version=0,pending=pending))
+                # APES selects pending work; overdue targets retain a slot
+                # so repeated provider failure cannot monopolize enrollment.
+                selected=select(pool,at/3600,count,policy="guard_proactive48")
+                self.db.executemany("INSERT INTO unified_members VALUES(?,?)",[(cycle,u.oid) for u in selected])
     def recover(self,at):
         # Caller holds the runtime writer lock. In-flight requests are charged
         # and NOT reissued in their original cycle after an ambiguous crash.
@@ -125,6 +168,11 @@ class UnifiedRuntime:
                 return False
             row=load(u["row_json"],{});snap=load(u["snapshot"],{});results=load(u["results"],{})
             v=u["version"];sync=u["sync_cycle"];task=req["task"]
+            before=None
+            before_claim=load(u["claim"],{})
+            if task!="sync" and v:
+                from .evidence_graph import audit
+                before,_=audit(row,snap,results,v,utc(at))
             if task=="sync":
                 sync=None
                 if reply["state"]=="complete":
@@ -143,6 +191,31 @@ class UnifiedRuntime:
             if sync==req["cycle"] and v:
                 claim=evidence_state(row,snap,results,v,utc(at))
                 claim=dict(claim,report_allowed=False)
+                if task in TASKS and v==req["version"]:
+                    from .live_aea import OUTCOMES,context
+                    token=claim["tokens"].get(task)
+                    if token in OUTCOMES[task] and status!="privacy_blocked":
+                        prior=dict(context(before_claim.get("tokens",{})));prior.pop(task,None)
+                        self.db.execute("INSERT OR IGNORE INTO unified_aea_observations VALUES(?,?,?,?,?,?,?,?)",
+                            (rid,u["alias"],u["survey"],v,task,dump(prior),token,at))
+                from .casa_cold_start import record_partial
+                # Learning metadata must not roll back actual scientific
+                # evidence if a new provider response has an unusual schema.
+                self.db.execute("SAVEPOINT partial_claim_learning")
+                try:
+                    record_partial(self.db,row,snap,results,v,at)
+                except Exception as exc:
+                    self.db.execute("ROLLBACK TO partial_claim_learning")
+                    self.db.execute("INSERT OR IGNORE INTO unified_partial_claim_errors VALUES(?,?,?,?)",
+                                    (u["alias"],v,at,type(exc).__name__))
+                finally:self.db.execute("RELEASE partial_claim_learning")
+                if before is not None:
+                    from .evidence_graph import audit
+                    from .repair_memory import observations
+                    after,_=audit(row,snap,results,v,utc(at))
+                    for trial in observations(before,after):
+                        self.db.execute("""INSERT OR IGNORE INTO unified_repair_trials VALUES(?,?,?,?,?,?)""",
+                                        (u["alias"],v,trial["task"],trial["code"],trial["success"],req["cycle"]))
             self.db.execute("""UPDATE unified_targets SET snapshot=?,results=?,version=?,sync_cycle=?,claim=? WHERE alias=?""",
               (dump(snap),dump(results),v,sync,dump(claim) if claim is not None else None,req["alias"]))
             self.db.execute("UPDATE unified_requests SET state='complete',ended=?,result=?,digest=?,health=? WHERE id=?",
@@ -174,19 +247,40 @@ class UnifiedRuntime:
                 item=json.loads(raw)
                 if policy.digest(item)!=d or not re.fullmatch(r"[0-9a-f]{64}",trace):raise ValueError("training digest")
                 traces.append(item)
+            from .casa_cold_start import fit
+            cold=fit(self.db,survey,excluded,at)
             if len(traces)>=64:
                 portfolio=Portfolio(CertificatePlanner(traces,price=.01))
-                portfolio.training_digest=policy.digest(traces)
+                portfolio.cold_fallback=cold
+                portfolio.training_digest=policy.digest({"full":traces,"fallback":cold.training_digest})
                 out[survey]=portfolio
+            else:out[survey]=cold
         return out
-    def choose(self,cycle,at,models,policy_name):
+    def choose(self,cycle,at,models,policy_name,aea=None):
         b=self.remaining(cycle)
         members=self.members(cycle)
         attempted={(r["alias"],r["task"]) for r in self.db.execute("SELECT alias,task FROM unified_requests WHERE cycle=?",(cycle,))}
         # All selected targets synchronize before any dependent action.
         for u in members:
             if (u["alias"],"sync") not in attempted and b>=1:return u,"sync","mandatory_sync"
+        if policy_name=="calibration":
+            for u in members:
+                if u["sync_cycle"]!=cycle or not u["version"]:continue
+                for task in TASKS:
+                    if (u["alias"],task) not in attempted and COST[task]<=b:return u,task,"calibration_full_trace"
+            return None
         h,tick=self.health()
+        self._aea_decision=None
+        def refine(u,pending,model,st,task,quota):
+            # Never displace an explicit conflict repair or a terminal gate.
+            live=(aea or {}).get(u["survey"])
+            if live is None or model is None or st is None:return task
+            row=load(u["row_json"],{});snap=load(u["snapshot"],{});results=load(u["results"],{})
+            ev=evidence_state(row,snap,results,u["version"],utc(at))
+            if ev["terminal"] or ev["blocked"]:return task
+            selected,info=live.select(ev["tokens"],pending,quota,model,st,task)
+            self._aea_decision=info
+            return selected
         choices=[]
         for u in members:
             if u["sync_cycle"]!=cycle or not u["version"]:continue
@@ -203,10 +297,46 @@ class UnifiedRuntime:
             # double-count failure.
             score=lambda t:(h.probability((u["survey"],t),tick)/COST[t],-TASKS.index(t))
             fallback=max(pending,key=score)
+            # Prior minimal support families are used only when the exact
+            # observation version matches and the original assessor is still
+            # the authority. Unobserved repair probabilities stay neutral.
+            if blocked:
+                from .evidence_graph import audit
+                from .repair_memory import plan as repair_plan
+                graph,_=audit(row,snap,results,u["version"],utc(at))
+                stats={(r[0],r[1]):(r[2],r[3]) for r in self.db.execute(
+                  "SELECT task,code,count(*),sum(success) FROM unified_repair_trials WHERE cycle<? GROUP BY task,code",(cycle,))}
+                ordered=repair_plan(pending,graph,stats)
+                if ordered and ordered[0] in blocked:fallback=ordered[0]
+                if self.db.execute("SELECT 1 FROM sqlite_master WHERE name='integration_receipts'").fetchone():
+                    from .support_families import restore_priority
+                    previous=self.db.execute("SELECT payload FROM integration_receipts WHERE stage='alternative_supports' AND cycle<? ORDER BY cycle DESC LIMIT 8",(cycle,)).fetchall()
+                    prior=next((x["support"]["claims"] for r in previous for x in json.loads(r[0]).get("objects",[]) if x.get("alias")==alias and x.get("version")==u["version"] and "support" in x),{})
+                    families={k:v for k,v in prior.items() if not v.get("nonmonotone") and v.get("minimal_supports") and all(v["minimal_supports"])}
+                    repairs=set(pending)&blocked
+                    available={t for t in TASKS if t not in blocked and review.complete(results.get(t,{}))}
+                    yields={}
+                    for t in repairs:
+                        counts=[stats.get((t,i["code"]),(0,0)) for i in graph.get("issues",[]) if i["task"]==t]
+                        yields[t]=max(((k+1)/(n+2) if n>=3 else .5 for n,k in counts),default=.5)
+                    if families and repairs:
+                        utility=restore_priority(families,available,repairs,yields)
+                        best=max(sorted(repairs),key=lambda t:utility[t]/COST[t])
+                        if utility[best]>0:fallback=best
             model=models.get(u["survey"]);st=None
             if model is not None:
                 observed={t:v for t,v in a["tokens"].items() if t not in pending and t not in blocked and review.complete(results.get(t,{})) and v!="unavailable"}
+                if getattr(model,"mode",None)=="partial_prerequisite":
+                    observed={t:"resolved" for t in TASKS if t not in pending and t not in blocked and review.complete(results.get(t,{}))}
                 st=model.state(observed,pending,actual_utility=.125*len(a["findings"]))
+                # Full empirical model can be out of support on new outcomes.
+                # Replan explicitly with a neutral prerequisite prior rather
+                # than drop the target or silently revert to cheap-first.
+                if not st[0]:
+                    from .casa_cold_start import ColdStart
+                    model=getattr(model,"cold_fallback",None) or ColdStart({})
+                    observed={t:"resolved" for t in TASKS if t not in pending and t not in blocked and review.complete(results.get(t,{}))}
+                    st=model.state(observed,pending)
             choices.append((u,pending,fallback,model,st))
         if not choices:return None
         # Each feasible target gets one science attempt before allocating
@@ -220,11 +350,11 @@ class UnifiedRuntime:
             cheapest=min(COST[t] for t in pending)
             quota=max(cheapest,b-rest)
             feasible=[t for t in pending if COST[t]<=quota]
-            task=max(feasible,key=lambda t:(h.probability((u["survey"],t),tick)/COST[t],-TASKS.index(t)))
+            task=fallback if fallback in feasible else max(feasible,key=lambda t:(h.probability((u["survey"],t),tick)/COST[t],-TASKS.index(t)))
             if model is not None and st[0] and policy_name=="rolling":
                 _,t=model.value(st,quota)
-                if t in feasible:task=t
-            return u,task,"fair_first_attempt"
+                if t in feasible:task=refine(u,feasible,model,st,t,quota)
+            return u,task,"fair_first_attempt" if self._aea_decision is None else "fair_first_attempt_aea"
         if policy_name=="oldest":
             u,_,t,_,_=choices[0];return u,t,"oldest"
         # Multiple-choice knapsack with per-survey models. Missing/unsupported
@@ -240,17 +370,19 @@ class UnifiedRuntime:
                 for q in range(total+1):
                     v,t=curve[q]
                     if t is not None and t not in pending:continue
-                    candidates.append((dp[total-q][0]+v-baseline,dp[total-q][1]+([(u,t)] if t else [])))
+                    candidates.append((dp[total-q][0]+v-baseline,dp[total-q][1]+([(u,t,q,pending,model,st)] if t else [])))
                 nxt.append(max(candidates,key=lambda z:z[0]))
             dp=nxt
         if dp[b][1]:
-            u,t=max(dp[b][1],key=lambda z:h.probability((z[0]["survey"],z[1]),tick)/COST[z[1]])
-            return u,t,"rolling_claim_quota"
+            u,t,q,pending,model,st=max(dp[b][1],key=lambda z:h.probability((z[0]["survey"],z[1]),tick)/COST[z[1]])
+            t=refine(u,pending,model,st,t,q)
+            reason="rolling_claim_quota" if not any(getattr(x[3],"mode",None)=="partial_prerequisite" for x in choices) else "rolling_prerequisite_quota"
+            return u,t,reason if self._aea_decision is None else reason+"_aea"
         u,_,t,_,_=choices[0]
         return u,t,"fallback_pending"
-    def run(self,cycle,budget,limit,adapter,*,at=None,wall_seconds=900,policy_name="rolling",models=None):
+    def run(self,cycle,budget,limit,adapter,*,at=None,wall_seconds=900,policy_name="rolling",models=None,enrollment_policy="oldest"):
         start=time.time() if at is None else at;deadline=time.monotonic()+wall_seconds
-        self.open(cycle,budget,limit,start,policy_name=policy_name)
+        self.open(cycle,budget,limit,start,policy_name=policy_name,enrollment_policy=enrollment_policy)
         interrupted=self.recover(start)
         durable=self.store.allocation_checkpoint
         if durable:durable()
@@ -258,21 +390,32 @@ class UnifiedRuntime:
         # Freeze training cutoff at cycle creation; candidate cohort excluded.
         created=self.db.execute("SELECT created FROM unified_cycles WHERE cycle=?",(cycle,)).fetchone()[0]
         injected=models is not None
-        models=self.models(members,created) if not injected else models
+        models=({} if policy_name=="calibration" else self.models(members,created)) if not injected else models
         # Explicit injected models exist only in controlled programmatic replay.
         model_digest=policy.digest({"controlled_injection":injected,"models":{k:getattr(v,"training_digest","controlled") for k,v in models.items()}})
         with self.tx():
             old=self.db.execute("SELECT model_digest FROM unified_cycles WHERE cycle=?",(cycle,)).fetchone()[0]
             if old is not None and old!=model_digest:raise ValueError("frozen cycle model changed")
             self.db.execute("UPDATE unified_cycles SET model_digest=? WHERE cycle=?",(model_digest,cycle))
+        from .live_aea import fit as fit_aea
+        aea={k:fit_aea(self.db,k,[u["alias"] for u in members],created) for k in sorted(models)} if policy_name=="rolling" and not injected else {}
+        aea_digest=policy.digest({k:v.training_digest for k,v in aea.items()})
+        with self.tx():
+            self.db.execute("INSERT OR IGNORE INTO unified_aea_cycles VALUES(?,?)",(cycle,aea_digest))
+            if self.db.execute("SELECT model_digest FROM unified_aea_cycles WHERE cycle=?",(cycle,)).fetchone()[0]!=aea_digest:
+                raise ValueError("frozen AEA model changed")
         trace=[]
         while self.remaining(cycle)>0 and time.monotonic()<deadline:
             t=time.time() if at is None else at
-            choice=self.choose(cycle,t,models,policy_name)
+            self._aea_decision=None
+            choice=self.choose(cycle,t,models,policy_name,aea)
             if choice is None:break
             u,task,reason=choice
             rid=self.reserve(cycle,u["alias"],task,t,expected_version=u["version"])
             if rid is None:break
+            info=self._aea_decision
+            if info is not None:
+                with self.tx():self.db.execute("INSERT INTO unified_aea_decisions VALUES(?,?)",(rid,dump(info)))
             if durable:durable()
             try:
                 item=review.json_native(adapter(task,load(u["row_json"],{}),load(u["snapshot"],{})))
@@ -280,7 +423,7 @@ class UnifiedRuntime:
             except Exception as exc:item={"state":"unavailable","error":type(exc).__name__}
             self.finish(rid,item,time.time() if at is None else at)
             if durable:durable()
-            trace.append({"id":rid,"alias":u["alias"],"task":task,"selection":reason})
+            trace.append({"id":rid,"alias":u["alias"],"task":task,"selection":reason,**({"aea":info} if info is not None else {})})
         return {"cycle":cycle,"budget":budget,"remaining":self.remaining(cycle),"interrupted":interrupted,
-                "members":len(members),"trace":trace,"trained_surveys":sorted(models),"report_allowed":False,
+                "members":len(members),"trace":trace,"trained_surveys":sorted(k for k,v in models.items() if getattr(v,"mode",None)!="partial_prerequisite"),"planning_modes":{k:getattr(v,"mode","empirical_certificate") for k,v in models.items()},"enrollment_policy":enrollment_policy,"aea_modes":{k:{"mode":v.mode,"training_observations":len(v.rows),"digest":v.training_digest} for k,v in aea.items()},"aea_decisions":self.db.execute("SELECT count(*) FROM unified_aea_decisions d JOIN unified_requests r ON d.request_id=r.id WHERE r.cycle=?",(cycle,)).fetchone()[0],"report_allowed":False,
                 "scope":"shadow logical task budget; actual adapter; no archive decisions"}
